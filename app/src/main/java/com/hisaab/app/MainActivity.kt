@@ -542,7 +542,8 @@ piecePhotoUri = null
 
 
 
-}if (showSettingsPanel) {
+}
+    if (showSettingsPanel) {
     Box(
         modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.BottomEnd
