@@ -2378,7 +2378,7 @@ glow = livePreset?.glow
             ) {
                 styleRow.forEach { style ->
                     val sampleColors = style.colors.map { Color(it) }
-                    val sampleColors = style.colors.map { Color(it) }
+                    
 val sampleBrush = makeGradientBrush(
     type = style.effect,
     colors = sampleColors,
