@@ -256,6 +256,7 @@ val updateScreenDesign: (String, ScreenDesign) -> Unit =
     }
     
     var page by remember { mutableStateOf(0) }
+    var showSettingsPanel by remember { mutableStateOf(false) } 
     var dialog by remember { mutableStateOf("") }
 
     var title by remember { mutableStateOf("") }
