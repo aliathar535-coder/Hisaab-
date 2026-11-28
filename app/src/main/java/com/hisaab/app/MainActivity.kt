@@ -2371,14 +2371,13 @@ glow = livePreset?.glow
             color = Color.LightGray,
             fontSize = 12.sp
         )
-
         gradientStyles.chunked(5).forEach { styleRow ->
-            Row(            Row(
+            Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-            ) {
                 styleRow.forEach { style ->
+                    val sampleColors = style.colors.map { Color(it) }
                     val sampleColors = style.colors.map { Color(it) }
 val sampleBrush = makeGradientBrush(
     type = style.effect,
