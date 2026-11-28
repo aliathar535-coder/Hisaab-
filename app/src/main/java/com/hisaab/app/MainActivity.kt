@@ -2373,7 +2373,10 @@ glow = livePreset?.glow
         )
 
         gradientStyles.chunked(5).forEach { styleRow ->
-            Row(
+            Row(            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
             ) {
                 styleRow.forEach { style ->
                     val sampleColors = style.colors.map { Color(it) }
