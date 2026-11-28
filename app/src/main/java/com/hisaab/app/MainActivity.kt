@@ -365,9 +365,8 @@ val entryTotal = entrySelectedRate * entryQty
                 Spacer(Modifier.width(12.dp))
 
                 IconButton(onClick = {
-    page = if (page == 3) 0 else 3
-}) {
-                    Icon(
+    showSettingsPanel = !showSettingsPanel
+}) {   Icon(
                         Icons.Default.Settings,
                         "Settings",
                         tint = Color.White
