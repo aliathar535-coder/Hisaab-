@@ -2345,8 +2345,11 @@ glow = livePreset?.glow
             designCategories.forEachIndexed { index, category ->
                 Tab(
                     selected = selectedCategory == category,
-                    onClick = {
+                                        onClick = {
                         selectedCategory = category
+                        selectedGradientStyle = null
+                        selectedPreset = null
+                        selectedColorPreset = null
                     },
                     text = {
                         Text(
