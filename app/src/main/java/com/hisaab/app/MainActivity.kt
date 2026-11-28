@@ -542,7 +542,40 @@ piecePhotoUri = null
 
 
 
-}
+}if (showSettingsPanel) {
+    Box(
+        modifier = Modifier.fillMaxSize(),
+        contentAlignment = Alignment.BottomEnd
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth(0.52f)
+                .fillMaxHeight(0.78f)
+                .background(Color(0xEE101B2B))
+        ) {
+            SettingsPage(
+                designs = designs,
+                onDesignChange = updateScreenDesign,
+                pieceName = pieceName,
+                onPieceName = { pieceName = it },
+                pieceRate = pieceRate,
+                onPieceRate = { pieceRate = it },
+                onSaveRate = {
+                    val r = pieceRate.toDoubleOrNull()
+                    if (pieceName.isNotBlank() && r != null && r > 0) {
+                        val updated = rates.filterNot {
+                            it.name.equals(pieceName.trim(), true)
+                        }
+                        rates = updated + PieceRate(pieceName.trim(), r)
+                        saveRates(prefs, rates)
+                        pieceName = ""
+                        pieceRate = ""
+                    }
+                }
+            )
+        }
+    }
+    }
             }
         }
   
