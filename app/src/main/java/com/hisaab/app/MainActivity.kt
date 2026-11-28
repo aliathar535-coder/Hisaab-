@@ -2374,11 +2374,6 @@ glow = livePreset?.glow
 
         gradientStyles.chunked(5).forEach { styleRow ->
             Row(
-                        val livePreset = selectedGradientStyle ?: selectedPreset
-        val liveColors = livePreset?.colors
-            ?: selectedColorPreset
-            ?: if (selectedCategory == "Colors") manualColors else design.colors
-        val liveEffect = livePreset?.effect ?: design.gradientType
             ) {
                 styleRow.forEach { style ->
                     val sampleColors = style.colors.map { Color(it) }
