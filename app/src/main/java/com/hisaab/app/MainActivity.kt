@@ -3096,9 +3096,10 @@ private fun makeGradientBrush(
         "vertical" ->
             Brush.linearGradient(
                 colorStops = stops,
-                start = Offset(width / 2f, 0f),
-                end = Offset(width / 2f, height)
+                start = start,
+                end = end
             )
+
 
         "mirror" ->
             Brush.linearGradient(
