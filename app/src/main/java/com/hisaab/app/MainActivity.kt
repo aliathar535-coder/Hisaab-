@@ -2213,32 +2213,70 @@ var brightness by remember { mutableFloatStateOf(0.92f) }
             .padding(10.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
-                val livePreset = selectedGradientStyle ?: selectedPreset
-                val selectedColors = livePreset?.colors
-            ?: selectedColorPreset
-            ?: if (selectedCategory == "Colors" || selectedCategory == "Gradient") manualColors else design.colors
+                
+val livePreset = selectedGradientStyle ?: selectedPreset
 
-        val liveColors = (selectedColors + manualColors.drop(selectedColors.size)).take(5)
-        val liveEffect = livePreset?.effect ?: design.gradientType
+val selectedColors = livePreset?.colors
+    ?: selectedColorPreset
+    ?: if (selectedCategory == "Colors" || selectedCategory == "Gradient") {
+        manualColors
+    } else {
+        design.colors
+    }
+
+val liveColors = (selectedColors + manualColors.drop(selectedColors.size)).take(5)
+val liveEffect = livePreset?.effect ?: design.gradientType
+
+val liveAngle = if (selectedCategory == "Gradient") {
+    selectedGradientStyle?.angle ?: design.gradientAngle
+} else {
+    design.gradientAngle
+}
+
+val liveDepth = if (selectedCategory == "Gradient") {
+    selectedGradientStyle?.depth ?: design.depth
+} else {
+    design.depth
+}
+
+val liveGlow = if (selectedCategory == "Gradient") {
+    selectedGradientStyle?.glow ?: design.glow
+} else {
+    design.glow
+}
+
+Text(
+    "LIVE DESIGN PREVIEW",
+    color = Color(0xFF8FEAFF),
+    fontWeight = FontWeight.Bold,
+    fontSize = 12.sp
+)
+
+GlassCard(
+    modifier = Modifier
+        .fillMaxWidth()
+        .height(72.dp),
+    design = design.copy(
+        colors = liveColors,
+        gradientType = liveEffect,
+        gradientAngle = liveAngle,
+        depth = liveDepth,
+        glow = liveGlow,
+        colorPositions = design.colorPositions
+    )
+) {
+    Box(
+        modifier = Modifier.fillMaxSize(),
+        contentAlignment = Alignment.Center
+    ) {
         Text(
-            "LIVE DESIGN PREVIEW",
-            color = Color(0xFF8FEAFF),
-            fontWeight = FontWeight.Bold,
-            fontSize = 12.sp
+            livePreset?.name ?: "HISAAB LIVE PREVIEW",
+            color = Color.White,
+            fontWeight = FontWeight.Bold
         )
+    }
+}
 
-                GlassCard(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(72.dp),
-            design = design.copy(
-                colors = liveColors,
-                gradientType = liveEffect,
-                                gradientAngle = design.gradientAngle,
-                depth = design.depth,
-                glow = design.glow,
-                colorPositions = design.colorPositions
-                    ),
         ) {
             Box(
                 modifier = Modifier.fillMaxSize(),
