@@ -3315,7 +3315,7 @@ private fun GlassCard(
                 val bottomShade = Brush.linearGradient(
                     colors = listOf(
                         Color.Transparent,
-                        Color.Black.copy(alpha = if (enabled) 0.48f else 0.12f)
+                        Color.Black.copy(alpha = if (enabled) (0.08f + design.shading * 0.65f) else 0.12f)
                     ),
                     start = Offset(0f, size.height * 0.45f),
                     end = Offset(size.width, size.height)
