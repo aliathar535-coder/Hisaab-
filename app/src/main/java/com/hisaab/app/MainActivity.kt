@@ -3110,7 +3110,7 @@ private fun makeGradientBrush(
 
         "spiral", "vortex" ->
             Brush.sweepGradient(
-                colors = c + c.reversed(),
+                colorStops = mirrorStops,
                 center = Offset(width * 0.42f, height * 0.55f)
             )
 
