@@ -3093,13 +3093,14 @@ private fun makeGradientBrush(
                 end = end
             )
             
+        
         "vertical" ->
             Brush.linearGradient(
                 colorStops = stops,
                 start = start,
                 end = end
             )
-
+            
 
         "mirror" ->
             Brush.linearGradient(
