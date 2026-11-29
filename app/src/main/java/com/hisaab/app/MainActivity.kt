@@ -2535,7 +2535,7 @@ Text(
                     style.colors + manualColors.drop(style.colors.size)
                 ).take(5)
 
-                val previewPositions = stylePreviewColors.indices.map { index ->
+                                val previewPositions = stylePreviewColors.indices.map { index ->
                     design.colorPositions.getOrElse(index) {
                         if (stylePreviewColors.size <= 1) 0f
                         else index.toFloat() / (stylePreviewColors.size - 1)
