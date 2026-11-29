@@ -3008,10 +3008,10 @@ Row(
             elevation = CardDefaults.cardElevation(18.dp)
         ) {
             Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(10.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
+    modifier = Modifier
+        .fillMaxSize()
+        .padding(10.dp)
+        .verticalScroll(androidx.compose.foundation.rememberScrollState()),
             ) {
 
                 // DRAG HEADER
@@ -3271,7 +3271,6 @@ Row(
                     }
                 }
 
-                Spacer(Modifier.weight(1f))
 
                 // RESIZE CORNER
                 Box(
