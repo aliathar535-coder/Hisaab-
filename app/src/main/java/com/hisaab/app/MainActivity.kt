@@ -690,7 +690,171 @@ piecePhotoUri = null
     }
     }
     }
-  
+if (showClockStudio) {
+    AlertDialog(
+        onDismissRequest = {
+            showClockStudio = false
+        },
+        title = {
+            Text("घड़ी और तारीख की सजावट")
+        },
+        text = {
+            Column(
+                modifier = Modifier
+                    .heightIn(max = 480.dp)
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Text("घड़ी का प्रकार")
+
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Button(onClick = {
+                        clockConfig = clockConfig.copy(mode = "Digital")
+                    }) {
+                        Text("Digital")
+                    }
+
+                    Button(onClick = {
+                        clockConfig = clockConfig.copy(mode = "Analog")
+                    }) {
+                        Text("Analog")
+                    }
+                }
+
+                Text("डिजाइन चुनें: ${clockConfig.design} / 20")
+
+                Column {
+                    (1..20).chunked(5).forEach { group ->
+                        Row(
+                            horizontalArrangement =
+                                Arrangement.spacedBy(5.dp)
+                        ) {
+                            group.forEach { number ->
+                                OutlinedButton(
+                                    onClick = {
+                                        clockConfig =
+                                            clockConfig.copy(design = number)
+                                    },
+                                    modifier = Modifier.weight(1f),
+                                    contentPadding = PaddingValues(2.dp)
+                                ) {
+                                    Text("$number")
+                                }
+                            }
+                        }
+                    }
+                }
+
+                Text("घड़ी का आकार: ${clockConfig.textSize.toInt()}")
+
+                Slider(
+                    value = clockConfig.textSize,
+                    onValueChange = {
+                        clockConfig =
+                            clockConfig.copy(textSize = it)
+                    },
+                    valueRange = 16f..60f
+                )
+
+                OutlinedTextField(
+                    value = clockConfig.customText,
+                    onValueChange = {
+                        clockConfig =
+                            clockConfig.copy(customText = it)
+                    },
+                    label = { Text("अपना नाम या टेक्स्ट लिखें") },
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                Row(
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text("अपना टेक्स्ट दिखाएँ")
+                    Spacer(Modifier.weight(1f))
+                    Switch(
+                        checked = clockConfig.showCustomText,
+                        onCheckedChange = {
+                            clockConfig =
+                                clockConfig.copy(showCustomText = it)
+                        }
+                    )
+                }
+
+                Row(
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text("तारीख दिखाएँ")
+                    Spacer(Modifier.weight(1f))
+                    Switch(
+                        checked = clockConfig.showDate,
+                        onCheckedChange = {
+                            clockConfig =
+                                clockConfig.copy(showDate = it)
+                        }
+                    )
+                }
+
+                Row(
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text("दिन का नाम दिखाएँ")
+                    Spacer(Modifier.weight(1f))
+                    Switch(
+                        checked = clockConfig.showDay,
+                        onCheckedChange = {
+                            clockConfig =
+                                clockConfig.copy(showDay = it)
+                        }
+                    )
+                }
+
+                Row(
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text("सेकंड दिखाएँ")
+                    Spacer(Modifier.weight(1f))
+                    Switch(
+                        checked = clockConfig.showSeconds,
+                        onCheckedChange = {
+                            clockConfig =
+                                clockConfig.copy(showSeconds = it)
+                        }
+                    )
+                }
+
+                Row(
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text("24 घंटे का समय")
+                    Spacer(Modifier.weight(1f))
+                    Switch(
+                        checked = clockConfig.use24Hour,
+                        onCheckedChange = {
+                            clockConfig =
+                                clockConfig.copy(use24Hour = it)
+                        }
+                    )
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = {
+                showClockStudio = false
+            }) {
+                Text("सेव")
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = {
+                showClockStudio = false
+            }) {
+                Text("बंद करें")
+            }
+        }
+    )
+}
 if (dialog == "entry") {
     AlertDialog(
         onDismissRequest = {
