@@ -3494,26 +3494,37 @@ if (design.gradientType == "mesh") {
         )
     }
 }
-                  // Spiral effect: colorful curved path.
+                  // Spiral effect: angle-controlled colorful curved path.
 if (design.gradientType == "spiral") {
     val spiralCenter = Offset(
         size.width / 2f,
         size.height / 2f
     )
 
+    val rotation = Math.toRadians(
+        (design.gradientAngle - 45f).toDouble()
+    )
+    val rotationCos = kotlin.math.cos(rotation).toFloat()
+    val rotationSin = kotlin.math.sin(rotation).toFloat()
+
     var previousPoint = spiralCenter
 
     for (step in 1..120) {
-        val angle = step * 0.16f
+        val spiralTheta = step * 0.16f
         val distance = size.minDimension *
             (0.04f + step / 120f * 0.42f)
 
+        val localX =
+            kotlin.math.cos(spiralTheta.toDouble()).toFloat() * distance
+        val localY =
+            kotlin.math.sin(spiralTheta.toDouble()).toFloat() *
+            distance * 0.65f
+
         val currentPoint = Offset(
             spiralCenter.x +
-                kotlin.math.cos(angle.toDouble()).toFloat() * distance,
+                localX * rotationCos - localY * rotationSin,
             spiralCenter.y +
-                kotlin.math.sin(angle.toDouble()).toFloat() *
-                distance * 0.65f
+                localX * rotationSin + localY * rotationCos
         )
 
         drawLine(
