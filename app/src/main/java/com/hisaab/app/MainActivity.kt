@@ -1170,7 +1170,113 @@ if (dialog == "entry") {
 }
 
 }
+@Composable
+private fun AnalogClockFace(
+    timeMillis: Long,
+    clockColor: Color,
+    showSeconds: Boolean,
+    design: Int
+) {
+    val calendar = java.util.Calendar.getInstance().apply {
+        timeInMillis = timeMillis
+    }
 
+    val second = calendar.get(java.util.Calendar.SECOND)
+    val minute = calendar.get(java.util.Calendar.MINUTE)
+    val hour = calendar.get(java.util.Calendar.HOUR)
+
+    val faceColor = when (design % 5) {
+        0 -> Color(0xFF17243A)
+        1 -> Color(0xFF263B59)
+        2 -> Color(0xFF292929)
+        3 -> Color(0xFF402B50)
+        else -> Color(0xFF183C3B)
+    }
+
+    Canvas(
+        modifier = Modifier.size(100.dp)
+    ) {
+        val radius = size.minDimension / 2f
+        val center = Offset(size.width / 2f, size.height / 2f)
+
+        drawCircle(
+            color = faceColor,
+            radius = radius * 0.94f,
+            center = center
+        )
+
+        drawCircle(
+            color = clockColor,
+            radius = radius * 0.94f,
+            center = center,
+            style = Stroke(width = 3.dp.toPx())
+        )
+
+        for (i in 0 until 60) {
+            val angle = Math.PI * i / 30.0 - Math.PI / 2.0
+            val outer = radius * 0.82f
+            val inner = if (i % 5 == 0) {
+                radius * 0.68f
+            } else {
+                radius * 0.76f
+            }
+
+            val start = Offset(
+                center.x + (outer * kotlin.math.cos(angle)).toFloat(),
+                center.y + (outer * kotlin.math.sin(angle)).toFloat()
+            )
+
+            val end = Offset(
+                center.x + (inner * kotlin.math.cos(angle)).toFloat(),
+                center.y + (inner * kotlin.math.sin(angle)).toFloat()
+            )
+
+            drawLine(
+                color = clockColor,
+                start = start,
+                end = end,
+                strokeWidth = if (i % 5 == 0) 2.5.dp.toPx() else 1.dp.toPx()
+            )
+        }
+
+        fun hand(angle: Double, length: Float, width: Float, color: Color) {
+            val end = Offset(
+                center.x + (length * kotlin.math.cos(angle)).toFloat(),
+                center.y + (length * kotlin.math.sin(angle)).toFloat()
+            )
+
+            drawLine(
+                color = color,
+                start = center,
+                end = end,
+                strokeWidth = width,
+                cap = androidx.compose.ui.graphics.StrokeCap.Round
+            )
+        }
+
+        val hourAngle =
+            Math.PI * (hour + minute / 60.0) / 6.0 - Math.PI / 2.0
+
+        val minuteAngle =
+            Math.PI * (minute + second / 60.0) / 30.0 - Math.PI / 2.0
+
+        val secondAngle =
+            Math.PI * second / 30.0 - Math.PI / 2.0
+
+        hand(hourAngle, radius * 0.48f, 4.dp.toPx(), clockColor)
+        hand(minuteAngle, radius * 0.68f, 2.5.dp.toPx(), clockColor)
+
+        if (showSeconds) {
+            hand(secondAngle, radius * 0.75f, 1.dp.toPx(), Color.Red)
+        }
+
+        drawCircle(
+            color = clockColor,
+            radius = 4.dp.toPx(),
+            center = center
+        )
+    }
+}
     @Composable
 private fun HomePage(
     design: ScreenDesign,
