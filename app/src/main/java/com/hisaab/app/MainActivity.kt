@@ -556,7 +556,7 @@ piecePhotoUri = null
         ) {
             SettingsPage(
                 designs = designs,
-                onDesignChange = updateScreenDesign,
+                updateScreenDesign = updateScreenDesign,
                 pieceName = pieceName,
                 onPieceName = { pieceName = it },
                 pieceRate = pieceRate,
@@ -573,7 +573,14 @@ piecePhotoUri = null
                         pieceRate = ""
                     }
                 }
-            )
+                    TextButton(
+                onClick = {
+                    showSettingsPanel = false
+                },
+                modifier = Modifier.align(Alignment.TopEnd)
+            ) {
+                Text("✕", color = Color.White)
+                    }    )
         }
     }
     }
