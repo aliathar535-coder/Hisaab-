@@ -757,6 +757,40 @@ if (showClockStudio) {
                     },
                     valueRange = 16f..60f
                 )
+                Text("घड़ी का टेक्स्ट स्टाइल")
+
+Row(
+    horizontalArrangement = Arrangement.spacedBy(8.dp)
+) {
+    listOf("पतला", "सामान्य", "मोटा").forEach { style ->
+        OutlinedButton(
+            onClick = {
+                clockConfig = clockConfig.copy(
+                    textStyle = when (style) {
+                        "पतला" -> "thin"
+                        "मोटा" -> "bold"
+                        else -> "normal"
+                    }
+                )
+            }
+        ) {
+            Text(style)
+        }
+    }
+}
+
+Row(
+    verticalAlignment = Alignment.CenterVertically
+) {
+    Text("3D उभरा हुआ टेक्स्ट")
+    Spacer(Modifier.weight(1f))
+    Switch(
+        checked = clockConfig.text3D,
+        onCheckedChange = {
+            clockConfig = clockConfig.copy(text3D = it)
+        }
+    )
+}
                 Text("घड़ी का रंग")
 
 Row(
