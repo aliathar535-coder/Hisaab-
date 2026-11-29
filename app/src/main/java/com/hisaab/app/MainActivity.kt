@@ -3335,6 +3335,22 @@ private fun makeGradientBrush(
     }
 }
 
+ 
+private fun GlassCard(
+    modifier: Modifier = Modifier,
+    design: ScreenDesign = ScreenDesign(),
+    content: @Composable ColumnScope.() -> Unit
+) {
+    val shape = RoundedCornerShape(25.dp)
+    val enabled = design.enabled
+
+    val glow = design.glow.coerceIn(0f, 1f)
+    val depth = if (enabled) {
+        design.depth.coerceIn(12f, 30f)
+    } else {
+        0f
+    }
+    
     // OFF: keep user's selected colors solid.
     // ON: translucent glass color.
     val cardColors = design.colors.ifEmpty {
