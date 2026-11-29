@@ -2942,160 +2942,7 @@ Row(
     }
 }
 
-if (manualColorDialogOpen) {
-    val pickedColor =
-        android.graphics.Color.HSVToColor(
-            floatArrayOf(hue, saturation, brightness)
-        ).toLong() and 0xFFFFFFFFL
 
-    var pickerX by remember { mutableIntStateOf(20) }
-    var pickerY by remember { mutableIntStateOf(100) }
-    var pickerWidth by remember { mutableFloatStateOf(290f) }
-    var pickerHeight by remember { mutableFloatStateOf(430f) }
-
-    val density = LocalContext.current.resources.displayMetrics.density
-    val pureColor = Color(
-        android.graphics.Color.HSVToColor(
-            floatArrayOf(hue, 1f, 1f)
-        )
-    )
-
-    Popup(
-        alignment = Alignment.TopStart,
-        offset = IntOffset(pickerX, pickerY),
-        onDismissRequest = {
-            manualColorDialogOpen = false
-        }
-    ) {
-        Card(
-            modifier = Modifier
-                .width(pickerWidth.dp)
-                .height(pickerHeight.dp)
-                .border(
-                    2.dp,
-                    Color(0xFF65DDF5),
-                    RoundedCornerShape(18.dp)
-                ),
-            shape = RoundedCornerShape(18.dp),
-            colors = CardDefaults.cardColors(
-                containerColor = Color(0xFF172B43)
-            ),
-            elevation = CardDefaults.cardElevation(18.dp)
-        ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(10.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .background(
-                            Color(0xFF294761),
-                            RoundedCornerShape(10.dp)
-                        )
-                        .pointerInput(Unit) {
-                            detectDragGestures { change, drag ->
-                                change.consume()
-                                pickerX += drag.x.toInt()
-                                pickerY += drag.y.toInt()
-                            }
-                        }
-                        .padding(10.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        "रंग ${selectedManualColor + 1} चुनें",
-                        color = Color.White,
-                        modifier = Modifier.weight(1f),
-                        fontWeight = FontWeight.Bold
-                    )
-                    TextButton(
-                        onClick = {
-                            manualColorDialogOpen = false
-                        }
-                    ) {
-                        Text("✕", color = Color.White)
-                    }
-                }
-
-                Spacer(Modifier.height(8.dp))
-
-                Box(
-                    modifier = Modifier.size(190.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Canvas(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .pointerInput(Unit) {
-                                detectTapGestures { point ->
-                                    val dx = point.x - size.width / 2f
-                                    val dy = point.y - size.height / 2f
-                                    hue = (
-                                        Math.toDegrees(
-                                            kotlin.math.atan2(
-                                                dy.toDouble(),
-                                                dx.toDouble()
-                                            )
-                                        ).toFloat() + 360f
-                                    ) % 360f
-                                }
-                            }
-                    ) {
-                        drawCircle(
-                            brush = Brush.sweepGradient(
-                                listOf(
-                                    Color.Red,
-                                    Color.Yellow,
-                                    Color.Green,
-                                    Color.Cyan,
-                                    Color.Blue,
-                                    Color.Magenta,
-                                    Color.Red
-                                )
-                            ),
-                            style = androidx.compose.ui.graphics.drawscope.Stroke(
-                                width = 28.dp.toPx()
-                            )
-                        )
-                    }
-
-                    Box(
-                        modifier = Modifier
-                            .size(112.dp)
-                            .background(
-                                Brush.horizontalGradient(
-                                    listOf(Color.White, pureColor)
-                                )
-                            )
-                            .background(
-                                Brush.verticalGradient(
-                                    listOf(
-                                        Color.Transparent,
-                                        Color.Black
-                                    )
-                                )
-                            )
-                            .pointerInput(hue) {
-                                detectTapGestures { point ->
-                                    saturation =
-                                        (point.x / size.width).coerceIn(0f, 1f)
-                                    brightness =
-                                        (1f - point.y / size.height)
-                                            .coerceIn(0f, 1f)
-                                }
-                            }
-                            .pointerInput(hue) {
-                                detectDragGestures { change, _ ->
-                                    change.consume()
-                                    saturation =
-                                        (change.position.x / size.width)
-                                            .coerceIn(0f, 1f)
-                                    brightness =
-                                        (1f - change.position.y / size.height)
-                                            .coerceIn(0f, 1f)
                                 }
                             }
                     )
@@ -3148,6 +2995,302 @@ if (manualColorDialogOpen) {
                         ),
                     contentAlignment = Alignment.Center
                 ) {
+if (manualColorDialogOpen) {
+
+    val metrics = LocalContext.current.resources.displayMetrics
+    val density = metrics.density
+    val screenWidthDp = metrics.widthPixels / density
+    val screenHeightDp = metrics.heightPixels / density
+
+    val maxPickerWidth = maxOf(
+        250f,
+        minOf(380f, screenWidthDp - 16f)
+    )
+
+    val maxPickerHeight = maxOf(
+        300f,
+        minOf(600f, screenHeightDp - 80f)
+    )
+
+    var pickerX by remember {
+        mutableIntStateOf(20)
+    }
+
+    var pickerY by remember {
+        mutableIntStateOf(100)
+    }
+
+    var pickerWidth by remember {
+        mutableFloatStateOf(minOf(290f, maxPickerWidth))
+    }
+
+    var pickerHeight by remember {
+        mutableFloatStateOf(minOf(430f, maxPickerHeight))
+    }
+
+    val pickedColor =
+        android.graphics.Color.HSVToColor(
+            floatArrayOf(hue, saturation, brightness)
+        ).toLong() and 0xFFFFFFFFL
+
+    val pureColor = Color(
+        android.graphics.Color.HSVToColor(
+            floatArrayOf(hue, 1f, 1f)
+        )
+    )
+
+    Popup(
+        alignment = Alignment.TopStart,
+        offset = IntOffset(pickerX, pickerY),
+        onDismissRequest = {
+            manualColorDialogOpen = false
+        }
+    ) {
+        Card(
+            modifier = Modifier
+                .width(pickerWidth.dp)
+                .height(pickerHeight.dp)
+                .border(
+                    2.dp,
+                    Color(0xFF65DDF5),
+                    RoundedCornerShape(18.dp)
+                ),
+            shape = RoundedCornerShape(18.dp),
+            colors = CardDefaults.cardColors(
+                containerColor = Color(0xFF172B43)
+            ),
+            elevation = CardDefaults.cardElevation(18.dp)
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(10.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+
+                // DRAG HEADER
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(
+                            Color(0xFF294761),
+                            RoundedCornerShape(10.dp)
+                        )
+                        .pointerInput(Unit) {
+                            detectDragGestures { change, drag ->
+                                change.consume()
+
+                                pickerX = (
+                                    pickerX + drag.x.toInt()
+                                ).coerceIn(
+                                    0,
+                                    (
+                                        metrics.widthPixels -
+                                            pickerWidth * density
+                                    ).toInt().coerceAtLeast(0)
+                                )
+
+                                pickerY = (
+                                    pickerY + drag.y.toInt()
+                                ).coerceIn(
+                                    0,
+                                    (
+                                        metrics.heightPixels -
+                                            pickerHeight * density
+                                    ).toInt().coerceAtLeast(0)
+                                )
+                            }
+                        }
+                        .padding(10.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        "रंग ${selectedManualColor + 1} चुनें",
+                        color = Color.White,
+                        modifier = Modifier.weight(1f),
+                        fontWeight = FontWeight.Bold
+                    )
+
+                    TextButton(
+                        onClick = {
+                            manualColorDialogOpen = false
+                        }
+                    ) {
+                        Text("✕", color = Color.White)
+                    }
+                }
+
+                Spacer(Modifier.height(8.dp))
+
+                // COLOR WHEEL
+                Box(
+                    modifier = Modifier.size(190.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+
+                    Canvas(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .pointerInput(Unit) {
+                                detectTapGestures { point ->
+
+                                    val dx =
+                                        point.x - size.width / 2f
+
+                                    val dy =
+                                        point.y - size.height / 2f
+
+                                    hue = (
+                                        Math.toDegrees(
+                                            kotlin.math.atan2(
+                                                dy.toDouble(),
+                                                dx.toDouble()
+                                            )
+                                        ).toFloat() + 360f
+                                    ) % 360f
+                                }
+                            }
+                            .pointerInput(Unit) {
+                                detectDragGestures { change, _ ->
+
+                                    change.consume()
+
+                                    val dx =
+                                        change.position.x -
+                                            size.width / 2f
+
+                                    val dy =
+                                        change.position.y -
+                                            size.height / 2f
+
+                                    hue = (
+                                        Math.toDegrees(
+                                            kotlin.math.atan2(
+                                                dy.toDouble(),
+                                                dx.toDouble()
+                                            )
+                                        ).toFloat() + 360f
+                                    ) % 360f
+                                }
+                            }
+                    ) {
+                        drawCircle(
+                            brush = Brush.sweepGradient(
+                                listOf(
+                                    Color.Red,
+                                    Color.Yellow,
+                                    Color.Green,
+                                    Color.Cyan,
+                                    Color.Blue,
+                                    Color.Magenta,
+                                    Color.Red
+                                )
+                            ),
+                            style =
+                                androidx.compose.ui.graphics.drawscope.Stroke(
+                                    width = 28.dp.toPx()
+                                )
+                        )
+                    }
+
+                    // SATURATION AND BRIGHTNESS SQUARE
+                    Box(
+                        modifier = Modifier
+                            .size(112.dp)
+                            .background(
+                                Brush.horizontalGradient(
+                                    listOf(Color.White, pureColor)
+                                )
+                            )
+                            .background(
+                                Brush.verticalGradient(
+                                    listOf(
+                                        Color.Transparent,
+                                        Color.Black
+                                    )
+                                )
+                            )
+                            .pointerInput(hue) {
+                                detectTapGestures { point ->
+
+                                    saturation = (
+                                        point.x / size.width
+                                    ).coerceIn(0f, 1f)
+
+                                    brightness = (
+                                        1f - point.y / size.height
+                                    ).coerceIn(0f, 1f)
+                                }
+                            }
+                            .pointerInput(hue) {
+                                detectDragGestures { change, _ ->
+
+                                    change.consume()
+
+                                    saturation = (
+                                        change.position.x / size.width
+                                    ).coerceIn(0f, 1f)
+
+                                    brightness = (
+                                        1f -
+                                            change.position.y / size.height
+                                    ).coerceIn(0f, 1f)
+                                }
+                            }
+                    )
+                }
+
+                Spacer(Modifier.height(6.dp))
+
+                Text(
+                    "रंग की चमक और गहराई",
+                    color = Color.White
+                )
+
+                Text(
+                    "Hue: ${hue.toInt()}°",
+                    color = Color.LightGray
+                )
+
+                Slider(
+                    value = hue,
+                    onValueChange = { hue = it },
+                    valueRange = 0f..360f
+                )
+
+                Text(
+                    "चमक: ${(brightness * 100).toInt()}%",
+                    color = Color.LightGray
+                )
+
+                Slider(
+                    value = brightness,
+                    onValueChange = { brightness = it },
+                    valueRange = 0f..1f
+                )
+
+                Text(
+                    "गहराई: ${(saturation * 100).toInt()}%",
+                    color = Color.LightGray
+                )
+
+                Slider(
+                    value = saturation,
+                    onValueChange = { saturation = it },
+                    valueRange = 0f..1f
+                )
+
+                // LIVE COLOR PREVIEW
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(42.dp)
+                        .background(
+                            Color(pickedColor),
+                            RoundedCornerShape(10.dp)
+                        ),
+                    contentAlignment = Alignment.Center
+                ) {
                     Text(
                         "#${pickedColor.toString(16).uppercase().takeLast(6)}",
                         color = Color.White,
@@ -3155,6 +3298,7 @@ if (manualColorDialogOpen) {
                     )
                 }
 
+                // SAVE AND CANCEL
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween
@@ -3173,6 +3317,7 @@ if (manualColorDialogOpen) {
                                 manualColors.toMutableList().also {
                                     it[selectedManualColor] = pickedColor
                                 }
+
                             manualColorDialogOpen = false
                         }
                     ) {
@@ -3182,6 +3327,7 @@ if (manualColorDialogOpen) {
 
                 Spacer(Modifier.weight(1f))
 
+                // RESIZE CORNER
                 Box(
                     modifier = Modifier
                         .align(Alignment.End)
@@ -3192,24 +3338,51 @@ if (manualColorDialogOpen) {
                         )
                         .pointerInput(Unit) {
                             detectDragGestures { change, drag ->
+
                                 change.consume()
+
                                 pickerWidth = (
                                     pickerWidth + drag.x / density
-                                ).coerceIn(250f, 380f)
+                                ).coerceIn(
+                                    250f,
+                                    maxPickerWidth
+                                )
+
                                 pickerHeight = (
                                     pickerHeight + drag.y / density
-                                ).coerceIn(380f, 600f)
+                                ).coerceIn(
+                                    300f,
+                                    maxPickerHeight
+                                )
+
+                                pickerX = pickerX.coerceIn(
+                                    0,
+                                    (
+                                        metrics.widthPixels -
+                                            pickerWidth * density
+                                    ).toInt().coerceAtLeast(0)
+                                )
+
+                                pickerY = pickerY.coerceIn(
+                                    0,
+                                    (
+                                        metrics.heightPixels -
+                                            pickerHeight * density
+                                    ).toInt().coerceAtLeast(0)
+                                )
                             }
                         },
                     contentAlignment = Alignment.Center
                 ) {
-                    Text("↘", color = Color.Black)
+                    Text(
+                        "↘",
+                        color = Color.Black
+                    )
                 }
             }
         }
     }
 }
-
 Button(
     onClick = {
         onDesignChange(
