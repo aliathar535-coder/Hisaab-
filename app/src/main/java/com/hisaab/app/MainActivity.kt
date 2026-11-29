@@ -203,6 +203,22 @@ private data class PieceRecord(
     val time: String,
     val photoPath: String = ""
 )
+private data class ClockDateConfig(
+    val mode: String = "Digital",
+    val design: Int = 1,
+    val clockColor: Long = 0xFFFFFFFFL,
+    val dateColor: Long = 0xFFCFD8E8L,
+    val textSize: Float = 32f,
+    val textStyle: String = "bold",
+    val text3D: Boolean = true,
+    val showSeconds: Boolean = true,
+    val use24Hour: Boolean = false,
+    val showAmPm: Boolean = true,
+    val showDate: Boolean = true,
+    val showDay: Boolean = true,
+    val customText: String = "",
+    val showCustomText: Boolean = false
+)
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
