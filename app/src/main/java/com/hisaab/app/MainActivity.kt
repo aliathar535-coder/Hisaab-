@@ -413,11 +413,22 @@ val entryTotal = entrySelectedRate * entryQty
             ).format(Date(clockNow)),
             color = Color(clockConfig.clockColor),
             fontSize = clockConfig.textSize.sp,
-            fontWeight = if (clockConfig.textStyle == "bold") {
-                FontWeight.Bold
-            } else {
-                FontWeight.Normal
-            }
+            fontWeight = when (clockConfig.textStyle) {
+    "thin" -> FontWeight.Light
+    "bold" -> FontWeight.Bold
+    else -> FontWeight.Normal
+},
+style = androidx.compose.ui.text.TextStyle(
+    shadow = if (clockConfig.text3D) {
+        androidx.compose.ui.graphics.Shadow(
+            color = Color.Black.copy(alpha = 0.8f),
+            offset = Offset(2f, 3f),
+            blurRadius = 4f
+        )
+    } else {
+        null
+    }
+)
         )
 
         if (clockConfig.showDate) {
