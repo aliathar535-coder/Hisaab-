@@ -3039,18 +3039,18 @@ private fun makeGradientBrush(
     }.sortedBy { it.first }.toTypedArray()
 
     val radius = maxOf(width, height).coerceAtLeast(1f)
-        val mirrorStops = (
-        stops.toList() +
-        stops.dropLast(1).reversed().map {
-            (1f - it.first) to it.second
+            val mirrorStops = (
+        stops.map {
+            (it.first * 0.5f) to it.second
+        } +
+        stops.reversed().map {
+            (1f - it.first * 0.5f) to it.second
         }
     ).sortedBy { it.first }.toTypedArray()
 
-    val reverseStops = (
-        stops.reversed().map {
-            (1f - it.first) to it.second
-        } + stops
-    ).sortedBy { it.first }.toTypedArray()
+    val reverseStops = stops.map {
+        (1f - it.first) to it.second
+    }.sortedBy { it.first }.toTypedArray()
 
     return when (type) {
         "linear", "diagonal" ->
