@@ -2632,7 +2632,11 @@ selectedPreset?.let { preset ->
                     color2 = preset.colors[1],
                     colors = preset.colors,
                     gradientAngle = preset.angle,
-gradientType = preset.effect,
+gradientType = if (selectedCategory == "Gradient") {
+    preset.effect
+} else {
+    design.gradientType
+},
 depth = preset.depth,
 glow = preset.glow
                 )
