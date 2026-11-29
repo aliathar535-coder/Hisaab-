@@ -3039,10 +3039,10 @@ private fun makeGradientBrush(
     return when (type) {
         "linear", "diagonal" ->
             Brush.linearGradient(
-                colors = c,
-                start = start,
-                end = end
-            )
+    colorStops = stops,
+    start = start,
+    end = end
+)
 
         "radial" ->
             Brush.radialGradient(
