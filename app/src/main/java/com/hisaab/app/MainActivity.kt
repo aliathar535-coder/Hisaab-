@@ -3001,15 +3001,16 @@ Text(
 
         
 
-        Text(
+        Text
             "इस स्क्रीन की डिजाइन अलग सेव होती है।",
             color = Color(0xFF8FEAFF),
             fontSize = 12.sp
         )
     }
 }
-    }
-        }
+}
+}
+}
 private fun makeGradientBrush(
     type: String,
     colors: List<Color>,
