@@ -3116,14 +3116,14 @@ private fun makeGradientBrush(
 
         "mesh" ->
             Brush.radialGradient(
-                colors = c + c.reversed(),
+                colorStops = mirrorStops,
                 center = Offset(width * 0.72f, height * 0.32f),
                 radius = radius * 0.85f
             )
 
         "aurora", "aurora-glow" ->
             Brush.linearGradient(
-                colors = c + c.reversed(),
+                colorStops = reverseStops,
                 start = Offset(0f, height),
                 end = Offset(width, 0f)
             )
@@ -3137,7 +3137,7 @@ private fun makeGradientBrush(
 
         "prism", "holographic" ->
             Brush.sweepGradient(
-                colors = c + c.reversed(),
+                colorStops = mirrorStops,
                 center = Offset(width * 0.5f, height * 0.4f)
             )
 
@@ -3150,21 +3150,21 @@ private fun makeGradientBrush(
 
         "wave" ->
             Brush.linearGradient(
-                colors = c + c.reversed(),
+                colorStops = mirrorStops,
                 start = Offset(0f, height * 0.25f),
                 end = Offset(width, height * 0.8f)
             )
 
         "neon" ->
             Brush.radialGradient(
-                colors = c + listOf(c.first()),
+                colorStops = stops,
                 center = Offset(width * 0.5f, height * 0.5f),
                 radius = radius * 0.65f
             )
 
         "galaxy" ->
             Brush.sweepGradient(
-                colors = c.reversed() + c,
+                colorStops = reverseStops,
                 center = Offset(width * 0.35f, height * 0.45f)
             )
 
@@ -3177,41 +3177,41 @@ private fun makeGradientBrush(
 
         "ocean" ->
             Brush.radialGradient(
-                colors = c.reversed(),
+                colorStops = reverseStops,
                 center = Offset(width * 0.25f, height * 0.75f),
                 radius = radius
             )
 
         "flame" ->
             Brush.linearGradient(
-                colors = c.reversed(),
+                colorStops = reverseStops,
                 start = Offset(width * 0.5f, height),
                 end = Offset(width * 0.5f, 0f)
             )
 
         "rainbow" ->
             Brush.sweepGradient(
-                colors = c + c.reversed() + c,
+                colorStops = mirrorStops,
                 center = center
             )
 
         "chrome" ->
             Brush.linearGradient(
-                colors = c + Color.White + c.reversed(),
+                colorStops = mirrorStops,
                 start = Offset(0f, 0f),
                 end = Offset(width, height)
             )
 
         "pearl" ->
             Brush.radialGradient(
-                colors = c + Color.White,
+                colorStops = stops,
                 center = Offset(width * 0.35f, height * 0.3f),
                 radius = radius * 0.9f
             )
 
         "color-burst" ->
             Brush.radialGradient(
-                colors = c + c.reversed(),
+                colorStops = mirrorStops,
                 center = Offset(width * 0.8f, height * 0.5f),
                 radius = radius * 0.7f
             )
