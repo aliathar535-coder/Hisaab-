@@ -2642,7 +2642,7 @@ selectedPreset?.let { preset ->
         Text("इस स्क्रीन पर APPLY करें")
     }
 }
-}
+
        if (selectedCategory == "Colors") {
         Text(
             "READY-MADE COLOR GALLERY — 30",
