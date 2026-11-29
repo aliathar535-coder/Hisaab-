@@ -3103,7 +3103,7 @@ private fun makeGradientBrush(
 
         "diamond", "crystal" ->
             Brush.radialGradient(
-                colors = c.reversed(),
+                colorStops = reverseStops,
                 center = Offset(width * 0.5f, height * 0.5f),
                 radius = radius * 0.72f
             )
