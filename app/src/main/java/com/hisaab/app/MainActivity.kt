@@ -2942,6 +2942,7 @@ Row(
     }
 }
 
+    if (manualColorDialogOpen) {
     val metrics = LocalContext.current.resources.displayMetrics
     val density = metrics.density
     val screenWidthDp = metrics.widthPixels / density
