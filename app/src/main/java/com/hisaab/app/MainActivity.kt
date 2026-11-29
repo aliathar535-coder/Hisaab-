@@ -2942,61 +2942,6 @@ Row(
     }
 }
 
-
-                                }
-                            }
-                    )
-                }
-
-                Spacer(Modifier.height(8.dp))
-
-                Text(
-                    "रंग की चमक और गहराई",
-                    color = Color.White
-                )
-
-                Text(
-                    "Hue: ${hue.toInt()}°",
-                    color = Color.LightGray
-                )
-                Slider(
-                    value = hue,
-                    onValueChange = { hue = it },
-                    valueRange = 0f..360f
-                )
-
-                Text(
-                    "चमक: ${(brightness * 100).toInt()}%",
-                    color = Color.LightGray
-                )
-                Slider(
-                    value = brightness,
-                    onValueChange = { brightness = it },
-                    valueRange = 0f..1f
-                )
-
-                Text(
-                    "गहराई: ${(saturation * 100).toInt()}%",
-                    color = Color.LightGray
-                )
-                Slider(
-                    value = saturation,
-                    onValueChange = { saturation = it },
-                    valueRange = 0f..1f
-                )
-
-                Box(
-                    Modifier
-                        .fillMaxWidth()
-                        .height(42.dp)
-                        .background(
-                            Color(pickedColor),
-                            RoundedCornerShape(10.dp)
-                        ),
-                    contentAlignment = Alignment.Center
-                ) {
-if (manualColorDialogOpen) {
-
     val metrics = LocalContext.current.resources.displayMetrics
     val density = metrics.density
     val screenWidthDp = metrics.widthPixels / density
