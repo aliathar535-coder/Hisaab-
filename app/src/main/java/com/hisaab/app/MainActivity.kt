@@ -3108,15 +3108,26 @@ private fun makeGradientBrush(
     val c = colors.ifEmpty {
         listOf(Color.Blue, Color.Cyan, Color.Magenta)
     }
+val directionAngle = kotlin.math.atan2(
+    (end.y - start.y) / height.coerceAtLeast(1f),
+    (end.x - start.x) / width.coerceAtLeast(1f)
+)
 
+val angleShift = (
+    (directionAngle - Math.PI / 4.0) /
+        (2.0 * Math.PI)
+).toFloat()
     val stops = c.mapIndexed { i, color ->
-        val p = positions.getOrElse(i) {
-            if (c.size <= 1) 0f
-            else i.toFloat() / (c.size - 1)
-        }.coerceIn(0f, 1f)
-        p to color
-    }.sortedBy { it.first }.toTypedArray()
+    val originalPosition = positions.getOrElse(i) {
+        if (c.size <= 1) 0f
+        else i.toFloat() / (c.size - 1)
+    }.coerceIn(0f, 1f)
 
+    val shiftedPosition =
+        ((originalPosition + angleShift) % 1f + 1f) % 1f
+
+    shiftedPosition to color
+}.sortedBy { it.first }.toTypedArray()
     val radius = maxOf(width, height).coerceAtLeast(1f)
             val mirrorStops = (
         stops.map {
