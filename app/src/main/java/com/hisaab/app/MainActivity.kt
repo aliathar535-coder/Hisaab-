@@ -2278,39 +2278,51 @@ GlassCard(
 }
 
         
-        if (selectedCategory != "Gradient") {
-            Text(
-                "QUICK CONTROLS",
-                color = Color(0xFF8FEAFF),
-                fontSize = 11.sp,
-                fontWeight = FontWeight.Bold
-            )
+        
+Text(
+    "QUICK CONTROLS",
+    color = Color(0xFF8FEAFF),
+    fontSize = 11.sp,
+    fontWeight = FontWeight.Bold
+)
 
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Column(Modifier.weight(1f)) {
-                    Text("Angle: ${design.gradientAngle.toInt()}°", color = Color.White, fontSize = 10.sp)
-                    Slider(
-                        value = design.gradientAngle,
-                        onValueChange = {
-                            onDesignChange(selectedScreen, design.copy(gradientAngle = it))
-                        },
-                        valueRange = 0f..360f,
-                        modifier = Modifier.height(20.dp)
-                    )
-                }
-                Column(Modifier.weight(1f)) {
-                    Text("Intensity: ${(design.shading * 100).toInt()}%", color = Color.White, fontSize = 10.sp)
-                    Slider(
-                        value = design.shading,
-                        onValueChange = {
-                            onDesignChange(selectedScreen, design.copy(shading = it))
-                        },
-                        valueRange = 0f..1f,
-                        modifier = Modifier.height(20.dp)
-                    )
-                }
-            }
+Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(Modifier.weight(1f)) {
+        val currentAngle = if (selectedCategory == "Gradient") {
+            selectedGradientStyle?.angle ?: design.gradientAngle
+        } else {
+            design.gradientAngle
         }
+
+        Text("Angle: ${currentAngle.toInt()}°", color = Color.White, fontSize = 10.sp)
+
+        Slider(
+            value = currentAngle,
+            onValueChange = {
+                if (selectedCategory == "Gradient" && selectedGradientStyle != null) {
+                    selectedGradientStyle = selectedGradientStyle?.copy(angle = it)
+                } else {
+                    onDesignChange(selectedScreen, design.copy(gradientAngle = it))
+                }
+            },
+            valueRange = 0f..360f,
+            modifier = Modifier.height(20.dp)
+        )
+    }
+
+    Column(Modifier.weight(1f)) {
+        Text("Intensity: ${(design.shading * 100).toInt()}%", color = Color.White, fontSize = 10.sp)
+        Slider(
+            value = design.shading,
+            onValueChange = {
+                onDesignChange(selectedScreen, design.copy(shading = it))
+            },
+            valueRange = 0f..1f,
+            modifier = Modifier.height(20.dp)
+        )
+    }
+}
+
         
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Column(Modifier.weight(1f)) {
