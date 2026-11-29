@@ -2632,8 +2632,9 @@ selectedPreset?.let { preset ->
                     color2 = preset.colors[1],
                     colors = preset.colors,
                     gradientAngle = preset.angle,
-                    depth = preset.depth,
-                    glow = preset.glow
+gradientType = preset.effect,
+depth = preset.depth,
+glow = preset.glow
                 )
             )
         },
