@@ -3454,15 +3454,30 @@ private fun GlassCard(
                         cornerRadius = corner
                     )
 
-                   // Mesh effect: three soft glowing color fields.
+                   // Mesh effect: angle-controlled glowing color fields.
 if (design.gradientType == "mesh") {
     val meshRadius = size.minDimension * 0.65f
+    val meshRotation = Math.toRadians(
+        (design.gradientAngle - 45f).toDouble()
+    )
+    val meshCos = kotlin.math.cos(meshRotation).toFloat()
+    val meshSin = kotlin.math.sin(meshRotation).toFloat()
 
-    val meshPoints = listOf(
+    val originalMeshPoints = listOf(
         Offset(size.width * 0.22f, size.height * 0.30f),
         Offset(size.width * 0.72f, size.height * 0.28f),
         Offset(size.width * 0.50f, size.height * 0.78f)
     )
+
+    val meshPoints = originalMeshPoints.map { point ->
+        val dx = point.x - center.x
+        val dy = point.y - center.y
+
+        Offset(
+            center.x + dx * meshCos - dy * meshSin,
+            center.y + dx * meshSin + dy * meshCos
+        )
+    }
 
     meshPoints.forEachIndexed { index, point ->
         drawCircle(
