@@ -2429,8 +2429,14 @@ val sampleBrush = makeGradientBrush(
         if (sampleColors.size <= 1) 0f
         else it.toFloat() / (sampleColors.size - 1)
     },
-    start = Offset.Zero,
-    end = Offset(180f, 100f),
+    start = Offset(
+    90f - kotlin.math.cos(Math.toRadians(style.angle.toDouble())).toFloat() * 90f,
+    50f - kotlin.math.sin(Math.toRadians(style.angle.toDouble())).toFloat() * 50f
+),
+end = Offset(
+    90f + kotlin.math.cos(Math.toRadians(style.angle.toDouble())).toFloat() * 90f,
+    50f + kotlin.math.sin(Math.toRadians(style.angle.toDouble())).toFloat() * 50f
+),
     center = Offset(90f, 50f),
     width = 180f,
     height = 100f
