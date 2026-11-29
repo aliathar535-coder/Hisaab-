@@ -3118,7 +3118,7 @@ private fun makeGradientBrush(
 
         "liquid", "liquid-flow" ->
             Brush.radialGradient(
-                colors = c,
+                colorStops = stops,
                 center = Offset(width * 0.3f, height * 0.7f),
                 radius = radius * 1.1f
             )
@@ -3158,7 +3158,7 @@ private fun makeGradientBrush(
 
         "sunset" ->
             Brush.linearGradient(
-                colors = c,
+                colorStops = stops,
                 start = Offset(0f, height),
                 end = Offset(width, 0f)
             )
