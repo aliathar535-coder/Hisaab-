@@ -3139,8 +3139,8 @@ private fun makeGradientBrush(
         "aurora", "aurora-glow" ->
             Brush.linearGradient(
                 colorStops = reverseStops,
-                start = Offset(0f, height),
-                end = Offset(width, 0f)
+                start = start,
+                end = end
             )
 
         "liquid", "liquid-flow" ->
@@ -3166,8 +3166,8 @@ private fun makeGradientBrush(
         "wave" ->
             Brush.linearGradient(
                 colorStops = mirrorStops,
-                start = Offset(0f, height * 0.25f),
-                end = Offset(width, height * 0.8f)
+                start = start,
+                end = end
             )
 
         "neon" ->
@@ -3186,8 +3186,8 @@ private fun makeGradientBrush(
         "sunset" ->
             Brush.linearGradient(
                 colorStops = stops,
-                start = Offset(0f, height),
-                end = Offset(width, 0f)
+                start = start,
+                end = end
             )
 
         "ocean" ->
@@ -3200,8 +3200,8 @@ private fun makeGradientBrush(
         "flame" ->
             Brush.linearGradient(
                 colorStops = reverseStops,
-                start = Offset(width * 0.5f, height),
-                end = Offset(width * 0.5f, 0f)
+                start = start,
+                end = end
             )
 
         "rainbow" ->
@@ -3213,8 +3213,8 @@ private fun makeGradientBrush(
         "chrome" ->
             Brush.linearGradient(
                 colorStops = mirrorStops,
-                start = Offset(0f, 0f),
-                end = Offset(width, height)
+                start = start,
+                end = end
             )
 
         "pearl" ->
