@@ -3273,6 +3273,185 @@ val angleReverseStops = angleStops.map {
         "galaxy" ->
             Brush.sweepGradient(
                 colorStops = reverseStops,
+
+private fun makeGradientBrush(
+    type: String,
+    colors: List<Color>,
+    positions: List<Float>,
+    start: Offset,
+    end: Offset,
+    center: Offset,
+    width: Float,
+    height: Float
+): Brush {
+    val c = colors.ifEmpty {
+        listOf(Color.Blue, Color.Cyan, Color.Magenta)
+    }
+
+    val directionAngle = kotlin.math.atan2(
+        (end.y - start.y) / height.coerceAtLeast(1f),
+        (end.x - start.x) / width.coerceAtLeast(1f)
+    )
+
+    val angleShift = (
+        (directionAngle - Math.PI / 4.0) /
+            (2.0 * Math.PI)
+    ).toFloat()
+
+    val stops = c.mapIndexed { i, color ->
+        val position = positions.getOrElse(i) {
+            if (c.size <= 1) 0f
+            else i.toFloat() / (c.size - 1)
+        }.coerceIn(0f, 1f)
+
+        position to color
+    }.sortedBy { it.first }.toTypedArray()
+
+    val angleStops = stops.map { stop ->
+        val shifted = (
+            (stop.first + angleShift) % 1f + 1f
+        ) % 1f
+
+        shifted to stop.second
+    }.sortedBy { it.first }.toTypedArray()
+
+    val radius = maxOf(width, height).coerceAtLeast(1f)
+
+    val mirrorStops = (
+        stops.map { (it.first * 0.5f) to it.second } +
+        stops.reversed().map {
+            (1f - it.first * 0.5f) to it.second
+        }
+    ).sortedBy { it.first }.toTypedArray()
+
+    val angleMirrorStops = (
+        angleStops.map { (it.first * 0.5f) to it.second } +
+        angleStops.reversed().map {
+            (1f - it.first * 0.5f) to it.second
+        }
+    ).sortedBy { it.first }.toTypedArray()
+
+    val reverseStops = stops.map {
+        (1f - it.first) to it.second
+    }.sortedBy { it.first }.toTypedArray()
+
+    val angleReverseStops = angleStops.map {
+        (1f - it.first) to it.second
+    }.sortedBy { it.first }.toTypedArray()
+
+    return when (type) {
+        "linear", "diagonal" ->
+            Brush.linearGradient(
+                colorStops = stops,
+                start = start,
+                end = end
+            )
+
+        "radial" ->
+            Brush.radialGradient(
+                colorStops = stops,
+                center = center,
+                radius = radius
+            )
+
+        "sweep" ->
+            Brush.sweepGradient(
+                colorStops = angleStops,
+                center = center
+            )
+
+        "horizontal" ->
+            Brush.linearGradient(
+                colorStops = stops,
+                start = start,
+                end = end
+            )
+
+        "vertical" ->
+            Brush.linearGradient(
+                colorStops = stops,
+                start = start,
+                end = end
+            )
+
+        "mirror" ->
+            Brush.linearGradient(
+                colorStops = mirrorStops,
+                start = start,
+                end = end
+            )
+
+        "reflected" ->
+            Brush.linearGradient(
+                colorStops = reverseStops,
+                start = start,
+                end = end
+            )
+
+        "diamond", "crystal" ->
+            Brush.radialGradient(
+                colorStops = reverseStops,
+                center = Offset(width * 0.5f, height * 0.5f),
+                radius = radius * 0.72f
+            )
+
+        "spiral", "vortex" ->
+            Brush.sweepGradient(
+                colorStops = angleMirrorStops,
+                center = Offset(width * 0.42f, height * 0.55f)
+            )
+
+        "mesh" ->
+            Brush.radialGradient(
+                colorStops = mirrorStops,
+                center = Offset(width * 0.72f, height * 0.32f),
+                radius = radius * 0.85f
+            )
+
+        "aurora", "aurora-glow" ->
+            Brush.linearGradient(
+                colorStops = reverseStops,
+                start = start,
+                end = end
+            )
+
+        "liquid", "liquid-flow" ->
+            Brush.radialGradient(
+                colorStops = stops,
+                center = Offset(width * 0.3f, height * 0.7f),
+                radius = radius * 1.1f
+            )
+
+        "prism", "holographic" ->
+            Brush.sweepGradient(
+                colorStops = angleMirrorStops,
+                center = Offset(width * 0.5f, height * 0.4f)
+            )
+
+        "multi-stop" ->
+            Brush.linearGradient(
+                colorStops = stops,
+                start = start,
+                end = end
+            )
+
+        "wave" ->
+            Brush.linearGradient(
+                colorStops = mirrorStops,
+                start = start,
+                end = end
+            )
+
+        "neon" ->
+            Brush.radialGradient(
+                colorStops = stops,
+                center = Offset(width * 0.5f, height * 0.5f),
+                radius = radius * 0.65f
+            )
+
+        "galaxy" ->
+            Brush.sweepGradient(
+                colorStops = angleReverseStops,
                 center = Offset(width * 0.35f, height * 0.45f)
             )
 
@@ -3299,7 +3478,7 @@ val angleReverseStops = angleStops.map {
 
         "rainbow" ->
             Brush.sweepGradient(
-                colorStops = mirrorStops,
+                colorStops = angleMirrorStops,
                 center = center
             )
 
@@ -3332,22 +3511,6 @@ val angleReverseStops = angleStops.map {
             )
     }
 }
-
-@Composable
-private fun GlassCard(
-    modifier: Modifier = Modifier,
-    design: ScreenDesign = ScreenDesign(),
-    content: @Composable ColumnScope.() -> Unit
-) {
-    val shape = RoundedCornerShape(25.dp)
-    val enabled = design.enabled
-
-    val glow = design.glow.coerceIn(0f, 1f)
-  val depth = if (enabled) {
-    design.depth.coerceIn(12f, 30f)
-} else {
-    0f
-  }
 
     // OFF: keep user's selected colors solid.
     // ON: translucent glass color.
