@@ -3089,14 +3089,14 @@ private fun makeGradientBrush(
 
         "mirror" ->
             Brush.linearGradient(
-                colors = c + c.reversed(),
+                colorStops = mirrorStops,
                 start = start,
                 end = end
             )
 
         "reflected" ->
             Brush.linearGradient(
-                colors = c.reversed() + c,
+                colorStops = reverseStops,
                 start = start,
                 end = end
             )
