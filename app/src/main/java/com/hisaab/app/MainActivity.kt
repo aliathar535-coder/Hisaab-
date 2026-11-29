@@ -2403,7 +2403,7 @@ var brightness by remember { mutableFloatStateOf(0.92f) }
      
         if (selectedCategory == "Gradient") {
         Text(
-            "50 GRADIENT STYLES",
+            "60 GRADIENT STYLES",
             color = Color(0xFF8FEAFF),
             fontWeight = FontWeight.Bold,
             fontSize = 17.sp
