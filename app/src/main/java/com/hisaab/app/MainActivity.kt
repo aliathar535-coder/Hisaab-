@@ -3538,75 +3538,85 @@ if (design.gradientType == "spiral") {
         previousPoint = currentPoint
     }
 }
-                  // Aurora Glow: layered flowing light.
+                  
+            // Aurora Glow: angle-controlled flowing light.
 if (
     design.gradientType == "aurora" ||
     design.gradientType == "aurora-glow"
 ) {
     val auroraColors = safeColors
 
-    for (index in 0..2) {
-        val auroraBrush = Brush.linearGradient(
-            colors = listOf(
-                Color.Transparent,
-                auroraColors[index % auroraColors.size]
-                    .copy(alpha = 0.48f),
-                Color.Transparent
-            ),
-            start = Offset(
-                size.width * (index * 0.25f),
-                size.height
-            ),
-            end = Offset(
-                size.width * (0.45f + index * 0.2f),
-                0f
+    rotate(
+        degrees = design.gradientAngle - 45f,
+        pivot = center
+    ) {
+        for (index in 0..2) {
+            val auroraBrush = Brush.linearGradient(
+                colors = listOf(
+                    Color.Transparent,
+                    auroraColors[index % auroraColors.size]
+                        .copy(alpha = 0.48f),
+                    Color.Transparent
+                ),
+                start = Offset(
+                    size.width * (index * 0.25f),
+                    size.height
+                ),
+                end = Offset(
+                    size.width * (0.45f + index * 0.2f),
+                    0f
+                )
             )
-        )
 
-        drawRoundRect(
-            brush = auroraBrush,
-            topLeft = Offset(
-                size.width * (index * 0.08f),
-                size.height * (index * 0.12f)
-            ),
-            size = androidx.compose.ui.geometry.Size(
-                size.width * 0.85f,
-                size.height * 0.76f
-            ),
-            cornerRadius = corner
-        )
+            drawRoundRect(
+                brush = auroraBrush,
+                topLeft = Offset(
+                    size.width * (index * 0.08f),
+                    size.height * (index * 0.12f)
+                ),
+                size = androidx.compose.ui.geometry.Size(
+                    size.width * 0.85f,
+                    size.height * 0.76f
+                ),
+                cornerRadius = corner
+            )
+        }
+    }
+}// Liquid Flow: angle-controlled colorful liquid waves.
+if (design.gradientType == "liquid-flow") {
+    rotate(
+        degrees = design.gradientAngle - 45f,
+        pivot = center
+    ) {
+        for (index in 0..3) {
+            val liquidColor =
+                safeColors[index % safeColors.size]
+
+            drawOval(
+                brush = Brush.radialGradient(
+                    colors = listOf(
+                        liquidColor.copy(alpha = 0.72f),
+                        liquidColor.copy(alpha = 0.18f),
+                        Color.Transparent
+                    ),
+                    center = Offset(
+                        size.width * (0.18f + index * 0.22f),
+                        size.height * (0.30f + (index % 2) * 0.35f)
+                    ),
+                    radius = size.minDimension * 0.62f
+                ),
+                topLeft = Offset(
+                    size.width * (index * 0.12f),
+                    size.height * (index % 2) * 0.18f
+                ),
+                size = androidx.compose.ui.geometry.Size(
+                    size.width * 0.72f,
+                    size.height * 0.72f
+                )
+            )
+        }
     }
 }
-                                       // Liquid Flow: flowing colorful liquid waves.
-                    if (design.gradientType == "liquid-flow") {
-                        for (index in 0..3) {
-                            val liquidColor =
-                                safeColors[index % safeColors.size]
-
-                            drawOval(
-                                brush = Brush.radialGradient(
-                                    colors = listOf(
-                                        liquidColor.copy(alpha = 0.72f),
-                                        liquidColor.copy(alpha = 0.18f),
-                                        Color.Transparent
-                                    ),
-                                    center = Offset(
-                                        size.width * (0.18f + index * 0.22f),
-                                        size.height * (0.30f + (index % 2) * 0.35f)
-                                    ),
-                                    radius = size.minDimension * 0.62f
-                                ),
-                                topLeft = Offset(
-                                    size.width * (index * 0.12f),
-                                    size.height * (index % 2) * 0.18f
-                                ),
-                                size = androidx.compose.ui.geometry.Size(
-                                    size.width * 0.72f,
-                                    size.height * 0.72f
-                                )
-                            )
-                        }
-                    }
                     if (enabled) {
                         // Light and dark depth.
                         drawRoundRect(
