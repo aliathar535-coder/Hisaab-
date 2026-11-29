@@ -2573,7 +2573,7 @@ val previewDy = kotlin.math.sin(previewAngle).toFloat() * 57.5f
                         design.copy(
                             color1 = style.colors[0],
                             color2 = style.colors[1],
-                            colors = style.colors,
+                            colors = (style.colors + manualColors.drop(style.colors.size)).take(5),
                             gradientType = style.effect,
                             gradientAngle = style.angle,
                             depth = style.depth,
