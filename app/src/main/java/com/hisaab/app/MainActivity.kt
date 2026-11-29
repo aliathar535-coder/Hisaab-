@@ -2526,36 +2526,58 @@ Text(
         valueRange = 0f..1f
     )
 }
+            
             selectedGradientStyle?.let { style ->
-           val previewAngle = Math.toRadians(style.angle.toDouble())
-val previewDx = kotlin.math.cos(previewAngle).toFloat() * 180f
-val previewDy = kotlin.math.sin(previewAngle).toFloat() * 57.5f
-                Text(
-                "PREVIEW: ${style.name}",
-                color = Color(0xFF8FEAFF),
-                fontWeight = FontWeight.Bold
-            )
+                val stylePreviewColors = (
+                    style.colors + manualColors.drop(style.colors.size)
+                ).take(5)
 
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(115.dp)
-                    .background(
-                                                makeGradientBrush(
-                            type = style.effect,
-                            colors = style.colors.map { Color(it) },
-                            positions = style.colors.indices.map {
-                                if (style.colors.size <= 1) 0f
-                                else it.toFloat() / (style.colors.size - 1)
-                            },
-                            start = Offset(180f - previewDx, 57.5f - previewDy),
-                            end = Offset(180f + previewDx, 57.5f + previewDy),
-                            center = Offset(180f, 57.5f),
-                            width = 360f,
-                            height = 115f
+                val previewPositions = stylePreviewColors.indices.map { index ->
+                    design.colorPositions.getOrElse(index) {
+                        if (stylePreviewColors.size <= 1) 0f
+                        else index.toFloat() / (stylePreviewColors.size - 1)
+                    }
+                }
+
+                val previewAngle = Math.toRadians(
+                    design.gradientAngle.toDouble()
+                )
+                val previewDx = kotlin.math.cos(previewAngle).toFloat() * 180f
+                val previewDy = kotlin.math.sin(previewAngle).toFloat() * 57.5f
+
+                Text(
+                    "PREVIEW: ${style.name}",
+                    color = Color(0xFF8FEAFF),
+                    fontWeight = FontWeight.Bold
+                )
+
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(115.dp)
+                        .background(
+                            makeGradientBrush(
+                                type = style.effect,
+                                colors = stylePreviewColors.map { Color(it) },
+                                positions = previewPositions,
+                                start = Offset(180f - previewDx, 57.5f - previewDy),
+                                end = Offset(180f + previewDx, 57.5f + previewDy),
+                                center = Offset(180f, 57.5f),
+                                width = 360f,
+                                height = 115f
+                            ),
+                            RoundedCornerShape(16.dp)
                         ),
-                        RoundedCornerShape(16.dp)
-                    ),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        style.name,
+                        color = Color.White,
+                        fontSize = 20.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+
                 contentAlignment = Alignment.Center
             ) {
                 Text(
@@ -2575,7 +2597,7 @@ val previewDy = kotlin.math.sin(previewAngle).toFloat() * 57.5f
                             color2 = style.colors[1],
                             colors = (style.colors + manualColors.drop(style.colors.size)).take(5),
                             gradientType = style.effect,
-                            gradientAngle = style.angle,
+                            gradientAngle = design.gradientAngle,
                             depth = style.depth,
                             glow = style.glow
                         )
