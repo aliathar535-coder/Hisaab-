@@ -389,15 +389,74 @@ val entryTotal = entrySelectedRate * entryQty
                         color = Color.White
                     )
 
-                    Text(
-                        SimpleDateFormat(
-                            "dd MMM yyyy, hh:mm a",
-                            Locale.getDefault()
-                        ).format(Date()),
-                        color = Color.LightGray,
-                        fontSize = 12.sp
-                    )
-                }
+                    Row(
+    verticalAlignment = Alignment.CenterVertically
+) {
+    Column(
+        modifier = Modifier.weight(1f)
+    ) {
+        Text(
+            SimpleDateFormat(
+                if (clockConfig.use24Hour) {
+                    if (clockConfig.showSeconds) "HH:mm:ss"
+                    else "HH:mm"
+                } else {
+                    if (clockConfig.showSeconds) {
+                        if (clockConfig.showAmPm) "hh:mm:ss a"
+                        else "hh:mm:ss"
+                    } else {
+                        if (clockConfig.showAmPm) "hh:mm a"
+                        else "hh:mm"
+                    }
+                },
+                Locale.getDefault()
+            ).format(Date(clockNow)),
+            color = Color(clockConfig.clockColor),
+            fontSize = clockConfig.textSize.sp,
+            fontWeight = if (clockConfig.textStyle == "bold") {
+                FontWeight.Bold
+            } else {
+                FontWeight.Normal
+            }
+        )
+
+        if (clockConfig.showDate) {
+            Text(
+                SimpleDateFormat(
+                    if (clockConfig.showDay) {
+                        "EEEE, dd MMM yyyy"
+                    } else {
+                        "dd MMM yyyy"
+                    },
+                    Locale.getDefault()
+                ).format(Date(clockNow)),
+                color = Color(clockConfig.dateColor),
+                fontSize = 12.sp
+            )
+        }
+
+        if (clockConfig.showCustomText &&
+            clockConfig.customText.isNotBlank()
+        ) {
+            Text(
+                clockConfig.customText,
+                color = Color(clockConfig.dateColor),
+                fontSize = 12.sp
+            )
+        }
+    }
+
+    IconButton(
+        onClick = {
+            showClockStudio = true
+        }
+    ) {
+        Text(
+            "🎨",
+            fontSize = 22.sp
+        )
+    }
+                    }
 
                 Text(
                     "● OFFLINE",
