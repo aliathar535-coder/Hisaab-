@@ -2233,17 +2233,10 @@ var brightness by remember { mutableFloatStateOf(0.92f) }
             design = design.copy(
                 colors = liveColors,
                 gradientType = liveEffect,
-                gradientAngle = livePreset?.angle
-    ?: design.gradientAngle,
-depth = livePreset?.depth
-    ?: design.depth,
-glow = livePreset?.glow
-    ?: design.glow,
-                colorPositions = liveColors.indices.map {
-                    if (liveColors.size <= 1) 0f
-                    else it.toFloat() / (liveColors.size - 1)
-                }
-            )
+                                gradientAngle = design.gradientAngle,
+                depth = design.depth,
+                glow = design.glow,
+                colorPositions = design.colorPositions
         ) {
             Box(
                 modifier = Modifier.fillMaxSize(),
