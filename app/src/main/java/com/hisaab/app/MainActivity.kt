@@ -2153,17 +2153,7 @@ private fun DesignStudio(
         }
     val design = designs[selectedScreen] ?: ScreenDesign()
     
-    var colorOne by remember(selectedScreen, design.color1) {
-        mutableStateOf(
-            design.color1.toString(16).takeLast(6).uppercase()
-        )
-    }
-
-    var colorTwo by remember(selectedScreen, design.color2) {
-        mutableStateOf(
-            design.color2.toString(16).takeLast(6).uppercase()
-        )
-    }
+    
     
     var selectedColorPreset by remember {
         mutableStateOf<List<Long>?>(null)
