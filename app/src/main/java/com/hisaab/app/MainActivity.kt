@@ -797,8 +797,7 @@ if (dialog == "entry") {
     )
 }
 
-    }
-}    
+}
 
     @Composable
 private fun HomePage(
