@@ -2277,18 +2277,6 @@ GlassCard(
     }
 }
 
-        ) {
-            Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    livePreset?.name ?: "HISAAB LIVE PREVIEW",
-                    color = Color.White,
-                    fontWeight = FontWeight.Bold
-                )
-            }
-                }
         
         if (selectedCategory != "Gradient") {
             Text(
