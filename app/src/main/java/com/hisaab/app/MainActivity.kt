@@ -3117,31 +3117,46 @@ val angleShift = (
     (directionAngle - Math.PI / 4.0) /
         (2.0 * Math.PI)
 ).toFloat()
-    val stops = c.mapIndexed { i, color ->
-    val originalPosition = positions.getOrElse(i) {
+
+val stops = c.mapIndexed { i, color ->
+    val position = positions.getOrElse(i) {
         if (c.size <= 1) 0f
         else i.toFloat() / (c.size - 1)
     }.coerceIn(0f, 1f)
 
-    val shiftedPosition =
-        ((originalPosition + angleShift) % 1f + 1f) % 1f
-
-    shiftedPosition to color
+    position to color
 }.sortedBy { it.first }.toTypedArray()
-    val radius = maxOf(width, height).coerceAtLeast(1f)
-            val mirrorStops = (
-        stops.map {
-            (it.first * 0.5f) to it.second
-        } +
-        stops.reversed().map {
-            (1f - it.first * 0.5f) to it.second
-        }
-    ).sortedBy { it.first }.toTypedArray()
 
-    val reverseStops = stops.map {
-        (1f - it.first) to it.second
-    }.sortedBy { it.first }.toTypedArray()
+val angleStops = stops.map { stop ->
+    val shifted = (
+        (stop.first + angleShift) % 1f + 1f
+    ) % 1f
+    shifted to stop.second
+}.sortedBy { it.first }.toTypedArray()
 
+val radius = maxOf(width, height).coerceAtLeast(1f)
+
+val mirrorStops = (
+    stops.map { (it.first * 0.5f) to it.second } +
+    stops.reversed().map {
+        (1f - it.first * 0.5f) to it.second
+    }
+).sortedBy { it.first }.toTypedArray()
+
+val angleMirrorStops = (
+    angleStops.map { (it.first * 0.5f) to it.second } +
+    angleStops.reversed().map {
+        (1f - it.first * 0.5f) to it.second
+    }
+).sortedBy { it.first }.toTypedArray()
+
+val reverseStops = stops.map {
+    (1f - it.first) to it.second
+}.sortedBy { it.first }.toTypedArray()
+
+val angleReverseStops = angleStops.map {
+    (1f - it.first) to it.second
+}.sortedBy { it.first }.toTypedArray()
     return when (type) {
         "linear", "diagonal" ->
             Brush.linearGradient(
