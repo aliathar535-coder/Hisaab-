@@ -2214,11 +2214,12 @@ var brightness by remember { mutableFloatStateOf(0.92f) }
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
                 val livePreset = selectedGradientStyle ?: selectedPreset
-        val liveColors = livePreset?.colors
+                val selectedColors = livePreset?.colors
             ?: selectedColorPreset
-            ?: if (selectedCategory == "Colors") manualColors else design.colors
-        val liveEffect = livePreset?.effect ?: design.gradientType
+            ?: if (selectedCategory == "Colors" || selectedCategory == "Gradient") manualColors else design.colors
 
+        val liveColors = (selectedColors + manualColors.drop(selectedColors.size)).take(5)
+        val liveEffect = livePreset?.effect ?: design.gradientType
         Text(
             "LIVE DESIGN PREVIEW",
             color = Color(0xFF8FEAFF),
