@@ -2548,12 +2548,11 @@ Text(
                     }
                 }
 
-                val previewAngle = Math.toRadians(
-                    design.gradientAngle.toDouble()
+                                val previewAngle = Math.toRadians(
+                    style.angle.toDouble()
                 )
                 val previewDx = kotlin.math.cos(previewAngle).toFloat() * 180f
                 val previewDy = kotlin.math.sin(previewAngle).toFloat() * 57.5f
-
                 Text(
                     "PREVIEW: ${style.name}",
                     color = Color(0xFF8FEAFF),
@@ -2597,7 +2596,7 @@ Text(
                             color2 = style.colors[1],
                             colors = (style.colors + manualColors.drop(style.colors.size)).take(5),
                             gradientType = style.effect,
-                            gradientAngle = design.gradientAngle,
+                            gradientAngle = style.angle,
                             depth = style.depth,
                             glow = style.glow
                         )
