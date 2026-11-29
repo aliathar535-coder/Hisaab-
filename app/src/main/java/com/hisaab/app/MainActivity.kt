@@ -3046,27 +3046,27 @@ private fun makeGradientBrush(
 
         "radial" ->
             Brush.radialGradient(
-                colors = c,
+                colorStops = stops,
                 center = center,
                 radius = radius
             )
 
         "sweep" ->
             Brush.sweepGradient(
-                colors = c,
+                colorStops = stops,
                 center = center
             )
 
         "horizontal" ->
             Brush.linearGradient(
-                colors = c,
+                colorStops = stops,
                 start = Offset(0f, height / 2f),
                 end = Offset(width, height / 2f)
             )
 
         "vertical" ->
             Brush.linearGradient(
-                colors = c,
+                colorStops = stops,
                 start = Offset(width / 2f, 0f),
                 end = Offset(width / 2f, height)
             )
