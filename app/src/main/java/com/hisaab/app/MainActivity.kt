@@ -553,10 +553,9 @@ piecePhotoUri = null
                 .fillMaxWidth(0.52f)
                 .fillMaxHeight(0.78f)
                 .background(Color(0xEE101B2B))
-        ) {
-            SettingsPage(
+        ) {            SettingsPage(
                 designs = designs,
-                updateScreenDesign = updateScreenDesign,
+                onDesignChange = updateScreenDesign,
                 pieceName = pieceName,
                 onPieceName = { pieceName = it },
                 pieceRate = pieceRate,
@@ -573,19 +572,22 @@ piecePhotoUri = null
                         pieceRate = ""
                     }
                 }
-                    TextButton(
+            )
+
+            TextButton(
                 onClick = {
                     showSettingsPanel = false
                 },
                 modifier = Modifier.align(Alignment.TopEnd)
             ) {
                 Text("✕", color = Color.White)
-                    }    )
-        }
-    }
-    }
             }
         }
+    }
+    }
+    }
+    }
+    }
   
 if (dialog == "entry") {
     AlertDialog(
