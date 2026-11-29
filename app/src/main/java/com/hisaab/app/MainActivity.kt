@@ -2237,6 +2237,7 @@ var brightness by remember { mutableFloatStateOf(0.92f) }
                 depth = design.depth,
                 glow = design.glow,
                 colorPositions = design.colorPositions
+                    ),
         ) {
             Box(
                 modifier = Modifier.fillMaxSize(),
