@@ -3646,7 +3646,7 @@ private fun makeGradientBrush(
     }
 }
 
- 
+@Composable 
 private fun GlassCard(
     modifier: Modifier = Modifier,
     design: ScreenDesign = ScreenDesign(),
