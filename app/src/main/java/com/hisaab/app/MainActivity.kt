@@ -2272,7 +2272,7 @@ glow = livePreset?.glow
                         onDesignChange(selectedScreen, design.copy(gradientAngle = it))
                     },
                     valueRange = 0f..360f,
-                    modifier = Modifier.height(28.dp)
+                  modifier = Modifier.height(20.dp)
                 )
             }
             Column(Modifier.weight(1f)) {
@@ -2283,7 +2283,7 @@ glow = livePreset?.glow
                         onDesignChange(selectedScreen, design.copy(shading = it))
                     },
                     valueRange = 0f..1f,
-                    modifier = Modifier.height(28.dp)
+                    modifier = Modifier.height(20.dp)
                 )
             }
         }
@@ -2297,7 +2297,7 @@ glow = livePreset?.glow
                         onDesignChange(selectedScreen, design.copy(transparency = it))
                     },
                     valueRange = 0.1f..1f,
-                    modifier = Modifier.height(28.dp)
+                    modifier = Modifier.height(20.dp)
                 )
             }
             Column(Modifier.weight(1f)) {
@@ -2308,7 +2308,7 @@ glow = livePreset?.glow
                         onDesignChange(selectedScreen, design.copy(glow = it))
                     },
                     valueRange = 0f..1f,
-                    modifier = Modifier.height(28.dp)
+                    modifier = Modifier.height(20.dp)
                 )
             }
         }
@@ -2325,7 +2325,7 @@ glow = livePreset?.glow
                         onDesignChange(selectedScreen, design.copy(depth = it))
                     },
                     valueRange = 0f..30f,
-                    modifier = Modifier.height(28.dp)
+                    modifier = Modifier.height(20.dp)
                 )
             }
             Row(
