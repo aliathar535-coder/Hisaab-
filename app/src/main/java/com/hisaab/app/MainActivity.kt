@@ -279,8 +279,28 @@ val updateScreenDesign: (String, ScreenDesign) -> Unit =
     }
     
     var page by remember { mutableStateOf(0) }
-    var showSettingsPanel by remember { mutableStateOf(false) } 
-    var dialog by remember { mutableStateOf("") }
+var showSettingsPanel by remember { mutableStateOf(false) }
+
+var showClockStudio by remember {
+    mutableStateOf(false)
+}
+
+var clockConfig by remember {
+    mutableStateOf(ClockDateConfig())
+}
+
+var clockNow by remember {
+    mutableStateOf(System.currentTimeMillis())
+}
+
+LaunchedEffect(Unit) {
+    while (true) {
+        clockNow = System.currentTimeMillis()
+        kotlinx.coroutines.delay(1000)
+    }
+}
+
+var dialog by remember { mutableStateOf("") }
 
     var title by remember { mutableStateOf("") }
     var amount by remember { mutableStateOf("") }
