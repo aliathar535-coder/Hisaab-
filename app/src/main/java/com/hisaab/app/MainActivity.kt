@@ -405,6 +405,9 @@ val entryTotal = entrySelectedRate * entryQty
         clockColor = Color(clockConfig.clockColor),
         showSeconds = clockConfig.showSeconds,
         design = clockConfig.design
+        hourHandColor = Color(clockConfig.hourHandColor),
+minuteHandColor = Color(clockConfig.minuteHandColor),
+secondHandColor = Color(clockConfig.secondHandColor)
     )
 } else {
     Text(
