@@ -1485,16 +1485,267 @@ private fun AnalogClockFace(
 hand(minuteAngle, radius * 0.62f, 2.5.dp.toPx(), minuteHandColor)
 
 if (showSeconds) {
-    hand(secondAngle, radius * 0.72f, 1.2.dp.toPx(), secondHandColor)
-}
+
+@Composable
+private fun AnalogClockFace(
+    timeMillis: Long,
+    clockColor: Color,
+    showSeconds: Boolean,
+    design: Int,
+    hourHandColor: Color,
+    minuteHandColor: Color,
+    secondHandColor: Color
+) {
+    val calendar = java.util.Calendar.getInstance().apply {
+        timeInMillis = timeMillis
+    }
+
+    val second = calendar.get(java.util.Calendar.SECOND)
+    val minute = calendar.get(java.util.Calendar.MINUTE)
+    val hour = calendar.get(java.util.Calendar.HOUR)
+
+    val faces = listOf(
+        Color(0xFF101B2D), Color(0xFF202B40),
+        Color(0xFF202020), Color(0xFF382344),
+        Color(0xFF123B38), Color(0xFF111820),
+        Color(0xFF3B202A), Color(0xFF263238),
+        Color(0xFF382D1C), Color(0xFF202044),
+        Color(0xFF172D3A), Color(0xFF30251D),
+        Color(0xFF29213B), Color(0xFF18302A),
+        Color(0xFF252525), Color(0xFF26334A),
+        Color(0xFF3A2630), Color(0xFF183B48),
+        Color(0xFF28213A), Color(0xFF172A25)
+    )
+
+    val accents = listOf(
+        Color(0xFF65E6D2), Color(0xFFFFD166),
+        Color(0xFFFFFFFF), Color(0xFFD69BFF),
+        Color(0xFF8EF0C5), Color(0xFFFF929F),
+        Color(0xFFFFC078), Color(0xFF90CAF9),
+        Color(0xFFFFD166), Color(0xFFB7A4FF),
+        Color(0xFF65E6D2), Color(0xFFFFB86B),
+        Color(0xFFE6B8FF), Color(0xFF9BE7B1),
+        Color(0xFFFFFFFF), Color(0xFF8EAAFF),
+        Color(0xFFFFA6B5), Color(0xFF80DEEA),
+        Color(0xFFC5A3FF), Color(0xFFA5D6A7)
+    )
+
+    val index = (design - 1).coerceIn(0, 19)
+    val faceColor = faces[index]
+    val accent = if (index % 3 == 0) clockColor else accents[index]
+    val roman = index in 4..7 || index in 16..19
+    val noNumbers = index in listOf(2, 6, 10, 14, 18)
+    val largeNumbers = index in listOf(1, 5, 9, 13, 17)
+    val doubleRing = index % 2 == 0
+    val boldMarkers = index % 4 == 0
+    val squareStyle = index in listOf(3, 7, 11, 15, 19)
+
+    Canvas(modifier = Modifier.size(140.dp)) {
+        val radius = size.minDimension / 2f
+        val center = Offset(size.width / 2f, size.height / 2f)
+
+        // Outer shadow and dial
+        drawCircle(
+            color = Color.Black.copy(alpha = 0.45f),
+            radius = radius * 0.97f,
+            center = Offset(center.x, center.y + 3.dp.toPx())
+        )
 
         drawCircle(
-            color = if (gold) Color(0xFFFFD166) else clockColor,
+            color = faceColor,
+            radius = radius * 0.94f,
+            center = center
+        )
+
+        // Main border
+        drawCircle(
+            color = accent,
+            radius = radius * 0.94f,
+            center = center,
+            style = Stroke(
+                width = if (boldMarkers) 5.dp.toPx() else 2.dp.toPx()
+            )
+        )
+
+        // Inner decorative ring
+        if (doubleRing) {
+            drawCircle(
+                color = accent.copy(alpha = 0.55f),
+                radius = radius * 0.85f,
+                center = center,
+                style = Stroke(width = 1.5.dp.toPx())
+            )
+        }
+
+        if (squareStyle) {
+            drawCircle(
+                color = Color.White.copy(alpha = 0.10f),
+                radius = radius * 0.74f,
+                center = center,
+                style = Stroke(width = 2.dp.toPx())
+            )
+        }
+
+        // 60 minute markers
+        for (i in 0 until 60) {
+            val angle = Math.PI * i / 30.0 - Math.PI / 2.0
+            val isHour = i % 5 == 0
+
+            val outer = radius * 0.82f
+            val inner = when {
+                isHour -> radius * 0.66f
+                index % 3 == 1 -> radius * 0.77f
+                else -> radius * 0.78f
+            }
+
+            val start = Offset(
+                center.x + (outer * kotlin.math.cos(angle)).toFloat(),
+                center.y + (outer * kotlin.math.sin(angle)).toFloat()
+            )
+
+            val end = Offset(
+                center.x + (inner * kotlin.math.cos(angle)).toFloat(),
+                center.y + (inner * kotlin.math.sin(angle)).toFloat()
+            )
+
+            drawLine(
+                color = accent.copy(
+                    alpha = if (isHour) 1f else 0.55f
+                ),
+                start = start,
+                end = end,
+                strokeWidth = when {
+                    isHour && boldMarkers -> 3.5.dp.toPx()
+                    isHour -> 2.5.dp.toPx()
+                    else -> 1.dp.toPx()
+                }
+            )
+        }
+
+        // Clock numbers
+        if (!noNumbers) {
+            val numbers = if (roman) {
+                listOf(
+                    "XII", "I", "II", "III", "IV", "V",
+                    "VI", "VII", "VIII", "IX", "X", "XI"
+                )
+            } else {
+                listOf(
+                    "12", "1", "2", "3", "4", "5",
+                    "6", "7", "8", "9", "10", "11"
+                )
+            }
+
+            val paint = android.graphics.Paint().apply {
+                isAntiAlias = true
+                textAlign = android.graphics.Paint.Align.CENTER
+                textSize = radius * if (largeNumbers) 0.19f else 0.15f
+                color = android.graphics.Color.argb(
+                    255,
+                    (accent.red * 255).toInt(),
+                    (accent.green * 255).toInt(),
+                    (accent.blue * 255).toInt()
+                )
+                typeface = when {
+                    roman -> android.graphics.Typeface.create(
+                        "serif",
+                        android.graphics.Typeface.BOLD
+                    )
+                    index % 3 == 0 -> android.graphics.Typeface.create(
+                        "sans-serif-condensed",
+                        android.graphics.Typeface.BOLD
+                    )
+                    else -> android.graphics.Typeface.DEFAULT_BOLD
+                }
+            }
+
+            val nativeCanvas = drawContext.canvas.nativeCanvas
+
+            for (i in 0 until 12) {
+                val angle = Math.PI * i / 6.0 - Math.PI / 2.0
+                val x = center.x +
+                    (radius * 0.55f * kotlin.math.cos(angle)).toFloat()
+                val y = center.y +
+                    (radius * 0.55f * kotlin.math.sin(angle)).toFloat()
+
+                nativeCanvas.drawText(
+                    numbers[i],
+                    x,
+                    y + paint.textSize / 3f,
+                    paint
+                )
+            }
+        }
+
+        // Decorative center rings
+        if (index in listOf(8, 9, 10, 11, 12)) {
+            drawCircle(
+                color = accent.copy(alpha = 0.25f),
+                radius = radius * 0.20f,
+                center = center,
+                style = Stroke(width = 2.dp.toPx())
+            )
+        }
+
+        fun hand(
+            angle: Double,
+            length: Float,
+            width: Float,
+            color: Color
+        ) {
+            val end = Offset(
+                center.x + (length * kotlin.math.cos(angle)).toFloat(),
+                center.y + (length * kotlin.math.sin(angle)).toFloat()
+            )
+
+            drawLine(
+                color = Color.Black.copy(alpha = 0.35f),
+                start = Offset(center.x + 1.5f, center.y + 1.5f),
+                end = Offset(end.x + 1.5f, end.y + 1.5f),
+                strokeWidth = width + 1.dp.toPx(),
+                cap = androidx.compose.ui.graphics.StrokeCap.Round
+            )
+
+            drawLine(
+                color = color,
+                start = center,
+                end = end,
+                strokeWidth = width,
+                cap = androidx.compose.ui.graphics.StrokeCap.Round
+            )
+        }
+
+        val hourAngle =
+            Math.PI * (hour + minute / 60.0) / 6.0 - Math.PI / 2.0
+
+        val minuteAngle =
+            Math.PI * (minute + second / 60.0) / 30.0 - Math.PI / 2.0
+
+        val secondAngle =
+            Math.PI * second / 30.0 - Math.PI / 2.0
+
+        hand(hourAngle, radius * 0.40f, 4.dp.toPx(), hourHandColor)
+        hand(minuteAngle, radius * 0.61f, 2.5.dp.toPx(), minuteHandColor)
+
+        if (showSeconds) {
+            hand(secondAngle, radius * 0.72f, 1.2.dp.toPx(), secondHandColor)
+        }
+
+        // Center cap
+        drawCircle(
+            color = Color.Black.copy(alpha = 0.4f),
+            radius = 6.dp.toPx(),
+            center = Offset(center.x + 1.dp.toPx(), center.y + 1.dp.toPx())
+        )
+
+        drawCircle(
+            color = accent,
             radius = 4.dp.toPx(),
             center = center
         )
     }
 }
+
     @Composable
 private fun HomePage(
     design: ScreenDesign,
