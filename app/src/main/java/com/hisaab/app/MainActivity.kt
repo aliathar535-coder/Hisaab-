@@ -1316,7 +1316,10 @@ private fun AnalogClockFace(
     timeMillis: Long,
     clockColor: Color,
     showSeconds: Boolean,
-    design: Int
+    design: Int,
+    hourHandColor: Color,
+    minuteHandColor: Color,
+    secondHandColor: Color
 ) {
     val calendar = java.util.Calendar.getInstance().apply {
         timeInMillis = timeMillis
@@ -1474,12 +1477,12 @@ private fun AnalogClockFace(
         val secondAngle =
             Math.PI * second / 30.0 - Math.PI / 2.0
 
-        hand(hourAngle, radius * 0.42f, 4.dp.toPx(), clockColor)
-        hand(minuteAngle, radius * 0.62f, 2.5.dp.toPx(), clockColor)
+        hand(hourAngle, radius * 0.42f, 4.dp.toPx(), hourHandColor)
+hand(minuteAngle, radius * 0.62f, 2.5.dp.toPx(), minuteHandColor)
 
-        if (showSeconds) {
-            hand(secondAngle, radius * 0.72f, 1.2.dp.toPx(), Color.Red)
-        }
+if (showSeconds) {
+    hand(secondAngle, radius * 0.72f, 1.2.dp.toPx(), secondHandColor)
+}
 
         drawCircle(
             color = if (gold) Color(0xFFFFD166) else clockColor,
