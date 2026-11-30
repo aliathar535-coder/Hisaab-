@@ -1185,17 +1185,25 @@ private fun AnalogClockFace(
     val minute = calendar.get(java.util.Calendar.MINUTE)
     val hour = calendar.get(java.util.Calendar.HOUR)
 
-    val faceColor = when (design % 5) {
-        0 -> Color(0xFF17243A)
-        1 -> Color(0xFF263B59)
-        2 -> Color(0xFF292929)
-        3 -> Color(0xFF402B50)
-        else -> Color(0xFF183C3B)
-    }
+    val faceColors = listOf(
+        Color(0xFF17243A),
+        Color(0xFF263B59),
+        Color(0xFF292929),
+        Color(0xFF402B50),
+        Color(0xFF183C3B),
+        Color(0xFF101820),
+        Color(0xFF3A2630),
+        Color(0xFF263238),
+        Color(0xFF352D20),
+        Color(0xFF202040)
+    )
 
-    Canvas(
-        modifier = Modifier.size(100.dp)
-    ) {
+    val faceColor = faceColors[(design - 1) % faceColors.size]
+    val roman = design in 5..8 || design in 17..20
+    val noNumbers = design in listOf(3, 7, 11, 15, 19)
+    val gold = design in 9..12
+
+    Canvas(modifier = Modifier.size(120.dp)) {
         val radius = size.minDimension / 2f
         val center = Offset(size.width / 2f, size.height / 2f)
 
@@ -1206,19 +1214,29 @@ private fun AnalogClockFace(
         )
 
         drawCircle(
-            color = clockColor,
+            color = if (gold) Color(0xFFFFD166) else clockColor,
             radius = radius * 0.94f,
             center = center,
-            style = Stroke(width = 3.dp.toPx())
+            style = Stroke(
+                width = if (design % 4 == 0) 6.dp.toPx() else 3.dp.toPx()
+            )
+        )
+
+        drawCircle(
+            color = Color.White.copy(alpha = 0.12f),
+            radius = radius * 0.84f,
+            center = center,
+            style = Stroke(width = 1.dp.toPx())
         )
 
         for (i in 0 until 60) {
             val angle = Math.PI * i / 30.0 - Math.PI / 2.0
+
             val outer = radius * 0.82f
             val inner = if (i % 5 == 0) {
                 radius * 0.68f
             } else {
-                radius * 0.76f
+                radius * 0.77f
             }
 
             val start = Offset(
@@ -1232,14 +1250,66 @@ private fun AnalogClockFace(
             )
 
             drawLine(
-                color = clockColor,
+                color = if (gold) Color(0xFFFFD166) else clockColor,
                 start = start,
                 end = end,
-                strokeWidth = if (i % 5 == 0) 2.5.dp.toPx() else 1.dp.toPx()
+                strokeWidth = if (i % 5 == 0) 3.dp.toPx() else 1.dp.toPx()
             )
         }
 
-        fun hand(angle: Double, length: Float, width: Float, color: Color) {
+        if (!noNumbers) {
+            val numbers = if (roman) {
+                listOf(
+                    "XII", "I", "II", "III", "IV", "V",
+                    "VI", "VII", "VIII", "IX", "X", "XI"
+                )
+            } else {
+                listOf(
+                    "12", "1", "2", "3", "4", "5",
+                    "6", "7", "8", "9", "10", "11"
+                )
+            }
+
+            val nativeCanvas = drawContext.canvas.nativeCanvas
+            val paint = android.graphics.Paint().apply {
+                isAntiAlias = true
+                textAlign = android.graphics.Paint.Align.CENTER
+                textSize = radius * 0.16f
+                color = android.graphics.Color.argb(
+                    (clockColor.alpha * 255).toInt(),
+                    (clockColor.red * 255).toInt(),
+                    (clockColor.green * 255).toInt(),
+                    (clockColor.blue * 255).toInt()
+                )
+                typeface = if (roman) {
+                    android.graphics.Typeface.SERIF
+                } else {
+                    android.graphics.Typeface.DEFAULT_BOLD
+                }
+            }
+
+            for (i in 0 until 12) {
+                val angle = Math.PI * i / 6.0 - Math.PI / 2.0
+                val x = center.x +
+                    (radius * 0.56f * kotlin.math.cos(angle)).toFloat()
+                val y = center.y +
+                    (radius * 0.56f * kotlin.math.sin(angle)).toFloat()
+
+                nativeCanvas.drawText(
+                    numbers[i],
+                    x,
+                    y + paint.textSize / 3f,
+                    paint
+                )
+            }
+        }
+
+        fun hand(
+            angle: Double,
+            length: Float,
+            width: Float,
+            color: Color
+        ) {
             val end = Offset(
                 center.x + (length * kotlin.math.cos(angle)).toFloat(),
                 center.y + (length * kotlin.math.sin(angle)).toFloat()
@@ -1263,15 +1333,15 @@ private fun AnalogClockFace(
         val secondAngle =
             Math.PI * second / 30.0 - Math.PI / 2.0
 
-        hand(hourAngle, radius * 0.48f, 4.dp.toPx(), clockColor)
-        hand(minuteAngle, radius * 0.68f, 2.5.dp.toPx(), clockColor)
+        hand(hourAngle, radius * 0.42f, 4.dp.toPx(), clockColor)
+        hand(minuteAngle, radius * 0.62f, 2.5.dp.toPx(), clockColor)
 
         if (showSeconds) {
-            hand(secondAngle, radius * 0.75f, 1.dp.toPx(), Color.Red)
+            hand(secondAngle, radius * 0.72f, 1.2.dp.toPx(), Color.Red)
         }
 
         drawCircle(
-            color = clockColor,
+            color = if (gold) Color(0xFFFFD166) else clockColor,
             radius = 4.dp.toPx(),
             center = center
         )
