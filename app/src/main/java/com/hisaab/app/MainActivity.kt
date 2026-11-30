@@ -1314,6 +1314,7 @@ if (dialog == "entry") {
 }
 
 }
+}
 @Composable
 private fun AnalogClockFace(
     timeMillis: Long,
