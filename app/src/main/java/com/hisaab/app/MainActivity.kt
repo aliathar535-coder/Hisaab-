@@ -1315,6 +1315,148 @@ if (dialog == "entry") {
 
 }
 }
+
+@Composable
+private fun DigitalClockFace(
+    timeMillis: Long,
+    clockColor: Color,
+    textSize: Float,
+    design: Int,
+    textStyle: String,
+    text3D: Boolean,
+    showSeconds: Boolean,
+    use24Hour: Boolean,
+    showAmPm: Boolean
+) {
+    val format = when {
+        use24Hour && showSeconds -> "HH:mm:ss"
+        use24Hour -> "HH:mm"
+        showSeconds && showAmPm -> "hh:mm:ss a"
+        showSeconds -> "hh:mm:ss"
+        showAmPm -> "hh:mm a"
+        else -> "hh:mm"
+    }
+
+    val timeText = SimpleDateFormat(
+        format,
+        Locale.getDefault()
+    ).format(Date(timeMillis))
+
+    val accents = listOf(
+        Color(0xFF65E6D2), Color(0xFFFFD166),
+        Color(0xFFFF8299), Color(0xFF8EAAFF),
+        Color(0xFFD6A5FF), Color.White,
+        Color(0xFF80DEEA), Color(0xFFFFA86B),
+        Color(0xFFA5D6A7), Color(0xFFFFB7D5),
+        Color(0xFFB9C7FF), Color(0xFFE6C98B),
+        Color(0xFF8CE0C1), Color(0xFFFF8A80),
+        Color(0xFFB39DDB), Color(0xFF80CBC4),
+        Color(0xFFFFCC80), Color(0xFF90CAF9),
+        Color(0xFFCE93D8), Color(0xFFFFFFFF)
+    )
+
+    val surfaces = listOf(
+        Color(0xFF102A35), Color(0xFF302817),
+        Color(0xFF351C2B), Color(0xFF1C2545),
+        Color(0xFF2B1D3A), Color(0xFF202020),
+        Color(0xFF15333A), Color(0xFF39251A),
+        Color(0xFF1B3325), Color(0xFF3A2030),
+        Color(0xFF202B46), Color(0xFF332B1B),
+        Color(0xFF15352D), Color(0xFF3B2020),
+        Color(0xFF2B2140), Color(0xFF183538),
+        Color(0xFF3A2A18), Color(0xFF1C3045),
+        Color(0xFF35203A), Color(0xFF171F2D)
+    )
+
+    val index = (design - 1).coerceIn(0, 19)
+    val accent = if (index % 4 == 0) clockColor else accents[index]
+    val surface = surfaces[index]
+
+    val shape = when (index % 5) {
+        0 -> RoundedCornerShape(4.dp)
+        1 -> RoundedCornerShape(14.dp)
+        2 -> RoundedCornerShape(28.dp)
+        3 -> RoundedCornerShape(50.dp)
+        else -> RoundedCornerShape(2.dp)
+    }
+
+    val weight = when (textStyle) {
+        "thin" -> FontWeight.Light
+        "bold" -> FontWeight.Black
+        else -> FontWeight.Medium
+    }
+
+    val letterSpace = when (index % 4) {
+        0 -> 2.sp
+        1 -> 1.sp
+        2 -> 0.sp
+        else -> 3.sp
+    }
+
+    Box(
+        modifier = Modifier
+            .shadow(
+                elevation = when (index % 4) {
+                    0 -> 2.dp
+                    1 -> 8.dp
+                    2 -> 14.dp
+                    else -> 5.dp
+                },
+                shape = shape
+            )
+            .background(
+                brush = Brush.linearGradient(
+                    colors = when (index % 4) {
+                        0 -> listOf(surface, surface.copy(alpha = 0.75f))
+                        1 -> listOf(surface, accent.copy(alpha = 0.30f))
+                        2 -> listOf(accent.copy(alpha = 0.22f), surface)
+                        else -> listOf(surface, Color.Black)
+                    }
+                ),
+                shape = shape
+            )
+            .border(
+                width = when (index % 4) {
+                    0 -> 1.dp
+                    1 -> 2.dp
+                    2 -> 1.5.dp
+                    else -> 0.7.dp
+                },
+                color = accent.copy(
+                    alpha = if (index % 3 == 0) 0.95f else 0.65f
+                ),
+                shape = shape
+            )
+            .padding(
+                horizontal = if (index % 3 == 0) 18.dp else 12.dp,
+                vertical = if (index % 2 == 0) 9.dp else 6.dp
+            ),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = timeText,
+            color = accent,
+            fontSize = textSize.sp,
+            fontWeight = weight,
+            letterSpacing = letterSpace,
+            style = androidx.compose.ui.text.TextStyle(
+                shadow = if (text3D || index % 4 == 1) {
+                    androidx.compose.ui.graphics.Shadow(
+                        color = accent.copy(alpha = 0.65f),
+                        offset = Offset(
+                            if (index % 2 == 0) 2f else 0f,
+                            3f
+                        ),
+                        blurRadius = if (index % 4 == 1) 12f else 4f
+                    )
+                } else {
+                    null
+                }
+            )
+        )
+    }
+}
+
 @Composable
 private fun AnalogClockFace(
     timeMillis: Long,
