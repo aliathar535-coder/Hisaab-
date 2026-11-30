@@ -743,7 +743,60 @@ if (showClockStudio) {
                         Text("Analog")
                     }
                 }
+                Card(
+    modifier = Modifier.fillMaxWidth(),
+    colors = CardDefaults.cardColors(
+        containerColor = Color(0xFF17243A)
+    )
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text(
+            "LIVE PREVIEW",
+            color = Color(0xFF65E6D2),
+            fontSize = 11.sp
+        )
 
+        if (clockConfig.mode == "Analog") {
+            AnalogClockFace(
+                timeMillis = clockNow,
+                clockColor = Color(clockConfig.clockColor),
+                showSeconds = clockConfig.showSeconds,
+                design = clockConfig.design
+            )
+        } else {
+            Text(
+                SimpleDateFormat(
+                    if (clockConfig.use24Hour) "HH:mm:ss"
+                    else "hh:mm:ss a",
+                    Locale.getDefault()
+                ).format(Date(clockNow)),
+                color = Color(clockConfig.clockColor),
+                fontSize = clockConfig.textSize.sp,
+                fontWeight = when (clockConfig.textStyle) {
+                    "thin" -> FontWeight.Light
+                    "bold" -> FontWeight.Bold
+                    else -> FontWeight.Normal
+                }
+            )
+        }
+
+        if (clockConfig.showDate) {
+            Text(
+                SimpleDateFormat(
+                    "EEEE, dd MMM yyyy",
+                    Locale.getDefault()
+                ).format(Date(clockNow)),
+                color = Color(clockConfig.dateColor),
+                fontSize = 12.sp
+            )
+        }
+    }
+                }
                 Text("डिजाइन चुनें: ${clockConfig.design} / 20")
 
                 Column {
