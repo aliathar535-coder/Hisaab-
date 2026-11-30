@@ -923,7 +923,59 @@ Row(
         )
     }
 }
+Text("घंटे की सुई का रंग")
 
+Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+    listOf(
+        0xFFFFFFFFL, 0xFFFFD166L, 0xFF65E6D2L,
+        0xFFFF8299L, 0xFF8EAAFFL
+    ).forEach { shade ->
+        Box(
+            Modifier
+                .size(34.dp)
+                .background(Color(shade), RoundedCornerShape(8.dp))
+                .clickable {
+                    clockConfig = clockConfig.copy(hourHandColor = shade)
+                }
+        )
+    }
+}
+
+Text("मिनट की सुई का रंग")
+
+Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+    listOf(
+        0xFFFFFFFFL, 0xFFFFD166L, 0xFF65E6D2L,
+        0xFFFF8299L, 0xFF8EAAFFL
+    ).forEach { shade ->
+        Box(
+            Modifier
+                .size(34.dp)
+                .background(Color(shade), RoundedCornerShape(8.dp))
+                .clickable {
+                    clockConfig = clockConfig.copy(minuteHandColor = shade)
+                }
+        )
+    }
+}
+
+Text("सेकंड की सुई का रंग")
+
+Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+    listOf(
+        0xFFFF5252L, 0xFFFFFFFFL, 0xFFFFD166L,
+        0xFF65E6D2L, 0xFF8EAAFFL
+    ).forEach { shade ->
+        Box(
+            Modifier
+                .size(34.dp)
+                .background(Color(shade), RoundedCornerShape(8.dp))
+                .clickable {
+                    clockConfig = clockConfig.copy(secondHandColor = shade)
+                }
+        )
+    }
+}
 Text("तारीख का रंग")
 
 Row(
