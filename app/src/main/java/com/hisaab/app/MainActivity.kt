@@ -760,8 +760,7 @@ if (showClockStudio) {
             color = Color(0xFF65E6D2),
             fontSize = 11.sp
         )
-
-        if (clockConfig.mode == "Analog") {
+                if (clockConfig.mode == "Analog") {
             AnalogClockFace(
                 timeMillis = clockNow,
                 clockColor = Color(clockConfig.clockColor),
@@ -769,7 +768,6 @@ if (showClockStudio) {
                 design = clockConfig.design
             )
         } else {
-                    } else {
             Text(
                 SimpleDateFormat(
                     if (clockConfig.use24Hour) {
@@ -822,17 +820,6 @@ if (showClockStudio) {
         ) {
             Text(
                 clockConfig.customText,
-                color = Color(clockConfig.dateColor),
-                fontSize = 12.sp
-            )
-        }
-
-        if (clockConfig.showDate) {
-            Text(
-                SimpleDateFormat(
-                    "EEEE, dd MMM yyyy",
-                    Locale.getDefault()
-                ).format(Date(clockNow)),
                 color = Color(clockConfig.dateColor),
                 fontSize = 12.sp
             )
