@@ -893,7 +893,7 @@ if (showClockStudio) {
                                                 text3D = true,
                                                 showSeconds = false,
                                                 use24Hour = true,
-                                                showAmPm = false
+                                                showAmPm = false,                                                showAmPm = false,
                                                 sizeDp = 64
                                             )
                                         }
@@ -1388,7 +1388,7 @@ private fun DigitalClockFace(
     text3D: Boolean,
     showSeconds: Boolean,
     use24Hour: Boolean,
-    showAmPm: Boolean
+    showAmPm: Boolean,
     sizeDp: Int = 140
 ) {
     val format = when {
@@ -1458,10 +1458,8 @@ private fun DigitalClockFace(
 
     Box(
         modifier = Modifier
-                 modifier = Modifier
             .width(sizeDp.dp)
             .height((sizeDp * 0.55f).dp)
-            .shadow(
             .shadow(
                 elevation = when (index % 4) {
                     0 -> 2.dp
