@@ -71,7 +71,6 @@ private data class Entry(
     val income: Boolean,
     val time: String
 )
-
 private data class PieceRate(
     val name: String,
     val rate: Double
