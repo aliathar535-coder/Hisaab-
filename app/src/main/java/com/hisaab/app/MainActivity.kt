@@ -1100,8 +1100,8 @@ style = clockLabelStyle(Color(clockConfig.yearColor), clockConfig.text3D)
         "thin" -> FontWeight.Thin
         "normal" -> FontWeight.Normal
         else -> FontWeight.Bold
-    },
-    fontFamily = clockFontFamily(clockConfig.customTextFontFamily)
+    },fontFamily = clockFontFamily(clockConfig.customTextFontFamily),
+style = clockLabelStyle(Color(clockConfig.customTextColor), clockConfig.text3D)
 )
         }
     }
