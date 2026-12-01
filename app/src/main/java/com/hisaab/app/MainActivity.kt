@@ -1129,8 +1129,28 @@ TextButton(onClick = {
     Text("अपना रंग चुनें")
 }
 
-Text("दिन का रंग")
 
+Text("दिन का रंग")
+Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+    listOf(
+        0xFF65E6D2L, 0xFFFFFFFFL, 0xFFFFD166L,
+        0xFFFF8299L, 0xFF8EAAFFL
+    ).forEach { shade ->
+        Box(
+            Modifier
+                .size(34.dp)
+                .background(Color(shade), RoundedCornerShape(8.dp))
+                .border(
+                    3.dp,
+                    if (clockConfig.dayColor == shade) Color.White else Color.Transparent,
+                    RoundedCornerShape(8.dp)
+                )
+                .clickable {
+                    clockConfig = clockConfig.copy(dayColor = shade)
+                }
+        )
+    }
+}
 TextButton(onClick = {
     openClockColorPicker(6, clockConfig.dayColor)
 }) {
@@ -1138,12 +1158,32 @@ TextButton(onClick = {
 }
 
 Text("साल का रंग")
-
+Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+    listOf(
+        0xFFFFD166L, 0xFFFFFFFFL, 0xFF65E6D2L,
+        0xFFFF8299L, 0xFF8EAAFFL
+    ).forEach { shade ->
+        Box(
+            Modifier
+                .size(34.dp)
+                .background(Color(shade), RoundedCornerShape(8.dp))
+                .border(
+                    3.dp,
+                    if (clockConfig.yearColor == shade) Color.White else Color.Transparent,
+                    RoundedCornerShape(8.dp)
+                )
+                .clickable {
+                    clockConfig = clockConfig.copy(yearColor = shade)
+                }
+        )
+    }
+}
 TextButton(onClick = {
     openClockColorPicker(7, clockConfig.yearColor)
 }) {
     Text("साल का रंग चुनें")
-}                
+}
+
 Text("तारीख का रंग")
 Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
     listOf(
