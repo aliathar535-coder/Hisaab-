@@ -1526,60 +1526,7 @@ private fun AnalogClockFace(
                 )
                 typeface = if (roman) {
                     android.graphics.Typeface.SERIF
-                } else {
-                    android.graphics.Typeface.DEFAULT_BOLD
-                }
-            }
 
-            for (i in 0 until 12) {
-                val angle = Math.PI * i / 6.0 - Math.PI / 2.0
-                val x = center.x +
-                    (radius * 0.56f * kotlin.math.cos(angle)).toFloat()
-                val y = center.y +
-                    (radius * 0.56f * kotlin.math.sin(angle)).toFloat()
-
-                nativeCanvas.drawText(
-                    numbers[i],
-                    x,
-                    y + paint.textSize / 3f,
-                    paint
-                )
-            }
-        }
-
-        fun hand(
-            angle: Double,
-            length: Float,
-            width: Float,
-            color: Color
-        ) {
-            val end = Offset(
-                center.x + (length * kotlin.math.cos(angle)).toFloat(),
-                center.y + (length * kotlin.math.sin(angle)).toFloat()
-            )
-
-            drawLine(
-                color = color,
-                start = center,
-                end = end,
-                strokeWidth = width,
-                cap = androidx.compose.ui.graphics.StrokeCap.Round
-            )
-        }
-
-        val hourAngle =
-            Math.PI * (hour + minute / 60.0) / 6.0 - Math.PI / 2.0
-
-        val minuteAngle =
-            Math.PI * (minute + second / 60.0) / 30.0 - Math.PI / 2.0
-
-        val secondAngle =
-            Math.PI * second / 30.0 - Math.PI / 2.0
-
-        hand(hourAngle, radius * 0.42f, 4.dp.toPx(), hourHandColor)
-hand(minuteAngle, radius * 0.62f, 2.5.dp.toPx(), minuteHandColor)
-
-if (showSeconds) {
 
 @Composable
 private fun AnalogClockFace(
