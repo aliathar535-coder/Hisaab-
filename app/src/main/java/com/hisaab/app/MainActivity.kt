@@ -576,15 +576,16 @@ val entryTotal = entrySelectedRate * entryQty
             clockConfig.customText.isNotBlank()
         ) {
             Text(
-                clockConfig.customText,
-                color = Color(clockConfig.customTextColor),
-                fontSize = clockConfig.customTextSize.sp,
-                fontWeight = when (clockConfig.customTextFontWeight) {
-                    "thin" -> FontWeight.Thin
-                    "normal" -> FontWeight.Normal
-                    else -> FontWeight.Bold
-                }
-            )
+    clockConfig.customText,
+    color = Color(clockConfig.customTextColor),
+    fontSize = clockConfig.customTextSize.sp,
+    fontWeight = when (clockConfig.customTextFontWeight) {
+        "thin" -> FontWeight.Thin
+        "normal" -> FontWeight.Normal
+        else -> FontWeight.Bold
+    },
+    fontFamily = clockFontFamily(clockConfig.customTextFontFamily)
+)
                 }
         if (clockConfig.mode == "Analog") {
     AnalogClockFace(
@@ -632,15 +633,16 @@ style = clockLabelStyle(Color(clockConfig.dayColor), clockConfig.text3D)
             clockConfig.customText.isNotBlank()
         ) {
             Text(
-                clockConfig.customText,
-                color = Color(clockConfig.customTextColor),
-                fontSize = clockConfig.customTextSize.sp,
-                fontWeight = when (clockConfig.customTextFontWeight) {
-                    "thin" -> FontWeight.Thin
-                    "normal" -> FontWeight.Normal
-                    else -> FontWeight.Bold
-                }
-            )
+    clockConfig.customText,
+    color = Color(clockConfig.customTextColor),
+    fontSize = clockConfig.customTextSize.sp,
+    fontWeight = when (clockConfig.customTextFontWeight) {
+        "thin" -> FontWeight.Thin
+        "normal" -> FontWeight.Normal
+        else -> FontWeight.Bold
+    },
+    fontFamily = clockFontFamily(clockConfig.customTextFontFamily)
+)
         }
 
 if (clockConfig.showDate) {
@@ -676,15 +678,16 @@ style = clockLabelStyle(Color(clockConfig.yearColor), clockConfig.text3D)
             clockConfig.customText.isNotBlank()
         ) {
             Text(
-                clockConfig.customText,
-                color = Color(clockConfig.customTextColor),
-                fontSize = clockConfig.customTextSize.sp,
-                fontWeight = when (clockConfig.customTextFontWeight) {
-                    "thin" -> FontWeight.Thin
-                    "normal" -> FontWeight.Normal
-                    else -> FontWeight.Bold
-                }
-            )
+    clockConfig.customText,
+    color = Color(clockConfig.customTextColor),
+    fontSize = clockConfig.customTextSize.sp,
+    fontWeight = when (clockConfig.customTextFontWeight) {
+        "thin" -> FontWeight.Thin
+        "normal" -> FontWeight.Normal
+        else -> FontWeight.Bold
+    },
+    fontFamily = clockFontFamily(clockConfig.customTextFontFamily)
+)
         }
     }
 
@@ -981,15 +984,16 @@ if (showClockStudio) {
             clockConfig.customText.isNotBlank()
         ) {
             Text(
-                clockConfig.customText,
-                color = Color(clockConfig.customTextColor),
-                fontSize = clockConfig.customTextSize.sp,
-                fontWeight = when (clockConfig.customTextFontWeight) {
-                    "thin" -> FontWeight.Thin
-                    "normal" -> FontWeight.Normal
-                    else -> FontWeight.Bold
-                }
-            )
+    clockConfig.customText,
+    color = Color(clockConfig.customTextColor),
+    fontSize = clockConfig.customTextSize.sp,
+    fontWeight = when (clockConfig.customTextFontWeight) {
+        "thin" -> FontWeight.Thin
+        "normal" -> FontWeight.Normal
+        else -> FontWeight.Bold
+    },
+    fontFamily = clockFontFamily(clockConfig.customTextFontFamily)
+)
         }
 
         if (clockConfig.mode == "Analog") {
@@ -1038,15 +1042,16 @@ style = clockLabelStyle(Color(clockConfig.dayColor), clockConfig.text3D)
             clockConfig.customText.isNotBlank()
         ) {
             Text(
-                clockConfig.customText,
-                color = Color(clockConfig.customTextColor),
-                fontSize = clockConfig.customTextSize.sp,
-                fontWeight = when (clockConfig.customTextFontWeight) {
-                    "thin" -> FontWeight.Thin
-                    "normal" -> FontWeight.Normal
-                    else -> FontWeight.Bold
-                }
-            )
+    clockConfig.customText,
+    color = Color(clockConfig.customTextColor),
+    fontSize = clockConfig.customTextSize.sp,
+    fontWeight = when (clockConfig.customTextFontWeight) {
+        "thin" -> FontWeight.Thin
+        "normal" -> FontWeight.Normal
+        else -> FontWeight.Bold
+    },
+    fontFamily = clockFontFamily(clockConfig.customTextFontFamily)
+)
         }
 
         if (clockConfig.showDate) {
@@ -1081,17 +1086,17 @@ style = clockLabelStyle(Color(clockConfig.yearColor), clockConfig.text3D)
         if (clockConfig.showCustomText &&
             clockConfig.customTextPosition == "bottom" &&
             clockConfig.customText.isNotBlank()
-        ) {
-            Text(
-                clockConfig.customText,
-                color = Color(clockConfig.customTextColor),
-                fontSize = clockConfig.customTextSize.sp,
-                fontWeight = when (clockConfig.customTextFontWeight) {
-                    "thin" -> FontWeight.Thin
-                    "normal" -> FontWeight.Normal
-                    else -> FontWeight.Bold
-                }
-            )
+        ) {Text(
+    clockConfig.customText,
+    color = Color(clockConfig.customTextColor),
+    fontSize = clockConfig.customTextSize.sp,
+    fontWeight = when (clockConfig.customTextFontWeight) {
+        "thin" -> FontWeight.Thin
+        "normal" -> FontWeight.Normal
+        else -> FontWeight.Bold
+    },
+    fontFamily = clockFontFamily(clockConfig.customTextFontFamily)
+)
         }
     }
 }
