@@ -583,8 +583,9 @@ val entryTotal = entrySelectedRate * entryQty
         "thin" -> FontWeight.Thin
         "normal" -> FontWeight.Normal
         else -> FontWeight.Bold
-    },
-    fontFamily = clockFontFamily(clockConfig.customTextFontFamily)
+    }, 
+fontFamily = clockFontFamily(clockConfig.customTextFontFamily),
+style = clockLabelStyle(Color(clockConfig.customTextColor), clockConfig.text3D)
 )
                 }
         if (clockConfig.mode == "Analog") {
@@ -641,7 +642,8 @@ style = clockLabelStyle(Color(clockConfig.dayColor), clockConfig.text3D)
         "normal" -> FontWeight.Normal
         else -> FontWeight.Bold
     },
-    fontFamily = clockFontFamily(clockConfig.customTextFontFamily)
+    fontFamily = clockFontFamily(clockConfig.customTextFontFamily),
+style = clockLabelStyle(Color(clockConfig.customTextColor), clockConfig.text3D)
 )
         }
 
@@ -669,7 +671,8 @@ style = clockLabelStyle(Color(clockConfig.dateColor), clockConfig.text3D)
     "normal" -> FontWeight.Normal
     else -> FontWeight.Bold
 },
-fontFamily = clockFontFamily(clockConfig.yearFontFamily),
+fontFamily = clockFontFamily(clockConfig.customTextFontFamily),
+style = clockLabelStyle(Color(clockConfig.customTextColor), clockConfig.text3D)
 style = clockLabelStyle(Color(clockConfig.yearColor), clockConfig.text3D)
 )
 }
@@ -992,7 +995,8 @@ if (showClockStudio) {
         "normal" -> FontWeight.Normal
         else -> FontWeight.Bold
     },
-    fontFamily = clockFontFamily(clockConfig.customTextFontFamily)
+fontFamily = clockFontFamily(clockConfig.customTextFontFamily),
+style = clockLabelStyle(Color(clockConfig.customTextColor), clockConfig.text3D)
 )
         }
 
@@ -1050,7 +1054,8 @@ style = clockLabelStyle(Color(clockConfig.dayColor), clockConfig.text3D)
         "normal" -> FontWeight.Normal
         else -> FontWeight.Bold
     },
-    fontFamily = clockFontFamily(clockConfig.customTextFontFamily)
+fontFamily = clockFontFamily(clockConfig.customTextFontFamily),
+style = clockLabelStyle(Color(clockConfig.customTextColor), clockConfig.text3D)
 )
         }
 
