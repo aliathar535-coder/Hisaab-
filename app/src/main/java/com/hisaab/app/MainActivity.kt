@@ -1362,6 +1362,22 @@ TextButton(onClick = {
     Text("चुना हुआ रंग इस खाने में सेव करें")
 }
 
+            TextButton(onClick = {
+    val shade = favoriteClockColors[selectedFavoriteSlot]
+
+    clockConfig = when (activeClockPicker) {
+        0 -> clockConfig.copy(clockColor = shade)
+        1 -> clockConfig.copy(hourHandColor = shade)
+        2 -> clockConfig.copy(minuteHandColor = shade)
+        3 -> clockConfig.copy(secondHandColor = shade)
+        4 -> clockConfig.copy(dateColor = shade)
+        else -> clockConfig
+    }
+
+    activeClockPicker = -1
+}) {
+    Text("सेव किया हुआ रंग सीधे लगाएँ")
+            }
                 Text("रंग का प्रकार")
                 Slider(
                     value = clockPickerHue,
