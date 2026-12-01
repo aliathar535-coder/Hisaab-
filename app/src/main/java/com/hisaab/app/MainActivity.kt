@@ -990,29 +990,30 @@ if (clockConfig.showDate) {
                                             Alignment.CenterHorizontally
                                     ) {
                                         if (clockConfig.mode == "Analog") {
-                                            AnalogClockFace(
-                                                timeMillis = clockNow,
-                                                clockColor = Color.White,
-                                                showSeconds = true,
-                                                design = number,
-                                                hourHandColor = Color.White,
-                                                minuteHandColor = Color.Cyan,
-                                                secondHandColor = Color.Red,
-                                                sizeDp = 48
-                                            )
-                                        } else {
-                                                DigitalClockFace(
-                                                timeMillis = clockNow,
-                                                clockColor = Color.White,
-                                                textSize = 9f,
-                                                design = number,
-                                                textStyle = "bold",
-                                                text3D = true,
-                                                showSeconds = false,
-                                                use24Hour = true,
-                                                showAmPm = false,
-                                                sizeDp = 64
-                                            )
+    AnalogClockFace(
+        timeMillis = clockNow,
+        clockColor = Color(clockConfig.clockColor),
+        showSeconds = clockConfig.showSeconds,
+        design = number,
+        hourHandColor = Color(clockConfig.hourHandColor),
+        minuteHandColor = Color(clockConfig.minuteHandColor),
+        secondHandColor = Color(clockConfig.secondHandColor),
+        sizeDp = 48
+    )
+} else {
+    DigitalClockFace(
+        timeMillis = clockNow,
+        clockColor = Color(clockConfig.clockColor),
+        textSize = 9f,
+        design = number,
+        textStyle = clockConfig.textStyle,
+        text3D = clockConfig.text3D,
+        showSeconds = clockConfig.showSeconds,
+        use24Hour = clockConfig.use24Hour,
+        showAmPm = clockConfig.showAmPm,
+        sizeDp = 64
+    )
+                                        }
                                         }
 
                                         Text(
