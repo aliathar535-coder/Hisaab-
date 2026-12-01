@@ -894,6 +894,7 @@ if (showClockStudio) {
                                                 showSeconds = false,
                                                 use24Hour = true,
                                                 showAmPm = false
+                                                sizeDp = 64
                                             )
                                         }
                                         Text(
@@ -1388,6 +1389,7 @@ private fun DigitalClockFace(
     showSeconds: Boolean,
     use24Hour: Boolean,
     showAmPm: Boolean
+    sizeDp: Int = 140
 ) {
     val format = when {
         use24Hour && showSeconds -> "HH:mm:ss"
@@ -1456,6 +1458,10 @@ private fun DigitalClockFace(
 
     Box(
         modifier = Modifier
+                 modifier = Modifier
+            .width(sizeDp.dp)
+            .height((sizeDp * 0.55f).dp)
+            .shadow(
             .shadow(
                 elevation = when (index % 4) {
                     0 -> 2.dp
@@ -1488,9 +1494,9 @@ private fun DigitalClockFace(
                 ),
                 shape = shape
             )
-            .padding(
-                horizontal = if (index % 3 == 0) 18.dp else 12.dp,
-                vertical = if (index % 2 == 0) 9.dp else 6.dp
+                        .padding(
+                horizontal = if (sizeDp < 100) 3.dp else 12.dp,
+                vertical = if (sizeDp < 100) 2.dp else 6.dp
             ),
         contentAlignment = Alignment.Center
     ) {
