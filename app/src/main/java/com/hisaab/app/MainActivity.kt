@@ -239,6 +239,15 @@ private data class ClockDateConfig(
     val showCustomText: Boolean = false,
     val customTextFontWeight: String = "bold",
     val customTextPosition: String = "bottom"
+    private fun clockFontFamily(name: String): FontFamily {
+    return when (name) {
+        "serif" -> FontFamily.Serif
+        "mono" -> FontFamily.Monospace
+        "cursive" -> FontFamily.Cursive
+        "default" -> FontFamily.Default
+        else -> FontFamily.SansSerif
+    }
+    }
 )
 private fun loadClockConfig(
     prefs: android.content.SharedPreferences
@@ -589,11 +598,11 @@ val entryTotal = entrySelectedRate * entryQty
                 color = Color(clockConfig.dayColor),
                 fontSize = clockConfig.dayTextSize.sp,
                 fontWeight = when (clockConfig.dayFontWeight) {
-                    "thin" -> FontWeight.Thin
-                    "normal" -> FontWeight.Normal
-                    else -> FontWeight.Bold
-                    fontFamily = clockFontFamily(clockConfig.dayFontFamily),
-                }
+    "thin" -> FontWeight.Thin
+    "normal" -> FontWeight.Normal
+    else -> FontWeight.Bold
+},
+fontFamily = clockFontFamily(clockConfig.dayFontFamily)
             )
         }
 
@@ -620,11 +629,11 @@ if (clockConfig.showDate) {
         color = Color(clockConfig.dateColor),
         fontSize = clockConfig.dateTextSize.sp,
         fontWeight = when (clockConfig.dateFontWeight) {
-            "thin" -> FontWeight.Thin
-            "normal" -> FontWeight.Normal
-            else -> FontWeight.Bold
-            fontFamily = clockFontFamily(clockConfig.dateFontFamily),
-        }
+    "thin" -> FontWeight.Thin
+    "normal" -> FontWeight.Normal
+    else -> FontWeight.Bold
+},
+fontFamily = clockFontFamily(clockConfig.dateFontFamily)
     )
     Text(
         SimpleDateFormat("yyyy", Locale.getDefault())
@@ -632,12 +641,11 @@ if (clockConfig.showDate) {
         color = Color(clockConfig.yearColor),
         fontSize = clockConfig.yearTextSize.sp,
         fontWeight = when (clockConfig.yearFontWeight) {
-            "thin" -> FontWeight.Thin
-            "normal" -> FontWeight.Normal
-            else -> FontWeight.Bold
-            fontFamily = clockFontFamily(clockConfig.yearFontFamily),
-        }
-    )
+    "thin" -> FontWeight.Thin
+    "normal" -> FontWeight.Normal
+    else -> FontWeight.Bold
+},
+fontFamily = clockFontFamily(clockConfig.yearFontFamily)
 }
                 if (clockConfig.showCustomText &&
             clockConfig.customTextPosition == "bottom" &&
@@ -992,11 +1000,11 @@ if (showClockStudio) {
                 color = Color(clockConfig.dayColor),
                 fontSize = clockConfig.dayTextSize.sp,
                 fontWeight = when (clockConfig.dayFontWeight) {
-                    "thin" -> FontWeight.Thin
-                    "normal" -> FontWeight.Normal
-                    else -> FontWeight.Bold
-                    fontFamily = clockFontFamily(clockConfig.dayFontFamily),
-                }
+    "thin" -> FontWeight.Thin
+    "normal" -> FontWeight.Normal
+    else -> FontWeight.Bold
+},
+fontFamily = clockFontFamily(clockConfig.dayFontFamily)
             )
         }
 
@@ -1022,12 +1030,12 @@ if (showClockStudio) {
                     .format(Date(clockNow)),
                 color = Color(clockConfig.dateColor),
                 fontSize = clockConfig.dateTextSize.sp,
-                fontWeight = when (clockConfig.dateFontWeight) {
-                    "thin" -> FontWeight.Thin
-                    "normal" -> FontWeight.Normal
-                    else -> FontWeight.Bold
-                    fontFamily = clockFontFamily(clockConfig.dateFontFamily),
-                }
+fontWeight = when (clockConfig.dateFontWeight) {
+    "thin" -> FontWeight.Thin
+    "normal" -> FontWeight.Normal
+    else -> FontWeight.Bold
+},
+fontFamily = clockFontFamily(clockConfig.dateFontFamily)
             )
             Text(
                 SimpleDateFormat("yyyy", Locale.getDefault())
@@ -1035,11 +1043,11 @@ if (showClockStudio) {
                 color = Color(clockConfig.yearColor),
                 fontSize = clockConfig.yearTextSize.sp,
                 fontWeight = when (clockConfig.yearFontWeight) {
-                    "thin" -> FontWeight.Thin
-                    "normal" -> FontWeight.Normal
-                    else -> FontWeight.Bold
-                    fontFamily = clockFontFamily(clockConfig.yearFontFamily),
-                }
+    "thin" -> FontWeight.Thin
+    "normal" -> FontWeight.Normal
+    else -> FontWeight.Bold
+},
+fontFamily = clockFontFamily(clockConfig.yearFontFamily)
             )
         }
 
