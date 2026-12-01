@@ -213,6 +213,7 @@ private data class ClockDateConfig(
     val secondHandColor: Long = 0xFFFF5252L,
     val dateColor: Long = 0xFFCFD8E8L,
     val dateTextSize: Float = 12f,
+    val customTextColor: Long = 0xFFFFD166L,
     val textSize: Float = 32f,
     val textStyle: String = "bold",
     val text3D: Boolean = true,
@@ -242,6 +243,7 @@ private fun loadClockConfig(
         secondHandColor = json.optLong("secondHandColor", 0xFFFF5252L),
         dateColor = json.optLong("dateColor", 0xFFCFD8E8L),
         dateTextSize = json.optDouble("dateTextSize", 12.0).toFloat(),
+        customTextColor = json.optLong("customTextColor", 0xFFFFD166L),
         textSize = json.optDouble("textSize", 32.0).toFloat(),
         textStyle = json.optString("textStyle", "bold"),
         text3D = json.optBoolean("text3D", true),
@@ -268,6 +270,7 @@ private fun saveClockConfig(
         put("secondHandColor", config.secondHandColor)
         put("dateTextSize", config.dateTextSize.toDouble())
         put("dateColor", config.dateColor)
+        put("customTextColor", config.customTextColor)
         put("textSize", config.textSize.toDouble())
         put("textStyle", config.textStyle)
         put("text3D", config.text3D)
@@ -875,7 +878,7 @@ if (showClockStudio) {
         ) {
             Text(
                 clockConfig.customText,
-                color = Color(clockConfig.dateColor),
+                color = Color(clockConfig.customTextColor),
                 fontSize = clockConfig.dateTextSize.sp
             )
         }
@@ -1136,6 +1139,13 @@ Slider(
     },
     valueRange = 10f..30f
 )
+              Text("अपने नाम का रंग")
+
+TextButton(onClick = {
+    openClockColorPicker(5, clockConfig.customTextColor)
+}) {
+    Text("नाम का रंग चुनें")
+}
                 OutlinedTextField(
                     value = clockConfig.customText,
                     onValueChange = {
@@ -1383,6 +1393,7 @@ TextButton(onClick = {
         2 -> clockConfig.copy(minuteHandColor = shade)
         3 -> clockConfig.copy(secondHandColor = shade)
         4 -> clockConfig.copy(dateColor = shade)
+        5 -> clockConfig.copy(customTextColor = shade)
         else -> clockConfig
     }
 
@@ -1428,6 +1439,7 @@ TextButton(onClick = {
                     2 -> clockConfig.copy(minuteHandColor = picked)
                     3 -> clockConfig.copy(secondHandColor = picked)
                     4 -> clockConfig.copy(dateColor = picked)
+                    5 -> clockConfig.copy(customTextColor = picked)
                     else -> clockConfig
                 }
 
