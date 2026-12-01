@@ -620,7 +620,8 @@ val entryTotal = entrySelectedRate * entryQty
     "normal" -> FontWeight.Normal
     else -> FontWeight.Bold
 },
-fontFamily = clockFontFamily(clockConfig.dayFontFamily)
+fontFamily = clockFontFamily(clockConfig.dayFontFamily),
+style = clockLabelStyle(Color(clockConfig.dayColor), clockConfig.text3D)
             )
         }
 
@@ -651,7 +652,8 @@ if (clockConfig.showDate) {
     "normal" -> FontWeight.Normal
     else -> FontWeight.Bold
 },
-fontFamily = clockFontFamily(clockConfig.dateFontFamily)
+fontFamily = clockFontFamily(clockConfig.dateFontFamily),
+style = clockLabelStyle(Color(clockConfig.dateColor), clockConfig.text3D)
     )
     Text(
         SimpleDateFormat("yyyy", Locale.getDefault())
@@ -663,7 +665,8 @@ fontFamily = clockFontFamily(clockConfig.dateFontFamily)
     "normal" -> FontWeight.Normal
     else -> FontWeight.Bold
 },
-fontFamily = clockFontFamily(clockConfig.yearFontFamily)
+fontFamily = clockFontFamily(clockConfig.yearFontFamily),
+style = clockLabelStyle(Color(clockConfig.yearColor), clockConfig.text3D)
 )
 }
                 if (clockConfig.showCustomText &&
@@ -1023,7 +1026,8 @@ if (showClockStudio) {
     "normal" -> FontWeight.Normal
     else -> FontWeight.Bold
 },
-fontFamily = clockFontFamily(clockConfig.dayFontFamily)
+fontFamily = clockFontFamily(clockConfig.dayFontFamily),
+style = clockLabelStyle(Color(clockConfig.dayColor), clockConfig.text3D)
             )
         }
 
@@ -1054,7 +1058,8 @@ fontWeight = when (clockConfig.dateFontWeight) {
     "normal" -> FontWeight.Normal
     else -> FontWeight.Bold
 },
-fontFamily = clockFontFamily(clockConfig.dateFontFamily)
+fontFamily = clockFontFamily(clockConfig.dateFontFamily),
+style = clockLabelStyle(Color(clockConfig.dateColor), clockConfig.text3D)
             )
             Text(
                 SimpleDateFormat("yyyy", Locale.getDefault())
@@ -1066,7 +1071,8 @@ fontFamily = clockFontFamily(clockConfig.dateFontFamily)
     "normal" -> FontWeight.Normal
     else -> FontWeight.Bold
 },
-fontFamily = clockFontFamily(clockConfig.yearFontFamily)
+fontFamily = clockFontFamily(clockConfig.yearFontFamily),
+style = clockLabelStyle(Color(clockConfig.yearColor), clockConfig.text3D)
             )
         }
 
