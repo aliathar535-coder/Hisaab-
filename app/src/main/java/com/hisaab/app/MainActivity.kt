@@ -1086,7 +1086,8 @@ style = clockLabelStyle(Color(clockConfig.yearColor), clockConfig.text3D)
         if (clockConfig.showCustomText &&
             clockConfig.customTextPosition == "bottom" &&
             clockConfig.customText.isNotBlank()
-        ) {Text(
+        ) {
+    Text(
     clockConfig.customText,
     color = Color(clockConfig.customTextColor),
     fontSize = clockConfig.customTextSize.sp,
