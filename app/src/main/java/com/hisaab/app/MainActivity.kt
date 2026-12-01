@@ -214,6 +214,7 @@ private data class ClockDateConfig(
     val dateColor: Long = 0xFFCFD8E8L,
     val dateTextSize: Float = 12f,
     val customTextColor: Long = 0xFFFFD166L,
+    val dayColor: Long = 0xFF65E6D2L,
     val textSize: Float = 32f,
     val textStyle: String = "bold",
     val text3D: Boolean = true,
@@ -245,6 +246,7 @@ private fun loadClockConfig(
         dateTextSize = json.optDouble("dateTextSize", 12.0).toFloat(),
         customTextColor = json.optLong("customTextColor", 0xFFFFD166L),
         textSize = json.optDouble("textSize", 32.0).toFloat(),
+        dayColor = json.optLong("dayColor", 0xFF65E6D2L),
         textStyle = json.optString("textStyle", "bold"),
         text3D = json.optBoolean("text3D", true),
         showSeconds = json.optBoolean("showSeconds", true),
@@ -272,6 +274,7 @@ private fun saveClockConfig(
         put("dateColor", config.dateColor)
         put("customTextColor", config.customTextColor)
         put("textSize", config.textSize.toDouble())
+        put("dayColor", config.dayColor)
         put("textStyle", config.textStyle)
         put("text3D", config.text3D)
         put("showSeconds", config.showSeconds)
