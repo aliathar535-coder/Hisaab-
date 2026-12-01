@@ -1101,7 +1101,7 @@ Row(
                     )
                 }
             }
-                            Row(
+                                            Row(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text("AM / PM दिखाएँ")
@@ -1113,7 +1113,8 @@ Row(
                                 clockConfig.copy(showAmPm = it)
                         }
                     )
-                            }
+                }
+        }
         },
         confirmButton = {
             TextButton(onClick = {
