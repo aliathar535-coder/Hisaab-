@@ -1048,7 +1048,12 @@ if (showClockStudio) {
                     "ऑरा", "मेटल", "क्लीन", "अल्ट्रा"
                 )
                 
-                Text("डिजाइन चुनें: ${clockConfig.design} / 20")
+                Text(
+    "डिजाइन ${clockConfig.design}/20 — ${clockDesignNames[clockConfig.design - 1]}",
+    color = Color(0xFF65E6D2),
+    fontSize = 15.sp,
+    fontWeight = FontWeight.Bold
+)
 
                 Column(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -1109,12 +1114,17 @@ if (showClockStudio) {
 
                                         
                                         Text(
-                                            "${number}. ${clockDesignNames[number - 1]}",
-                                            fontSize = 9.sp,
-                                            maxLines = 1,
-                                            color = Color.White
-                                        )
-
+    if (clockConfig.design == number)
+        "✓ ${number}. ${clockDesignNames[number - 1]}"
+    else
+        "${number}. ${clockDesignNames[number - 1]}",
+    fontSize = 9.sp,
+    maxLines = 1,
+    color = if (clockConfig.design == number)
+        Color(0xFF65E6D2) else Color.White,
+    fontWeight = if (clockConfig.design == number)
+        FontWeight.Bold else FontWeight.Normal
+)
                                     }
                                 }
                             }
