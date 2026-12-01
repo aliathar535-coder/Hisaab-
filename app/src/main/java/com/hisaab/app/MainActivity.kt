@@ -884,7 +884,7 @@ if (showClockStudio) {
                                                 sizeDp = 48
                                             )
                                         } else {
-                                            DigitalClockFace(
+                                                DigitalClockFace(
                                                 timeMillis = clockNow,
                                                 clockColor = Color.White,
                                                 textSize = 9f,
@@ -893,10 +893,11 @@ if (showClockStudio) {
                                                 text3D = true,
                                                 showSeconds = false,
                                                 use24Hour = true,
-                                                showAmPm = false,                                                showAmPm = false,
+                                                showAmPm = false,
                                                 sizeDp = 64
                                             )
                                         }
+
                                         Text(
                                             "$number",
                                             fontSize = 10.sp
