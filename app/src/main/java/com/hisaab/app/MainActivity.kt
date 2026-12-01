@@ -361,7 +361,9 @@ LaunchedEffect(Unit) {
         kotlinx.coroutines.delay(1000)
     }
 }
-
+LaunchedEffect(clockConfig) {
+    saveClockConfig(prefs, clockConfig)
+}
 var dialog by remember { mutableStateOf("") }
 
     var title by remember { mutableStateOf("") }
