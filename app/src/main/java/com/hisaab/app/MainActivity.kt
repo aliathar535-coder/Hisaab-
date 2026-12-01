@@ -553,8 +553,8 @@ if (clockConfig.showDate) {
         ) {
             Text(
                 clockConfig.customText,
-                color = Color(clockConfig.dateColor),
-                fontSize = 12.sp
+                color = Color(clockConfig.customTextColor),
+fontSize = clockConfig.dateTextSize.sp
             )
         }
     }
