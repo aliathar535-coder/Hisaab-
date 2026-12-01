@@ -358,6 +358,20 @@ var clockPickerHue by remember { mutableFloatStateOf(210f) }
 var clockPickerSaturation by remember { mutableFloatStateOf(0.8f) }
 var clockPickerBrightness by remember { mutableFloatStateOf(0.9f) }
 
+var favoriteClockColors by remember {
+    mutableStateOf(
+        (0..4).map { index ->
+            prefs.getLong(
+                "clock_favorite_color_$index",
+                0xFF65E6D2L
+            )
+        }
+    )
+}
+var selectedFavoriteSlot by remember {
+    mutableIntStateOf(0)
+}
+
 val openClockColorPicker: (Int, Long) -> Unit = { index, color ->
     val hsv = FloatArray(3)
     android.graphics.Color.colorToHSV(color.toInt(), hsv)
@@ -1290,6 +1304,62 @@ listOf(
             )
         }
     }
+}
+     
+Text("मेरे सेव किए हुए 5 रंग")
+
+Row(
+    horizontalArrangement = Arrangement.spacedBy(8.dp)
+) {
+    favoriteClockColors.forEachIndexed { index, shade ->
+        Box(
+            Modifier
+                .size(36.dp)
+                .background(
+                    Color(shade),
+                    RoundedCornerShape(8.dp)
+                )
+                .border(
+                    3.dp,
+                    if (selectedFavoriteSlot == index)
+                        Color.White else Color.Gray,
+                    RoundedCornerShape(8.dp)
+                )
+                .clickable {
+                    selectedFavoriteSlot = index
+                    val hsv = FloatArray(3)
+                    android.graphics.Color.colorToHSV(
+                        shade.toInt(), hsv
+                    )
+                    clockPickerHue = hsv[0]
+                    clockPickerSaturation = hsv[1]
+                    clockPickerBrightness = hsv[2]
+                }
+        )
+    }
+}
+
+TextButton(onClick = {
+    val shade = android.graphics.Color.HSVToColor(
+        floatArrayOf(
+            clockPickerHue,
+            clockPickerSaturation,
+            clockPickerBrightness
+        )
+    ).toLong() and 0xFFFFFFFFL
+
+    val updated = favoriteClockColors.toMutableList()
+    updated[selectedFavoriteSlot] = shade
+    favoriteClockColors = updated
+
+    prefs.edit()
+        .putLong(
+            "clock_favorite_color_$selectedFavoriteSlot",
+            shade
+        )
+        .apply()
+}) {
+    Text("चुना हुआ रंग इस खाने में सेव करें")
 }
 
                 Text("रंग का प्रकार")
