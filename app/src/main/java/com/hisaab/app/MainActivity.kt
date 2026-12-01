@@ -980,15 +980,32 @@ Row(
                     Color(shade),
                     RoundedCornerShape(8.dp)
                 )
+                .border(
+    3.dp,
+
+Text("घड़ी का रंग")
+Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+    listOf(
+        0xFFFFFFFFL, 0xFF65E6D2L, 0xFFFFD166L,
+        0xFFFF8299L, 0xFF8EAAFFL
+    ).forEach { shade ->
+        Box(
+            Modifier
+                .size(34.dp)
+                .background(Color(shade), RoundedCornerShape(8.dp))
+                .border(
+                    3.dp,
+                    if (clockConfig.clockColor == shade) Color.White else Color.Transparent,
+                    RoundedCornerShape(8.dp)
+                )
                 .clickable {
-                    clockConfig =
-                        clockConfig.copy(clockColor = shade)
+                    clockConfig = clockConfig.copy(clockColor = shade)
                 }
         )
     }
 }
-Text("घंटे की सुई का रंग")
 
+Text("घंटे की सुई का रंग")
 Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
     listOf(
         0xFFFFFFFFL, 0xFFFFD166L, 0xFF65E6D2L,
@@ -998,6 +1015,11 @@ Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
             Modifier
                 .size(34.dp)
                 .background(Color(shade), RoundedCornerShape(8.dp))
+                .border(
+                    3.dp,
+                    if (clockConfig.hourHandColor == shade) Color.White else Color.Transparent,
+                    RoundedCornerShape(8.dp)
+                )
                 .clickable {
                     clockConfig = clockConfig.copy(hourHandColor = shade)
                 }
@@ -1006,7 +1028,6 @@ Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
 }
 
 Text("मिनट की सुई का रंग")
-
 Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
     listOf(
         0xFFFFFFFFL, 0xFFFFD166L, 0xFF65E6D2L,
@@ -1016,6 +1037,11 @@ Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
             Modifier
                 .size(34.dp)
                 .background(Color(shade), RoundedCornerShape(8.dp))
+                .border(
+                    3.dp,
+                    if (clockConfig.minuteHandColor == shade) Color.White else Color.Transparent,
+                    RoundedCornerShape(8.dp)
+                )
                 .clickable {
                     clockConfig = clockConfig.copy(minuteHandColor = shade)
                 }
@@ -1024,7 +1050,6 @@ Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
 }
 
 Text("सेकंड की सुई का रंग")
-
 Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
     listOf(
         0xFFFF5252L, 0xFFFFFFFFL, 0xFFFFD166L,
@@ -1034,38 +1059,40 @@ Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
             Modifier
                 .size(34.dp)
                 .background(Color(shade), RoundedCornerShape(8.dp))
+                .border(
+                    3.dp,
+                    if (clockConfig.secondHandColor == shade) Color.White else Color.Transparent,
+                    RoundedCornerShape(8.dp)
+                )
                 .clickable {
                     clockConfig = clockConfig.copy(secondHandColor = shade)
                 }
         )
     }
 }
-Text("तारीख का रंग")
 
-Row(
-    horizontalArrangement = Arrangement.spacedBy(9.dp)
-) {
+Text("तारीख का रंग")
+Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
     listOf(
-        0xFFCFD8E8L,
-        0xFFFFFFFFL,
-        0xFF65E6D2L,
-        0xFFFFD166L,
-        0xFFFF8299L
+        0xFFCFD8E8L, 0xFFFFFFFFL, 0xFF65E6D2L,
+        0xFFFFD166L, 0xFFFF8299L
     ).forEach { shade ->
         Box(
             Modifier
                 .size(34.dp)
-                .background(
-                    Color(shade),
+                .background(Color(shade), RoundedCornerShape(8.dp))
+                .border(
+                    3.dp,
+                    if (clockConfig.dateColor == shade) Color.White else Color.Transparent,
                     RoundedCornerShape(8.dp)
                 )
                 .clickable {
-                    clockConfig =
-                        clockConfig.copy(dateColor = shade)
+                    clockConfig = clockConfig.copy(dateColor = shade)
                 }
         )
     }
 }
+
                 OutlinedTextField(
                     value = clockConfig.customText,
                     onValueChange = {
