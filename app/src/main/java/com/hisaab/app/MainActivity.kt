@@ -565,6 +565,7 @@ val entryTotal = entrySelectedRate * entryQty
         showSeconds = clockConfig.showSeconds,
         use24Hour = clockConfig.use24Hour,
         showAmPm = clockConfig.showAmPm
+        digitalFontFamily = clockConfig.digitalFontFamily,
     )
         }
 
@@ -964,6 +965,7 @@ if (showClockStudio) {
                 showSeconds = clockConfig.showSeconds,
                 use24Hour = clockConfig.use24Hour,
                 showAmPm = clockConfig.showAmPm
+                digitalFontFamily = clockConfig.digitalFontFamily,
             )
         }
 
@@ -1107,6 +1109,7 @@ if (showClockStudio) {
         showSeconds = clockConfig.showSeconds,
         use24Hour = clockConfig.use24Hour,
         showAmPm = clockConfig.showAmPm,
+        digitalFontFamily = clockConfig.digitalFontFamily,
         sizeDp = 64
     )
                                         }
@@ -2075,6 +2078,7 @@ private fun DigitalClockFace(
     showSeconds: Boolean,
     use24Hour: Boolean,
     showAmPm: Boolean,
+    digitalFontFamily: String,
     sizeDp: Int = 140
 ) {
     val format = when {
@@ -2134,6 +2138,13 @@ private fun DigitalClockFace(
         "bold" -> FontWeight.Black
         else -> FontWeight.Medium
     }
+        val selectedFontFamily = when (digitalFontFamily) {
+        "serif" -> FontFamily.Serif
+        "mono" -> FontFamily.Monospace
+        "cursive" -> FontFamily.Cursive
+        "default" -> FontFamily.Default
+        else -> FontFamily.SansSerif
+        }
 
     val letterSpace = when (index % 4) {
         0 -> 2.sp
@@ -2189,6 +2200,7 @@ private fun DigitalClockFace(
             color = accent,
             fontSize = textSize.sp,
             fontWeight = weight,
+            fontFamily = selectedFontFamily,
             letterSpacing = letterSpace,
             style = androidx.compose.ui.text.TextStyle(
                 shadow = if (text3D || index % 4 == 1) {
