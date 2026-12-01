@@ -348,7 +348,7 @@ var showClockStudio by remember {
 }
 
 var clockConfig by remember {
-    mutableStateOf(ClockDateConfig())
+    mutableStateOf(loadClockConfig(prefs))
 }
 
 var clockNow by remember {
