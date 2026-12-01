@@ -546,6 +546,11 @@ val entryTotal = entrySelectedRate * entryQty
             .format(Date(clockNow)),
         color = Color(clockConfig.dayColor),
         fontSize = clockConfig.dayTextSize.sp
+        fontWeight = when (clockConfig.dayFontWeight) {
+    "thin" -> FontWeight.Thin
+    "normal" -> FontWeight.Normal
+    else -> FontWeight.Bold
+        }
     )
 }
 
@@ -555,6 +560,11 @@ if (clockConfig.showDate) {
             .format(Date(clockNow)),
         color = Color(clockConfig.dateColor),
         fontSize = clockConfig.dateTextSize.sp
+        fontWeight = when (clockConfig.dateFontWeight) {
+    "thin" -> FontWeight.Thin
+    "normal" -> FontWeight.Normal
+    else -> FontWeight.Bold
+        }
     )
     Text(
         SimpleDateFormat("yyyy", Locale.getDefault())
@@ -562,6 +572,11 @@ if (clockConfig.showDate) {
         color = Color(clockConfig.yearColor),
         fontSize = clockConfig.yearTextSize.sp
     )
+    fontWeight = when (clockConfig.yearFontWeight) {
+    "thin" -> FontWeight.Thin
+    "normal" -> FontWeight.Normal
+    else -> FontWeight.Bold
+    }
 }
         if (clockConfig.showCustomText &&
             clockConfig.customText.isNotBlank()
@@ -1251,6 +1266,57 @@ Slider(
     },
     valueRange = 8f..30f
 )
+
+Text("दिन की मोटाई")
+Row {
+    listOf("thin", "normal", "bold").forEach { weight ->
+        TextButton(onClick = {
+            clockConfig = clockConfig.copy(dayFontWeight = weight)
+        }) {
+            Text(
+                when (weight) {
+                    "thin" -> "पतला"
+                    "normal" -> "सामान्य"
+                    else -> "मोटा"
+                }
+            )
+        }
+    }
+}
+
+Text("तारीख की मोटाई")
+Row {
+    listOf("thin", "normal", "bold").forEach { weight ->
+        TextButton(onClick = {
+            clockConfig = clockConfig.copy(dateFontWeight = weight)
+        }) {
+            Text(
+                when (weight) {
+                    "thin" -> "पतला"
+                    "normal" -> "सामान्य"
+                    else -> "मोटा"
+                }
+            )
+        }
+    }
+}
+
+Text("साल की मोटाई")
+Row {
+    listOf("thin", "normal", "bold").forEach { weight ->
+        TextButton(onClick = {
+            clockConfig = clockConfig.copy(yearFontWeight = weight)
+        }) {
+            Text(
+                when (weight) {
+                    "thin" -> "पतला"
+                    "normal" -> "सामान्य"
+                    else -> "मोटा"
+                }
+            )
+        }
+    }
+}
 
   Text("अपने नाम का रंग")
 
