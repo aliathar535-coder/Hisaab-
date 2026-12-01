@@ -223,6 +223,64 @@ private data class ClockDateConfig(
     val customText: String = "",
     val showCustomText: Boolean = false
 )
+private fun loadClockConfig(
+    prefs: android.content.SharedPreferences
+): ClockDateConfig {
+    val json = try {
+        JSONObject(prefs.getString("clock_date_config", "{}") ?: "{}")
+    } catch (e: Exception) {
+        JSONObject()
+    }
+
+    return ClockDateConfig(
+        mode = json.optString("mode", "Digital"),
+        design = json.optInt("design", 1),
+        clockColor = json.optLong("clockColor", 0xFFFFFFFFL),
+        hourHandColor = json.optLong("hourHandColor", 0xFFFFFFFFL),
+        minuteHandColor = json.optLong("minuteHandColor", 0xFF65E6D2L),
+        secondHandColor = json.optLong("secondHandColor", 0xFFFF5252L),
+        dateColor = json.optLong("dateColor", 0xFFCFD8E8L),
+        textSize = json.optDouble("textSize", 32.0).toFloat(),
+        textStyle = json.optString("textStyle", "bold"),
+        text3D = json.optBoolean("text3D", true),
+        showSeconds = json.optBoolean("showSeconds", true),
+        use24Hour = json.optBoolean("use24Hour", false),
+        showAmPm = json.optBoolean("showAmPm", true),
+        showDate = json.optBoolean("showDate", true),
+        showDay = json.optBoolean("showDay", true),
+        customText = json.optString("customText", ""),
+        showCustomText = json.optBoolean("showCustomText", false)
+    )
+}
+
+private fun saveClockConfig(
+    prefs: android.content.SharedPreferences,
+    config: ClockDateConfig
+) {
+    val json = JSONObject().apply {
+        put("mode", config.mode)
+        put("design", config.design)
+        put("clockColor", config.clockColor)
+        put("hourHandColor", config.hourHandColor)
+        put("minuteHandColor", config.minuteHandColor)
+        put("secondHandColor", config.secondHandColor)
+        put("dateColor", config.dateColor)
+        put("textSize", config.textSize.toDouble())
+        put("textStyle", config.textStyle)
+        put("text3D", config.text3D)
+        put("showSeconds", config.showSeconds)
+        put("use24Hour", config.use24Hour)
+        put("showAmPm", config.showAmPm)
+        put("showDate", config.showDate)
+        put("showDay", config.showDay)
+        put("customText", config.customText)
+        put("showCustomText", config.showCustomText)
+    }
+
+    prefs.edit()
+        .putString("clock_date_config", json.toString())
+        .apply()
+}
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
