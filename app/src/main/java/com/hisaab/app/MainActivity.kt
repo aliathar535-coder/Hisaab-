@@ -235,7 +235,6 @@ private data class ClockDateConfig(
     val customTextFontWeight: String = "bold",
     val customTextPosition: String = "bottom"
 )
-)
 private fun loadClockConfig(
     prefs: android.content.SharedPreferences
 ): ClockDateConfig {
@@ -927,22 +926,9 @@ if (showClockStudio) {
             color = Color(0xFF65E6D2),
             fontSize = 11.sp
         )
-               if (clockConfig.showDay) {
-            Text(
-                SimpleDateFormat("EEEE", Locale.getDefault())
-                    .format(Date(clockNow)),
-                color = Color(clockConfig.dayColor),
-                fontSize = clockConfig.dayTextSize.sp,
-                fontWeight = when (clockConfig.dayFontWeight) {
-                    "thin" -> FontWeight.Thin
-                    "normal" -> FontWeight.Normal
-                    else -> FontWeight.Bold
-                }
-            )
-        }
-
+               
         if (clockConfig.showCustomText &&
-            clockConfig.customTextPosition == "middle" &&
+            clockConfig.customTextPosition == "top" &&
             clockConfig.customText.isNotBlank()
         ) {
             Text(
@@ -956,83 +942,32 @@ if (showClockStudio) {
                 }
             )
         }
+
         if (clockConfig.mode == "Analog") {
-        AnalogClockFace(
-        timeMillis = clockNow,
-        clockColor = Color(clockConfig.clockColor),
-        showSeconds = clockConfig.showSeconds,
-        design = clockConfig.design,
-        hourHandColor = Color(clockConfig.hourHandColor),
-        minuteHandColor = Color(clockConfig.minuteHandColor),
-        secondHandColor = Color(clockConfig.secondHandColor)
-    )
-} else {
-    DigitalClockFace(
-        timeMillis = clockNow,
-        clockColor = Color(clockConfig.clockColor),
-        textSize = clockConfig.textSize,
-        design = clockConfig.design,
-        textStyle = clockConfig.textStyle,
-        text3D = clockConfig.text3D,
-        showSeconds = clockConfig.showSeconds,
-        use24Hour = clockConfig.use24Hour,
-        showAmPm = clockConfig.showAmPm
-    )
-                }
-        if (clockConfig.showDay) {
-    Text(
-        SimpleDateFormat("EEEE", Locale.getDefault())
-            .format(Date(clockNow)),
-        color = Color(clockConfig.dayColor),
-        fontSize = clockConfig.dayTextSize.sp,
-        fontWeight = when (clockConfig.dayFontWeight) {
-            "thin" -> FontWeight.Thin
-            "normal" -> FontWeight.Normal
-            else -> FontWeight.Bold
-        }
-    )
-}
-
-if (clockConfig.showDate) {
-            if (clockConfig.showCustomText &&
-            clockConfig.customTextPosition == "middle" &&
-            clockConfig.customText.isNotBlank()
-        ) {
-            Text(
-                clockConfig.customText,
-                color = Color(clockConfig.customTextColor),
-                fontSize = clockConfig.customTextSize.sp,
-                fontWeight = when (clockConfig.customTextFontWeight) {
-                    "thin" -> FontWeight.Thin
-                    "normal" -> FontWeight.Normal
-                    else -> FontWeight.Bold
-                }
+            AnalogClockFace(
+                timeMillis = clockNow,
+                clockColor = Color(clockConfig.clockColor),
+                showSeconds = clockConfig.showSeconds,
+                design = clockConfig.design,
+                hourHandColor = Color(clockConfig.hourHandColor),
+                minuteHandColor = Color(clockConfig.minuteHandColor),
+                secondHandColor = Color(clockConfig.secondHandColor)
             )
-            }
-    Text(
-        SimpleDateFormat("dd MMM", Locale.getDefault())
-            .format(Date(clockNow)),
-        color = Color(clockConfig.dateColor),
-        fontSize = clockConfig.dateTextSize.sp,
-        fontWeight = when (clockConfig.dateFontWeight) {
-            "thin" -> FontWeight.Thin
-            "normal" -> FontWeight.Normal
-            else -> FontWeight.Bold
+        } else {
+            DigitalClockFace(
+                timeMillis = clockNow,
+                clockColor = Color(clockConfig.clockColor),
+                textSize = clockConfig.textSize,
+                design = clockConfig.design,
+                textStyle = clockConfig.textStyle,
+                text3D = clockConfig.text3D,
+                showSeconds = clockConfig.showSeconds,
+                use24Hour = clockConfig.use24Hour,
+                showAmPm = clockConfig.showAmPm
+            )
         }
-    )
-    Text(
-        SimpleDateFormat("yyyy", Locale.getDefault())
-            .format(Date(clockNow)),
-        color = Color(clockConfig.yearColor),
-        fontSize = clockConfig.yearTextSize.sp,
-        fontWeight = when (clockConfig.yearFontWeight) {
-            "thin" -> FontWeight.Thin
-            "normal" -> FontWeight.Normal
-            else -> FontWeight.Bold
-        }
-    )
-}
-                if (clockConfig.showDay) {
+
+        if (clockConfig.showDay) {
             Text(
                 SimpleDateFormat("EEEE", Locale.getDefault())
                     .format(Date(clockNow)),
@@ -1061,6 +996,48 @@ if (clockConfig.showDate) {
                 }
             )
         }
+
+        if (clockConfig.showDate) {
+            Text(
+                SimpleDateFormat("dd MMM", Locale.getDefault())
+                    .format(Date(clockNow)),
+                color = Color(clockConfig.dateColor),
+                fontSize = clockConfig.dateTextSize.sp,
+                fontWeight = when (clockConfig.dateFontWeight) {
+                    "thin" -> FontWeight.Thin
+                    "normal" -> FontWeight.Normal
+                    else -> FontWeight.Bold
+                }
+            )
+            Text(
+                SimpleDateFormat("yyyy", Locale.getDefault())
+                    .format(Date(clockNow)),
+                color = Color(clockConfig.yearColor),
+                fontSize = clockConfig.yearTextSize.sp,
+                fontWeight = when (clockConfig.yearFontWeight) {
+                    "thin" -> FontWeight.Thin
+                    "normal" -> FontWeight.Normal
+                    else -> FontWeight.Bold
+                }
+            )
+        }
+
+        if (clockConfig.showCustomText &&
+            clockConfig.customTextPosition == "bottom" &&
+            clockConfig.customText.isNotBlank()
+        ) {
+            Text(
+                clockConfig.customText,
+                color = Color(clockConfig.customTextColor),
+                fontSize = clockConfig.customTextSize.sp,
+                fontWeight = when (clockConfig.customTextFontWeight) {
+                    "thin" -> FontWeight.Thin
+                    "normal" -> FontWeight.Normal
+                    else -> FontWeight.Bold
+                }
+            )
+        }
+        
         ) {
             Text(
                 clockConfig.customText,
