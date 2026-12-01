@@ -505,7 +505,11 @@ val entryTotal = entrySelectedRate * entryQty
                     .padding(18.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Column(Modifier.weight(1f)) {
+                Column(
+    Modifier
+        .weight(1f, fill = false)
+        .widthIn(max = 210.dp)
+) {
                     Text(
                         "HISAAB",
                         fontSize = 27.sp,
