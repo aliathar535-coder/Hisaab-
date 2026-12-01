@@ -911,6 +911,11 @@ if (showClockStudio) {
             .format(Date(clockNow)),
         color = Color(clockConfig.dayColor),
         fontSize = clockConfig.dayTextSize.sp
+        fontWeight = when (clockConfig.dayFontWeight) {
+    "thin" -> FontWeight.Thin
+    "normal" -> FontWeight.Normal
+    else -> FontWeight.Bold
+},
     )
 }
 
@@ -920,12 +925,22 @@ if (clockConfig.showDate) {
             .format(Date(clockNow)),
         color = Color(clockConfig.dateColor),
         fontSize = clockConfig.dateTextSize.sp
+        fontWeight = when (clockConfig.dateFontWeight) {
+    "thin" -> FontWeight.Thin
+    "normal" -> FontWeight.Normal
+    else -> FontWeight.Bold
+},FontWeight.Thin
     )
     Text(
         SimpleDateFormat("yyyy", Locale.getDefault())
             .format(Date(clockNow)),
         color = Color(clockConfig.yearColor),
         fontSize = clockConfig.yearTextSize.sp
+        fontWeight = when (clockConfig.yearFontWeight) {
+    "thin" -> FontWeight.Thin
+    "normal" -> FontWeight.Normal
+    else -> FontWeight.Bold
+},
     )
 }
         if (clockConfig.showCustomText &&
