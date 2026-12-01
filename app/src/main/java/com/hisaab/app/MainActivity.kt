@@ -850,8 +850,6 @@ if (showClockStudio) {
                 }
                 Text("डिजाइन चुनें: ${clockConfig.design} / 20")
 
-                                Text("डिजाइन चुनें: ${clockConfig.design} / 20")
-
                 Column(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
