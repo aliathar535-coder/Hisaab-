@@ -1252,6 +1252,45 @@ if (activeClockPicker >= 0) {
                             RoundedCornerShape(10.dp)
                         )
                 )
+         
+Text("तैयार रंग चुनें")
+
+listOf(
+    0xFFFF0000L, 0xFFFF7A00L, 0xFFFFD166L,
+    0xFF00C853L, 0xFF00BCD4L, 0xFF2962FFL,
+    0xFF7B1FA2L, 0xFFE91E63L, 0xFFFFFFFFL,
+    0xFF000000L, 0xFF795548L, 0xFF9E9E9EL
+).chunked(6).forEach { colorRow ->
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        colorRow.forEach { shade ->
+            Box(
+                Modifier
+                    .size(32.dp)
+                    .background(
+                        Color(shade),
+                        RoundedCornerShape(8.dp)
+                    )
+                    .border(
+                        1.dp,
+                        Color.Gray,
+                        RoundedCornerShape(8.dp)
+                    )
+                    .clickable {
+                        val hsv = FloatArray(3)
+                        android.graphics.Color.colorToHSV(
+                            shade.toInt(),
+                            hsv
+                        )
+                        clockPickerHue = hsv[0]
+                        clockPickerSaturation = hsv[1]
+                        clockPickerBrightness = hsv[2]
+                    }
+            )
+        }
+    }
+}
 
                 Text("रंग का प्रकार")
                 Slider(
