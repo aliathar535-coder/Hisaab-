@@ -251,6 +251,7 @@ private fun clockFontFamily(name: String): FontFamily {
     }
 }
 
+private fun loadClockConfig(
     prefs: android.content.SharedPreferences
 ): ClockDateConfig {
     val json = try {
