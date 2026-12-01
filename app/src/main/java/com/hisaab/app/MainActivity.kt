@@ -1493,10 +1493,9 @@ private fun AnalogClockFace(
     design: Int,
     hourHandColor: Color,
     minuteHandColor: Color,
-    secondHandColor: Color
-) {
-    val calendar = java.util.Calendar.getInstance().apply {
-        timeInMillis = timeMillis
+    secondHandColor: Color,
+    sizeDp: Int = 140
+)
     }
 
     val second = calendar.get(java.util.Calendar.SECOND)
