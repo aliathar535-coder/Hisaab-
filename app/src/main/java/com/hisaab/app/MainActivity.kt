@@ -545,11 +545,11 @@ val entryTotal = entrySelectedRate * entryQty
         SimpleDateFormat("EEEE", Locale.getDefault())
             .format(Date(clockNow)),
         color = Color(clockConfig.dayColor),
-        fontSize = clockConfig.dayTextSize.sp
+        fontSize = clockConfig.dayTextSize.sp,
         fontWeight = when (clockConfig.dayFontWeight) {
-    "thin" -> FontWeight.Thin
-    "normal" -> FontWeight.Normal
-    else -> FontWeight.Bold
+            "thin" -> FontWeight.Thin
+            "normal" -> FontWeight.Normal
+            else -> FontWeight.Bold
         }
     )
 }
@@ -559,24 +559,24 @@ if (clockConfig.showDate) {
         SimpleDateFormat("dd MMM", Locale.getDefault())
             .format(Date(clockNow)),
         color = Color(clockConfig.dateColor),
-        fontSize = clockConfig.dateTextSize.sp
+        fontSize = clockConfig.dateTextSize.sp,
         fontWeight = when (clockConfig.dateFontWeight) {
-    "thin" -> FontWeight.Thin
-    "normal" -> FontWeight.Normal
-    else -> FontWeight.Bold
+            "thin" -> FontWeight.Thin
+            "normal" -> FontWeight.Normal
+            else -> FontWeight.Bold
         }
     )
     Text(
         SimpleDateFormat("yyyy", Locale.getDefault())
             .format(Date(clockNow)),
         color = Color(clockConfig.yearColor),
-        fontSize = clockConfig.yearTextSize.sp
+        fontSize = clockConfig.yearTextSize.sp,
+        fontWeight = when (clockConfig.yearFontWeight) {
+            "thin" -> FontWeight.Thin
+            "normal" -> FontWeight.Normal
+            else -> FontWeight.Bold
+        }
     )
-    fontWeight = when (clockConfig.yearFontWeight) {
-    "thin" -> FontWeight.Thin
-    "normal" -> FontWeight.Normal
-    else -> FontWeight.Bold
-    }
 }
         if (clockConfig.showCustomText &&
             clockConfig.customText.isNotBlank()
@@ -910,12 +910,12 @@ if (showClockStudio) {
         SimpleDateFormat("EEEE", Locale.getDefault())
             .format(Date(clockNow)),
         color = Color(clockConfig.dayColor),
-        fontSize = clockConfig.dayTextSize.sp
+        fontSize = clockConfig.dayTextSize.sp,
         fontWeight = when (clockConfig.dayFontWeight) {
-    "thin" -> FontWeight.Thin
-    "normal" -> FontWeight.Normal
-    else -> FontWeight.Bold
-},
+            "thin" -> FontWeight.Thin
+            "normal" -> FontWeight.Normal
+            else -> FontWeight.Bold
+        }
     )
 }
 
@@ -924,23 +924,23 @@ if (clockConfig.showDate) {
         SimpleDateFormat("dd MMM", Locale.getDefault())
             .format(Date(clockNow)),
         color = Color(clockConfig.dateColor),
-        fontSize = clockConfig.dateTextSize.sp
+        fontSize = clockConfig.dateTextSize.sp,
         fontWeight = when (clockConfig.dateFontWeight) {
-    "thin" -> FontWeight.Thin
-    "normal" -> FontWeight.Normal
-    else -> FontWeight.Bold
-},FontWeight.Thin
+            "thin" -> FontWeight.Thin
+            "normal" -> FontWeight.Normal
+            else -> FontWeight.Bold
+        }
     )
     Text(
         SimpleDateFormat("yyyy", Locale.getDefault())
             .format(Date(clockNow)),
         color = Color(clockConfig.yearColor),
-        fontSize = clockConfig.yearTextSize.sp
+        fontSize = clockConfig.yearTextSize.sp,
         fontWeight = when (clockConfig.yearFontWeight) {
-    "thin" -> FontWeight.Thin
-    "normal" -> FontWeight.Normal
-    else -> FontWeight.Bold
-},
+            "thin" -> FontWeight.Thin
+            "normal" -> FontWeight.Normal
+            else -> FontWeight.Bold
+        }
     )
 }
         if (clockConfig.showCustomText &&
