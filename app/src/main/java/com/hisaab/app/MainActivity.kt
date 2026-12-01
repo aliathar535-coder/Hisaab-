@@ -866,7 +866,15 @@ if (showClockStudio) {
                                     modifier = Modifier
                                         .weight(1f)
                                         .height(76.dp),
-                                    contentPadding = PaddingValues(2.dp)
+                                    contentPadding = PaddingValues(2.dp),
+                                    colors = ButtonDefaults.outlinedButtonColors(
+                                        containerColor =
+                                            if (clockConfig.design == number)
+                                                Color(0xFF24516A)
+                                            else
+                                                Color(0xFF17243A),
+                                        contentColor = Color.White
+                                    )
                                 ) {
                                     Column(
                                         horizontalAlignment =
