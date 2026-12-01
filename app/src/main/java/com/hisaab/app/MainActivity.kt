@@ -225,6 +225,9 @@ private data class ClockDateConfig(
     val textStyle: String = "bold",
     val digitalFontFamily: String = "sans",
     val dateFontWeight: String = "bold",
+    val dayFontFamily: String = "sans",
+    val dateFontFamily: String = "sans",
+    val yearFontFamily: String = "sans",
     val yearFontWeight: String = "bold",
     val text3D: Boolean = true,
     val showSeconds: Boolean = true,
@@ -263,6 +266,9 @@ private fun loadClockConfig(
         dayTextSize = json.optDouble("dayTextSize", 12.0).toFloat(),
         textStyle = json.optString("textStyle", "bold"),
         digitalFontFamily = json.optString("digitalFontFamily", "sans"),
+        dayFontFamily = json.optString("dayFontFamily", "sans"),
+        dateFontFamily = json.optString("dateFontFamily", "sans"),
+        yearFontFamily = json.optString("yearFontFamily", "sans"),
         dayFontWeight = json.optString("dayFontWeight", "bold"),
         text3D = json.optBoolean("text3D", true),
         yearTextSize = json.optDouble("yearTextSize", 12.0).toFloat(),
@@ -299,6 +305,9 @@ private fun saveClockConfig(
         put("dayColor", config.dayColor)
         put("textStyle", config.textStyle)
         put("digitalFontFamily", config.digitalFontFamily)
+        put("dayFontFamily", config.dayFontFamily)
+        put("dateFontFamily", config.dateFontFamily)
+        put("yearFontFamily", config.yearFontFamily)
         put("dayTextSize", config.dayTextSize.toDouble())
         put("dayFontWeight", config.dayFontWeight)
         put("text3D", config.text3D)
@@ -583,6 +592,7 @@ val entryTotal = entrySelectedRate * entryQty
                     "thin" -> FontWeight.Thin
                     "normal" -> FontWeight.Normal
                     else -> FontWeight.Bold
+                    fontFamily = clockFontFamily(clockConfig.dayFontFamily),
                 }
             )
         }
@@ -613,6 +623,7 @@ if (clockConfig.showDate) {
             "thin" -> FontWeight.Thin
             "normal" -> FontWeight.Normal
             else -> FontWeight.Bold
+            fontFamily = clockFontFamily(clockConfig.dateFontFamily),
         }
     )
     Text(
@@ -624,6 +635,7 @@ if (clockConfig.showDate) {
             "thin" -> FontWeight.Thin
             "normal" -> FontWeight.Normal
             else -> FontWeight.Bold
+            fontFamily = clockFontFamily(clockConfig.yearFontFamily),
         }
     )
 }
@@ -983,6 +995,7 @@ if (showClockStudio) {
                     "thin" -> FontWeight.Thin
                     "normal" -> FontWeight.Normal
                     else -> FontWeight.Bold
+                    fontFamily = clockFontFamily(clockConfig.dayFontFamily),
                 }
             )
         }
@@ -1013,6 +1026,7 @@ if (showClockStudio) {
                     "thin" -> FontWeight.Thin
                     "normal" -> FontWeight.Normal
                     else -> FontWeight.Bold
+                    fontFamily = clockFontFamily(clockConfig.dateFontFamily),
                 }
             )
             Text(
@@ -1024,6 +1038,7 @@ if (showClockStudio) {
                     "thin" -> FontWeight.Thin
                     "normal" -> FontWeight.Normal
                     else -> FontWeight.Bold
+                    fontFamily = clockFontFamily(clockConfig.yearFontFamily),
                 }
             )
         }
@@ -1431,7 +1446,38 @@ Slider(
     },
     valueRange = 8f..30f
 )
+Text("दिन का फ़ॉन्ट")
+Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+    listOf("sans" to "आधुनिक", "serif" to "क्लासिक",
+        "mono" to "डिजिटल", "cursive" to "स्टाइलिश",
+        "default" to "सामान्य").forEach { (font, label) ->
+        TextButton(onClick = {
+            clockConfig = clockConfig.copy(dayFontFamily = font)
+        }) { Text(label, fontSize = 10.sp) }
+    }
+}
 
+Text("तारीख़ का फ़ॉन्ट")
+Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+    listOf("sans" to "आधुनिक", "serif" to "क्लासिक",
+        "mono" to "डिजिटल", "cursive" to "स्टाइलिश",
+        "default" to "सामान्य").forEach { (font, label) ->
+        TextButton(onClick = {
+            clockConfig = clockConfig.copy(dateFontFamily = font)
+        }) { Text(label, fontSize = 10.sp) }
+    }
+}
+
+Text("साल का फ़ॉन्ट")
+Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+    listOf("sans" to "आधुनिक", "serif" to "क्लासिक",
+        "mono" to "डिजिटल", "cursive" to "स्टाइलिश",
+        "default" to "सामान्य").forEach { (font, label) ->
+        TextButton(onClick = {
+            clockConfig = clockConfig.copy(yearFontFamily = font)
+        }) { Text(label, fontSize = 10.sp) }
+    }
+}
 Text("साल के आकार: ${clockConfig.yearTextSize.toInt()}")
 Slider(
     value = clockConfig.yearTextSize,
