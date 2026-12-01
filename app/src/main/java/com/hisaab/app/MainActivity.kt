@@ -1495,7 +1495,9 @@ private fun AnalogClockFace(
     minuteHandColor: Color,
     secondHandColor: Color,
     sizeDp: Int = 140
-)
+) {
+    val calendar = java.util.Calendar.getInstance().apply {
+        timeInMillis = timeMillis
     }
 
     val second = calendar.get(java.util.Calendar.SECOND)
@@ -1538,7 +1540,7 @@ private fun AnalogClockFace(
     val boldMarkers = index % 4 == 0
     val squareStyle = index in listOf(3, 7, 11, 15, 19)
 
-    Canvas(modifier = Modifier.size(140.dp)) {
+    Canvas(modifier = Modifier.size(sizeDp.dp)) {
         val radius = size.minDimension / 2f
         val center = Offset(size.width / 2f, size.height / 2f)
 
