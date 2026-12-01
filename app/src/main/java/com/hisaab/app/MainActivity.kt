@@ -251,8 +251,10 @@ private fun loadClockConfig(
         textSize = json.optDouble("textSize", 32.0).toFloat(),
         dayColor = json.optLong("dayColor", 0xFF65E6D2L),
         yearColor = json.optLong("yearColor", 0xFFFFD166L),
+        dayTextSize = json.optDouble("dayTextSize", 12.0).toFloat(),
         textStyle = json.optString("textStyle", "bold"),
         text3D = json.optBoolean("text3D", true),
+        yearTextSize = json.optDouble("yearTextSize", 12.0).toFloat(),
         showSeconds = json.optBoolean("showSeconds", true),
         use24Hour = json.optBoolean("use24Hour", false),
         showAmPm = json.optBoolean("showAmPm", true),
@@ -280,10 +282,12 @@ private fun saveClockConfig(
         put("textSize", config.textSize.toDouble())
         put("dayColor", config.dayColor)
         put("textStyle", config.textStyle)
+        put("dayTextSize", config.dayTextSize.toDouble())
         put("text3D", config.text3D)
         put("yearColor", config.yearColor)
         put("showSeconds", config.showSeconds)
         put("use24Hour", config.use24Hour)
+        put("yearTextSize", config.yearTextSize.toDouble())
         put("showAmPm", config.showAmPm)
         put("showDate", config.showDate)
         put("showDay", config.showDay)
@@ -532,7 +536,7 @@ val entryTotal = entrySelectedRate * entryQty
         SimpleDateFormat("EEEE", Locale.getDefault())
             .format(Date(clockNow)),
         color = Color(clockConfig.dayColor),
-        fontSize = clockConfig.dateTextSize.sp
+        fontSize = clockConfig.dayTextSize.sp
     )
 }
 
@@ -547,7 +551,7 @@ if (clockConfig.showDate) {
         SimpleDateFormat("yyyy", Locale.getDefault())
             .format(Date(clockNow)),
         color = Color(clockConfig.yearColor),
-        fontSize = clockConfig.dateTextSize.sp
+        fontSize = clockConfig.yearTextSize.sp
     )
 }
         if (clockConfig.showCustomText &&
@@ -882,7 +886,7 @@ if (showClockStudio) {
         SimpleDateFormat("EEEE", Locale.getDefault())
             .format(Date(clockNow)),
         color = Color(clockConfig.dayColor),
-        fontSize = clockConfig.dateTextSize.sp
+        fontSize = clockConfig.dayTextSize.sp
     )
 }
 
@@ -897,7 +901,7 @@ if (clockConfig.showDate) {
         SimpleDateFormat("yyyy", Locale.getDefault())
             .format(Date(clockNow)),
         color = Color(clockConfig.yearColor),
-        fontSize = clockConfig.dateTextSize.sp
+        fontSize = clockConfig.yearTextSize.sp
     )
 }
         if (clockConfig.showCustomText &&
@@ -1221,7 +1225,25 @@ Slider(
     },
     valueRange = 10f..30f
 )
-              Text("अपने नाम का रंग")
+   Text("दिन के नाम का आकार: ${clockConfig.dayTextSize.toInt()}")
+Slider(
+    value = clockConfig.dayTextSize,
+    onValueChange = {
+        clockConfig = clockConfig.copy(dayTextSize = it)
+    },
+    valueRange = 8f..30f
+)
+
+Text("साल के आकार: ${clockConfig.yearTextSize.toInt()}")
+Slider(
+    value = clockConfig.yearTextSize,
+    onValueChange = {
+        clockConfig = clockConfig.copy(yearTextSize = it)
+    },
+    valueRange = 8f..30f
+)
+
+  Text("अपने नाम का रंग")
 
 TextButton(onClick = {
     openClockColorPicker(5, clockConfig.customTextColor)
