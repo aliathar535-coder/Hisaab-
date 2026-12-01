@@ -212,6 +212,7 @@ private data class ClockDateConfig(
     val minuteHandColor: Long = 0xFF65E6D2L,
     val secondHandColor: Long = 0xFFFF5252L,
     val dateColor: Long = 0xFFCFD8E8L,
+    val dateTextSize: Float = 12f,
     val textSize: Float = 32f,
     val textStyle: String = "bold",
     val text3D: Boolean = true,
@@ -240,6 +241,7 @@ private fun loadClockConfig(
         minuteHandColor = json.optLong("minuteHandColor", 0xFF65E6D2L),
         secondHandColor = json.optLong("secondHandColor", 0xFFFF5252L),
         dateColor = json.optLong("dateColor", 0xFFCFD8E8L),
+        dateTextSize = json.optDouble("dateTextSize", 12.0).toFloat(),
         textSize = json.optDouble("textSize", 32.0).toFloat(),
         textStyle = json.optString("textStyle", "bold"),
         text3D = json.optBoolean("text3D", true),
@@ -264,6 +266,7 @@ private fun saveClockConfig(
         put("hourHandColor", config.hourHandColor)
         put("minuteHandColor", config.minuteHandColor)
         put("secondHandColor", config.secondHandColor)
+        put("dateTextSize", config.dateTextSize.toDouble())
         put("dateColor", config.dateColor)
         put("textSize", config.textSize.toDouble())
         put("textStyle", config.textStyle)
@@ -863,7 +866,7 @@ if (showClockStudio) {
                     Locale.getDefault()
                 ).format(Date(clockNow)),
                 color = Color(clockConfig.dateColor),
-                fontSize = 12.sp
+                fontSize = clockConfig.dateTextSize.sp
             )
         }
 
@@ -873,7 +876,7 @@ if (showClockStudio) {
             Text(
                 clockConfig.customText,
                 color = Color(clockConfig.dateColor),
-                fontSize = 12.sp
+                fontSize = clockConfig.dateTextSize.sp
             )
         }
     }
@@ -1124,6 +1127,15 @@ TextButton(onClick = {
 }) {
     Text("अपना रंग चुनें")
 }
+                Text("तारीख और अपने टेक्स्ट का आकार: ${clockConfig.dateTextSize.toInt()}")
+
+Slider(
+    value = clockConfig.dateTextSize,
+    onValueChange = {
+        clockConfig = clockConfig.copy(dateTextSize = it)
+    },
+    valueRange = 10f..30f
+)
                 OutlinedTextField(
                     value = clockConfig.customText,
                     onValueChange = {
