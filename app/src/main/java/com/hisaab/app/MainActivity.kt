@@ -213,6 +213,7 @@ private data class ClockDateConfig(
     val secondHandColor: Long = 0xFFFF5252L,
     val dateColor: Long = 0xFFCFD8E8L,
     val dateTextSize: Float = 12f,
+    val customTextSize: Float = 12f,
     val customTextColor: Long = 0xFFFFD166L,
     val dayColor: Long = 0xFF65E6D2L,
     val dayTextSize: Float = 12f,
@@ -251,6 +252,7 @@ private fun loadClockConfig(
         dateColor = json.optLong("dateColor", 0xFFCFD8E8L),
         dateTextSize = json.optDouble("dateTextSize", 12.0).toFloat(),
         customTextColor = json.optLong("customTextColor", 0xFFFFD166L),
+        customTextSize = json.optDouble("customTextSize", 12.0).toFloat(),
         textSize = json.optDouble("textSize", 32.0).toFloat(),
         dayColor = json.optLong("dayColor", 0xFF65E6D2L),
         yearColor = json.optLong("yearColor", 0xFFFFD166L),
@@ -286,6 +288,7 @@ private fun saveClockConfig(
         put("dateColor", config.dateColor)
         put("customTextColor", config.customTextColor)
         put("textSize", config.textSize.toDouble())
+        put("customTextSize", config.customTextSize.toDouble())
         put("dayColor", config.dayColor)
         put("textStyle", config.textStyle)
         put("dayTextSize", config.dayTextSize.toDouble())
@@ -584,7 +587,7 @@ if (clockConfig.showDate) {
             Text(
                 clockConfig.customText,
                 color = Color(clockConfig.customTextColor),
-fontSize = clockConfig.dateTextSize.sp
+fontSize = clockConfig.customTextSize.sp
             )
         }
     }
@@ -949,7 +952,7 @@ if (clockConfig.showDate) {
             Text(
                 clockConfig.customText,
                 color = Color(clockConfig.customTextColor),
-                fontSize = clockConfig.dateTextSize.sp
+                fontSize = clockConfig.customTextSize.sp
             )
         }
     }
@@ -1263,6 +1266,15 @@ Slider(
         clockConfig = clockConfig.copy(dateTextSize = it)
     },
     valueRange = 10f..30f
+)
+Text("अपने नाम / टेक्स्ट का आकार: ${clockConfig.customTextSize.toInt()}")
+
+Slider(
+    value = clockConfig.customTextSize,
+    onValueChange = {
+        clockConfig = clockConfig.copy(customTextSize = it)
+    },
+    valueRange = 8f..30f
 )
    Text("दिन के नाम का आकार: ${clockConfig.dayTextSize.toInt()}")
 Slider(
