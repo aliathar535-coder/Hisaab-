@@ -522,20 +522,23 @@ val entryTotal = entrySelectedRate * entryQty
     )
         }
 
-        if (clockConfig.showDate) {
-            Text(
-                SimpleDateFormat(
-                    if (clockConfig.showDay) {
-                        "EEEE, dd MMM yyyy"
-                    } else {
-                        "dd MMM yyyy"
-                    },
-                    Locale.getDefault()
-                ).format(Date(clockNow)),
-                color = Color(clockConfig.dateColor),
-                fontSize = 12.sp
-            )
-        }
+        if (clockConfig.showDay) {
+    Text(
+        SimpleDateFormat("EEEE", Locale.getDefault())
+            .format(Date(clockNow)),
+        color = Color(clockConfig.dayColor),
+        fontSize = clockConfig.dateTextSize.sp
+    )
+}
+
+if (clockConfig.showDate) {
+    Text(
+        SimpleDateFormat("dd MMM yyyy", Locale.getDefault())
+            .format(Date(clockNow)),
+        color = Color(clockConfig.dateColor),
+        fontSize = clockConfig.dateTextSize.sp
+    )
+}
 
         if (clockConfig.showCustomText &&
             clockConfig.customText.isNotBlank()
@@ -864,17 +867,23 @@ if (showClockStudio) {
         showAmPm = clockConfig.showAmPm
     )
                 }
-        if (clockConfig.showDate) {
-            Text(
-                SimpleDateFormat(
-                    if (clockConfig.showDay) "EEEE, dd MMM yyyy"
-                    else "dd MMM yyyy",
-                    Locale.getDefault()
-                ).format(Date(clockNow)),
-                color = Color(clockConfig.dateColor),
-                fontSize = clockConfig.dateTextSize.sp
-            )
-        }
+        if (clockConfig.showDay) {
+    Text(
+        SimpleDateFormat("EEEE", Locale.getDefault())
+            .format(Date(clockNow)),
+        color = Color(clockConfig.dayColor),
+        fontSize = clockConfig.dateTextSize.sp
+    )
+}
+
+if (clockConfig.showDate) {
+    Text(
+        SimpleDateFormat("dd MMM yyyy", Locale.getDefault())
+            .format(Date(clockNow)),
+        color = Color(clockConfig.dateColor),
+        fontSize = clockConfig.dateTextSize.sp
+    )
+}
 
         if (clockConfig.showCustomText &&
             clockConfig.customText.isNotBlank()
@@ -1107,6 +1116,13 @@ TextButton(onClick = {
     Text("अपना रंग चुनें")
 }
 
+Text("दिन का रंग")
+
+TextButton(onClick = {
+    openClockColorPicker(6, clockConfig.dayColor)
+}) {
+    Text("दिन का रंग चुनें")
+}
 Text("तारीख का रंग")
 Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
     listOf(
@@ -1397,6 +1413,7 @@ TextButton(onClick = {
         3 -> clockConfig.copy(secondHandColor = shade)
         4 -> clockConfig.copy(dateColor = shade)
         5 -> clockConfig.copy(customTextColor = shade)
+        6 -> clockConfig.copy(dayColor = shade)
         else -> clockConfig
     }
 
@@ -1443,6 +1460,7 @@ TextButton(onClick = {
                     3 -> clockConfig.copy(secondHandColor = picked)
                     4 -> clockConfig.copy(dateColor = picked)
                     5 -> clockConfig.copy(customTextColor = picked)
+                    6 -> clockConfig.copy(dayColor = picked)
                     else -> clockConfig
                 }
 
