@@ -1100,7 +1100,6 @@ Row(
                         }
                     )
                 }
-            }
                                             Row(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
