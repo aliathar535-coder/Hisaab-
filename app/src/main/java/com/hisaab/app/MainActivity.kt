@@ -233,6 +233,7 @@ val yearFontWeight: String = "bold",
     val customText: String = "",
     val showCustomText: Boolean = false,
     val customTextFontWeight: String = "bold"
+    val customTextPosition: String = "bottom",
 )
 private fun loadClockConfig(
     prefs: android.content.SharedPreferences
@@ -270,8 +271,9 @@ private fun loadClockConfig(
         showDate = json.optBoolean("showDate", true),
         showDay = json.optBoolean("showDay", true),
         customText = json.optString("customText", ""),
-                showCustomText = json.optBoolean("showCustomText", false),
+        showCustomText = json.optBoolean("showCustomText", false),
         customTextFontWeight = json.optString("customTextFontWeight", "bold")
+        customTextPosition = json.optString("customTextPosition", "bottom"),
     )
 }
 
@@ -308,6 +310,7 @@ private fun saveClockConfig(
         put("customText", config.customText)
         put("showCustomText", config.showCustomText)
         put("customTextFontWeight", config.customTextFontWeight)
+        put("customTextPosition", config.customTextPosition)
     }
 
     prefs.edit()
@@ -526,6 +529,21 @@ val entryTotal = entrySelectedRate * entryQty
     Column(
         modifier = Modifier.weight(1f)
     ) {
+                if (clockConfig.showCustomText &&
+            clockConfig.customTextPosition == "top" &&
+            clockConfig.customText.isNotBlank()
+        ) {
+            Text(
+                clockConfig.customText,
+                color = Color(clockConfig.customTextColor),
+                fontSize = clockConfig.customTextSize.sp,
+                fontWeight = when (clockConfig.customTextFontWeight) {
+                    "thin" -> FontWeight.Thin
+                    "normal" -> FontWeight.Normal
+                    else -> FontWeight.Bold
+                }
+            )
+                }
         if (clockConfig.mode == "Analog") {
     AnalogClockFace(
     timeMillis = clockNow,
@@ -560,6 +578,21 @@ val entryTotal = entrySelectedRate * entryQty
             "thin" -> FontWeight.Thin
             "normal" -> FontWeight.Normal
             else -> FontWeight.Bold
+                    if (clockConfig.showCustomText &&
+            clockConfig.customTextPosition == "middle" &&
+            clockConfig.customText.isNotBlank()
+        ) {
+            Text(
+                clockConfig.customText,
+                color = Color(clockConfig.customTextColor),
+                fontSize = clockConfig.customTextSize.sp,
+                fontWeight = when (clockConfig.customTextFontWeight) {
+                    "thin" -> FontWeight.Thin
+                    "normal" -> FontWeight.Normal
+                    else -> FontWeight.Bold
+                }
+            )
+          }
         }
     )
 }
@@ -588,7 +621,8 @@ if (clockConfig.showDate) {
         }
     )
 }
-        if (clockConfig.showCustomText &&
+                if (clockConfig.showCustomText &&
+            clockConfig.customTextPosition == "bottom" &&
             clockConfig.customText.isNotBlank()
         ) {
             Text(
@@ -1421,6 +1455,34 @@ TextButton(onClick = {
                                     else -> "मोटा"
                                 }
                             )
+                        }
+                    }
+                }
+                                Text("अपने नाम की जगह चुनें")
+
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    listOf(
+                        "top" to "ऊपर",
+                        "middle" to "बीच",
+                        "bottom" to "नीचे"
+                    ).forEach { (position, label) ->
+                        TextButton(
+                            onClick = {
+                                clockConfig = clockConfig.copy(
+                                    customTextPosition = position
+                                )
+                            },
+                            colors = ButtonDefaults.textButtonColors(
+                                containerColor =
+                                    if (clockConfig.customTextPosition == position)
+                                        Color(0xFF24516A)
+                                    else Color.Transparent,
+                                contentColor = Color.White
+                            )
+                        ) {
+                            Text(label)
                         }
                     }
                 }
