@@ -231,8 +231,8 @@ val yearFontWeight: String = "bold",
     val showDate: Boolean = true,
     val showDay: Boolean = true,
     val customText: String = "",
-    val showCustomText: Boolean = false
-    val customTextFontWeight: String = "bold",
+    val showCustomText: Boolean = false,
+    val customTextFontWeight: String = "bold"
 )
 private fun loadClockConfig(
     prefs: android.content.SharedPreferences
@@ -270,8 +270,8 @@ private fun loadClockConfig(
         showDate = json.optBoolean("showDate", true),
         showDay = json.optBoolean("showDay", true),
         customText = json.optString("customText", ""),
-        showCustomText = json.optBoolean("showCustomText", false)
-        customTextFontWeight = json.optString("customTextFontWeight", "bold"),
+                showCustomText = json.optBoolean("showCustomText", false),
+        customTextFontWeight = json.optString("customTextFontWeight", "bold")
     )
 }
 
