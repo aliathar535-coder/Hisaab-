@@ -1441,7 +1441,7 @@ private fun DigitalClockFace(
     )
 
     val index = (design - 1).coerceIn(0, 19)
-    val accent = if (index % 4 == 0) clockColor else accents[index]
+    val accent = clockColor
     val surface = surfaces[index]
 
     val shape = when (index % 5) {
