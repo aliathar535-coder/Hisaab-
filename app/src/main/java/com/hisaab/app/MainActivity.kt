@@ -240,7 +240,7 @@ private data class ClockDateConfig(
     val customTextFontWeight: String = "bold",
     val customTextPosition: String = "bottom",
     val customTextFontFamily: String = "sans"
-
+)
 private fun clockFontFamily(name: String): FontFamily {
     return when (name) {
         "serif" -> FontFamily.Serif
