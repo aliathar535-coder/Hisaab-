@@ -961,28 +961,7 @@ Row(
         }
     )
 }
-                Text("घड़ी का रंग")
-
-Row(
-    horizontalArrangement = Arrangement.spacedBy(9.dp)
-) {
-    listOf(
-        0xFFFFFFFFL,
-        0xFF65E6D2L,
-        0xFFFFD166L,
-        0xFFFF8299L,
-        0xFF8EAAFFL
-    ).forEach { shade ->
-        Box(
-            Modifier
-                .size(34.dp)
-                .background(
-                    Color(shade),
-                    RoundedCornerShape(8.dp)
-                )
-                .border(
-    3.dp,
-
+                
 Text("घड़ी का रंग")
 Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
     listOf(
@@ -1004,6 +983,7 @@ Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
         )
     }
 }
+
 
 Text("घंटे की सुई का रंग")
 Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
