@@ -251,6 +251,22 @@ private fun clockFontFamily(name: String): FontFamily {
     }
 }
 
+private fun clockLabelStyle(
+    color: Color,
+    enabled: Boolean
+): androidx.compose.ui.text.TextStyle {
+    return androidx.compose.ui.text.TextStyle(
+        shadow = if (enabled) {
+            androidx.compose.ui.graphics.Shadow(
+                color = color.copy(alpha = 0.75f),
+                offset = Offset(1.5f, 2f),
+                blurRadius = 3f
+            )
+        } else {
+            null
+        }
+    )
+}
 private fun loadClockConfig(
     prefs: android.content.SharedPreferences
 ): ClockDateConfig {
