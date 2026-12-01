@@ -743,19 +743,28 @@ if (showClockStudio) {
             fontSize = 11.sp
         )
                 if (clockConfig.mode == "Analog") {
-                        DigitalClockFace(
-                timeMillis = clockNow,
-                clockColor = Color(clockConfig.clockColor),
-                textSize = clockConfig.textSize,
-                design = clockConfig.design,
-                textStyle = clockConfig.textStyle,
-                text3D = clockConfig.text3D,
-                showSeconds = clockConfig.showSeconds,
-                use24Hour = clockConfig.use24Hour,
-                showAmPm = clockConfig.showAmPm
-            )
-        }
-
+    AnalogClockFace(
+        timeMillis = clockNow,
+        clockColor = Color(clockConfig.clockColor),
+        showSeconds = clockConfig.showSeconds,
+        design = clockConfig.design,
+        hourHandColor = Color(clockConfig.hourHandColor),
+        minuteHandColor = Color(clockConfig.minuteHandColor),
+        secondHandColor = Color(clockConfig.secondHandColor)
+    )
+} else {
+    DigitalClockFace(
+        timeMillis = clockNow,
+        clockColor = Color(clockConfig.clockColor),
+        textSize = clockConfig.textSize,
+        design = clockConfig.design,
+        textStyle = clockConfig.textStyle,
+        text3D = clockConfig.text3D,
+        showSeconds = clockConfig.showSeconds,
+        use24Hour = clockConfig.use24Hour,
+        showAmPm = clockConfig.showAmPm
+    )
+                }
         if (clockConfig.showDate) {
             Text(
                 SimpleDateFormat(
