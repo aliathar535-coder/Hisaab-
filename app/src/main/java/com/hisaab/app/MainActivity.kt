@@ -239,7 +239,9 @@ private data class ClockDateConfig(
     val showCustomText: Boolean = false,
     val customTextFontWeight: String = "bold",
     val customTextPosition: String = "bottom"
-    private fun clockFontFamily(name: String): FontFamily {
+)
+
+private fun clockFontFamily(name: String): FontFamily {
     return when (name) {
         "serif" -> FontFamily.Serif
         "mono" -> FontFamily.Monospace
@@ -247,9 +249,8 @@ private data class ClockDateConfig(
         "default" -> FontFamily.Default
         else -> FontFamily.SansSerif
     }
-    }
-)
-private fun loadClockConfig(
+}
+
     prefs: android.content.SharedPreferences
 ): ClockDateConfig {
     val json = try {
@@ -646,6 +647,7 @@ fontFamily = clockFontFamily(clockConfig.dateFontFamily)
     else -> FontWeight.Bold
 },
 fontFamily = clockFontFamily(clockConfig.yearFontFamily)
+)
 }
                 if (clockConfig.showCustomText &&
             clockConfig.customTextPosition == "bottom" &&
