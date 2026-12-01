@@ -1037,21 +1037,8 @@ if (showClockStudio) {
                 }
             )
         }
-        
-        ) {
-            Text(
-                clockConfig.customText,
-                color = Color(clockConfig.customTextColor),
-                                fontSize = clockConfig.customTextSize.sp,
-                fontWeight = when (clockConfig.customTextFontWeight) {
-                    "thin" -> FontWeight.Thin
-                    "normal" -> FontWeight.Normal
-                    else -> FontWeight.Bold
-                }
-            )
-        }
     }
-                }
+}
                 Text("डिजाइन चुनें: ${clockConfig.design} / 20")
 
                 Column(
