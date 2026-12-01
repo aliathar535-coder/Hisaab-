@@ -277,6 +277,7 @@ private fun saveClockConfig(
         put("dayColor", config.dayColor)
         put("textStyle", config.textStyle)
         put("text3D", config.text3D)
+        put("yearColor", config.yearColor)
         put("showSeconds", config.showSeconds)
         put("use24Hour", config.use24Hour)
         put("showAmPm", config.showAmPm)
@@ -533,13 +534,18 @@ val entryTotal = entrySelectedRate * entryQty
 
 if (clockConfig.showDate) {
     Text(
-        SimpleDateFormat("dd MMM yyyy", Locale.getDefault())
+        SimpleDateFormat("dd MMM", Locale.getDefault())
             .format(Date(clockNow)),
         color = Color(clockConfig.dateColor),
         fontSize = clockConfig.dateTextSize.sp
     )
+    Text(
+        SimpleDateFormat("yyyy", Locale.getDefault())
+            .format(Date(clockNow)),
+        color = Color(clockConfig.yearColor),
+        fontSize = clockConfig.dateTextSize.sp
+    )
 }
-
         if (clockConfig.showCustomText &&
             clockConfig.customText.isNotBlank()
         ) {
@@ -878,13 +884,18 @@ if (showClockStudio) {
 
 if (clockConfig.showDate) {
     Text(
-        SimpleDateFormat("dd MMM yyyy", Locale.getDefault())
+        SimpleDateFormat("dd MMM", Locale.getDefault())
             .format(Date(clockNow)),
         color = Color(clockConfig.dateColor),
         fontSize = clockConfig.dateTextSize.sp
     )
+    Text(
+        SimpleDateFormat("yyyy", Locale.getDefault())
+            .format(Date(clockNow)),
+        color = Color(clockConfig.yearColor),
+        fontSize = clockConfig.dateTextSize.sp
+    )
 }
-
         if (clockConfig.showCustomText &&
             clockConfig.customText.isNotBlank()
         ) {
@@ -1123,6 +1134,14 @@ TextButton(onClick = {
 }) {
     Text("दिन का रंग चुनें")
 }
+
+Text("साल का रंग")
+
+TextButton(onClick = {
+    openClockColorPicker(7, clockConfig.yearColor)
+}) {
+    Text("साल का रंग चुनें")
+}                
 Text("तारीख का रंग")
 Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
     listOf(
@@ -1414,6 +1433,7 @@ TextButton(onClick = {
         4 -> clockConfig.copy(dateColor = shade)
         5 -> clockConfig.copy(customTextColor = shade)
         6 -> clockConfig.copy(dayColor = shade)
+        7 -> clockConfig.copy(yearColor = shade)
         else -> clockConfig
     }
 
@@ -1461,6 +1481,7 @@ TextButton(onClick = {
                     4 -> clockConfig.copy(dateColor = picked)
                     5 -> clockConfig.copy(customTextColor = picked)
                     6 -> clockConfig.copy(dayColor = picked)
+                    7 -> clockConfig.copy(yearColor = picked)
                     else -> clockConfig
                 }
 
