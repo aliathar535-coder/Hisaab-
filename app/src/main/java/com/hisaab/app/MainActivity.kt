@@ -743,48 +743,16 @@ if (showClockStudio) {
             fontSize = 11.sp
         )
                 if (clockConfig.mode == "Analog") {
-            AnalogClockFace(
-    timeMillis = clockNow,
-    clockColor = Color(clockConfig.clockColor),
-    showSeconds = clockConfig.showSeconds,
-    design = clockConfig.design,
-    hourHandColor = Color(clockConfig.hourHandColor),
-    minuteHandColor = Color(clockConfig.minuteHandColor),
-    secondHandColor = Color(clockConfig.secondHandColor)
-)
-        } else {
-            Text(
-                SimpleDateFormat(
-                    if (clockConfig.use24Hour) {
-                        if (clockConfig.showSeconds) "HH:mm:ss"
-                        else "HH:mm"
-                    } else {
-                        if (clockConfig.showSeconds) {
-                            if (clockConfig.showAmPm) "hh:mm:ss a"
-                            else "hh:mm:ss"
-                        } else {
-                            if (clockConfig.showAmPm) "hh:mm a"
-                            else "hh:mm"
-                        }
-                    },
-                    Locale.getDefault()
-                ).format(Date(clockNow)),
-                color = Color(clockConfig.clockColor),
-                fontSize = clockConfig.textSize.sp,
-                fontWeight = when (clockConfig.textStyle) {
-                    "thin" -> FontWeight.Light
-                    "bold" -> FontWeight.Bold
-                    else -> FontWeight.Normal
-                },
-                style = androidx.compose.ui.text.TextStyle(
-                    shadow = if (clockConfig.text3D) {
-                        androidx.compose.ui.graphics.Shadow(
-                            color = Color.Black.copy(alpha = 0.8f),
-                            offset = Offset(2f, 3f),
-                            blurRadius = 4f
-                        )
-                    } else null
-                )
+                        DigitalClockFace(
+                timeMillis = clockNow,
+                clockColor = Color(clockConfig.clockColor),
+                textSize = clockConfig.textSize,
+                design = clockConfig.design,
+                textStyle = clockConfig.textStyle,
+                text3D = clockConfig.text3D,
+                showSeconds = clockConfig.showSeconds,
+                use24Hour = clockConfig.use24Hour,
+                showAmPm = clockConfig.showAmPm
             )
         }
 
