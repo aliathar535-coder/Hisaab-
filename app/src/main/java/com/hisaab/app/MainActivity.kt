@@ -238,8 +238,8 @@ private data class ClockDateConfig(
     val customText: String = "",
     val showCustomText: Boolean = false,
     val customTextFontWeight: String = "bold",
-    val customTextPosition: String = "bottom"
-)
+    val customTextPosition: String = "bottom",
+    val customTextFontFamily: String = "sans"
 
 private fun clockFontFamily(name: String): FontFamily {
     return when (name) {
@@ -309,7 +309,8 @@ private fun loadClockConfig(
         customText = json.optString("customText", ""),
         showCustomText = json.optBoolean("showCustomText", false),
         customTextFontWeight = json.optString("customTextFontWeight", "bold"),
-        customTextPosition = json.optString("customTextPosition", "bottom")
+        customTextPosition = json.optString("customTextPosition", "bottom"),
+        customTextFontFamily = json.optString("customTextFontFamily", "sans")
     )
 }
 
@@ -351,6 +352,7 @@ private fun saveClockConfig(
         put("showCustomText", config.showCustomText)
         put("customTextFontWeight", config.customTextFontWeight)
         put("customTextPosition", config.customTextPosition)
+        put("customTextFontFamily", config.customTextFontFamily)
     }
 
     prefs.edit()
@@ -1599,7 +1601,34 @@ TextButton(onClick = {
 }) {
     Text("नाम का रंग चुनें")
 }
-                OutlinedTextField(
+             Text("अपने नाम का फ़ॉन्ट चुनें")
+
+Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+    listOf(
+        "sans" to "आधुनिक",
+        "serif" to "क्लासिक",
+        "mono" to "डिजिटल",
+        "cursive" to "स्टाइलिश",
+        "default" to "सामान्य"
+    ).forEach { (font, label) ->
+        TextButton(
+            onClick = {
+                clockConfig = clockConfig.copy(
+                    customTextFontFamily = font
+                )
+            }
+        ) {
+            Text(
+                label,
+                fontSize = 10.sp,
+                color = if (clockConfig.customTextFontFamily == font)
+                    Color(0xFF65E6D2)
+                else Color.White
+            )
+        }
+    }
+}  
+            OutlinedTextField(
                     value = clockConfig.customText,
                     onValueChange = {
                         clockConfig =
