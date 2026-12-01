@@ -1285,9 +1285,16 @@ Slider(
 Text("दिन की मोटाई")
 Row {
     listOf("thin", "normal", "bold").forEach { weight ->
-        TextButton(onClick = {
-            clockConfig = clockConfig.copy(dayFontWeight = weight)
-        }) {
+        TextButton(
+            onClick = {
+                clockConfig = clockConfig.copy(dayFontWeight = weight)
+            },
+            colors = ButtonDefaults.textButtonColors(
+                containerColor = if (clockConfig.dayFontWeight == weight)
+                    Color(0xFF24516A) else Color.Transparent,
+                contentColor = Color.White
+            )
+        ) {
             Text(
                 when (weight) {
                     "thin" -> "पतला"
@@ -1302,9 +1309,16 @@ Row {
 Text("तारीख की मोटाई")
 Row {
     listOf("thin", "normal", "bold").forEach { weight ->
-        TextButton(onClick = {
-            clockConfig = clockConfig.copy(dateFontWeight = weight)
-        }) {
+        TextButton(
+            onClick = {
+                clockConfig = clockConfig.copy(dateFontWeight = weight)
+            },
+            colors = ButtonDefaults.textButtonColors(
+                containerColor = if (clockConfig.dateFontWeight == weight)
+                    Color(0xFF24516A) else Color.Transparent,
+                contentColor = Color.White
+            )
+        ) {
             Text(
                 when (weight) {
                     "thin" -> "पतला"
@@ -1319,9 +1333,16 @@ Row {
 Text("साल की मोटाई")
 Row {
     listOf("thin", "normal", "bold").forEach { weight ->
-        TextButton(onClick = {
-            clockConfig = clockConfig.copy(yearFontWeight = weight)
-        }) {
+        TextButton(
+            onClick = {
+                clockConfig = clockConfig.copy(yearFontWeight = weight)
+            },
+            colors = ButtonDefaults.textButtonColors(
+                containerColor = if (clockConfig.yearFontWeight == weight)
+                    Color(0xFF24516A) else Color.Transparent,
+                contentColor = Color.White
+            )
+        ) {
             Text(
                 when (weight) {
                     "thin" -> "पतला"
