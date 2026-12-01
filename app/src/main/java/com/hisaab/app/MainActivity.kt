@@ -1258,7 +1258,7 @@ TextButton(onClick = {
 }) {
     Text("अपना रंग चुनें")
 }
-                Text("तारीख और अपने टेक्स्ट का आकार: ${clockConfig.dateTextSize.toInt()}")
+                Text("तारीख का आकार: ${clockConfig.dateTextSize.toInt()}")
 
 Slider(
     value = clockConfig.dateTextSize,
