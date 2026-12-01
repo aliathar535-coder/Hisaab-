@@ -232,6 +232,7 @@ val yearFontWeight: String = "bold",
     val showDay: Boolean = true,
     val customText: String = "",
     val showCustomText: Boolean = false
+    val customTextFontWeight: String = "bold",
 )
 private fun loadClockConfig(
     prefs: android.content.SharedPreferences
@@ -270,6 +271,7 @@ private fun loadClockConfig(
         showDay = json.optBoolean("showDay", true),
         customText = json.optString("customText", ""),
         showCustomText = json.optBoolean("showCustomText", false)
+        customTextFontWeight = json.optString("customTextFontWeight", "bold"),
     )
 }
 
@@ -305,6 +307,7 @@ private fun saveClockConfig(
         put("showDay", config.showDay)
         put("customText", config.customText)
         put("showCustomText", config.showCustomText)
+        put("customTextFontWeight", config.customTextFontWeight)
     }
 
     prefs.edit()
@@ -591,7 +594,12 @@ if (clockConfig.showDate) {
             Text(
                 clockConfig.customText,
                 color = Color(clockConfig.customTextColor),
-fontSize = clockConfig.customTextSize.sp
+                fontSize = clockConfig.customTextSize.sp,
+                fontWeight = when (clockConfig.customTextFontWeight) {
+                    "thin" -> FontWeight.Thin
+                    "normal" -> FontWeight.Normal
+                    else -> FontWeight.Bold
+                }
             )
         }
     }
@@ -950,7 +958,12 @@ if (clockConfig.showDate) {
             Text(
                 clockConfig.customText,
                 color = Color(clockConfig.customTextColor),
-                fontSize = clockConfig.customTextSize.sp
+                                fontSize = clockConfig.customTextSize.sp,
+                fontWeight = when (clockConfig.customTextFontWeight) {
+                    "thin" -> FontWeight.Thin
+                    "normal" -> FontWeight.Normal
+                    else -> FontWeight.Bold
+                }
             )
         }
     }
@@ -1381,6 +1394,36 @@ TextButton(onClick = {
                     label = { Text("अपना नाम या टेक्स्ट लिखें") },
                     modifier = Modifier.fillMaxWidth()
                 )
+                                Text("अपने नाम की मोटाई")
+
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    listOf("thin", "normal", "bold").forEach { weight ->
+                        TextButton(
+                            onClick = {
+                                clockConfig = clockConfig.copy(
+                                    customTextFontWeight = weight
+                                )
+                            },
+                            colors = ButtonDefaults.textButtonColors(
+                                containerColor =
+                                    if (clockConfig.customTextFontWeight == weight)
+                                        Color(0xFF24516A)
+                                    else Color.Transparent,
+                                contentColor = Color.White
+                            )
+                        ) {
+                            Text(
+                                when (weight) {
+                                    "thin" -> "पतला"
+                                    "normal" -> "सामान्य"
+                                    else -> "मोटा"
+                                }
+                            )
+                        }
+                    }
+                }
 
                 Row(
                     verticalAlignment = Alignment.CenterVertically
