@@ -56,6 +56,7 @@ import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.json.JSONArray
@@ -222,6 +223,7 @@ private data class ClockDateConfig(
     val yearTextSize: Float = 12f,
     val textSize: Float = 32f,
     val textStyle: String = "bold",
+    val digitalFontFamily: String = "sans",
     val dateFontWeight: String = "bold",
     val yearFontWeight: String = "bold",
     val text3D: Boolean = true,
@@ -260,6 +262,7 @@ private fun loadClockConfig(
         yearColor = json.optLong("yearColor", 0xFFFFD166L),
         dayTextSize = json.optDouble("dayTextSize", 12.0).toFloat(),
         textStyle = json.optString("textStyle", "bold"),
+        digitalFontFamily = json.optString("digitalFontFamily", "sans"),
         dayFontWeight = json.optString("dayFontWeight", "bold"),
         text3D = json.optBoolean("text3D", true),
         yearTextSize = json.optDouble("yearTextSize", 12.0).toFloat(),
@@ -295,6 +298,7 @@ private fun saveClockConfig(
         put("customTextSize", config.customTextSize.toDouble())
         put("dayColor", config.dayColor)
         put("textStyle", config.textStyle)
+        put("digitalFontFamily", config.digitalFontFamily)
         put("dayTextSize", config.dayTextSize.toDouble())
         put("dayFontWeight", config.dayFontWeight)
         put("text3D", config.text3D)
@@ -564,7 +568,7 @@ val entryTotal = entrySelectedRate * entryQty
         text3D = clockConfig.text3D,
         showSeconds = clockConfig.showSeconds,
         use24Hour = clockConfig.use24Hour,
-        showAmPm = clockConfig.showAmPm
+        showAmPm = clockConfig.showAmPm,
         digitalFontFamily = clockConfig.digitalFontFamily,
     )
         }
@@ -964,7 +968,7 @@ if (showClockStudio) {
                 text3D = clockConfig.text3D,
                 showSeconds = clockConfig.showSeconds,
                 use24Hour = clockConfig.use24Hour,
-                showAmPm = clockConfig.showAmPm
+                showAmPm = clockConfig.showAmPm,
                 digitalFontFamily = clockConfig.digitalFontFamily,
             )
         }
@@ -1163,6 +1167,40 @@ Row(
             }
         ) {
             Text(style)
+        }
+    }
+}
+Text("डिजिटल घड़ी का फ़ॉन्ट")
+
+Row(
+    horizontalArrangement = Arrangement.spacedBy(5.dp)
+) {
+    listOf(
+        "sans" to "आधुनिक",
+        "serif" to "क्लासिक",
+        "mono" to "डिजिटल",
+        "cursive" to "स्टाइलिश",
+        "default" to "सामान्य"
+    ).forEach { (font, label) ->
+        OutlinedButton(
+            onClick = {
+                clockConfig = clockConfig.copy(
+                    digitalFontFamily = font
+                )
+            },
+            colors = ButtonDefaults.outlinedButtonColors(
+                containerColor =
+                    if (clockConfig.digitalFontFamily == font)
+                        Color(0xFF24516A)
+                    else Color.Transparent,
+                contentColor = Color.White
+            ),
+            contentPadding = PaddingValues(
+                horizontal = 7.dp,
+                vertical = 5.dp
+            )
+        ) {
+            Text(label, fontSize = 10.sp)
         }
     }
 }
