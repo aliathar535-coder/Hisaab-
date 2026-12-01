@@ -850,11 +850,14 @@ if (showClockStudio) {
                 }
                 Text("डिजाइन चुनें: ${clockConfig.design} / 20")
 
-                Column {
-                    (1..20).chunked(5).forEach { group ->
+                                Text("डिजाइन चुनें: ${clockConfig.design} / 20")
+
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    (1..20).chunked(4).forEach { group ->
                         Row(
-                            horizontalArrangement =
-                                Arrangement.spacedBy(5.dp)
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
                             group.forEach { number ->
                                 OutlinedButton(
@@ -862,10 +865,44 @@ if (showClockStudio) {
                                         clockConfig =
                                             clockConfig.copy(design = number)
                                     },
-                                    modifier = Modifier.weight(1f),
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .height(76.dp),
                                     contentPadding = PaddingValues(2.dp)
                                 ) {
-                                    Text("$number")
+                                    Column(
+                                        horizontalAlignment =
+                                            Alignment.CenterHorizontally
+                                    ) {
+                                        if (clockConfig.mode == "Analog") {
+                                            AnalogClockFace(
+                                                timeMillis = clockNow,
+                                                clockColor = Color.White,
+                                                showSeconds = true,
+                                                design = number,
+                                                hourHandColor = Color.White,
+                                                minuteHandColor = Color.Cyan,
+                                                secondHandColor = Color.Red,
+                                                sizeDp = 48
+                                            )
+                                        } else {
+                                            DigitalClockFace(
+                                                timeMillis = clockNow,
+                                                clockColor = Color.White,
+                                                textSize = 9f,
+                                                design = number,
+                                                textStyle = "bold",
+                                                text3D = true,
+                                                showSeconds = false,
+                                                use24Hour = true,
+                                                showAmPm = false
+                                            )
+                                        }
+                                        Text(
+                                            "$number",
+                                            fontSize = 10.sp
+                                        )
+                                    }
                                 }
                             }
                         }
