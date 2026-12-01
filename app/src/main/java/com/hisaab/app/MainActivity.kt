@@ -1039,6 +1039,15 @@ if (showClockStudio) {
         }
     }
 }
+              
+                val clockDesignNames = listOf(
+                    "क्लासिक", "प्रीमियम", "मिनिमल", "स्क्वायर",
+                    "रोमन", "गोल्ड", "नियोन", "मॉडर्न",
+                    "एलिगेंट", "लक्स", "डार्क", "ग्लास",
+                    "रॉयल", "फ्यूचर", "सिल्वर", "डिजिटल",
+                    "ऑरा", "मेटल", "क्लीन", "अल्ट्रा"
+                )
+                
                 Text("डिजाइन चुनें: ${clockConfig.design} / 20")
 
                 Column(
@@ -1098,10 +1107,14 @@ if (showClockStudio) {
                                         }
                                         }
 
+                                        
                                         Text(
-                                            "$number",
-                                            fontSize = 10.sp
+                                            "${number}. ${clockDesignNames[number - 1]}",
+                                            fontSize = 9.sp,
+                                            maxLines = 1,
+                                            color = Color.White
                                         )
+
                                     }
                                 }
                             }
