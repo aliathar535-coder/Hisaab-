@@ -1000,7 +1000,11 @@ Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
     }
 }
 
-
+    TextButton(onClick = {
+    openClockColorPicker(0, clockConfig.clockColor)
+}) {
+    Text("अपना रंग चुनें")
+}
 Text("घंटे की सुई का रंग")
 Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
     listOf(
