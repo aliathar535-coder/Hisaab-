@@ -1022,7 +1022,11 @@ Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
         )
     }
 }
-
+TextButton(onClick = {
+    openClockColorPicker(1, clockConfig.hourHandColor)
+}) {
+    Text("अपना रंग चुनें")
+}
 Text("मिनट की सुई का रंग")
 Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
     listOf(
@@ -1044,7 +1048,11 @@ Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
         )
     }
 }
-
+TextButton(onClick = {
+    openClockColorPicker(2, clockConfig.minuteHandColor)
+}) {
+    Text("अपना रंग चुनें")
+}
 Text("सेकंड की सुई का रंग")
 Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
     listOf(
@@ -1065,6 +1073,11 @@ Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
                 }
         )
     }
+}
+TextButton(onClick = {
+    openClockColorPicker(3, clockConfig.secondHandColor)
+}) {
+    Text("अपना रंग चुनें")
 }
 
 Text("तारीख का रंग")
@@ -1088,7 +1101,11 @@ Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
         )
     }
 }
-
+TextButton(onClick = {
+    openClockColorPicker(4, clockConfig.dateColor)
+}) {
+    Text("अपना रंग चुनें")
+}
                 OutlinedTextField(
                     value = clockConfig.customText,
                     onValueChange = {
@@ -1199,6 +1216,95 @@ Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
         }
     )
 }
+
+if (activeClockPicker >= 0) {
+    AlertDialog(
+        onDismissRequest = {
+            activeClockPicker = -1
+        },
+        title = {
+            Text("अपना पसंदीदा रंग चुनें")
+        },
+        text = {
+            Column(
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                val previewColor = Color(
+                    android.graphics.Color.HSVToColor(
+                        floatArrayOf(
+                            clockPickerHue,
+                            clockPickerSaturation,
+                            clockPickerBrightness
+                        )
+                    )
+                )
+
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .height(45.dp)
+                        .background(
+                            previewColor,
+                            RoundedCornerShape(10.dp)
+                        )
+                )
+
+                Text("रंग का प्रकार")
+                Slider(
+                    value = clockPickerHue,
+                    onValueChange = { clockPickerHue = it },
+                    valueRange = 0f..360f
+                )
+
+                Text("रंग की गहराई")
+                Slider(
+                    value = clockPickerSaturation,
+                    onValueChange = { clockPickerSaturation = it },
+                    valueRange = 0f..1f
+                )
+
+                Text("रंग की चमक")
+                Slider(
+                    value = clockPickerBrightness,
+                    onValueChange = { clockPickerBrightness = it },
+                    valueRange = 0f..1f
+                )
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = {
+                val picked = android.graphics.Color.HSVToColor(
+                    floatArrayOf(
+                        clockPickerHue,
+                        clockPickerSaturation,
+                        clockPickerBrightness
+                    )
+                ).toLong() and 0xFFFFFFFFL
+
+                clockConfig = when (activeClockPicker) {
+                    0 -> clockConfig.copy(clockColor = picked)
+                    1 -> clockConfig.copy(hourHandColor = picked)
+                    2 -> clockConfig.copy(minuteHandColor = picked)
+                    3 -> clockConfig.copy(secondHandColor = picked)
+                    4 -> clockConfig.copy(dateColor = picked)
+                    else -> clockConfig
+                }
+
+                activeClockPicker = -1
+            }) {
+                Text("रंग सेव करें")
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = {
+                activeClockPicker = -1
+            }) {
+                Text("रद्द करें")
+            }
+        }
+    )
+}
+
 if (dialog == "entry") {
     AlertDialog(
         onDismissRequest = {
