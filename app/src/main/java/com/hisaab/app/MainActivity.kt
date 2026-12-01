@@ -1101,19 +1101,19 @@ Row(
                     )
                 }
             }
-            Row(
-    verticalAlignment = Alignment.CenterVertically
-) {
-    Text("AM / PM दिखाएँ")
-    Spacer(Modifier.weight(1f))
-    Switch(
-        checked = clockConfig.showAmPm,
-        onCheckedChange = {
-            clockConfig =
-                clockConfig.copy(showAmPm = it)
-        }
-    )
-            }
+                            Row(
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text("AM / PM दिखाएँ")
+                    Spacer(Modifier.weight(1f))
+                    Switch(
+                        checked = clockConfig.showAmPm,
+                        onCheckedChange = {
+                            clockConfig =
+                                clockConfig.copy(showAmPm = it)
+                        }
+                    )
+                            }
         },
         confirmButton = {
             TextButton(onClick = {
