@@ -351,6 +351,22 @@ var clockConfig by remember {
     mutableStateOf(loadClockConfig(prefs))
 }
 
+var activeClockPicker by remember {
+    mutableIntStateOf(-1)
+}
+var clockPickerHue by remember { mutableFloatStateOf(210f) }
+var clockPickerSaturation by remember { mutableFloatStateOf(0.8f) }
+var clockPickerBrightness by remember { mutableFloatStateOf(0.9f) }
+
+val openClockColorPicker: (Int, Long) -> Unit = { index, color ->
+    val hsv = FloatArray(3)
+    android.graphics.Color.colorToHSV(color.toInt(), hsv)
+    clockPickerHue = hsv[0]
+    clockPickerSaturation = hsv[1]
+    clockPickerBrightness = hsv[2]
+    activeClockPicker = index
+}
+
 var clockNow by remember {
     mutableStateOf(System.currentTimeMillis())
 }
