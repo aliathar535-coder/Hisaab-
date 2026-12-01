@@ -608,13 +608,7 @@ fontSize = clockConfig.customTextSize.sp
     }
                     }
 
-                Text(
-                    "● OFFLINE",
-                    color = mint,
-                    fontSize = 11.sp
-                )
 
-                Spacer(Modifier.width(12.dp))
 
                 IconButton(onClick = {
     showSettingsPanel = !showSettingsPanel
