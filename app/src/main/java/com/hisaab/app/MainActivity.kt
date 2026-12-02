@@ -603,7 +603,8 @@ style = clockLabelStyle(Color(clockConfig.customTextColor), clockConfig.text3D)
 )
                 }
         
-    AnalogClockFace(
+      if (clockConfig.mode == "Analog") {
+        AnalogClockFace(
         timeMillis = clockNow,
         clockColor = Color(clockConfig.clockColor),
         showSeconds = clockConfig.showSeconds,
