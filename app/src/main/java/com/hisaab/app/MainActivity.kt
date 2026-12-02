@@ -239,6 +239,11 @@ private data class ClockDateConfig(
     val customTextFontWeight: String = "bold",
     val customTextPosition: String = "bottom",
     val customTextFontFamily: String = "sans"
+        val customTextFontFamily: String = "sans",
+    val clockSizeDp: Float = 140f,
+    val clockVerticalOffset: Float = 0f,
+    val clockItemSpacing: Float = 4f,
+    val clockBackgroundAlpha: Float = 0f
 )
 private fun clockFontFamily(name: String): FontFamily {
     return when (name) {
@@ -310,6 +315,10 @@ private fun loadClockConfig(
         customTextFontWeight = json.optString("customTextFontWeight", "bold"),
         customTextPosition = json.optString("customTextPosition", "bottom"),
         customTextFontFamily = json.optString("customTextFontFamily", "sans")
+                clockSizeDp = json.optDouble("clockSizeDp", 140.0).toFloat(),
+        clockVerticalOffset = json.optDouble("clockVerticalOffset", 0.0).toFloat(),
+        clockItemSpacing = json.optDouble("clockItemSpacing", 4.0).toFloat(),
+        clockBackgroundAlpha = json.optDouble("clockBackgroundAlpha", 0.0).toFloat()
     )
 }
 
@@ -352,6 +361,10 @@ private fun saveClockConfig(
         put("customTextFontWeight", config.customTextFontWeight)
         put("customTextPosition", config.customTextPosition)
         put("customTextFontFamily", config.customTextFontFamily)
+                put("clockSizeDp", config.clockSizeDp.toDouble())
+        put("clockVerticalOffset", config.clockVerticalOffset.toDouble())
+        put("clockItemSpacing", config.clockItemSpacing.toDouble())
+        put("clockBackgroundAlpha", config.clockBackgroundAlpha.toDouble())
     }
 
     prefs.edit()
