@@ -580,7 +580,9 @@ val entryTotal = entrySelectedRate * entryQty
     verticalAlignment = Alignment.CenterVertically
 ) {
     Column(
-        modifier = Modifier.weight(1f)
+        modifier = Modifier
+    .weight(1f)
+    .offset(y = clockConfig.clockVerticalOffset.dp)
     ) {
                 if (clockConfig.showCustomText &&
             clockConfig.customTextPosition == "top" &&
@@ -993,9 +995,10 @@ if (showClockStudio) {
 ) {
     Column(
         modifier = Modifier
-            .fillMaxWidth()
-            .padding(12.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
+    .fillMaxWidth()
+    .padding(12.dp)
+    .offset(y = clockConfig.clockVerticalOffset.dp),
+horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
             "LIVE PREVIEW",
