@@ -448,6 +448,16 @@ var settingsPanelPosition by remember {
         prefs.getString("settings_panel_position", "bottom_end") ?: "bottom_end"
     )
 }
+var settingsPanelOffsetX by remember {
+    mutableFloatStateOf(
+        prefs.getFloat("settings_panel_offset_x", 0f)
+    )
+}
+var settingsPanelOffsetY by remember {
+    mutableFloatStateOf(
+        prefs.getFloat("settings_panel_offset_y", 0f)
+    )
+}
 var showClockStudio by remember {
     mutableStateOf(false)
 }
@@ -973,10 +983,15 @@ piecePhotoUri = null
     else -> Alignment.BottomEnd
 }
     ) {
-        Column(
-            modifier = Modifier
+                    modifier = Modifier
                 .fillMaxWidth(settingsPanelWidth)
                 .fillMaxHeight(settingsPanelHeight)
+                .offset {
+                    IntOffset(
+                        settingsPanelOffsetX.roundToInt(),
+                        settingsPanelOffsetY.roundToInt()
+                    )
+                }
                 .background(Color(0xEE101B2B))
                 .padding(8.dp)
         ) {
@@ -986,11 +1001,30 @@ piecePhotoUri = null
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Text(
+                                Text(
                     "Settings Window",
                     color = Color.White,
                     fontSize = 13.sp,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier
+                        .weight(1f)
+                        .pointerInput(Unit) {
+                            detectDragGestures { _, dragAmount ->
+                                settingsPanelOffsetX += dragAmount.x
+                                settingsPanelOffsetY += dragAmount.y
+
+                                prefs.edit()
+                                    .putFloat(
+                                        "settings_panel_offset_x",
+                                        settingsPanelOffsetX
+                                    )
+                                    .putFloat(
+                                        "settings_panel_offset_y",
+                                        settingsPanelOffsetY
+                                    )
+                                    .apply()
+                            }
+                        }
                 )
                 TextButton(
                     onClick = { showSettingsPanel = false },
