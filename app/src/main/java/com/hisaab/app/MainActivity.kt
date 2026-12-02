@@ -983,7 +983,8 @@ piecePhotoUri = null
     else -> Alignment.BottomEnd
 }
     ) {
-                    modifier = Modifier
+                            Column(
+            modifier = Modifier
                 .fillMaxWidth(settingsPanelWidth)
                 .fillMaxHeight(settingsPanelHeight)
                 .offset {
