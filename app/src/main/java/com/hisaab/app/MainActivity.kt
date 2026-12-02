@@ -1228,7 +1228,6 @@ style = clockLabelStyle(Color(clockConfig.customTextColor), clockConfig.text3D)
                             }
                         }
                     }
-                }
 
                 Text("घड़ी का आकार: ${clockConfig.textSize.toInt()}")
 
@@ -2285,6 +2284,8 @@ if (dialog == "entry") {
         titleContentColor = Color.White,
         textContentColor = Color.White
     )
+}
+
 }
 
 }
