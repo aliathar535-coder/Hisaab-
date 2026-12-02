@@ -1029,7 +1029,7 @@ style = clockLabelStyle(Color(clockConfig.customTextColor), clockConfig.text3D)
                 design = clockConfig.design,
                 hourHandColor = Color(clockConfig.hourHandColor),
                 minuteHandColor = Color(clockConfig.minuteHandColor),
-                secondHandColor = Color(clockConfig.secondHandColor)
+                secondHandColor = Color(clockConfig.secondHandColor),
                 sizeDp = clockConfig.clockSizeDp.toInt()
             )
         } else {
