@@ -1,7 +1,6 @@
 
 package com.hisaab.app
 import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.gestures.detectTransformGestures
 import kotlin.math.roundToInt
 import androidx.compose.ui.window.PopupProperties
 import androidx.compose.ui.unit.IntOffset
@@ -1145,28 +1144,30 @@ if (showClockStudio) {
     )
     .padding(10.dp)
             ) {
-                Row(
-                    modifier = Modifier
-    .fillMaxWidth()
-    .pointerInput(Unit) {
-        detectDragGestures { change, dragAmount ->
-            clockStudioOffsetX += dragAmount.x
-            clockStudioOffsetY += dragAmount.y
-
-            prefs.edit()
-                .putFloat("clock_studio_offset_x", clockStudioOffsetX)
-                .putFloat("clock_studio_offset_y", clockStudioOffsetY)
-                .apply()
-        }
-    },
+                                Row(
+                    modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
                         "घड़ी और तारीख की सजावट",
                         color = Color.White,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier
+                            .weight(1f)
+                            .pointerInput(Unit) {
+                                detectDragGestures { _, dragAmount ->
+                                    clockStudioOffsetX += dragAmount.x
+                                    clockStudioOffsetY += dragAmount.y
+
+                                    prefs.edit()
+                                        .putFloat("clock_studio_offset_x", clockStudioOffsetX)
+                                        .putFloat("clock_studio_offset_y", clockStudioOffsetY)
+                                        .apply()
+                                }
+                            }
                     )
+
                     TextButton(
                         onClick = {
                             showClockStudio = false
@@ -1174,7 +1175,7 @@ if (showClockStudio) {
                     ) {
                         Text("✕", color = Color.White)
                     }
-                }
+                                }
 
                 
                 Row(
