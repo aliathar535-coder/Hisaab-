@@ -1030,6 +1030,7 @@ style = clockLabelStyle(Color(clockConfig.customTextColor), clockConfig.text3D)
                 hourHandColor = Color(clockConfig.hourHandColor),
                 minuteHandColor = Color(clockConfig.minuteHandColor),
                 secondHandColor = Color(clockConfig.secondHandColor)
+                sizeDp = clockConfig.clockSizeDp.toInt()
             )
         } else {
             DigitalClockFace(
@@ -1043,6 +1044,7 @@ style = clockLabelStyle(Color(clockConfig.customTextColor), clockConfig.text3D)
                 use24Hour = clockConfig.use24Hour,
                 showAmPm = clockConfig.showAmPm,
                 digitalFontFamily = clockConfig.digitalFontFamily,
+                sizeDp = clockConfig.clockSizeDp.toInt()
             )
         }
 
