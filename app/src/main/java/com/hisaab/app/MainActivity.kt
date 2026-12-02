@@ -1217,27 +1217,26 @@ if (showClockStudio) {
 
                 
                                 Row(
-    modifier = Modifier.fillMaxWidth().height(42.dp),
+    modifier = Modifier.fillMaxWidth().height(30.dp),
     verticalAlignment = Alignment.CenterVertically,
-    horizontalArrangement = Arrangement.spacedBy(8.dp)
+    horizontalArrangement = Arrangement.spacedBy(4.dp)
 ) {
     Column(modifier = Modifier.weight(1f)) {
         Text(
             "चौड़ाई ${(clockStudioWidth * 100).toInt()}%",
-            color = Color.White,
-            fontSize = 9.sp
+            color = Color(0xFFF2F6FF),
+            fontSize = 8.sp,
+            maxLines = 1
         )
         Slider(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(30.dp)
-                .graphicsLayer { scaleY = 0.55f },
+                .height(20.dp)
+                .graphicsLayer { scaleY = 0.38f },
             value = clockStudioWidth,
             onValueChange = {
                 clockStudioWidth = it
-                prefs.edit()
-                    .putFloat("clock_studio_width", it)
-                    .apply()
+                prefs.edit().putFloat("clock_studio_width", it).apply()
             },
             valueRange = 0.40f..0.95f
         )
@@ -1246,64 +1245,68 @@ if (showClockStudio) {
     Column(modifier = Modifier.weight(1f)) {
         Text(
             "ऊँचाई ${(clockStudioHeight * 100).toInt()}%",
-            color = Color.White,
-            fontSize = 9.sp
+            color = Color(0xFFF2F6FF),
+            fontSize = 8.sp,
+            maxLines = 1
         )
         Slider(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(30.dp)
-                .graphicsLayer { scaleY = 0.55f },
+                .height(20.dp)
+                .graphicsLayer { scaleY = 0.38f },
             value = clockStudioHeight,
             onValueChange = {
                 clockStudioHeight = it
-                prefs.edit()
-                    .putFloat("clock_studio_height", it)
-                    .apply()
+                prefs.edit().putFloat("clock_studio_height", it).apply()
             },
             valueRange = 0.40f..0.95f
         )
     }
-                                }
-                Row(
-                    modifier = Modifier.fillMaxWidth().height(34.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceEvenly
-                ) {
-                    Text("जगह:", color = Color.White, fontSize = 10.sp)
+}
 
-                    TextButton(
-                        onClick = {
-                            clockStudioPosition = "top_start"
-                            prefs.edit().putString("clock_studio_position", "top_start").apply()
-                        },
-                        modifier = Modifier.height(30.dp)
-                    ) { Text("↖", color = Color.White, fontSize = 16.sp) }
+Row(
+    modifier = Modifier.fillMaxWidth().height(24.dp),
+    verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.SpaceEvenly
+) {
+    Text("जगह:", color = Color(0xFFF2F6FF), fontSize = 9.sp)
 
-                    TextButton(
-                        onClick = {
-                            clockStudioPosition = "top_end"
-                            prefs.edit().putString("clock_studio_position", "top_end").apply()
-                        },
-                        modifier = Modifier.height(30.dp)
-                    ) { Text("↗", color = Color.White, fontSize = 16.sp) }
+    TextButton(
+        onClick = {
+            clockStudioPosition = "top_start"
+            prefs.edit().putString("clock_studio_position", "top_start").apply()
+        },
+        modifier = Modifier.height(23.dp),
+        contentPadding = PaddingValues(horizontal = 5.dp, vertical = 0.dp)
+    ) { Text("↖", color = Color.White, fontSize = 13.sp) }
 
-                    TextButton(
-                        onClick = {
-                            clockStudioPosition = "bottom_start"
-                            prefs.edit().putString("clock_studio_position", "bottom_start").apply()
-                        },
-                        modifier = Modifier.height(30.dp)
-                    ) { Text("↙", color = Color.White, fontSize = 16.sp) }
+    TextButton(
+        onClick = {
+            clockStudioPosition = "top_end"
+            prefs.edit().putString("clock_studio_position", "top_end").apply()
+        },
+        modifier = Modifier.height(23.dp),
+        contentPadding = PaddingValues(horizontal = 5.dp, vertical = 0.dp)
+    ) { Text("↗", color = Color.White, fontSize = 13.sp) }
 
-                    TextButton(
-                        onClick = {
-                            clockStudioPosition = "bottom_end"
-                            prefs.edit().putString("clock_studio_position", "bottom_end").apply()
-                        },
-                        modifier = Modifier.height(30.dp)
-                    ) { Text("↘", color = Color.White, fontSize = 16.sp) }
-                }
+    TextButton(
+        onClick = {
+            clockStudioPosition = "bottom_start"
+            prefs.edit().putString("clock_studio_position", "bottom_start").apply()
+        },
+        modifier = Modifier.height(23.dp),
+        contentPadding = PaddingValues(horizontal = 5.dp, vertical = 0.dp)
+    ) { Text("↙", color = Color.White, fontSize = 13.sp) }
+
+    TextButton(
+        onClick = {
+            clockStudioPosition = "bottom_end"
+            prefs.edit().putString("clock_studio_position", "bottom_end").apply()
+        },
+        modifier = Modifier.height(23.dp),
+        contentPadding = PaddingValues(horizontal = 5.dp, vertical = 0.dp)
+    ) { Text("↘", color = Color.White, fontSize = 13.sp) }
+}
                 
                 Column(
                     modifier = Modifier
