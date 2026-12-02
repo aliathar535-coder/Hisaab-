@@ -2431,7 +2431,7 @@ private fun AnalogClockFace(
     blue = faces[index].blue * 0.55f + clockColor.blue * 0.45f,
     alpha = 1f
 )
-    val accent = if (index % 3 == 0) clockColor else accents[index]
+    val accent = clockColor
     val roman = index in 4..7 || index in 16..19
     val noNumbers = index in listOf(2, 6, 10, 14, 18)
     val largeNumbers = index in listOf(1, 5, 9, 13, 17)
