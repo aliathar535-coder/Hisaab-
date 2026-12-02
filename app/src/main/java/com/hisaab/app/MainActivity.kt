@@ -431,7 +431,17 @@ val updateScreenDesign: (String, ScreenDesign) -> Unit =
     
     var page by remember { mutableStateOf(0) }
 var showSettingsPanel by remember { mutableStateOf(false) }
+var settingsPanelWidth by remember {
+    mutableFloatStateOf(
+        prefs.getFloat("settings_panel_width", 0.52f)
+    )
+}
 
+var settingsPanelHeight by remember {
+    mutableFloatStateOf(
+        prefs.getFloat("settings_panel_height", 0.58f)
+    )
+}
 var showClockStudio by remember {
     mutableStateOf(false)
 }
@@ -923,39 +933,88 @@ piecePhotoUri = null
         modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.BottomEnd
     ) {
-        Box(
+        Column(
             modifier = Modifier
-                .fillMaxWidth(0.52f)
-                .fillMaxHeight(0.78f)
+                .fillMaxWidth(settingsPanelWidth)
+                .fillMaxHeight(settingsPanelHeight)
                 .background(Color(0xEE101B2B))
-        ) {            SettingsPage(
-                designs = designs,
-                onDesignChange = updateScreenDesign,
-                pieceName = pieceName,
-                onPieceName = { pieceName = it },
-                pieceRate = pieceRate,
-                onPieceRate = { pieceRate = it },
-                onSaveRate = {
-                    val r = pieceRate.toDoubleOrNull()
-                    if (pieceName.isNotBlank() && r != null && r > 0) {
-                        val updated = rates.filterNot {
-                            it.name.equals(pieceName.trim(), true)
-                        }
-                        rates = updated + PieceRate(pieceName.trim(), r)
-                        saveRates(prefs, rates)
-                        pieceName = ""
-                        pieceRate = ""
+                .padding(8.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Text(
+                    "Settings Window",
+                    color = Color.White,
+                    fontWeight = FontWeight.Bold
+                )
+
+                TextButton(
+                    onClick = {
+                        showSettingsPanel = false
                     }
+                ) {
+                    Text("✕", color = Color.White)
                 }
+            }
+
+            Text(
+                "चौड़ाई: ${(settingsPanelWidth * 100).toInt()}%",
+                color = Color.White
             )
 
-            TextButton(
-                onClick = {
-                    showSettingsPanel = false
+            Slider(
+                value = settingsPanelWidth,
+                onValueChange = {
+                    settingsPanelWidth = it
+                    prefs.edit()
+                        .putFloat("settings_panel_width", it)
+                        .apply()
                 },
-                modifier = Modifier.align(Alignment.TopEnd)
+                valueRange = 0.35f..0.95f
+            )
+
+            Text(
+                "ऊँचाई: ${(settingsPanelHeight * 100).toInt()}%",
+                color = Color.White
+            )
+
+            Slider(
+                value = settingsPanelHeight,
+                onValueChange = {
+                    settingsPanelHeight = it
+                    prefs.edit()
+                        .putFloat("settings_panel_height", it)
+                        .apply()
+                },
+                valueRange = 0.35f..0.90f
+            )
+
+            Box(
+                modifier = Modifier.weight(1f)
             ) {
-                Text("✕", color = Color.White)
+                SettingsPage(
+                    designs = designs,
+                    onDesignChange = updateScreenDesign,
+                    pieceName = pieceName,
+                    onPieceName = { pieceName = it },
+                    pieceRate = pieceRate,
+                    onPieceRate = { pieceRate = it },
+                    onSaveRate = {
+                        val r = pieceRate.toDoubleOrNull()
+                        if (pieceName.isNotBlank() && r != null && r > 0) {
+                            val updated = rates.filterNot {
+                                it.name.equals(pieceName.trim(), true)
+                            }
+                            rates = updated + PieceRate(pieceName.trim(), r)
+                            saveRates(prefs, rates)
+                            pieceName = ""
+                            pieceRate = ""
+                        }
+                    }
+                )
             }
         }
     }
