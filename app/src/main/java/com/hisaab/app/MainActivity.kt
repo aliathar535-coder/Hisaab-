@@ -1115,6 +1115,7 @@ if (showClockStudio) {
     else -> Alignment.BottomEnd
             }
         ) {
+            Column(
             modifier = Modifier
     .fillMaxWidth(clockStudioWidth)
     .fillMaxHeight(clockStudioHeight)
