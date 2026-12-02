@@ -1017,7 +1017,45 @@ piecePhotoUri = null
                 },
                 valueRange = 0.35f..0.90f
             )
+Text("विंडो की जगह चुनें", color = Color.White)
 
+Row(
+    modifier = Modifier.fillMaxWidth(),
+    horizontalArrangement = Arrangement.SpaceEvenly
+) {
+    TextButton(onClick = {
+        settingsPanelPosition = "top_start"
+        prefs.edit().putString("settings_panel_position", "top_start").apply()
+    }) {
+        Text("ऊपर-बायाँ", color = Color.White, fontSize = 10.sp)
+    }
+
+    TextButton(onClick = {
+        settingsPanelPosition = "top_end"
+        prefs.edit().putString("settings_panel_position", "top_end").apply()
+    }) {
+        Text("ऊपर-दायाँ", color = Color.White, fontSize = 10.sp)
+    }
+}
+
+Row(
+    modifier = Modifier.fillMaxWidth(),
+    horizontalArrangement = Arrangement.SpaceEvenly
+) {
+    TextButton(onClick = {
+        settingsPanelPosition = "bottom_start"
+        prefs.edit().putString("settings_panel_position", "bottom_start").apply()
+    }) {
+        Text("नीचे-बायाँ", color = Color.White, fontSize = 10.sp)
+    }
+
+    TextButton(onClick = {
+        settingsPanelPosition = "bottom_end"
+        prefs.edit().putString("settings_panel_position", "bottom_end").apply()
+    }) {
+        Text("नीचे-दायाँ", color = Color.White, fontSize = 10.sp)
+    }
+}
             Box(
                 modifier = Modifier.weight(1f)
             ) {
@@ -1123,7 +1161,45 @@ if (showClockStudio) {
                     },
                     valueRange = 0.40f..0.95f
                 )
+Text("विंडो की जगह चुनें", color = Color.White)
 
+Row(
+    modifier = Modifier.fillMaxWidth(),
+    horizontalArrangement = Arrangement.SpaceEvenly
+) {
+    TextButton(onClick = {
+        clockStudioPosition = "top_start"
+        prefs.edit().putString("clock_studio_position", "top_start").apply()
+    }) {
+        Text("ऊपर-बायाँ", color = Color.White, fontSize = 10.sp)
+    }
+
+    TextButton(onClick = {
+        clockStudioPosition = "top_end"
+        prefs.edit().putString("clock_studio_position", "top_end").apply()
+    }) {
+        Text("ऊपर-दायाँ", color = Color.White, fontSize = 10.sp)
+    }
+}
+
+Row(
+    modifier = Modifier.fillMaxWidth(),
+    horizontalArrangement = Arrangement.SpaceEvenly
+) {
+    TextButton(onClick = {
+        clockStudioPosition = "bottom_start"
+        prefs.edit().putString("clock_studio_position", "bottom_start").apply()
+    }) {
+        Text("नीचे-बायाँ", color = Color.White, fontSize = 10.sp)
+    }
+
+    TextButton(onClick = {
+        clockStudioPosition = "bottom_end"
+        prefs.edit().putString("clock_studio_position", "bottom_end").apply()
+    }) {
+        Text("नीचे-दायाँ", color = Color.White, fontSize = 10.sp)
+    }
+}
                 Column(
                     modifier = Modifier
                         .weight(1f)
