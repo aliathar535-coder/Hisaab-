@@ -2402,7 +2402,7 @@ backgroundTransparency: Float = 0f
             )
             .background(
                 brush = Brush.linearGradient(
-                                        colors = when (index % 4) {
+                                                            colors = when (index % 4) {
                         0 -> listOf(surface, surface.copy(alpha = 0.75f * backgroundOpacity))
                         1 -> listOf(surface, accent.copy(alpha = 0.30f * backgroundOpacity))
                         2 -> listOf(accent.copy(alpha = 0.22f * backgroundOpacity), surface)
