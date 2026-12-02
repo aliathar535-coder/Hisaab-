@@ -2357,6 +2357,22 @@ private fun DigitalClockFace(
             ),
         contentAlignment = Alignment.Center
     ) {
+               Box(
+            modifier = Modifier
+                .matchParentSize()
+                .background(
+                    brush = Brush.linearGradient(
+                        colors = listOf(
+                            Color.White.copy(alpha = 0.22f),
+                            Color.Transparent,
+                            Color.Black.copy(alpha = 0.10f)
+                        ),
+                        start = Offset(0f, 0f),
+                        end = Offset(sizeDp.dp.toPx(), sizeDp.dp.toPx())
+                    ),
+                    shape = shape
+                )
+        )
         Text(
             text = timeText,
             color = accent,
