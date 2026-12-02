@@ -1,6 +1,8 @@
 
 package com.hisaab.app
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.detectTransformGestures
+import kotlin.math.roundToInt
 import androidx.compose.ui.window.PopupProperties
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.foundation.Canvas
@@ -466,7 +468,17 @@ var clockStudioPosition by remember {
         prefs.getString("clock_studio_position", "bottom_end") ?: "bottom_end"
     )
 }
+var clockStudioOffsetX by remember {
+    mutableFloatStateOf(
+        prefs.getFloat("clock_studio_offset_x", 0f)
+    )
+}
 
+var clockStudioOffsetY by remember {
+    mutableFloatStateOf(
+        prefs.getFloat("clock_studio_offset_y", 0f)
+    )
+}
 var clockConfig by remember {
     mutableStateOf(loadClockConfig(prefs))
 }
@@ -1103,18 +1115,51 @@ if (showClockStudio) {
     else -> Alignment.BottomEnd
             }
         ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth(clockStudioWidth)
-                    .fillMaxHeight(clockStudioHeight)
-                    .background(
-                        Color(0xFF101B2B),
-                        RoundedCornerShape(18.dp)
-                    )
-                    .padding(10.dp)
+            modifier = Modifier
+    .fillMaxWidth(clockStudioWidth)
+    .fillMaxHeight(clockStudioHeight)
+    .offset {
+        IntOffset(
+            clockStudioOffsetX.roundToInt(),
+            clockStudioOffsetY.roundToInt()
+        )
+    }
+    .pointerInput(Unit) {
+        detectTransformGestures { _, _, zoom, _ ->
+            if (zoom != 1f) {
+                clockStudioWidth =
+                    (clockStudioWidth * zoom).coerceIn(0.40f, 0.95f)
+
+                clockStudioHeight =
+                    (clockStudioHeight * zoom).coerceIn(0.40f, 0.95f)
+
+                prefs.edit()
+                    .putFloat("clock_studio_width", clockStudioWidth)
+                    .putFloat("clock_studio_height", clockStudioHeight)
+                    .apply()
+            }
+        }
+    }
+    .background(
+        Color(0xFF101B2B),
+        RoundedCornerShape(18.dp)
+    )
+    .padding(10.dp)
             ) {
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+    .fillMaxWidth()
+    .pointerInput(Unit) {
+        detectDragGestures { change, dragAmount ->
+            clockStudioOffsetX += dragAmount.x
+            clockStudioOffsetY += dragAmount.y
+
+            prefs.edit()
+                .putFloat("clock_studio_offset_x", clockStudioOffsetX)
+                .putFloat("clock_studio_offset_y", clockStudioOffsetY)
+                .apply()
+        }
+    },
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
