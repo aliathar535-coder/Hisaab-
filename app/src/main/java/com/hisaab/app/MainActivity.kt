@@ -2180,6 +2180,39 @@ Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text("सेव")
                     }
                 }
+                                Box(
+                    modifier = Modifier
+                        .align(Alignment.End)
+                        .size(34.dp)
+                        .pointerInput(Unit) {
+                            detectDragGestures { _, dragAmount ->
+                                val metrics =
+                                    android.content.res.Resources.getSystem().displayMetrics
+
+                                clockStudioWidth = (
+                                    clockStudioWidth +
+                                        dragAmount.x / metrics.widthPixels.toFloat()
+                                    ).coerceIn(0.40f, 0.95f)
+
+                                clockStudioHeight = (
+                                    clockStudioHeight +
+                                        dragAmount.y / metrics.heightPixels.toFloat()
+                                    ).coerceIn(0.40f, 0.95f)
+
+                                prefs.edit()
+                                    .putFloat("clock_studio_width", clockStudioWidth)
+                                    .putFloat("clock_studio_height", clockStudioHeight)
+                                    .apply()
+                            }
+                        },
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        "⤢",
+                        color = Color.White,
+                        fontSize = 23.sp
+                    )
+                                }
             }
         }
     }
