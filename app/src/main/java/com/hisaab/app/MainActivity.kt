@@ -2280,7 +2280,12 @@ private fun DigitalClockFace(
 
     val index = (design - 1).coerceIn(0, 19)
     val accent = clockColor
-    val surface = surfaces[index]
+    val surface = Color(
+    red = surfaces[index].red * 0.55f + clockColor.red * 0.45f,
+    green = surfaces[index].green * 0.55f + clockColor.green * 0.45f,
+    blue = surfaces[index].blue * 0.55f + clockColor.blue * 0.45f,
+    alpha = 1f
+)
 
     val shape = when (index % 5) {
         0 -> RoundedCornerShape(4.dp)
