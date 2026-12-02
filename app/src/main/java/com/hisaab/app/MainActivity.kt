@@ -721,38 +721,33 @@ style = clockLabelStyle(
         }
     }
 
-    IconButton(
-        onClick = {
-            showClockStudio = true
-        }
-    ) {
-        Text(
-            "🎨",
-            fontSize = 22.sp
-        )
-    }
+                        }
+
+                    // Clock Design Settings Icon
+                    IconButton(
+                        onClick = {
+                            showClockStudio = true
+                        }
+                    ) {
+                        Text(
+                            "🎨",
+                            fontSize = 22.sp
+                        )
                     }
 
-
-                IconButton(
-                    onClick = {
-                        showClockStudio = true
+                    // Main Settings Icon
+                    IconButton(
+                        onClick = {
+                            showSettingsPanel = !showSettingsPanel
+                        }
+                    ) {
+                        Icon(
+                            Icons.Default.Settings,
+                            "Settings",
+                            tint = Color.White
+                        )
                     }
-                ) {
-                    Text(
-                        "🎨",
-                        fontSize = 22.sp
-                    )
-                }
-                IconButton(onClick = {
-    showSettingsPanel = !showSettingsPanel
-}) {   Icon(
-                        Icons.Default.Settings,
-                        "Settings",
-                        tint = Color.White
-                    )
-                }
-            }
+                    }
 
             
 Box(
