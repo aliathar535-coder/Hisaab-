@@ -981,96 +981,107 @@ piecePhotoUri = null
                 .background(Color(0xEE101B2B))
                 .padding(8.dp)
         ) {
+            
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().height(30.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
                     "Settings Window",
                     color = Color.White,
+                    fontSize = 13.sp,
                     fontWeight = FontWeight.Bold
                 )
-
                 TextButton(
-                    onClick = {
-                        showSettingsPanel = false
-                    }
+                    onClick = { showSettingsPanel = false },
+                    modifier = Modifier.height(30.dp)
                 ) {
-                    Text("✕", color = Color.White)
+                    Text("✕", color = Color.White, fontSize = 14.sp)
                 }
             }
 
-            Text(
-                "चौड़ाई: ${(settingsPanelWidth * 100).toInt()}%",
-                color = Color.White
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth().height(30.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    "चौड़ाई ${(settingsPanelWidth * 100).toInt()}%",
+                    color = Color.White,
+                    fontSize = 10.sp,
+                    modifier = Modifier.width(82.dp)
+                )
+                Slider(
+                    modifier = Modifier.weight(1f).height(26.dp),
+                    value = settingsPanelWidth,
+                    onValueChange = {
+                        settingsPanelWidth = it
+                        prefs.edit().putFloat("settings_panel_width", it).apply()
+                    },
+                    valueRange = 0.35f..0.95f
+                )
+            }
 
-            Slider(
-                value = settingsPanelWidth,
-                onValueChange = {
-                    settingsPanelWidth = it
-                    prefs.edit()
-                        .putFloat("settings_panel_width", it)
-                        .apply()
-                },
-                valueRange = 0.35f..0.95f
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth().height(30.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    "ऊँचाई ${(settingsPanelHeight * 100).toInt()}%",
+                    color = Color.White,
+                    fontSize = 10.sp,
+                    modifier = Modifier.width(82.dp)
+                )
+                Slider(
+                    modifier = Modifier.weight(1f).height(26.dp),
+                    value = settingsPanelHeight,
+                    onValueChange = {
+                        settingsPanelHeight = it
+                        prefs.edit().putFloat("settings_panel_height", it).apply()
+                    },
+                    valueRange = 0.35f..0.90f
+                )
+            }
 
-            Text(
-                "ऊँचाई: ${(settingsPanelHeight * 100).toInt()}%",
-                color = Color.White
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth().height(34.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceEvenly
+            ) {
+                Text("जगह:", color = Color.White, fontSize = 10.sp)
+                TextButton(
+                    onClick = {
+                        settingsPanelPosition = "top_start"
+                        prefs.edit().putString("settings_panel_position", "top_start").apply()
+                    },
+                    modifier = Modifier.height(30.dp)
+                ) { Text("↖", color = Color.White, fontSize = 16.sp) }
 
-            Slider(
-                value = settingsPanelHeight,
-                onValueChange = {
-                    settingsPanelHeight = it
-                    prefs.edit()
-                        .putFloat("settings_panel_height", it)
-                        .apply()
-                },
-                valueRange = 0.35f..0.90f
-            )
-Text("विंडो की जगह चुनें", color = Color.White)
+                TextButton(
+                    onClick = {
+                        settingsPanelPosition = "top_end"
+                        prefs.edit().putString("settings_panel_position", "top_end").apply()
+                    },
+                    modifier = Modifier.height(30.dp)
+                ) { Text("↗", color = Color.White, fontSize = 16.sp) }
 
-Row(
-    modifier = Modifier.fillMaxWidth(),
-    horizontalArrangement = Arrangement.SpaceEvenly
-) {
-    TextButton(onClick = {
-        settingsPanelPosition = "top_start"
-        prefs.edit().putString("settings_panel_position", "top_start").apply()
-    }) {
-        Text("ऊपर-बायाँ", color = Color.White, fontSize = 10.sp)
-    }
+                TextButton(
+                    onClick = {
+                        settingsPanelPosition = "bottom_start"
+                        prefs.edit().putString("settings_panel_position", "bottom_start").apply()
+                    },
+                    modifier = Modifier.height(30.dp)
+                ) { Text("↙", color = Color.White, fontSize = 16.sp) }
 
-    TextButton(onClick = {
-        settingsPanelPosition = "top_end"
-        prefs.edit().putString("settings_panel_position", "top_end").apply()
-    }) {
-        Text("ऊपर-दायाँ", color = Color.White, fontSize = 10.sp)
-    }
-}
-
-Row(
-    modifier = Modifier.fillMaxWidth(),
-    horizontalArrangement = Arrangement.SpaceEvenly
-) {
-    TextButton(onClick = {
-        settingsPanelPosition = "bottom_start"
-        prefs.edit().putString("settings_panel_position", "bottom_start").apply()
-    }) {
-        Text("नीचे-बायाँ", color = Color.White, fontSize = 10.sp)
-    }
-
-    TextButton(onClick = {
-        settingsPanelPosition = "bottom_end"
-        prefs.edit().putString("settings_panel_position", "bottom_end").apply()
-    }) {
-        Text("नीचे-दायाँ", color = Color.White, fontSize = 10.sp)
-    }
-}
+                TextButton(
+                    onClick = {
+                        settingsPanelPosition = "bottom_end"
+                        prefs.edit().putString("settings_panel_position", "bottom_end").apply()
+                    },
+                    modifier = Modifier.height(30.dp)
+                ) { Text("↘", color = Color.White, fontSize = 16.sp) }
+            }
+            
             Box(
                 modifier = Modifier.weight(1f)
             ) {
@@ -1098,6 +1109,7 @@ Row(
         }
     }
     }
+    
 if (showClockStudio) {
         Dialog(
         onDismissRequest = {
@@ -1126,22 +1138,7 @@ if (showClockStudio) {
             clockStudioOffsetY.roundToInt()
         )
     }
-    .pointerInput(Unit) {
-        detectTransformGestures { _, _, zoom, _ ->
-            if (zoom != 1f) {
-                clockStudioWidth =
-                    (clockStudioWidth * zoom).coerceIn(0.40f, 0.95f)
-
-                clockStudioHeight =
-                    (clockStudioHeight * zoom).coerceIn(0.40f, 0.95f)
-
-                prefs.edit()
-                    .putFloat("clock_studio_width", clockStudioWidth)
-                    .putFloat("clock_studio_height", clockStudioHeight)
-                    .apply()
-            }
-        }
-    }
+    
     .background(
         Color(0xFF101B2B),
         RoundedCornerShape(18.dp)
@@ -1179,76 +1176,93 @@ if (showClockStudio) {
                     }
                 }
 
-                Text(
-                    "विंडो की चौड़ाई: ${(clockStudioWidth * 100).toInt()}%",
-                    color = Color.White,
-                    fontSize = 12.sp
-                )
-                Slider(
-                    value = clockStudioWidth,
-                    onValueChange = {
-                        clockStudioWidth = it
-                        prefs.edit()
-                            .putFloat("clock_studio_width", it)
-                            .apply()
-                    },
-                    valueRange = 0.40f..0.95f
-                )
+                
+                Row(
+                    modifier = Modifier.fillMaxWidth().height(30.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        "चौड़ाई ${(clockStudioWidth * 100).toInt()}%",
+                        color = Color.White,
+                        fontSize = 10.sp,
+                        modifier = Modifier.width(82.dp)
+                    )
+                    Slider(
+                        modifier = Modifier.weight(1f).height(26.dp),
+                        value = clockStudioWidth,
+                        onValueChange = {
+                            clockStudioWidth = it
+                            prefs.edit()
+                                .putFloat("clock_studio_width", it)
+                                .apply()
+                        },
+                        valueRange = 0.40f..0.95f
+                    )
+                }
 
-                Text(
-                    "विंडो की ऊँचाई: ${(clockStudioHeight * 100).toInt()}%",
-                    color = Color.White,
-                    fontSize = 12.sp
-                )
-                Slider(
-                    value = clockStudioHeight,
-                    onValueChange = {
-                        clockStudioHeight = it
-                        prefs.edit()
-                            .putFloat("clock_studio_height", it)
-                            .apply()
-                    },
-                    valueRange = 0.40f..0.95f
-                )
-Text("विंडो की जगह चुनें", color = Color.White)
+                Row(
+                    modifier = Modifier.fillMaxWidth().height(30.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        "ऊँचाई ${(clockStudioHeight * 100).toInt()}%",
+                        color = Color.White,
+                        fontSize = 10.sp,
+                        modifier = Modifier.width(82.dp)
+                    )
+                    Slider(
+                        modifier = Modifier.weight(1f).height(26.dp),
+                        value = clockStudioHeight,
+                        onValueChange = {
+                            clockStudioHeight = it
+                            prefs.edit()
+                                .putFloat("clock_studio_height", it)
+                                .apply()
+                        },
+                        valueRange = 0.40f..0.95f
+                    )
+                }
 
-Row(
-    modifier = Modifier.fillMaxWidth(),
-    horizontalArrangement = Arrangement.SpaceEvenly
-) {
-    TextButton(onClick = {
-        clockStudioPosition = "top_start"
-        prefs.edit().putString("clock_studio_position", "top_start").apply()
-    }) {
-        Text("ऊपर-बायाँ", color = Color.White, fontSize = 10.sp)
-    }
+                Row(
+                    modifier = Modifier.fillMaxWidth().height(34.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceEvenly
+                ) {
+                    Text("जगह:", color = Color.White, fontSize = 10.sp)
 
-    TextButton(onClick = {
-        clockStudioPosition = "top_end"
-        prefs.edit().putString("clock_studio_position", "top_end").apply()
-    }) {
-        Text("ऊपर-दायाँ", color = Color.White, fontSize = 10.sp)
-    }
-}
+                    TextButton(
+                        onClick = {
+                            clockStudioPosition = "top_start"
+                            prefs.edit().putString("clock_studio_position", "top_start").apply()
+                        },
+                        modifier = Modifier.height(30.dp)
+                    ) { Text("↖", color = Color.White, fontSize = 16.sp) }
 
-Row(
-    modifier = Modifier.fillMaxWidth(),
-    horizontalArrangement = Arrangement.SpaceEvenly
-) {
-    TextButton(onClick = {
-        clockStudioPosition = "bottom_start"
-        prefs.edit().putString("clock_studio_position", "bottom_start").apply()
-    }) {
-        Text("नीचे-बायाँ", color = Color.White, fontSize = 10.sp)
-    }
+                    TextButton(
+                        onClick = {
+                            clockStudioPosition = "top_end"
+                            prefs.edit().putString("clock_studio_position", "top_end").apply()
+                        },
+                        modifier = Modifier.height(30.dp)
+                    ) { Text("↗", color = Color.White, fontSize = 16.sp) }
 
-    TextButton(onClick = {
-        clockStudioPosition = "bottom_end"
-        prefs.edit().putString("clock_studio_position", "bottom_end").apply()
-    }) {
-        Text("नीचे-दायाँ", color = Color.White, fontSize = 10.sp)
-    }
-}
+                    TextButton(
+                        onClick = {
+                            clockStudioPosition = "bottom_start"
+                            prefs.edit().putString("clock_studio_position", "bottom_start").apply()
+                        },
+                        modifier = Modifier.height(30.dp)
+                    ) { Text("↙", color = Color.White, fontSize = 16.sp) }
+
+                    TextButton(
+                        onClick = {
+                            clockStudioPosition = "bottom_end"
+                            prefs.edit().putString("clock_studio_position", "bottom_end").apply()
+                        },
+                        modifier = Modifier.height(30.dp)
+                    ) { Text("↘", color = Color.White, fontSize = 16.sp) }
+                }
+                
                 Column(
                     modifier = Modifier
                         .weight(1f)
