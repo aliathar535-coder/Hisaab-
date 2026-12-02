@@ -2455,7 +2455,19 @@ private fun AnalogClockFace(
             radius = radius * 0.94f,
             center = center
         )
-
+        drawCircle(
+            brush = androidx.compose.ui.graphics.Brush.linearGradient(
+                colors = listOf(
+                    Color.White.copy(alpha = 0.28f),
+                    Color.Transparent,
+                    Color.Black.copy(alpha = 0.12f)
+                ),
+                start = Offset(0f, 0f),
+                end = Offset(size.width, size.height)
+            ),
+            radius = radius * 0.94f,
+            center = center
+        )
         // Main border
         drawCircle(
             color = accent,
