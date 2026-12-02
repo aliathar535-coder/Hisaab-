@@ -580,10 +580,11 @@ val entryTotal = entrySelectedRate * entryQty
     verticalAlignment = Alignment.CenterVertically
 ) {
     Column(
-        modifier = Modifier
-    .weight(1f)
-    .offset(y = clockConfig.clockVerticalOffset.dp)
-    ) {
+    modifier = Modifier
+        .weight(1f)
+        .offset(y = clockConfig.clockVerticalOffset.dp),
+    verticalArrangement = Arrangement.spacedBy(clockConfig.clockItemSpacing.dp)
+) {
                 if (clockConfig.showCustomText &&
             clockConfig.customTextPosition == "top" &&
             clockConfig.customText.isNotBlank()
@@ -994,12 +995,13 @@ if (showClockStudio) {
     )
 ) {
     Column(
-        modifier = Modifier
-    .fillMaxWidth()
-    .padding(12.dp)
-    .offset(y = clockConfig.clockVerticalOffset.dp),
-horizontalAlignment = Alignment.CenterHorizontally
-    ) {
+    modifier = Modifier
+        .fillMaxWidth()
+        .padding(12.dp)
+        .offset(y = clockConfig.clockVerticalOffset.dp),
+    verticalArrangement = Arrangement.spacedBy(clockConfig.clockItemSpacing.dp),
+    horizontalAlignment = Alignment.CenterHorizontally
+) {
         Text(
             "LIVE PREVIEW",
             color = Color(0xFF65E6D2),
