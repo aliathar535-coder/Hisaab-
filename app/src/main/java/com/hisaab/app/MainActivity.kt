@@ -734,7 +734,16 @@ style = clockLabelStyle(
                     }
 
 
-
+                IconButton(
+                    onClick = {
+                        showClockStudio = true
+                    }
+                ) {
+                    Text(
+                        "🎨",
+                        fontSize = 22.sp
+                    )
+                }
                 IconButton(onClick = {
     showSettingsPanel = !showSettingsPanel
 }) {   Icon(
