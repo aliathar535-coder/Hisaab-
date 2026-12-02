@@ -2357,7 +2357,7 @@ private fun DigitalClockFace(
             ),
         contentAlignment = Alignment.Center
     ) {
-               Box(
+                       Box(
             modifier = Modifier
                 .matchParentSize()
                 .background(
@@ -2368,7 +2368,7 @@ private fun DigitalClockFace(
                             Color.Black.copy(alpha = 0.10f)
                         ),
                         start = Offset(0f, 0f),
-                        end = Offset(sizeDp.dp.toPx(), sizeDp.dp.toPx())
+                        end = Offset(size.width, size.height)
                     ),
                     shape = shape
                 )
