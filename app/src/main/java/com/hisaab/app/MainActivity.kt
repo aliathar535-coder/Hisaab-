@@ -238,7 +238,6 @@ private data class ClockDateConfig(
     val showCustomText: Boolean = false,
     val customTextFontWeight: String = "bold",
     val customTextPosition: String = "bottom",
-    val customTextFontFamily: String = "sans"
         val customTextFontFamily: String = "sans",
     val clockSizeDp: Float = 140f,
     val clockVerticalOffset: Float = 0f,
@@ -314,7 +313,7 @@ private fun loadClockConfig(
         showCustomText = json.optBoolean("showCustomText", false),
         customTextFontWeight = json.optString("customTextFontWeight", "bold"),
         customTextPosition = json.optString("customTextPosition", "bottom"),
-        customTextFontFamily = json.optString("customTextFontFamily", "sans")
+                customTextFontFamily = json.optString("customTextFontFamily", "sans"),
                 clockSizeDp = json.optDouble("clockSizeDp", 140.0).toFloat(),
         clockVerticalOffset = json.optDouble("clockVerticalOffset", 0.0).toFloat(),
         clockItemSpacing = json.optDouble("clockItemSpacing", 4.0).toFloat(),
