@@ -2645,10 +2645,22 @@ private fun AnalogClockFace(
             center = Offset(center.x + 1.dp.toPx(), center.y + 1.dp.toPx())
         )
 
+                drawCircle(
+            color = accent.copy(alpha = 0.35f),
+            radius = 6.dp.toPx(),
+            center = Offset(center.x - 1.dp.toPx(), center.y - 1.dp.toPx())
+        )
+
         drawCircle(
             color = accent,
             radius = 4.dp.toPx(),
             center = center
+        )
+
+        drawCircle(
+            color = Color.White.copy(alpha = 0.65f),
+            radius = 1.5.dp.toPx(),
+            center = Offset(center.x - 1.dp.toPx(), center.y - 1.dp.toPx())
         )
     }
 }
