@@ -611,7 +611,8 @@ style = clockLabelStyle(Color(clockConfig.customTextColor), clockConfig.text3D)
         hourHandColor = Color(clockConfig.hourHandColor),
         minuteHandColor = Color(clockConfig.minuteHandColor),
         secondHandColor = Color(clockConfig.secondHandColor),
-        sizeDp = clockConfig.clockSizeDp.toInt()
+        sizeDp = clockConfig.clockSizeDp.toInt(),
+backgroundTransparency = clockConfig.clockBackgroundAlpha
     )
 
 } else {
@@ -627,7 +628,8 @@ style = clockLabelStyle(Color(clockConfig.customTextColor), clockConfig.text3D)
         use24Hour = clockConfig.use24Hour,
         showAmPm = clockConfig.showAmPm,
         digitalFontFamily = clockConfig.digitalFontFamily,
-        sizeDp = clockConfig.clockSizeDp.toInt()
+        sizeDp = clockConfig.clockSizeDp.toInt(),
+backgroundTransparency = clockConfig.clockBackgroundAlpha
     )
 
         }
@@ -1035,7 +1037,8 @@ style = clockLabelStyle(Color(clockConfig.customTextColor), clockConfig.text3D)
                 hourHandColor = Color(clockConfig.hourHandColor),
                 minuteHandColor = Color(clockConfig.minuteHandColor),
                 secondHandColor = Color(clockConfig.secondHandColor),
-                sizeDp = clockConfig.clockSizeDp.toInt()
+                sizeDp = clockConfig.clockSizeDp.toInt(),
+backgroundTransparency = clockConfig.clockBackgroundAlpha
             )
         } else {
             DigitalClockFace(
@@ -1049,7 +1052,8 @@ style = clockLabelStyle(Color(clockConfig.customTextColor), clockConfig.text3D)
                 use24Hour = clockConfig.use24Hour,
                 showAmPm = clockConfig.showAmPm,
                 digitalFontFamily = clockConfig.digitalFontFamily,
-                sizeDp = clockConfig.clockSizeDp.toInt()
+                sizeDp = clockConfig.clockSizeDp.toInt(),
+backgroundTransparency = clockConfig.clockBackgroundAlpha
             )
         }
 
@@ -2301,7 +2305,8 @@ private fun DigitalClockFace(
     use24Hour: Boolean,
     showAmPm: Boolean,
     digitalFontFamily: String,
-    sizeDp: Int = 140
+    sizeDp: Int = 140,
+backgroundTransparency: Float = 0f
 ) {
     val format = when {
         use24Hour && showSeconds -> "HH:mm:ss"
@@ -2472,7 +2477,8 @@ private fun AnalogClockFace(
     hourHandColor: Color,
     minuteHandColor: Color,
     secondHandColor: Color,
-    sizeDp: Int = 140
+    sizeDp: Int = 140,
+backgroundTransparency: Float = 0f
 ) {
     val calendar = java.util.Calendar.getInstance().apply {
         timeInMillis = timeMillis
