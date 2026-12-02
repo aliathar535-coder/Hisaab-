@@ -689,7 +689,11 @@ style = clockLabelStyle(Color(clockConfig.dateColor), clockConfig.text3D)
         "normal" -> FontWeight.Normal
         else -> FontWeight.Bold
     },
-    fontFamily = clockFontFamily(clockConfig.customTextFontFamily)
+    fontFamily = clockFontFamily(clockConfig.customTextFontFamily),
+style = clockLabelStyle(
+    Color(clockConfig.customTextColor),
+    clockConfig.text3D
+)
 )
         }
     }
