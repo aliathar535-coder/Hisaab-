@@ -2348,14 +2348,16 @@ backgroundTransparency: Float = 0f
         Color(0xFF35203A), Color(0xFF171F2D)
     )
 
-    val index = (design - 1).coerceIn(0, 19)
+        val index = (design - 1).coerceIn(0, 19)
     val accent = clockColor
+    val backgroundOpacity = 1f - backgroundTransparency.coerceIn(0f, 1f)
+
     val surface = Color(
-    red = surfaces[index].red * 0.55f + clockColor.red * 0.45f,
-    green = surfaces[index].green * 0.55f + clockColor.green * 0.45f,
-    blue = surfaces[index].blue * 0.55f + clockColor.blue * 0.45f,
-    alpha = 1f
-)
+        red = surfaces[index].red * 0.55f + clockColor.red * 0.45f,
+        green = surfaces[index].green * 0.55f + clockColor.green * 0.45f,
+        blue = surfaces[index].blue * 0.55f + clockColor.blue * 0.45f,
+        alpha = backgroundOpacity
+    )
 
     val shape = when (index % 5) {
         0 -> RoundedCornerShape(4.dp)
@@ -2400,11 +2402,11 @@ backgroundTransparency: Float = 0f
             )
             .background(
                 brush = Brush.linearGradient(
-                    colors = when (index % 4) {
-                        0 -> listOf(surface, surface.copy(alpha = 0.75f))
-                        1 -> listOf(surface, accent.copy(alpha = 0.30f))
-                        2 -> listOf(accent.copy(alpha = 0.22f), surface)
-                        else -> listOf(surface, Color.Black)
+                                        colors = when (index % 4) {
+                        0 -> listOf(surface, surface.copy(alpha = 0.75f * backgroundOpacity))
+                        1 -> listOf(surface, accent.copy(alpha = 0.30f * backgroundOpacity))
+                        2 -> listOf(accent.copy(alpha = 0.22f * backgroundOpacity), surface)
+                        else -> listOf(surface, Color.Black.copy(alpha = backgroundOpacity))
                     }
                 ),
                 shape = shape
@@ -2432,10 +2434,10 @@ backgroundTransparency: Float = 0f
                 .matchParentSize()
                 .background(
                     brush = Brush.linearGradient(
-                        colors = listOf(
-                            Color.White.copy(alpha = 0.22f),
+                                                colors = listOf(
+                            Color.White.copy(alpha = 0.22f * backgroundOpacity),
                             Color.Transparent,
-                            Color.Black.copy(alpha = 0.10f)
+                            Color.Black.copy(alpha = 0.10f * backgroundOpacity)
                         )
                     ),
                     shape = shape
@@ -2514,13 +2516,15 @@ backgroundTransparency: Float = 0f
         Color(0xFFC5A3FF), Color(0xFFA5D6A7)
     )
 
-    val index = (design - 1).coerceIn(0, 19)
+        val index = (design - 1).coerceIn(0, 19)
+    val backgroundOpacity = 1f - backgroundTransparency.coerceIn(0f, 1f)
+
     val faceColor = Color(
-    red = faces[index].red * 0.55f + clockColor.red * 0.45f,
-    green = faces[index].green * 0.55f + clockColor.green * 0.45f,
-    blue = faces[index].blue * 0.55f + clockColor.blue * 0.45f,
-    alpha = 1f
-)
+        red = faces[index].red * 0.55f + clockColor.red * 0.45f,
+        green = faces[index].green * 0.55f + clockColor.green * 0.45f,
+        blue = faces[index].blue * 0.55f + clockColor.blue * 0.45f,
+        alpha = backgroundOpacity
+    )
     val accent = clockColor
     val roman = index in 4..7 || index in 16..19
     val noNumbers = index in listOf(2, 6, 10, 14, 18)
@@ -2547,10 +2551,10 @@ backgroundTransparency: Float = 0f
         )
         drawCircle(
             brush = androidx.compose.ui.graphics.Brush.linearGradient(
-                colors = listOf(
-                    Color.White.copy(alpha = 0.28f),
+                                colors = listOf(
+                    Color.White.copy(alpha = 0.28f * backgroundOpacity),
                     Color.Transparent,
-                    Color.Black.copy(alpha = 0.12f)
+                    Color.Black.copy(alpha = 0.12f * backgroundOpacity)
                 ),
                 start = Offset(0f, 0f),
                 end = Offset(size.width, size.height)
