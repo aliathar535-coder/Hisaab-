@@ -608,9 +608,9 @@ val entryTotal = entrySelectedRate * entryQty
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column(
-    Modifier
-        .weight(1f, fill = false)
-        .widthIn(max = 210.dp)
+    modifier = Modifier
+        .weight(1f)
+        .fillMaxWidth()
 ) {
                     Text(
                         "HISAAB",
@@ -619,7 +619,8 @@ val entryTotal = entrySelectedRate * entryQty
                         color = Color.White
                     )
 
-                    Row(
+      Row(
+    modifier = Modifier.fillMaxWidth(),
     verticalAlignment = Alignment.CenterVertically
 ) {
     Column(
