@@ -2294,6 +2294,7 @@ if (dialog == "entry") {
 }
 }
 }
+}
 
 @Composable
 private fun DigitalClockFace(
