@@ -1295,7 +1295,43 @@ Row(
         }
     )
 }
-                
+ 
+Text("घड़ी का वास्तविक आकार: ${clockConfig.clockSizeDp.toInt()} dp")
+Slider(
+    value = clockConfig.clockSizeDp,
+    onValueChange = {
+        clockConfig = clockConfig.copy(clockSizeDp = it)
+    },
+    valueRange = 80f..220f
+)
+
+Text("घड़ी की ऊँचाई: ${clockConfig.clockVerticalOffset.toInt()} dp")
+Slider(
+    value = clockConfig.clockVerticalOffset,
+    onValueChange = {
+        clockConfig = clockConfig.copy(clockVerticalOffset = it)
+    },
+    valueRange = -40f..80f
+)
+
+Text("तारीख और दिन के बीच दूरी: ${clockConfig.clockItemSpacing.toInt()} dp")
+Slider(
+    value = clockConfig.clockItemSpacing,
+    onValueChange = {
+        clockConfig = clockConfig.copy(clockItemSpacing = it)
+    },
+    valueRange = 0f..24f
+)
+
+Text("घड़ी बैकग्राउंड की पारदर्शिता: ${(clockConfig.clockBackgroundAlpha * 100).toInt()}%")
+Slider(
+    value = clockConfig.clockBackgroundAlpha,
+    onValueChange = {
+        clockConfig = clockConfig.copy(clockBackgroundAlpha = it)
+    },
+    valueRange = 0f..1f
+)
+
 Text("घड़ी का रंग")
 Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
     listOf(
