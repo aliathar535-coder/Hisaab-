@@ -1206,10 +1206,6 @@ if (showClockStudio) {
         }
 )
 
-TextButton(onClick = { showClockStudio = false }) {
-    Text("✕", color = Color.White)
-}
-
                     TextButton(
                         onClick = {
                             showClockStudio = false
