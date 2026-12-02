@@ -1035,48 +1035,49 @@ piecePhotoUri = null
                 }
             }
 
-            Row(
-                modifier = Modifier.fillMaxWidth().height(30.dp),
-                verticalAlignment = Alignment.CenterVertically
+                        Row(
+                modifier = Modifier.fillMaxWidth().height(48.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                Text(
-                    "चौड़ाई ${(settingsPanelWidth * 100).toInt()}%",
-                    color = Color.White,
-                    fontSize = 10.sp,
-                    modifier = Modifier.width(82.dp)
-                )
-                Slider(
-                    modifier = Modifier.weight(1f).height(26.dp),
-                    value = settingsPanelWidth,
-                    onValueChange = {
-                        settingsPanelWidth = it
-                        prefs.edit().putFloat("settings_panel_width", it).apply()
-                    },
-                    valueRange = 0.35f..0.95f
-                )
-            }
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        "चौड़ाई ${(settingsPanelWidth * 100).toInt()}%",
+                        color = Color.White,
+                        fontSize = 9.sp
+                    )
+                    Slider(
+                        modifier = Modifier.fillMaxWidth().height(22.dp),
+                        value = settingsPanelWidth,
+                        onValueChange = {
+                            settingsPanelWidth = it
+                            prefs.edit()
+                                .putFloat("settings_panel_width", it)
+                                .apply()
+                        },
+                        valueRange = 0.35f..0.95f
+                    )
+                }
 
-            Row(
-                modifier = Modifier.fillMaxWidth().height(30.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    "ऊँचाई ${(settingsPanelHeight * 100).toInt()}%",
-                    color = Color.White,
-                    fontSize = 10.sp,
-                    modifier = Modifier.width(82.dp)
-                )
-                Slider(
-                    modifier = Modifier.weight(1f).height(26.dp),
-                    value = settingsPanelHeight,
-                    onValueChange = {
-                        settingsPanelHeight = it
-                        prefs.edit().putFloat("settings_panel_height", it).apply()
-                    },
-                    valueRange = 0.35f..0.90f
-                )
-            }
-
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        "ऊँचाई ${(settingsPanelHeight * 100).toInt()}%",
+                        color = Color.White,
+                        fontSize = 9.sp
+                    )
+                    Slider(
+                        modifier = Modifier.fillMaxWidth().height(22.dp),
+                        value = settingsPanelHeight,
+                        onValueChange = {
+                            settingsPanelHeight = it
+                            prefs.edit()
+                                .putFloat("settings_panel_height", it)
+                                .apply()
+                        },
+                        valueRange = 0.35f..0.90f
+                    )
+                }
+                        }
             Row(
                 modifier = Modifier.fillMaxWidth().height(34.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -1213,51 +1214,49 @@ if (showClockStudio) {
                                 }
 
                 
-                Row(
-                    modifier = Modifier.fillMaxWidth().height(30.dp),
-                    verticalAlignment = Alignment.CenterVertically
+                                Row(
+                    modifier = Modifier.fillMaxWidth().height(48.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    Text(
-                        "चौड़ाई ${(clockStudioWidth * 100).toInt()}%",
-                        color = Color.White,
-                        fontSize = 10.sp,
-                        modifier = Modifier.width(82.dp)
-                    )
-                    Slider(
-                        modifier = Modifier.weight(1f).height(26.dp),
-                        value = clockStudioWidth,
-                        onValueChange = {
-                            clockStudioWidth = it
-                            prefs.edit()
-                                .putFloat("clock_studio_width", it)
-                                .apply()
-                        },
-                        valueRange = 0.40f..0.95f
-                    )
-                }
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            "चौड़ाई ${(clockStudioWidth * 100).toInt()}%",
+                            color = Color.White,
+                            fontSize = 9.sp
+                        )
+                        Slider(
+                            modifier = Modifier.fillMaxWidth().height(22.dp),
+                            value = clockStudioWidth,
+                            onValueChange = {
+                                clockStudioWidth = it
+                                prefs.edit()
+                                    .putFloat("clock_studio_width", it)
+                                    .apply()
+                            },
+                            valueRange = 0.40f..0.95f
+                        )
+                    }
 
-                Row(
-                    modifier = Modifier.fillMaxWidth().height(30.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        "ऊँचाई ${(clockStudioHeight * 100).toInt()}%",
-                        color = Color.White,
-                        fontSize = 10.sp,
-                        modifier = Modifier.width(82.dp)
-                    )
-                    Slider(
-                        modifier = Modifier.weight(1f).height(26.dp),
-                        value = clockStudioHeight,
-                        onValueChange = {
-                            clockStudioHeight = it
-                            prefs.edit()
-                                .putFloat("clock_studio_height", it)
-                                .apply()
-                        },
-                        valueRange = 0.40f..0.95f
-                    )
-                }
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            "ऊँचाई ${(clockStudioHeight * 100).toInt()}%",
+                            color = Color.White,
+                            fontSize = 9.sp
+                        )
+                        Slider(
+                            modifier = Modifier.fillMaxWidth().height(22.dp),
+                            value = clockStudioHeight,
+                            onValueChange = {
+                                clockStudioHeight = it
+                                prefs.edit()
+                                    .putFloat("clock_studio_height", it)
+                                    .apply()
+                            },
+                            valueRange = 0.40f..0.95f
+                        )
+                    }
+                                }
 
                 Row(
                     modifier = Modifier.fillMaxWidth().height(34.dp),
