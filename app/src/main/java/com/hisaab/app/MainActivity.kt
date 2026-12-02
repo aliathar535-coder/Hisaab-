@@ -2539,12 +2539,12 @@ private fun AnalogClockFace(
                 isAntiAlias = true
                 textAlign = android.graphics.Paint.Align.CENTER
                 textSize = radius * if (largeNumbers) 0.19f else 0.15f
-                color = android.graphics.Color.argb(
-                    255,
-                    (accent.red * 255).toInt(),
-                    (accent.green * 255).toInt(),
-                    (accent.blue * 255).toInt()
-                )
+    color = android.graphics.Color.argb(
+    255,
+    (clockColor.red * 255).toInt(),
+    (clockColor.green * 255).toInt(),
+    (clockColor.blue * 255).toInt()
+)
                 typeface = when {
                     roman -> android.graphics.Typeface.create(
                         "serif",
