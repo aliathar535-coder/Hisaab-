@@ -599,18 +599,21 @@ fontFamily = clockFontFamily(clockConfig.customTextFontFamily),
 style = clockLabelStyle(Color(clockConfig.customTextColor), clockConfig.text3D)
 )
                 }
-        if (clockConfig.mode == "Analog") {
+        
     AnalogClockFace(
-    timeMillis = clockNow,
-    clockColor = Color(clockConfig.clockColor),
-    showSeconds = clockConfig.showSeconds,
-    design = clockConfig.design,
-    hourHandColor = Color(clockConfig.hourHandColor),
-    minuteHandColor = Color(clockConfig.minuteHandColor),
-    secondHandColor = Color(clockConfig.secondHandColor)
-)
+        timeMillis = clockNow,
+        clockColor = Color(clockConfig.clockColor),
+        showSeconds = clockConfig.showSeconds,
+        design = clockConfig.design,
+        hourHandColor = Color(clockConfig.hourHandColor),
+        minuteHandColor = Color(clockConfig.minuteHandColor),
+        secondHandColor = Color(clockConfig.secondHandColor),
+        sizeDp = clockConfig.clockSizeDp.toInt()
+    )
+
 } else {
-        DigitalClockFace(
+        
+    DigitalClockFace(
         timeMillis = clockNow,
         clockColor = Color(clockConfig.clockColor),
         textSize = clockConfig.textSize,
@@ -621,7 +624,9 @@ style = clockLabelStyle(Color(clockConfig.customTextColor), clockConfig.text3D)
         use24Hour = clockConfig.use24Hour,
         showAmPm = clockConfig.showAmPm,
         digitalFontFamily = clockConfig.digitalFontFamily,
+        sizeDp = clockConfig.clockSizeDp.toInt()
     )
+
         }
 
                 if (clockConfig.showDay) {
