@@ -2605,6 +2605,14 @@ private fun AnalogClockFace(
                 cap = androidx.compose.ui.graphics.StrokeCap.Round
             )
 
+                        drawLine(
+                color = color.copy(alpha = 0.30f),
+                start = Offset(center.x + 2f, center.y + 2f),
+                end = Offset(end.x + 2f, end.y + 2f),
+                strokeWidth = width + 3.dp.toPx(),
+                cap = androidx.compose.ui.graphics.StrokeCap.Round
+            )
+
             drawLine(
                 color = color,
                 start = center,
