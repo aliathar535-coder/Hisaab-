@@ -51,6 +51,7 @@ import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.nativeCanvas
@@ -1186,23 +1187,28 @@ if (showClockStudio) {
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        "घड़ी और तारीख की सजावट",
-                        color = Color.White,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier
-                            .weight(1f)
-                            .pointerInput(Unit) {
-                                detectDragGestures { _, dragAmount ->
-                                    clockStudioOffsetX += dragAmount.x
-                                    clockStudioOffsetY += dragAmount.y
+    "घड़ी और तारीख की सजावट",
+    color = Color.White,
+    fontSize = 12.sp,
+    fontWeight = FontWeight.Bold,
+    modifier = Modifier
+        .weight(1f)
+        .pointerInput(Unit) {
+            detectDragGestures { _, dragAmount ->
+                clockStudioOffsetX += dragAmount.x
+                clockStudioOffsetY += dragAmount.y
 
-                                    prefs.edit()
-                                        .putFloat("clock_studio_offset_x", clockStudioOffsetX)
-                                        .putFloat("clock_studio_offset_y", clockStudioOffsetY)
-                                        .apply()
-                                }
-                            }
-                    )
+                prefs.edit()
+                    .putFloat("clock_studio_offset_x", clockStudioOffsetX)
+                    .putFloat("clock_studio_offset_y", clockStudioOffsetY)
+                    .apply()
+            }
+        }
+)
+
+TextButton(onClick = { showClockStudio = false }) {
+    Text("✕", color = Color.White)
+}
 
                     TextButton(
                         onClick = {
@@ -1215,49 +1221,54 @@ if (showClockStudio) {
 
                 
                                 Row(
-                    modifier = Modifier.fillMaxWidth().height(48.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            "चौड़ाई ${(clockStudioWidth * 100).toInt()}%",
-                            color = Color.White,
-                            fontSize = 9.sp
-                        )
-                        Slider(
-                            modifier = Modifier.fillMaxWidth().height(22.dp),
-                            value = clockStudioWidth,
-                            onValueChange = {
-                                clockStudioWidth = it
-                                prefs.edit()
-                                    .putFloat("clock_studio_width", it)
-                                    .apply()
-                            },
-                            valueRange = 0.40f..0.95f
-                        )
-                    }
+    modifier = Modifier.fillMaxWidth().height(42.dp),
+    verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.spacedBy(8.dp)
+) {
+    Column(modifier = Modifier.weight(1f)) {
+        Text(
+            "चौड़ाई ${(clockStudioWidth * 100).toInt()}%",
+            color = Color.White,
+            fontSize = 9.sp
+        )
+        Slider(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(30.dp)
+                .graphicsLayer { scaleY = 0.55f },
+            value = clockStudioWidth,
+            onValueChange = {
+                clockStudioWidth = it
+                prefs.edit()
+                    .putFloat("clock_studio_width", it)
+                    .apply()
+            },
+            valueRange = 0.40f..0.95f
+        )
+    }
 
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            "ऊँचाई ${(clockStudioHeight * 100).toInt()}%",
-                            color = Color.White,
-                            fontSize = 9.sp
-                        )
-                        Slider(
-                            modifier = Modifier.fillMaxWidth().height(22.dp),
-                            value = clockStudioHeight,
-                            onValueChange = {
-                                clockStudioHeight = it
-                                prefs.edit()
-                                    .putFloat("clock_studio_height", it)
-                                    .apply()
-                            },
-                            valueRange = 0.40f..0.95f
-                        )
-                    }
+    Column(modifier = Modifier.weight(1f)) {
+        Text(
+            "ऊँचाई ${(clockStudioHeight * 100).toInt()}%",
+            color = Color.White,
+            fontSize = 9.sp
+        )
+        Slider(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(30.dp)
+                .graphicsLayer { scaleY = 0.55f },
+            value = clockStudioHeight,
+            onValueChange = {
+                clockStudioHeight = it
+                prefs.edit()
+                    .putFloat("clock_studio_height", it)
+                    .apply()
+            },
+            valueRange = 0.40f..0.95f
+        )
+    }
                                 }
-
                 Row(
                     modifier = Modifier.fillMaxWidth().height(34.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -1305,7 +1316,7 @@ if (showClockStudio) {
                         .verticalScroll(
                             androidx.compose.foundation.rememberScrollState()
                         ),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                    verticalArrangement = Arrangement.spacedBy(5.dp)
                 ) {
                 Text("घड़ी का प्रकार")
 
