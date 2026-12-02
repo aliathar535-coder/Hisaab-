@@ -445,6 +445,17 @@ var settingsPanelHeight by remember {
 var showClockStudio by remember {
     mutableStateOf(false)
 }
+var clockStudioWidth by remember {
+    mutableFloatStateOf(
+        prefs.getFloat("clock_studio_width", 0.58f)
+    )
+}
+
+var clockStudioHeight by remember {
+    mutableFloatStateOf(
+        prefs.getFloat("clock_studio_height", 0.72f)
+    )
+}
 
 var clockConfig by remember {
     mutableStateOf(loadClockConfig(prefs))
@@ -1020,20 +1031,88 @@ piecePhotoUri = null
     }
     }
 if (showClockStudio) {
-    AlertDialog(
+        Dialog(
         onDismissRequest = {
             showClockStudio = false
         },
-        title = {
-            Text("घड़ी और तारीख की सजावट")
-        },
-        text = {
+        properties = DialogProperties(
+            usePlatformDefaultWidth = false
+        )
+    ) {
+        Box(
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.BottomEnd
+        ) {
             Column(
                 modifier = Modifier
-                    .heightIn(max = 480.dp)
-                    .verticalScroll(androidx.compose.foundation.rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
+                    .fillMaxWidth(clockStudioWidth)
+                    .fillMaxHeight(clockStudioHeight)
+                    .background(
+                        Color(0xFF101B2B),
+                        RoundedCornerShape(18.dp)
+                    )
+                    .padding(10.dp)
             ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        "घड़ी और तारीख की सजावट",
+                        color = Color.White,
+                        fontWeight = FontWeight.Bold
+                    )
+                    TextButton(
+                        onClick = {
+                            showClockStudio = false
+                        }
+                    ) {
+                        Text("✕", color = Color.White)
+                    }
+                }
+
+                Text(
+                    "विंडो की चौड़ाई: ${(clockStudioWidth * 100).toInt()}%",
+                    color = Color.White,
+                    fontSize = 12.sp
+                )
+                Slider(
+                    value = clockStudioWidth,
+                    onValueChange = {
+                        clockStudioWidth = it
+                        prefs.edit()
+                            .putFloat("clock_studio_width", it)
+                            .apply()
+                    },
+                    valueRange = 0.40f..0.95f
+                )
+
+                Text(
+                    "विंडो की ऊँचाई: ${(clockStudioHeight * 100).toInt()}%",
+                    color = Color.White,
+                    fontSize = 12.sp
+                )
+                Slider(
+                    value = clockStudioHeight,
+                    onValueChange = {
+                        clockStudioHeight = it
+                        prefs.edit()
+                            .putFloat("clock_studio_height", it)
+                            .apply()
+                    },
+                    valueRange = 0.40f..0.95f
+                )
+
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth()
+                        .verticalScroll(
+                            androidx.compose.foundation.rememberScrollState()
+                        ),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
                 Text("घड़ी का प्रकार")
 
                 Row(
@@ -1919,25 +1998,32 @@ Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                         }
                     )
                 }
-        }
-        },
-        confirmButton = {
-            TextButton(onClick = {
-                showClockStudio = false
-            }) {
-                Text("सेव")
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = {
-                showClockStudio = false
-            }) {
-                Text("बंद करें")
-            }
-        }
-    )
-}
+                        }
 
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.End
+                ) {
+                    TextButton(
+                        onClick = {
+                            showClockStudio = false
+                        }
+                    ) {
+                        Text("बंद करें")
+                    }
+
+                    TextButton(
+                        onClick = {
+                            showClockStudio = false
+                        }
+                    ) {
+                        Text("सेव")
+                    }
+                }
+            }
+        }
+    }
+        }
 if (activeClockPicker >= 0) {
     AlertDialog(
         onDismissRequest = {
