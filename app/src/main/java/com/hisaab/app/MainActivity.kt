@@ -660,21 +660,22 @@ if (clockConfig.showDate) {
 fontFamily = clockFontFamily(clockConfig.dateFontFamily),
 style = clockLabelStyle(Color(clockConfig.dateColor), clockConfig.text3D)
     )
-    Text(
+        Text(
         SimpleDateFormat("yyyy", Locale.getDefault())
             .format(Date(clockNow)),
         color = Color(clockConfig.yearColor),
         fontSize = clockConfig.yearTextSize.sp,
         fontWeight = when (clockConfig.yearFontWeight) {
-    "thin" -> FontWeight.Thin
-    "normal" -> FontWeight.Normal
-    else -> FontWeight.Bold
-},
-fontFamily = clockFontFamily(clockConfig.customTextFontFamily),
-style = clockLabelStyle(Color(clockConfig.customTextColor), clockConfig.text3D)
-style = clockLabelStyle(Color(clockConfig.yearColor), clockConfig.text3D)
-)
-}
+            "thin" -> FontWeight.Thin
+            "normal" -> FontWeight.Normal
+            else -> FontWeight.Bold
+        },
+        fontFamily = clockFontFamily(clockConfig.yearFontFamily),
+        style = clockLabelStyle(
+            Color(clockConfig.yearColor),
+            clockConfig.text3D
+        )
+    )
                 if (clockConfig.showCustomText &&
             clockConfig.customTextPosition == "bottom" &&
             clockConfig.customText.isNotBlank()
