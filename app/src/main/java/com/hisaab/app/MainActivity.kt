@@ -753,7 +753,9 @@ style = clockLabelStyle(
     }
 
                         }
-
+Spacer(
+    modifier = Modifier.weight(1f)
+)
                     // Clock Design Settings Icon
                     IconButton(
                         onClick = {
