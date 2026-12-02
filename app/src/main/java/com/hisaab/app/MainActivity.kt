@@ -955,9 +955,6 @@ piecePhotoUri = null
         }
     }
     }
-    }
-    }
-    }
 if (showClockStudio) {
     AlertDialog(
         onDismissRequest = {
@@ -2290,7 +2287,6 @@ if (dialog == "entry") {
     )
 }
 
-}
 }
 
 @Composable
