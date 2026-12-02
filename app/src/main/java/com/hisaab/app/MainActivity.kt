@@ -442,6 +442,11 @@ var settingsPanelHeight by remember {
         prefs.getFloat("settings_panel_height", 0.58f)
     )
 }
+var settingsPanelPosition by remember {
+    mutableStateOf(
+        prefs.getString("settings_panel_position", "bottom_end") ?: "bottom_end"
+    )
+}
 var showClockStudio by remember {
     mutableStateOf(false)
 }
@@ -454,6 +459,11 @@ var clockStudioWidth by remember {
 var clockStudioHeight by remember {
     mutableFloatStateOf(
         prefs.getFloat("clock_studio_height", 0.72f)
+    )
+}
+var clockStudioPosition by remember {
+    mutableStateOf(
+        prefs.getString("clock_studio_position", "bottom_end") ?: "bottom_end"
     )
 }
 
@@ -942,7 +952,12 @@ piecePhotoUri = null
     if (showSettingsPanel) {
     Box(
         modifier = Modifier.fillMaxSize(),
-        contentAlignment = Alignment.BottomEnd
+        contentAlignment = when (settingsPanelPosition) {
+    "top_start" -> Alignment.TopStart
+    "top_end" -> Alignment.TopEnd
+    "bottom_start" -> Alignment.BottomStart
+    else -> Alignment.BottomEnd
+}
     ) {
         Column(
             modifier = Modifier
@@ -1041,7 +1056,12 @@ if (showClockStudio) {
     ) {
         Box(
             modifier = Modifier.fillMaxSize(),
-            contentAlignment = Alignment.BottomEnd
+            contentAlignment = when (clockStudioPosition) {
+    "top_start" -> Alignment.TopStart
+    "top_end" -> Alignment.TopEnd
+    "bottom_start" -> Alignment.BottomStart
+    else -> Alignment.BottomEnd
+            }
         ) {
             Column(
                 modifier = Modifier
