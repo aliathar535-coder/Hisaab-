@@ -275,6 +275,25 @@ private fun clockLabelStyle(
         }
     )
 }
+private fun clockTextStyle(
+    color: Color,
+    config: ClockDateConfig
+): androidx.compose.ui.text.TextStyle {
+    val base = clockLabelStyle(color, config.text3D)
+
+    return if (
+        config.textGradientEnabled &&
+        config.textGradientColors.size >= 3
+    ) {
+        base.copy(
+            brush = Brush.linearGradient(
+                config.textGradientColors.map { Color(it) }
+            )
+        )
+    } else {
+        base
+    }
+}
 private fun loadClockConfig(
     prefs: android.content.SharedPreferences
 ): ClockDateConfig {
