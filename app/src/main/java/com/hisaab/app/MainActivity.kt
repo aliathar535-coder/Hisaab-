@@ -691,7 +691,7 @@ val entryTotal = entrySelectedRate * entryQty
         else -> FontWeight.Bold
     }, 
 fontFamily = clockFontFamily(clockConfig.customTextFontFamily),
-style = clockLabelStyle(Color(clockConfig.customTextColor), clockConfig.text3D)
+style = clockTextStyle(Color(clockConfig.customTextColor), clockConfig)
 )
                 }
         
@@ -739,7 +739,7 @@ backgroundTransparency = clockConfig.clockBackgroundAlpha
     else -> FontWeight.Bold
 },
 fontFamily = clockFontFamily(clockConfig.dayFontFamily),
-style = clockLabelStyle(Color(clockConfig.dayColor), clockConfig.text3D)
+style = clockTextStyle(Color(clockConfig.dayColor), clockConfig)
             )
         }
 
@@ -1509,7 +1509,7 @@ style = clockTextStyle(Color(clockConfig.dateColor), clockConfig)
     else -> FontWeight.Bold
 },
 fontFamily = clockFontFamily(clockConfig.yearFontFamily),
-style = clockLabelStyle(Color(clockConfig.yearColor), clockConfig.text3D)
+style = clockTextStyle(Color(clockConfig.yearColor), clockConfig)
             )
         }
 
