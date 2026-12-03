@@ -1317,23 +1317,34 @@ Row(
                         ),
                     verticalArrangement = Arrangement.spacedBy(2.dp)
                 ) {
-                Text("घड़ी का प्रकार")
+                Text(
+    "घड़ी का प्रकार",
+    color = Color(0xFFF2F6FF),
+    fontSize = 10.sp,
+    fontWeight = FontWeight.SemiBold
+)
 
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Button(onClick = {
-                        clockConfig = clockConfig.copy(mode = "Digital")
-                    }) {
-                        Text("Digital")
-                    }
+Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+    OutlinedButton(
+        onClick = {
+            clockConfig = clockConfig.copy(mode = "Digital")
+        },
+        modifier = Modifier.height(28.dp),
+        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp)
+    ) {
+        Text("Digital", fontSize = 10.sp, color = Color.White)
+    }
 
-                    Button(onClick = {
-                        clockConfig = clockConfig.copy(mode = "Analog")
-                    }) {
-                        Text("Analog")
-                    }
-                }
+    OutlinedButton(
+        onClick = {
+            clockConfig = clockConfig.copy(mode = "Analog")
+        },
+        modifier = Modifier.height(28.dp),
+        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp)
+    ) {
+        Text("Analog", fontSize = 10.sp, color = Color.White)
+    }
+}
                 Card(
     modifier = Modifier.fillMaxWidth(),
     colors = CardDefaults.cardColors(
