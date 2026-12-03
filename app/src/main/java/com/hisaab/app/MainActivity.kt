@@ -244,7 +244,10 @@ private data class ClockDateConfig(
     val clockSizeDp: Float = 140f,
     val clockVerticalOffset: Float = 0f,
     val clockItemSpacing: Float = 4f,
-    val clockBackgroundAlpha: Float = 0f
+        val clockBackgroundAlpha: Float = 0f,
+    val textGradientEnabled: Boolean = false,
+    val textGradientColors: List<Long> =
+        listOf(0xFFFFD166L, 0xFF65E6D2L, 0xFF8EAAFFL)
 )
 private fun clockFontFamily(name: String): FontFamily {
     return when (name) {
@@ -319,7 +322,16 @@ private fun loadClockConfig(
                 clockSizeDp = json.optDouble("clockSizeDp", 140.0).toFloat(),
         clockVerticalOffset = json.optDouble("clockVerticalOffset", 0.0).toFloat(),
         clockItemSpacing = json.optDouble("clockItemSpacing", 4.0).toFloat(),
-        clockBackgroundAlpha = json.optDouble("clockBackgroundAlpha", 0.0).toFloat()
+                clockBackgroundAlpha = json.optDouble("clockBackgroundAlpha", 0.0).toFloat(),
+        textGradientEnabled = json.optBoolean("textGradientEnabled", false),
+        textGradientColors = run {
+            val savedColors = json.optJSONArray("textGradientColors")
+            if (savedColors != null && savedColors.length() >= 3) {
+                (0..2).map { savedColors.optLong(it) }
+            } else {
+                listOf(0xFFFFD166L, 0xFF65E6D2L, 0xFF8EAAFFL)
+            }
+        }
     )
 }
 
@@ -367,7 +379,10 @@ private fun saveClockConfig(
         put("clockItemSpacing", config.clockItemSpacing.toDouble())
         put("clockBackgroundAlpha", config.clockBackgroundAlpha.toDouble())
     }
-
+        put("textGradientEnabled", config.textGradientEnabled)
+        put("textGradientColors", JSONArray().apply {
+            config.textGradientColors.take(3).forEach { put(it) }
+        })
     prefs.edit()
         .putString("clock_date_config", json.toString())
         .apply()
