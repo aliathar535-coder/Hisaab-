@@ -1526,7 +1526,7 @@ fontFamily = clockFontFamily(clockConfig.customTextFontFamily),
 style = clockTextStyle(Color(clockConfig.customTextColor), clockConfig)
     },
         fontFamily = clockFontFamily(clockConfig.customTextFontFamily),
-style = clockLabelStyle(Color(clockConfig.customTextColor), clockConfig.text3D)
+style = clockTextStyle(Color(clockConfig.customTextColor), clockConfig)
 )
         }
     }
