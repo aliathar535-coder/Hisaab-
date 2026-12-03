@@ -354,6 +354,7 @@ private fun loadClockConfig(
     )
 }
 
+
 private fun saveClockConfig(
     prefs: android.content.SharedPreferences,
     config: ClockDateConfig
@@ -393,19 +394,22 @@ private fun saveClockConfig(
         put("customTextFontWeight", config.customTextFontWeight)
         put("customTextPosition", config.customTextPosition)
         put("customTextFontFamily", config.customTextFontFamily)
-                put("clockSizeDp", config.clockSizeDp.toDouble())
+        put("clockSizeDp", config.clockSizeDp.toDouble())
         put("clockVerticalOffset", config.clockVerticalOffset.toDouble())
         put("clockItemSpacing", config.clockItemSpacing.toDouble())
         put("clockBackgroundAlpha", config.clockBackgroundAlpha.toDouble())
-    }
+
         put("textGradientEnabled", config.textGradientEnabled)
         put("textGradientColors", JSONArray().apply {
             config.textGradientColors.take(3).forEach { put(it) }
         })
+    }
+
     prefs.edit()
         .putString("clock_date_config", json.toString())
         .apply()
 }
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
