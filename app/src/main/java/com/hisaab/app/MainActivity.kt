@@ -786,9 +786,9 @@ style = clockTextStyle(Color(clockConfig.dateColor), clockConfig)
             else -> FontWeight.Bold
         },
         fontFamily = clockFontFamily(clockConfig.yearFontFamily),
-        style = clockLabelStyle(
-            Color(clockConfig.yearColor),
-            clockConfig.text3D
+        style = clockTextStyle(
+    Color(clockConfig.yearColor),
+    clockConfig
         )
     )
                 if (clockConfig.showCustomText &&
@@ -805,9 +805,9 @@ style = clockTextStyle(Color(clockConfig.dateColor), clockConfig)
         else -> FontWeight.Bold
     },
     fontFamily = clockFontFamily(clockConfig.customTextFontFamily),
-style = clockLabelStyle(
+style = clockTextStyle(
     Color(clockConfig.customTextColor),
-    clockConfig.text3D
+    clockConfig
 )
 )
         }
