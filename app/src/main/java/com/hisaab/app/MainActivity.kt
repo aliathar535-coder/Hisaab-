@@ -1315,7 +1315,7 @@ Row(
                         .verticalScroll(
                             androidx.compose.foundation.rememberScrollState()
                         ),
-                    verticalArrangement = Arrangement.spacedBy(5.dp)
+                    verticalArrangement = Arrangement.spacedBy(2.dp)
                 ) {
                 Text("घड़ी का प्रकार")
 
@@ -1343,7 +1343,7 @@ Row(
     Column(
     modifier = Modifier
         .fillMaxWidth()
-        .padding(12.dp)
+        .padding(7.dp)
         .offset(y = clockConfig.clockVerticalOffset.dp),
     verticalArrangement = Arrangement.spacedBy(clockConfig.clockItemSpacing.dp),
     horizontalAlignment = Alignment.CenterHorizontally
@@ -1500,7 +1500,7 @@ style = clockLabelStyle(Color(clockConfig.customTextColor), clockConfig.text3D)
 )
 
                 Column(
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                    verticalArrangement = Arrangement.spacedBy(3.dp)
                 ) {
                     (1..20).chunked(4).forEach { group ->
                         Row(
@@ -1514,7 +1514,7 @@ style = clockLabelStyle(Color(clockConfig.customTextColor), clockConfig.text3D)
                                     },
                                     modifier = Modifier
                                         .weight(1f)
-                                        .height(76.dp),
+                                        .height(50.dp),
                                     contentPadding = PaddingValues(2.dp),
                                     colors = ButtonDefaults.outlinedButtonColors(
                                         containerColor =
@@ -1538,7 +1538,7 @@ style = clockLabelStyle(Color(clockConfig.customTextColor), clockConfig.text3D)
         hourHandColor = Color(clockConfig.hourHandColor),
         minuteHandColor = Color(clockConfig.minuteHandColor),
         secondHandColor = Color(clockConfig.secondHandColor),
-        sizeDp = 48
+        sizeDp = 30
     )
 } else {
     DigitalClockFace(
@@ -1552,7 +1552,7 @@ style = clockLabelStyle(Color(clockConfig.customTextColor), clockConfig.text3D)
         use24Hour = clockConfig.use24Hour,
         showAmPm = clockConfig.showAmPm,
         digitalFontFamily = clockConfig.digitalFontFamily,
-        sizeDp = 64
+        sizeDp = 42
     )
                                         }
                                         }
@@ -1563,7 +1563,7 @@ style = clockLabelStyle(Color(clockConfig.customTextColor), clockConfig.text3D)
         "✓ ${number}. ${clockDesignNames[number - 1]}"
     else
         "${number}. ${clockDesignNames[number - 1]}",
-    fontSize = 9.sp,
+    fontSize = 8.sp,
     maxLines = 1,
     color = if (clockConfig.design == number)
         Color(0xFF65E6D2) else Color.White,
