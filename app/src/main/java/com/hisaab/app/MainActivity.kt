@@ -2070,6 +2070,32 @@ Row {
     }
 }
 
+Text("तीन रंगों वाला टेक्स्ट ग्रेडिएंट")
+
+Row(verticalAlignment = Alignment.CenterVertically) {
+    Text("ग्रेडिएंट चालू करें")
+    Spacer(Modifier.weight(1f))
+    Switch(
+        checked = clockConfig.textGradientEnabled,
+        onCheckedChange = {
+            clockConfig = clockConfig.copy(
+                textGradientEnabled = it
+            )
+        }
+    )
+}
+
+Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    clockConfig.textGradientColors.take(3).forEachIndexed { index, shade ->
+        TextButton(
+            onClick = {
+                openClockColorPicker(8 + index, shade)
+            }
+        ) {
+            Text("रंग ${index + 1}", color = Color(shade))
+        }
+    }
+}
   Text("अपने नाम का रंग")
 
 TextButton(onClick = {
@@ -2497,15 +2523,20 @@ TextButton(onClick = {
                 ).toLong() and 0xFFFFFFFFL
 
                 clockConfig = when (activeClockPicker) {
-                    0 -> clockConfig.copy(clockColor = picked)
-                    1 -> clockConfig.copy(hourHandColor = picked)
-                    2 -> clockConfig.copy(minuteHandColor = picked)
-                    3 -> clockConfig.copy(secondHandColor = picked)
-                    4 -> clockConfig.copy(dateColor = picked)
-                    5 -> clockConfig.copy(customTextColor = picked)
-                    6 -> clockConfig.copy(dayColor = picked)
-                    7 -> clockConfig.copy(yearColor = picked)
-                    else -> clockConfig
+    0 -> clockConfig.copy(clockColor = picked)
+    1 -> clockConfig.copy(hourHandColor = picked)
+    2 -> clockConfig.copy(minuteHandColor = picked)
+    3 -> clockConfig.copy(secondHandColor = picked)
+    4 -> clockConfig.copy(dateColor = picked)
+    5 -> clockConfig.copy(customTextColor = picked)
+    6 -> clockConfig.copy(dayColor = picked)
+    7 -> clockConfig.copy(yearColor = picked)
+    in 8..10 -> {
+        val colors = clockConfig.textGradientColors.toMutableList()
+        colors[activeClockPicker - 8] = picked
+        clockConfig.copy(textGradientColors = colors)
+    }
+    else -> clockConfig
                 }
 
                 activeClockPicker = -1
