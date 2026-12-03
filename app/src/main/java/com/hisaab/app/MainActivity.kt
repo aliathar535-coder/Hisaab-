@@ -1517,17 +1517,21 @@ style = clockLabelStyle(Color(clockConfig.yearColor), clockConfig.text3D)
             clockConfig.customTextPosition == "bottom" &&
             clockConfig.customText.isNotBlank()
         ) {
-    fontWeight = when (clockConfig.customTextFontWeight) {
-    "thin" -> FontWeight.Thin
-    "normal" -> FontWeight.Normal
-    else -> FontWeight.Bold
-},
-fontFamily = clockFontFamily(clockConfig.customTextFontFamily),
-style = clockTextStyle(Color(clockConfig.customTextColor), clockConfig)
-    },
-        fontFamily = clockFontFamily(clockConfig.customTextFontFamily),
-style = clockTextStyle(Color(clockConfig.customTextColor), clockConfig)
-)
+                Text(
+                clockConfig.customText,
+                color = Color(clockConfig.customTextColor),
+                fontSize = clockConfig.customTextSize.sp,
+                fontWeight = when (clockConfig.customTextFontWeight) {
+                    "thin" -> FontWeight.Thin
+                    "normal" -> FontWeight.Normal
+                    else -> FontWeight.Bold
+                },
+                fontFamily = clockFontFamily(clockConfig.customTextFontFamily),
+                style = clockTextStyle(
+                    Color(clockConfig.customTextColor),
+                    clockConfig
+                )
+            )
         }
     }
 }
