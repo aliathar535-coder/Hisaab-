@@ -1462,7 +1462,7 @@ backgroundTransparency = clockConfig.clockBackgroundAlpha
     else -> FontWeight.Bold
 },
 fontFamily = clockFontFamily(clockConfig.dayFontFamily),
-style = clockLabelStyle(Color(clockConfig.dayColor), clockConfig.text3D)
+style = clockTextStyle(Color(clockConfig.dayColor), clockConfig)
             )
         }
 
@@ -1480,7 +1480,7 @@ style = clockLabelStyle(Color(clockConfig.dayColor), clockConfig.text3D)
         else -> FontWeight.Bold
     },
 fontFamily = clockFontFamily(clockConfig.customTextFontFamily),
-style = clockLabelStyle(Color(clockConfig.customTextColor), clockConfig.text3D)
+style = clockTextStyle(Color(clockConfig.customTextColor), clockConfig)
 )
         }
 
@@ -1496,7 +1496,7 @@ fontWeight = when (clockConfig.dateFontWeight) {
     else -> FontWeight.Bold
 },
 fontFamily = clockFontFamily(clockConfig.dateFontFamily),
-style = clockLabelStyle(Color(clockConfig.dateColor), clockConfig.text3D)
+style = clockTextStyle(Color(clockConfig.dateColor), clockConfig)
             )
             Text(
                 SimpleDateFormat("yyyy", Locale.getDefault())
