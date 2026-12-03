@@ -2444,15 +2444,20 @@ TextButton(onClick = {
     val shade = favoriteClockColors[selectedFavoriteSlot]
 
     clockConfig = when (activeClockPicker) {
-        0 -> clockConfig.copy(clockColor = shade)
-        1 -> clockConfig.copy(hourHandColor = shade)
-        2 -> clockConfig.copy(minuteHandColor = shade)
-        3 -> clockConfig.copy(secondHandColor = shade)
-        4 -> clockConfig.copy(dateColor = shade)
-        5 -> clockConfig.copy(customTextColor = shade)
-        6 -> clockConfig.copy(dayColor = shade)
-        7 -> clockConfig.copy(yearColor = shade)
-        else -> clockConfig
+    0 -> clockConfig.copy(clockColor = shade)
+    1 -> clockConfig.copy(hourHandColor = shade)
+    2 -> clockConfig.copy(minuteHandColor = shade)
+    3 -> clockConfig.copy(secondHandColor = shade)
+    4 -> clockConfig.copy(dateColor = shade)
+    5 -> clockConfig.copy(customTextColor = shade)
+    6 -> clockConfig.copy(dayColor = shade)
+    7 -> clockConfig.copy(yearColor = shade)
+    in 8..10 -> {
+        val colors = clockConfig.textGradientColors.toMutableList()
+        colors[activeClockPicker - 8] = shade
+        clockConfig.copy(textGradientColors = colors)
+    }
+    else -> clockConfig
     }
 
     activeClockPicker = -1
