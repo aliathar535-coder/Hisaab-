@@ -249,9 +249,42 @@ private data class ClockDateConfig(
     val textGradientColors: List<Long> =
         listOf(0xFFFFD166L, 0xFF65E6D2L, 0xFF8EAAFFL),
     val textGradientAngle: Float = 0f,
-    val textPreset: Int = 0,
+        val textPreset: Int = 0,
+    val textItalic: Boolean = false,
     val settingsTextColor: Long = 0xFFFFFFFFL
 )
+    private data class ClockTextPreset(
+    val name: String,
+    val family: String,
+    val weight: String,
+    val italic: Boolean
+)
+
+private val clockTextPresets = listOf(
+    "sans" to "आधुनिक",
+    "serif" to "क्लासिक",
+    "mono" to "डिजिटल",
+    "cursive" to "स्टाइलिश",
+    "default" to "सामान्य"
+).flatMap { (family, familyName) ->
+    listOf(
+        "thin" to "Thin",
+        "light" to "Light",
+        "normal" to "Regular",
+        "medium" to "Medium",
+        "bold" to "Bold"
+    ).flatMap { (weight, weightName) ->
+        listOf(false, true).map { italic ->
+            ClockTextPreset(
+                name = "$familyName $weightName" +
+                    if (italic) " Italic" else "",
+                family = family,
+                weight = weight,
+                italic = italic
+            )
+        }
+    }
+}
 private fun clockFontFamily(name: String): FontFamily {
     return when (name) {
         "serif" -> FontFamily.Serif
@@ -355,7 +388,7 @@ private fun loadClockConfig(
             }
         },
         textGradientAngle = json.optDouble("textGradientAngle", 0.0).toFloat(),
-        textPreset = json.optInt("textPreset", 0),
+                textItalic = json.optBoolean("textItalic", false),
         settingsTextColor = json.optLong("settingsTextColor", 0xFFFFFFFFL)
     )
 }
@@ -410,7 +443,7 @@ private fun saveClockConfig(
             config.textGradientColors.take(3).forEach { put(it) }
         })
         put("textGradientAngle", config.textGradientAngle.toDouble())
-        put("textPreset", config.textPreset)
+                put("textItalic", config.textItalic)
         put("settingsTextColor", config.settingsTextColor)
     }
 
