@@ -315,7 +315,24 @@ private fun clockTextStyle(
     color: Color,
     config: ClockDateConfig
 ): androidx.compose.ui.text.TextStyle {
-    val base = clockLabelStyle(color, config.text3D)
+    val preset = clockTextPresets.getOrElse(
+        config.textPreset.coerceIn(0, clockTextPresets.lastIndex)
+    ) { clockTextPresets[0] }
+
+    val weight = when (preset.weight) {
+        "thin" -> FontWeight.Thin
+        "light" -> FontWeight.Light
+        "normal" -> FontWeight.Normal
+        "medium" -> FontWeight.Medium
+        else -> FontWeight.Bold
+    }
+
+    val base = clockLabelStyle(color, config.text3D).copy(
+        fontFamily = clockFontFamily(preset.family),
+        fontWeight = weight,
+        fontStyle = if (config.textItalic)
+            FontStyle.Italic else FontStyle.Normal
+    )
 
     return if (
         config.textGradientEnabled &&
@@ -323,16 +340,18 @@ private fun clockTextStyle(
     ) {
         base.copy(
             brush = Brush.linearGradient(
-                config.textGradientColors.map { Color(it) }
+                colors = config.textGradientColors.map { Color(it) },
+                start = Offset.Zero,
+                end = Offset(
+                    cos(Math.toRadians(config.textGradientAngle.toDouble())).toFloat(),
+                    sin(Math.toRadians(config.textGradientAngle.toDouble())).toFloat()
+                )
             )
         )
     } else {
         base
     }
 }
-private fun loadClockConfig(
-    prefs: android.content.SharedPreferences
-): ClockDateConfig {
     val json = try {
         JSONObject(prefs.getString("clock_date_config", "{}") ?: "{}")
     } catch (e: Exception) {
@@ -1683,7 +1702,18 @@ style = clockTextStyle(Color(clockConfig.yearColor), clockConfig)
                     },
                     valueRange = 16f..60f
                 )
-                Text("घड़ी का टेक्स्ट स्टाइल")
+                Text("टेक्स्ट स्टाइल")
+
+OutlinedButton(
+    onClick = {
+        showTextPresetDialog = true
+    },
+    modifier = Modifier.fillMaxWidth()
+) {
+    Text(
+        "50 स्टाइल देखें  •  ${clockConfig.textPreset + 1} चुना हुआ"
+    )
+}
 
 Row(
     horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -2383,6 +2413,63 @@ Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         }
     }
         }
+if (showTextPresetDialog) {
+    AlertDialog(
+        onDismissRequest = {
+            showTextPresetDialog = false
+        },
+        title = {
+            Text("50 टेक्स्ट स्टाइल चुनें")
+        },
+        text = {
+            LazyColumn(
+                modifier = Modifier.height(400.dp)
+            ) {
+                items(clockTextPresets.size) { index ->
+                    val preset = clockTextPresets[index]
+
+                    TextButton(
+                        onClick = {
+                            val weight = preset.weight
+
+                            clockConfig = clockConfig.copy(
+                                textPreset = index,
+                                textItalic = preset.italic,
+                                digitalFontFamily = preset.family,
+                                dayFontFamily = preset.family,
+                                dateFontFamily = preset.family,
+                                yearFontFamily = preset.family,
+                                customTextFontFamily = preset.family,
+                                textStyle = weight,
+                                dayFontWeight = weight,
+                                dateFontWeight = weight,
+                                yearFontWeight = weight,
+                                customTextFontWeight = weight
+                            )
+
+                            showTextPresetDialog = false
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(
+                            "${index + 1}. ${preset.name}",
+                            color = if (clockConfig.textPreset == index)
+                                Color(0xFF65E6D2)
+                            else Color.White
+                        )
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(
+                onClick = { showTextPresetDialog = false }
+            ) {
+                Text("बंद करें")
+            }
+        }
+    )
+}
 if (activeClockPicker >= 0) {
     AlertDialog(
         onDismissRequest = {
