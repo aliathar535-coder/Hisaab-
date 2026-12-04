@@ -388,6 +388,7 @@ private fun loadClockConfig(
             }
         },
         textGradientAngle = json.optDouble("textGradientAngle", 0.0).toFloat(),
+        textPreset = json.optInt("textPreset", 0),
                 textItalic = json.optBoolean("textItalic", false),
         settingsTextColor = json.optLong("settingsTextColor", 0xFFFFFFFFL)
     )
@@ -443,6 +444,7 @@ private fun saveClockConfig(
             config.textGradientColors.take(3).forEach { put(it) }
         })
         put("textGradientAngle", config.textGradientAngle.toDouble())
+        put("textPreset", config.textPreset)
                 put("textItalic", config.textItalic)
         put("settingsTextColor", config.settingsTextColor)
     }
@@ -539,7 +541,7 @@ var settingsPanelOffsetY by remember {
         prefs.getFloat("settings_panel_offset_y", 0f)
     )
 }
-var showClockStudio by remember {
+var showTextPresetDialog by remember {
     mutableStateOf(false)
 }
 var clockStudioWidth by remember {
