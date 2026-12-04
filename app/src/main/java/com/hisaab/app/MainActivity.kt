@@ -245,9 +245,12 @@ private data class ClockDateConfig(
     val clockVerticalOffset: Float = 0f,
     val clockItemSpacing: Float = 4f,
         val clockBackgroundAlpha: Float = 0f,
-    val textGradientEnabled: Boolean = false,
+        val textGradientEnabled: Boolean = false,
     val textGradientColors: List<Long> =
-        listOf(0xFFFFD166L, 0xFF65E6D2L, 0xFF8EAAFFL)
+        listOf(0xFFFFD166L, 0xFF65E6D2L, 0xFF8EAAFFL),
+    val textGradientAngle: Float = 0f,
+    val textPreset: Int = 0,
+    val settingsTextColor: Long = 0xFFFFFFFFL
 )
 private fun clockFontFamily(name: String): FontFamily {
     return when (name) {
@@ -342,7 +345,7 @@ private fun loadClockConfig(
         clockVerticalOffset = json.optDouble("clockVerticalOffset", 0.0).toFloat(),
         clockItemSpacing = json.optDouble("clockItemSpacing", 4.0).toFloat(),
                 clockBackgroundAlpha = json.optDouble("clockBackgroundAlpha", 0.0).toFloat(),
-        textGradientEnabled = json.optBoolean("textGradientEnabled", false),
+                textGradientEnabled = json.optBoolean("textGradientEnabled", false),
         textGradientColors = run {
             val savedColors = json.optJSONArray("textGradientColors")
             if (savedColors != null && savedColors.length() >= 3) {
@@ -350,7 +353,10 @@ private fun loadClockConfig(
             } else {
                 listOf(0xFFFFD166L, 0xFF65E6D2L, 0xFF8EAAFFL)
             }
-        }
+        },
+        textGradientAngle = json.optDouble("textGradientAngle", 0.0).toFloat(),
+        textPreset = json.optInt("textPreset", 0),
+        settingsTextColor = json.optLong("settingsTextColor", 0xFFFFFFFFL)
     )
 }
 
@@ -399,10 +405,13 @@ private fun saveClockConfig(
         put("clockItemSpacing", config.clockItemSpacing.toDouble())
         put("clockBackgroundAlpha", config.clockBackgroundAlpha.toDouble())
 
-        put("textGradientEnabled", config.textGradientEnabled)
+                put("textGradientEnabled", config.textGradientEnabled)
         put("textGradientColors", JSONArray().apply {
             config.textGradientColors.take(3).forEach { put(it) }
         })
+        put("textGradientAngle", config.textGradientAngle.toDouble())
+        put("textPreset", config.textPreset)
+        put("settingsTextColor", config.settingsTextColor)
     }
 
     prefs.edit()
