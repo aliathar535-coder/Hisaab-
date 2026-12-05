@@ -297,7 +297,15 @@ private fun clockFontFamily(name: String): FontFamily {
         else -> FontFamily.SansSerif
     }
 }
-
+private fun clockFontWeight(name: String): FontWeight {
+    return when (name) {
+        "thin" -> FontWeight.Thin
+        "light" -> FontWeight.Light
+        "normal" -> FontWeight.Normal
+        "medium" -> FontWeight.Medium
+        else -> FontWeight.Bold
+    }
+}
 private fun clockLabelStyle(
     color: Color,
     enabled: Boolean
@@ -751,11 +759,7 @@ val entryTotal = entrySelectedRate * entryQty
     clockConfig.customText,
     color = Color(clockConfig.customTextColor),
     fontSize = clockConfig.customTextSize.sp,
-    fontWeight = when (clockConfig.customTextFontWeight) {
-        "thin" -> FontWeight.Thin
-        "normal" -> FontWeight.Normal
-        else -> FontWeight.Bold
-    }, 
+    fontWeight = clockFontWeight(clockConfig.customTextFontWeight),
 fontFamily = clockFontFamily(clockConfig.customTextFontFamily),
 style = clockTextStyle(Color(clockConfig.customTextColor), clockConfig)
 )
@@ -799,11 +803,7 @@ backgroundTransparency = clockConfig.clockBackgroundAlpha
                     .format(Date(clockNow)),
                 color = Color(clockConfig.dayColor),
                 fontSize = clockConfig.dayTextSize.sp,
-                fontWeight = when (clockConfig.dayFontWeight) {
-    "thin" -> FontWeight.Thin
-    "normal" -> FontWeight.Normal
-    else -> FontWeight.Bold
-},
+                fontWeight = clockFontWeight(clockConfig.dayFontWeight),
 fontFamily = clockFontFamily(clockConfig.dayFontFamily),
 style = clockTextStyle(Color(clockConfig.dayColor), clockConfig)
             )
