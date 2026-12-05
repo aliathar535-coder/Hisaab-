@@ -1465,11 +1465,7 @@ Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
     clockConfig.customText,
     color = Color(clockConfig.customTextColor),
     fontSize = clockConfig.customTextSize.sp,
-    fontWeight = when (clockConfig.customTextFontWeight) {
-        "thin" -> FontWeight.Thin
-        "normal" -> FontWeight.Normal
-        else -> FontWeight.Bold
-    },
+    fontWeight = clockFontWeight(clockConfig.customTextFontWeight),
 fontFamily = clockFontFamily(clockConfig.customTextFontFamily),
 style = clockTextStyle(Color(clockConfig.customTextColor), clockConfig)
 )
@@ -1510,11 +1506,7 @@ backgroundTransparency = clockConfig.clockBackgroundAlpha
                     .format(Date(clockNow)),
                 color = Color(clockConfig.dayColor),
                 fontSize = clockConfig.dayTextSize.sp,
-                fontWeight = when (clockConfig.dayFontWeight) {
-    "thin" -> FontWeight.Thin
-    "normal" -> FontWeight.Normal
-    else -> FontWeight.Bold
-},
+                fontWeight = clockFontWeight(clockConfig.dayFontWeight),
 fontFamily = clockFontFamily(clockConfig.dayFontFamily),
 style = clockTextStyle(Color(clockConfig.dayColor), clockConfig)
             )
@@ -1528,11 +1520,7 @@ style = clockTextStyle(Color(clockConfig.dayColor), clockConfig)
     clockConfig.customText,
     color = Color(clockConfig.customTextColor),
     fontSize = clockConfig.customTextSize.sp,
-    fontWeight = when (clockConfig.customTextFontWeight) {
-        "thin" -> FontWeight.Thin
-        "normal" -> FontWeight.Normal
-        else -> FontWeight.Bold
-    },
+    fontWeight = clockFontWeight(clockConfig.customTextFontWeight),
 fontFamily = clockFontFamily(clockConfig.customTextFontFamily),
 style = clockTextStyle(Color(clockConfig.customTextColor), clockConfig)
 )
