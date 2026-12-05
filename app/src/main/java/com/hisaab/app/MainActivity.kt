@@ -817,11 +817,7 @@ style = clockTextStyle(Color(clockConfig.dayColor), clockConfig)
     clockConfig.customText,
     color = Color(clockConfig.customTextColor),
     fontSize = clockConfig.customTextSize.sp,
-    fontWeight = when (clockConfig.customTextFontWeight) {
-        "thin" -> FontWeight.Thin
-        "normal" -> FontWeight.Normal
-        else -> FontWeight.Bold
-    },
+    fontWeight = clockFontWeight(clockConfig.customTextFontWeight),
     fontFamily = clockFontFamily(clockConfig.customTextFontFamily),
 style = clockTextStyle(Color(clockConfig.customTextColor), clockConfig)
 )
@@ -833,11 +829,7 @@ if (clockConfig.showDate) {
             .format(Date(clockNow)),
         color = Color(clockConfig.dateColor),
         fontSize = clockConfig.dateTextSize.sp,
-        fontWeight = when (clockConfig.dateFontWeight) {
-    "thin" -> FontWeight.Thin
-    "normal" -> FontWeight.Normal
-    else -> FontWeight.Bold
-},
+        fontWeight = clockFontWeight(clockConfig.dateFontWeight),
 fontFamily = clockFontFamily(clockConfig.dateFontFamily),
 style = clockTextStyle(Color(clockConfig.dateColor), clockConfig)
     )
@@ -846,11 +838,7 @@ style = clockTextStyle(Color(clockConfig.dateColor), clockConfig)
             .format(Date(clockNow)),
         color = Color(clockConfig.yearColor),
         fontSize = clockConfig.yearTextSize.sp,
-        fontWeight = when (clockConfig.yearFontWeight) {
-            "thin" -> FontWeight.Thin
-            "normal" -> FontWeight.Normal
-            else -> FontWeight.Bold
-        },
+        fontWeight = clockFontWeight(clockConfig.yearFontWeight),
         fontFamily = clockFontFamily(clockConfig.yearFontFamily),
         style = clockTextStyle(
     Color(clockConfig.yearColor),
