@@ -1362,7 +1362,7 @@ Row(
     verticalAlignment = Alignment.CenterVertically,
     horizontalArrangement = Arrangement.SpaceEvenly
 ) {
-    Text("जगह:", color = Color(0xFFF2F6FF), fontSize = 9.sp)
+    Text("जगह:", color = Color(clockConfig.settingsTextColor), fontSize = 9.sp)
 
     TextButton(
         onClick = {
@@ -1412,7 +1412,7 @@ Row(
                 ) {
                 Text(
     "घड़ी का प्रकार",
-    color = Color(0xFFF2F6FF),
+    color = Color(clockConfig.settingsTextColor),
     fontSize = 10.sp,
     fontWeight = FontWeight.SemiBold
 )
@@ -1454,7 +1454,7 @@ Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
 ) {
         Text(
             "LIVE PREVIEW",
-            color = Color(0xFF65E6D2),
+            color = Color(clockConfig.settingsTextColor),
             fontSize = 11.sp
         )
                
