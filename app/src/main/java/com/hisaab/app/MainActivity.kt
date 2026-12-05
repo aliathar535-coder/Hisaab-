@@ -1304,7 +1304,7 @@ if (showClockStudio) {
                             showClockStudio = false
                         }
                     ) {
-                        Text("✕", color = Color.White)
+                        Text("✕", color = Color(clockConfig.settingsTextColor))
                     }
                                 }
 
@@ -1317,7 +1317,7 @@ if (showClockStudio) {
     Column(modifier = Modifier.weight(1f)) {
         Text(
             "चौड़ाई ${(clockStudioWidth * 100).toInt()}%",
-            color = Color(0xFFF2F6FF),
+            color = Color(clockConfig.settingsTextColor),
             fontSize = 8.sp,
             maxLines = 1
         )
@@ -1338,7 +1338,7 @@ if (showClockStudio) {
     Column(modifier = Modifier.weight(1f)) {
         Text(
             "ऊँचाई ${(clockStudioHeight * 100).toInt()}%",
-            color = Color(0xFFF2F6FF),
+            color = Color(clockConfig.settingsTextColor),
             fontSize = 8.sp,
             maxLines = 1
         )
