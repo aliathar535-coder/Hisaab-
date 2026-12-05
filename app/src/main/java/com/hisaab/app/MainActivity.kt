@@ -2,6 +2,8 @@
 package com.hisaab.app
 import androidx.compose.foundation.gestures.detectTapGestures
 import kotlin.math.roundToInt
+import kotlin.math.cos
+import kotlin.math.sin
 import androidx.compose.ui.window.PopupProperties
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.foundation.Canvas
@@ -57,6 +59,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
@@ -1715,25 +1718,7 @@ OutlinedButton(
     )
 }
 
-Row(
-    horizontalArrangement = Arrangement.spacedBy(8.dp)
-) {
-    listOf("पतला", "सामान्य", "मोटा").forEach { style ->
-        OutlinedButton(
-            onClick = {
-                clockConfig = clockConfig.copy(
-                    textStyle = when (style) {
-                        "पतला" -> "thin"
-                        "मोटा" -> "bold"
-                        else -> "normal"
-                    }
-                )
-            }
-        ) {
-            Text(style)
-        }
-    }
-}
+
 Text("डिजिटल घड़ी का फ़ॉन्ट")
 
 Row(
@@ -2170,6 +2155,17 @@ Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         }
     }
 }
+Text("ग्रेडिएंट एंगल: ${clockConfig.textGradientAngle.toInt()}°")
+
+Slider(
+    value = clockConfig.textGradientAngle,
+    onValueChange = {
+        clockConfig = clockConfig.copy(
+            textGradientAngle = it
+        )
+    },
+    valueRange = 0f..360f
+)
   Text("अपने नाम का रंग")
 
 TextButton(onClick = {
