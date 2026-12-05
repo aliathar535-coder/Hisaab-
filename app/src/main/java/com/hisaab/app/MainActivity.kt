@@ -1281,7 +1281,7 @@ if (showClockStudio) {
                 ) {
                     Text(
     "घड़ी और तारीख की सजावट",
-    color = Color.White,
+    color = Color(clockConfig.settingsTextColor),
     fontSize = 12.sp,
     fontWeight = FontWeight.Bold,
     modifier = Modifier
@@ -1684,7 +1684,13 @@ OutlinedButton(
         "50 स्टाइल देखें  •  ${clockConfig.textPreset + 1} चुना हुआ"
     )
 }
-
+TextButton(
+    onClick = {
+        openClockColorPicker(11, clockConfig.settingsTextColor)
+    }
+) {
+    Text("सेटिंग टेक्स्ट का रंग चुनें")
+}
 
 Text("डिजिटल घड़ी का फ़ॉन्ट")
 
@@ -2577,6 +2583,7 @@ TextButton(onClick = {
         colors[activeClockPicker - 8] = shade
         clockConfig.copy(textGradientColors = colors)
     }
+    11 -> clockConfig.copy(settingsTextColor = shade)
     else -> clockConfig
     }
 
