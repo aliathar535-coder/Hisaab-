@@ -791,6 +791,7 @@ backgroundTransparency = clockConfig.clockBackgroundAlpha
         use24Hour = clockConfig.use24Hour,
         showAmPm = clockConfig.showAmPm,
         digitalFontFamily = clockConfig.digitalFontFamily,
+                textItalic = clockConfig.textItalic,
         sizeDp = clockConfig.clockSizeDp.toInt(),
 backgroundTransparency = clockConfig.clockBackgroundAlpha
     )
@@ -1495,6 +1496,7 @@ backgroundTransparency = clockConfig.clockBackgroundAlpha
                 use24Hour = clockConfig.use24Hour,
                 showAmPm = clockConfig.showAmPm,
                 digitalFontFamily = clockConfig.digitalFontFamily,
+                textItalic = clockConfig.textItalic,
                 sizeDp = clockConfig.clockSizeDp.toInt(),
 backgroundTransparency = clockConfig.clockBackgroundAlpha
             )
@@ -2873,6 +2875,7 @@ private fun DigitalClockFace(
     use24Hour: Boolean,
     showAmPm: Boolean,
     digitalFontFamily: String,
+        textItalic: Boolean,
     sizeDp: Int = 140,
 backgroundTransparency: Float = 0f
 ) {
