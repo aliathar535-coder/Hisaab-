@@ -1636,6 +1636,7 @@ style = clockTextStyle(Color(clockConfig.yearColor), clockConfig)
         use24Hour = clockConfig.use24Hour,
         showAmPm = clockConfig.showAmPm,
         digitalFontFamily = clockConfig.digitalFontFamily,
+                textItalic = clockConfig.textItalic,
         sizeDp = 42
     )
                                         }
@@ -2938,11 +2939,7 @@ backgroundTransparency: Float = 0f
         else -> RoundedCornerShape(2.dp)
     }
 
-    val weight = when (textStyle) {
-        "thin" -> FontWeight.Light
-        "bold" -> FontWeight.Black
-        else -> FontWeight.Medium
-    }
+    val weight = clockFontWeight(textStyle)
         val selectedFontFamily = when (digitalFontFamily) {
         "serif" -> FontFamily.Serif
         "mono" -> FontFamily.Monospace
@@ -3022,6 +3019,7 @@ backgroundTransparency: Float = 0f
             fontFamily = selectedFontFamily,
             letterSpacing = letterSpace,
             style = androidx.compose.ui.text.TextStyle(
+                                fontStyle = if (textItalic) FontStyle.Italic else FontStyle.Normal,
                 shadow = if (text3D || index % 4 == 1) {
                     androidx.compose.ui.graphics.Shadow(
                         color = accent.copy(alpha = 0.65f),
