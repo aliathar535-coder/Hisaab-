@@ -1675,7 +1675,10 @@ style = clockTextStyle(Color(clockConfig.yearColor), clockConfig)
                     },
                     valueRange = 16f..60f
                 )
-                Text("टेक्स्ट स्टाइल")
+                Text(
+    "टेक्स्ट स्टाइल",
+    color = Color(clockConfig.settingsTextColor)
+)
 
 OutlinedButton(
     onClick = {
@@ -1695,7 +1698,10 @@ TextButton(
     Text("सेटिंग टेक्स्ट का रंग चुनें")
 }
 
-Text("डिजिटल घड़ी का फ़ॉन्ट")
+Text(
+    "डिजिटल घड़ी का फ़ॉन्ट",
+    color = Color(clockConfig.settingsTextColor)
+)
 
 Row(
     horizontalArrangement = Arrangement.spacedBy(5.dp)
@@ -1733,7 +1739,10 @@ Row(
 Row(
     verticalAlignment = Alignment.CenterVertically
 ) {
-    Text("3D उभरा हुआ टेक्स्ट")
+    Text(
+    "3D उभरा हुआ टेक्स्ट",
+    color = Color(clockConfig.settingsTextColor)
+)
     Spacer(Modifier.weight(1f))
     Switch(
         checked = clockConfig.text3D,
