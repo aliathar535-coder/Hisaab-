@@ -574,6 +574,9 @@ var settingsPanelOffsetY by remember {
 var showTextPresetDialog by remember {
     mutableStateOf(false)
 }
+var showClockStudio by remember {
+    mutableStateOf(false)
+}
 var clockStudioWidth by remember {
     mutableFloatStateOf(
         prefs.getFloat("clock_studio_width", 0.58f)
