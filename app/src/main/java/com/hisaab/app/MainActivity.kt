@@ -553,7 +553,21 @@ val updateScreenDesign: (String, ScreenDesign) -> Unit =
     mutableStateOf(false)
 }
 
+var page by remember { mutableStateOf(0) }
+
+var showSettingsPanel by remember {
+    mutableStateOf(false)
+}
+
 var settingsPanelMinimized by remember {
+    mutableStateOf(false)
+}
+
+var settingsPanelWidth by remember {
+    mutableFloatStateOf(
+        prefs.getFloat("settings_panel_width", 0.52f)
+    )
+}
     mutableStateOf(false)
 }
 var settingsPanelMinimized by remember {
@@ -565,7 +579,21 @@ var settingsPanelWidth by remember {
     )
 }
 
-var settingsPanelHeight by remember {
+var page by remember { mutableStateOf(0) }
+
+var showSettingsPanel by remember {
+    mutableStateOf(false)
+}
+
+var settingsPanelMinimized by remember {
+    mutableStateOf(false)
+}
+
+var settingsPanelWidth by remember {
+    mutableFloatStateOf(
+        prefs.getFloat("settings_panel_width", 0.52f)
+    )
+}
     mutableFloatStateOf(
         prefs.getFloat("settings_panel_height", 0.58f)
     )
