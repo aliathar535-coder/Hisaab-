@@ -1859,7 +1859,10 @@ TextButton(onClick = {
 }) {
     Text("अपना रंग चुनें")
 }
-Text("मिनट की सुई का रंग")
+Text(
+    "मिनट की सुई का रंग",
+    color = Color(clockConfig.settingsTextColor)
+)
 Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
     listOf(
         0xFFFFFFFFL, 0xFFFFD166L, 0xFF65E6D2L,
@@ -1885,7 +1888,10 @@ TextButton(onClick = {
 }) {
     Text("अपना रंग चुनें")
 }
-Text("सेकंड की सुई का रंग")
+Text(
+    "सेकंड की सुई का रंग",
+    color = Color(clockConfig.settingsTextColor)
+)
 Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
     listOf(
         0xFFFF5252L, 0xFFFFFFFFL, 0xFFFFD166L,
@@ -1913,7 +1919,10 @@ TextButton(onClick = {
 }
 
 
-Text("दिन का रंग")
+Text(
+    "दिन का रंग",
+    color = Color(clockConfig.settingsTextColor)
+)
 Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
     listOf(
         0xFF65E6D2L, 0xFFFFFFFFL, 0xFFFFD166L,
