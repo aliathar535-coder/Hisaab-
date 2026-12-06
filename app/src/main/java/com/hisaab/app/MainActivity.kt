@@ -549,11 +549,6 @@ val updateScreenDesign: (String, ScreenDesign) -> Unit =
     }
     
     var page by remember { mutableStateOf(0) }
-    var showSettingsPanel by remember {
-    mutableStateOf(false)
-}
-
-var page by remember { mutableStateOf(0) }
 
 var showSettingsPanel by remember {
     mutableStateOf(false)
@@ -568,46 +563,25 @@ var settingsPanelWidth by remember {
         prefs.getFloat("settings_panel_width", 0.52f)
     )
 }
-    mutableStateOf(false)
-}
-var settingsPanelMinimized by remember {
-    mutableStateOf(false)
-}
-var settingsPanelWidth by remember {
-    mutableFloatStateOf(
-        prefs.getFloat("settings_panel_width", 0.52f)
-    )
-}
 
-var page by remember { mutableStateOf(0) }
-
-var showSettingsPanel by remember {
-    mutableStateOf(false)
-}
-
-var settingsPanelMinimized by remember {
-    mutableStateOf(false)
-}
-
-var settingsPanelWidth by remember {
-    mutableFloatStateOf(
-        prefs.getFloat("settings_panel_width", 0.52f)
-    )
-}
+var settingsPanelHeight by remember {
     mutableFloatStateOf(
         prefs.getFloat("settings_panel_height", 0.58f)
     )
 }
+
 var settingsPanelPosition by remember {
     mutableStateOf(
         prefs.getString("settings_panel_position", "bottom_end") ?: "bottom_end"
     )
 }
+
 var settingsPanelOffsetX by remember {
     mutableFloatStateOf(
         prefs.getFloat("settings_panel_offset_x", 0f)
     )
 }
+
 var settingsPanelOffsetY by remember {
     mutableFloatStateOf(
         prefs.getFloat("settings_panel_offset_y", 0f)
@@ -1115,15 +1089,13 @@ piecePhotoUri = null
 }
     if (showSettingsPanel) {
     Box(
-        modifier = Modifier.fillMaxSize(
-            if (settingsPanelMinimized) 0f else 1f
-        ),
+        modifier = Modifier.fillMaxSize(),
         contentAlignment = when (settingsPanelPosition) {
-    "top_start" -> Alignment.TopStart
-    "top_end" -> Alignment.TopEnd
-    "bottom_start" -> Alignment.BottomStart
-    else -> Alignment.BottomEnd
-}
+            "top_start" -> Alignment.TopStart
+            "top_end" -> Alignment.TopEnd
+            "bottom_start" -> Alignment.BottomStart
+            else -> Alignment.BottomEnd
+        }
     ) {
                             Column(
             modifier = Modifier
@@ -1140,135 +1112,133 @@ piecePhotoUri = null
         ) {
             
             Row(
-                modifier = Modifier.fillMaxWidth().height(30.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                                Text(
-                    "Settings Window",
-                    color = Color.White,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier
-                        .weight(1f)
-                        .pointerInput(Unit) {
-                            detectDragGestures { _, dragAmount ->
-                                settingsPanelOffsetX += dragAmount.x
-                                settingsPanelOffsetY += dragAmount.y
-
-                                prefs.edit()
-                                    .putFloat(
-                                        "settings_panel_offset_x",
-                                        settingsPanelOffsetX
-                                    )
-                                    .putFloat(
-                                        "settings_panel_offset_y",
-                                        settingsPanelOffsetY
-                                    )
-                                    .apply()
-                            }
-                        }
-                )
-                TextButton(
-    onClick = {
-        settingsPanelMinimized = true
-    },
-    modifier = Modifier.height(30.dp)
+    modifier = Modifier.fillMaxWidth().height(30.dp),
+    verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.SpaceBetween
 ) {
-    Text("Hide", color = Color.White, fontSize = 11.sp)
-}
+    Text(
+        "Settings Window",
+        color = Color.White,
+        fontSize = 13.sp,
+        fontWeight = FontWeight.Bold,
+        modifier = Modifier
+            .weight(1f)
+            .pointerInput(Unit) {
+                detectDragGestures { _, dragAmount ->
+                    settingsPanelOffsetX += dragAmount.x
+                    settingsPanelOffsetY += dragAmount.y
 
-TextButton(
-    onClick = {
-        showSettingsPanel = false
-        settingsPanelMinimized = false
-    },
-    modifier = Modifier.height(30.dp)
-) {
-    Text("✕", color = Color.White, fontSize = 14.sp)
-}
+                    prefs.edit()
+                        .putFloat("settings_panel_offset_x", settingsPanelOffsetX)
+                        .putFloat("settings_panel_offset_y", settingsPanelOffsetY)
+                        .apply()
+                }
+            }
+    )
+
+    TextButton(
+        onClick = {
+            settingsPanelMinimized = true
+        }
+    ) {
+        Text("Hide", color = Color.White, fontSize = 11.sp)
+    }
+
+    TextButton(
+        onClick = {
+            showSettingsPanel = false
+            settingsPanelMinimized = false
+        }
+    ) {
+        Text("✕", color = Color.White, fontSize = 14.sp)
+    }
             }
 
                         Row(
-                modifier = Modifier.fillMaxWidth().height(48.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        "चौड़ाई ${(settingsPanelWidth * 100).toInt()}%",
-                        color = Color.White,
-                        fontSize = 9.sp
-                    )
-                    Slider(
-                        modifier = Modifier.fillMaxWidth().height(22.dp),
-                        value = settingsPanelWidth,
-                        onValueChange = {
-                            settingsPanelWidth = it
-                            prefs.edit()
-                                .putFloat("settings_panel_width", it)
-                                .apply()
-                        },
-                        valueRange = 0.35f..0.95f
-                    )
-                }
+    modifier = Modifier.fillMaxWidth().height(48.dp),
+    verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.spacedBy(6.dp)
+) {
+    Column(modifier = Modifier.weight(1f)) {
+        Text(
+            "चौड़ाई ${(settingsPanelWidth * 100).toInt()}%",
+            color = Color.White,
+            fontSize = 9.sp
+        )
+        Slider(
+            modifier = Modifier.fillMaxWidth().height(22.dp),
+            value = settingsPanelWidth,
+            onValueChange = {
+                settingsPanelWidth = it
+                prefs.edit()
+                    .putFloat("settings_panel_width", it)
+                    .apply()
+            },
+            valueRange = 0.35f..0.95f
+        )
+    }
 
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        "ऊँचाई ${(settingsPanelHeight * 100).toInt()}%",
-                        color = Color.White,
-                        fontSize = 9.sp
-                    )
-                    Slider(
-                        modifier = Modifier.fillMaxWidth().height(22.dp),
-                        value = settingsPanelHeight,
-                        onValueChange = {
-                            settingsPanelHeight = it
-                            prefs.edit()
-                                .putFloat("settings_panel_height", it)
-                                .apply()
-                        },
-                        valueRange = 0.35f..0.90f
-                    )
-                }
+    Column(modifier = Modifier.weight(1f)) {
+        Text(
+            "ऊँचाई ${(settingsPanelHeight * 100).toInt()}%",
+            color = Color.White,
+            fontSize = 9.sp
+        )
+        Slider(
+            modifier = Modifier.fillMaxWidth().height(22.dp),
+            value = settingsPanelHeight,
+            onValueChange = {
+                settingsPanelHeight = it
+                prefs.edit()
+                    .putFloat("settings_panel_height", it)
+                    .apply()
+            },
+            valueRange = 0.35f..0.90f
+        )
+    }
                         }
             Row(
-                modifier = Modifier.fillMaxWidth().height(34.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceEvenly
-            ) {
-                Text("जगह:", color = Color.White, fontSize = 10.sp)
-                TextButton(
-                    onClick = {
-                        settingsPanelPosition = "top_start"
-                        prefs.edit().putString("settings_panel_position", "top_start").apply()
-                    },
-                    modifier = Modifier.height(30.dp)
-                ) { Text("↖", color = Color.White, fontSize = 16.sp) }
+    modifier = Modifier.fillMaxWidth().height(34.dp),
+    verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.SpaceEvenly
+) {
+    Text("जगह:", color = Color.White, fontSize = 10.sp)
 
-                TextButton(
-                    onClick = {
-                        settingsPanelPosition = "top_end"
-                        prefs.edit().putString("settings_panel_position", "top_end").apply()
-                    },
-                    modifier = Modifier.height(30.dp)
-                ) { Text("↗", color = Color.White, fontSize = 16.sp) }
+    TextButton(
+        onClick = {
+            settingsPanelPosition = "top_start"
+            prefs.edit().putString("settings_panel_position", "top_start").apply()
+        }
+    ) {
+        Text("↖", color = Color.White, fontSize = 16.sp)
+    }
 
-                TextButton(
-                    onClick = {
-                        settingsPanelPosition = "bottom_start"
-                        prefs.edit().putString("settings_panel_position", "bottom_start").apply()
-                    },
-                    modifier = Modifier.height(30.dp)
-                ) { Text("↙", color = Color.White, fontSize = 16.sp) }
+    TextButton(
+        onClick = {
+            settingsPanelPosition = "top_end"
+            prefs.edit().putString("settings_panel_position", "top_end").apply()
+        }
+    ) {
+        Text("↗", color = Color.White, fontSize = 16.sp)
+    }
 
-                TextButton(
-                    onClick = {
-                        settingsPanelPosition = "bottom_end"
-                        prefs.edit().putString("settings_panel_position", "bottom_end").apply()
-                    },
-                    modifier = Modifier.height(30.dp)
-                ) { Text("↘", color = Color.White, fontSize = 16.sp) }
+    TextButton(
+        onClick = {
+            settingsPanelPosition = "bottom_start"
+            prefs.edit().putString("settings_panel_position", "bottom_start").apply()
+        }
+    ) {
+        Text("↙", color = Color.White, fontSize = 16.sp)
+    }
+
+    TextButton(
+        onClick = {
+            settingsPanelPosition = "bottom_end"
+            prefs.edit().putString("settings_panel_position", "bottom_end").apply()
+        }
+    ) {
+        Text("↘", color = Color.White, fontSize = 16.sp)
+    }
             }
             
             Box(
