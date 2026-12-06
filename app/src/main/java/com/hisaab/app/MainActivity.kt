@@ -1949,7 +1949,7 @@ TextButton(onClick = {
     Text("दिन का रंग चुनें")
 }
 
-Text("साल का रंग")
+Text("साल का रंग", color = Color(clockConfig.settingsTextColor))
 Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
     listOf(
         0xFFFFD166L, 0xFFFFFFFFL, 0xFF65E6D2L,
@@ -1976,7 +1976,7 @@ TextButton(onClick = {
     Text("साल का रंग चुनें")
 }
 
-Text("तारीख का रंग")
+Text("तारीख का रंग", color = Color(clockConfig.settingsTextColor))
 Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
     listOf(
         0xFFCFD8E8L, 0xFFFFFFFFL, 0xFF65E6D2L,
@@ -2002,8 +2002,10 @@ TextButton(onClick = {
 }) {
     Text("अपना रंग चुनें")
 }
-                Text("तारीख का आकार: ${clockConfig.dateTextSize.toInt()}")
-
+                Text(
+    "तारीख का आकार: ${clockConfig.dateTextSize.toInt()}",
+    color = Color(clockConfig.settingsTextColor)
+)
 Slider(
     value = clockConfig.dateTextSize,
     onValueChange = {
@@ -2011,8 +2013,11 @@ Slider(
     },
     valueRange = 10f..30f
 )
-Text("अपने नाम / टेक्स्ट का आकार: ${clockConfig.customTextSize.toInt()}")
 
+                    Text(
+    "अपने नाम / टेक्स्ट का आकार: ${clockConfig.customTextSize.toInt()}",
+    color = Color(clockConfig.settingsTextColor)
+)
 Slider(
     value = clockConfig.customTextSize,
     onValueChange = {
@@ -2020,7 +2025,11 @@ Slider(
     },
     valueRange = 8f..30f
 )
-   Text("दिन के नाम का आकार: ${clockConfig.dayTextSize.toInt()}")
+
+                    Text(
+    "दिन के नाम का आकार: ${clockConfig.dayTextSize.toInt()}",
+    color = Color(clockConfig.settingsTextColor)
+)
 Slider(
     value = clockConfig.dayTextSize,
     onValueChange = {
@@ -2028,7 +2037,7 @@ Slider(
     },
     valueRange = 8f..30f
 )
-Text("दिन का फ़ॉन्ट")
+                    Text("दिन का फ़ॉन्ट", color = Color(clockConfig.settingsTextColor))
 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
     listOf("sans" to "आधुनिक", "serif" to "क्लासिक",
         "mono" to "डिजिटल", "cursive" to "स्टाइलिश",
@@ -2039,7 +2048,7 @@ Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
     }
 }
 
-Text("तारीख़ का फ़ॉन्ट")
+Text("तारीख़ का फ़ॉन्ट", color = Color(clockConfig.settingsTextColor))
 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
     listOf("sans" to "आधुनिक", "serif" to "क्लासिक",
         "mono" to "डिजिटल", "cursive" to "स्टाइलिश",
@@ -2050,7 +2059,7 @@ Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
     }
 }
 
-Text("साल का फ़ॉन्ट")
+Text("साल का फ़ॉन्ट", color = Color(clockConfig.settingsTextColor))
 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
     listOf("sans" to "आधुनिक", "serif" to "क्लासिक",
         "mono" to "डिजिटल", "cursive" to "स्टाइलिश",
@@ -2060,7 +2069,10 @@ Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         }) { Text(label, fontSize = 10.sp) }
     }
 }
-Text("साल के आकार: ${clockConfig.yearTextSize.toInt()}")
+Text(
+    "साल के आकार: ${clockConfig.yearTextSize.toInt()}",
+    color = Color(clockConfig.settingsTextColor)
+)
 Slider(
     value = clockConfig.yearTextSize,
     onValueChange = {
@@ -2069,7 +2081,7 @@ Slider(
     valueRange = 8f..30f
 )
 
-Text("दिन की मोटाई")
+Text("दिन की मोटाई", color = Color(clockConfig.settingsTextColor))
 Row {
     listOf("thin", "normal", "bold").forEach { weight ->
         TextButton(
@@ -2093,7 +2105,7 @@ Row {
     }
 }
 
-Text("तारीख की मोटाई")
+Text("तारीख की मोटाई", color = Color(clockConfig.settingsTextColor))
 Row {
     listOf("thin", "normal", "bold").forEach { weight ->
         TextButton(
@@ -2117,7 +2129,7 @@ Row {
     }
 }
 
-Text("साल की मोटाई")
+Text("साल की मोटाई", color = Color(clockConfig.settingsTextColor))
 Row {
     listOf("thin", "normal", "bold").forEach { weight ->
         TextButton(
@@ -2141,10 +2153,10 @@ Row {
     }
 }
 
-Text("तीन रंगों वाला टेक्स्ट ग्रेडिएंट")
+Text("तीन रंगों वाला टेक्स्ट ग्रेडिएंट", color = Color(clockConfig.settingsTextColor))
 
 Row(verticalAlignment = Alignment.CenterVertically) {
-    Text("ग्रेडिएंट चालू करें")
+    Text("ग्रेडिएंट चालू करें", color = Color(clockConfig.settingsTextColor))
     Spacer(Modifier.weight(1f))
     Switch(
         checked = clockConfig.textGradientEnabled,
@@ -2167,7 +2179,10 @@ Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         }
     }
 }
-Text("ग्रेडिएंट एंगल: ${clockConfig.textGradientAngle.toInt()}°")
+Text(
+    "ग्रेडिएंट एंगल: ${clockConfig.textGradientAngle.toInt()}°",
+    color = Color(clockConfig.settingsTextColor)
+)
 
 Slider(
     value = clockConfig.textGradientAngle,
@@ -2178,14 +2193,14 @@ Slider(
     },
     valueRange = 0f..360f
 )
-  Text("अपने नाम का रंग")
+Text("अपने नाम का रंग", color = Color(clockConfig.settingsTextColor))
 
 TextButton(onClick = {
     openClockColorPicker(5, clockConfig.customTextColor)
 }) {
     Text("नाम का रंग चुनें")
 }
-             Text("अपने नाम का फ़ॉन्ट चुनें")
+             Text("अपने नाम का फ़ॉन्ट चुनें", color = Color(clockConfig.settingsTextColor))
 
 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
     listOf(
@@ -2221,7 +2236,7 @@ Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     label = { Text("अपना नाम या टेक्स्ट लिखें") },
                     modifier = Modifier.fillMaxWidth()
                 )
-                                Text("अपने नाम की मोटाई")
+                Text("अपने नाम की मोटाई", color = Color(clockConfig.settingsTextColor))
 
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
