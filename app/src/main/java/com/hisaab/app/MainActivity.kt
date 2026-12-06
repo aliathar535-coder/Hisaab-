@@ -549,7 +549,9 @@ val updateScreenDesign: (String, ScreenDesign) -> Unit =
     }
     
     var page by remember { mutableStateOf(0) }
-var showSettingsPanel by remember { mutableStateOf(false) }
+var settingsPanelMinimized by remember {
+    mutableStateOf(false)
+}
 var settingsPanelWidth by remember {
     mutableFloatStateOf(
         prefs.getFloat("settings_panel_width", 0.52f)
@@ -895,8 +897,9 @@ Spacer(
                     // Main Settings Icon
                     IconButton(
                         onClick = {
-                            showSettingsPanel = !showSettingsPanel
-                        }
+    showSettingsPanel = true
+    settingsPanelMinimized = false
+}
                     ) {
                         Icon(
                             Icons.Default.Settings,
@@ -1077,7 +1080,9 @@ piecePhotoUri = null
 }
     if (showSettingsPanel) {
     Box(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier.fillMaxSize(
+            if (settingsPanelMinimized) 0f else 1f
+        ),
         contentAlignment = when (settingsPanelPosition) {
     "top_start" -> Alignment.TopStart
     "top_end" -> Alignment.TopEnd
@@ -1130,11 +1135,23 @@ piecePhotoUri = null
                         }
                 )
                 TextButton(
-                    onClick = { showSettingsPanel = false },
-                    modifier = Modifier.height(30.dp)
-                ) {
-                    Text("✕", color = Color.White, fontSize = 14.sp)
-                }
+    onClick = {
+        settingsPanelMinimized = true
+    },
+    modifier = Modifier.height(30.dp)
+) {
+    Text("Hide", color = Color.White, fontSize = 11.sp)
+}
+
+TextButton(
+    onClick = {
+        showSettingsPanel = false
+        settingsPanelMinimized = false
+    },
+    modifier = Modifier.height(30.dp)
+) {
+    Text("✕", color = Color.White, fontSize = 14.sp)
+}
             }
 
                         Row(
