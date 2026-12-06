@@ -363,6 +363,11 @@ private fun clockTextStyle(
         base
     }
 }
+
+private fun loadClockConfig(
+    prefs: android.content.SharedPreferences
+): ClockDateConfig {
+    
     val json = try {
         JSONObject(prefs.getString("clock_date_config", "{}") ?: "{}")
     } catch (e: Exception) {
