@@ -1578,7 +1578,7 @@ style = clockTextStyle(Color(clockConfig.yearColor), clockConfig)
                 
                 Text(
     "डिजाइन ${clockConfig.design}/20 — ${clockDesignNames[clockConfig.design - 1]}",
-    color = Color(0xFF65E6D2),
+    color = Color(clockConfig.settingsTextColor),
     fontSize = 15.sp,
     fontWeight = FontWeight.Bold
 )
@@ -1651,7 +1651,7 @@ style = clockTextStyle(Color(clockConfig.yearColor), clockConfig)
     fontSize = 8.sp,
     maxLines = 1,
     color = if (clockConfig.design == number)
-        Color(0xFF65E6D2) else Color.White,
+        Color(clockConfig.settingsTextColor) else Color(clockConfig.settingsTextColor),
     fontWeight = if (clockConfig.design == number)
         FontWeight.Bold else FontWeight.Normal
 )
@@ -1662,7 +1662,10 @@ style = clockTextStyle(Color(clockConfig.yearColor), clockConfig)
                     }
                
 
-                Text("घड़ी का आकार: ${clockConfig.textSize.toInt()}")
+                Text(
+    "घड़ी का आकार: ${clockConfig.textSize.toInt()}",
+    color = Color(clockConfig.settingsTextColor)
+)
 
                 Slider(
                     value = clockConfig.textSize,
