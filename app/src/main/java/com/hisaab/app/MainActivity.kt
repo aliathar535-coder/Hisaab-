@@ -1788,7 +1788,10 @@ Slider(
     valueRange = 0f..24f
 )
 
-Text("घड़ी बैकग्राउंड की पारदर्शिता: ${(clockConfig.clockBackgroundAlpha * 100).toInt()}%")
+Text(
+    "घड़ी बैकग्राउंड की पारदर्शिता: ${(clockConfig.clockBackgroundAlpha * 100).toInt()}%",
+    color = Color(clockConfig.settingsTextColor)
+)
 Slider(
     value = clockConfig.clockBackgroundAlpha,
     onValueChange = {
@@ -1797,7 +1800,10 @@ Slider(
     valueRange = 0f..1f
 )
 
-Text("घड़ी का रंग")
+Text(
+    "घड़ी का रंग",
+    color = Color(clockConfig.settingsTextColor)
+)
 Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
     listOf(
         0xFFFFFFFFL, 0xFF65E6D2L, 0xFFFFD166L,
@@ -1824,7 +1830,10 @@ Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
 }) {
     Text("अपना रंग चुनें")
 }
-Text("घंटे की सुई का रंग")
+Text(
+    "घंटे की सुई का रंग",
+    color = Color(clockConfig.settingsTextColor)
+)
 Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
     listOf(
         0xFFFFFFFFL, 0xFFFFD166L, 0xFF65E6D2L,
