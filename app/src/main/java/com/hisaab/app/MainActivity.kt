@@ -1752,7 +1752,10 @@ Row(
     )
 }
  
-Text("घड़ी का वास्तविक आकार: ${clockConfig.clockSizeDp.toInt()} dp")
+Text(
+    "घड़ी का वास्तविक आकार: ${clockConfig.clockSizeDp.toInt()} dp",
+    color = Color(clockConfig.settingsTextColor)
+)
 Slider(
     value = clockConfig.clockSizeDp,
     onValueChange = {
@@ -1761,7 +1764,10 @@ Slider(
     valueRange = 80f..220f
 )
 
-Text("घड़ी की ऊँचाई: ${clockConfig.clockVerticalOffset.toInt()} dp")
+Text(
+    "घड़ी की ऊँचाई: ${clockConfig.clockVerticalOffset.toInt()} dp",
+    color = Color(clockConfig.settingsTextColor)
+)
 Slider(
     value = clockConfig.clockVerticalOffset,
     onValueChange = {
@@ -1770,7 +1776,10 @@ Slider(
     valueRange = -40f..80f
 )
 
-Text("तारीख और दिन के बीच दूरी: ${clockConfig.clockItemSpacing.toInt()} dp")
+Text(
+    "तारीख और दिन के बीच दूरी: ${clockConfig.clockItemSpacing.toInt()} dp",
+    color = Color(clockConfig.settingsTextColor)
+)
 Slider(
     value = clockConfig.clockItemSpacing,
     onValueChange = {
