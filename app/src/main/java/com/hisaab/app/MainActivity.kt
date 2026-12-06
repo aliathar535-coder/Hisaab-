@@ -195,10 +195,26 @@ private val designPresets = designCategories.flatMapIndexed { categoryIndex, cat
 
 private val designScreens = listOf(
     "home",
+    "home_title",
+    "income_card",
+    "expense_card",
+    "balance_card",
+    "main_buttons",
     "pieces",
+    "pieces_title",
+    "pieces_entry_card",
+    "pieces_rate_card",
     "history",
+    "history_piece_card",
+    "history_entry_card",
     "settings",
-    "settings_menu"
+    "settings_header",
+    "settings_rate_card",
+    "settings_menu",
+    "settings_icon",
+    "clock",
+    "clock_date",
+    "clock_custom_text"
 )
 
 private data class PieceRecord(
@@ -4684,6 +4700,9 @@ private fun DesignStudio(
     onDesignChange: (String, ScreenDesign) -> Unit
 ) {
     var selectedScreen by remember {
+        var copiedDesign by remember {
+    mutableStateOf<ScreenDesign?>(null)
+        }
        mutableStateOf("home")
     }
 
@@ -5984,24 +6003,29 @@ Button(
         ) {
             Text(
                 when (selectedScreen) {
-                    "home" -> "Home Dashboard"
-                    "pieces" -> "Pieces Screen"
-                    "history" -> "History Screen"
-                    "settings" -> "Settings Screen"
-                    else -> "Settings Menu / Icon"
-                }
-            )
-        }
-
-        DropdownMenu(
-            expanded = menuExpanded,
-            onDismissRequest = { menuExpanded = false }
-        ) {
-            designScreens.forEach { screen ->
-                DropdownMenuItem(
-                    text = {
-                        Text(
-                            when (screen) {
+    "home" -> "Home Dashboard"
+    "home_title" -> "Home Title"
+    "income_card" -> "Income Card"
+    "expense_card" -> "Expense Card"
+    "balance_card" -> "Balance Card"
+    "main_buttons" -> "Main Buttons"
+    "pieces" -> "Pieces Screen"
+    "pieces_title" -> "Pieces Title"
+    "pieces_entry_card" -> "Pieces Entry Card"
+    "pieces_rate_card" -> "Pieces Rate Card"
+    "history" -> "History Screen"
+    "history_piece_card" -> "History Piece Card"
+    "history_entry_card" -> "History Entry Card"
+    "settings" -> "Settings Screen"
+    "settings_header" -> "Settings Header"
+    "settings_rate_card" -> "Settings Rate Card"
+    "settings_menu" -> "Settings Menu"
+    "settings_icon" -> "Settings Icon"
+    "clock" -> "Clock"
+    "clock_date" -> "Clock Date"
+    "clock_custom_text" -> "Clock Custom Text"
+    else -> selectedScreen
+}
                                 "home" -> "Home Dashboard"
                                 "pieces" -> "Pieces Screen"
                                 "history" -> "History Screen"
@@ -6019,7 +6043,31 @@ Button(
         }
 
         
+Row(
+    modifier = Modifier.fillMaxWidth(),
+    horizontalArrangement = Arrangement.spacedBy(8.dp)
+) {
+    OutlinedButton(
+        onClick = {
+            copiedDesign = design
+        },
+        modifier = Modifier.weight(1f)
+    ) {
+        Text("COPY DESIGN")
+    }
 
+    Button(
+        onClick = {
+            copiedDesign?.let { copied ->
+                onDesignChange(selectedScreen, copied)
+            }
+        },
+        enabled = copiedDesign != null,
+        modifier = Modifier.weight(1f)
+    ) {
+        Text("PASTE DESIGN")
+    }
+}
         Text(
             "इस स्क्रीन की डिजाइन अलग सेव होती है।",
             color = Color(0xFF8FEAFF),
@@ -6899,7 +6947,16 @@ private fun loadDesigns(
         prefs.getString("screen_designs", "{}") ?: "{}"
     )
 
-    return designScreens.associateWith { screen ->
+    val allDesignKeys = LinkedHashSet<String>().apply {
+    addAll(designScreens)
+
+    val savedKeys = json.keys()
+    while (savedKeys.hasNext()) {
+        add(savedKeys.next())
+    }
+}
+
+return allDesignKeys.associateWith { screen ->
         val item = json.optJSONObject(screen)
 
         if (item == null) {
