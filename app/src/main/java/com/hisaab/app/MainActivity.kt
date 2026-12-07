@@ -963,6 +963,9 @@ Box(
     when (page) {
                 0 -> HomePage(
     design = designs["home"] ?: ScreenDesign(),
+                        balanceDesign = designs["balance_card"] ?: ScreenDesign(),
+    incomeDesign = designs["income_card"] ?: ScreenDesign(),
+    expenseDesign = designs["expense_card"] ?: ScreenDesign(),
     income = income,
                     expense = expense,
                     balance = balance,
@@ -3447,9 +3450,12 @@ backgroundTransparency: Float = 0f
     }
 }
 
-    @Composable
+@Composable
 private fun HomePage(
     design: ScreenDesign,
+    balanceDesign: ScreenDesign,
+    incomeDesign: ScreenDesign,
+    expenseDesign: ScreenDesign,
     income: Double,
     expense: Double,
     balance: Double,
@@ -3463,7 +3469,7 @@ private fun HomePage(
         verticalArrangement = Arrangement.spacedBy(13.dp)
     ) {
         item {
-            GlassCard(design = design) {
+            GlassCard(design = balanceDesign) {
                 Text("कुल बैलेंस", color = Color.LightGray)
                 Text(
                     "₹ ${money(balance)}",
@@ -3481,7 +3487,10 @@ private fun HomePage(
 
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                GlassCard(modifier = Modifier.weight(1f), design = design) {
+               GlassCard(
+    modifier = Modifier.weight(1f),
+    design = incomeDesign
+) {
                     Text("कुल कमाई", color = Color.LightGray)
                     Text(
                         "₹${money(income)}",
@@ -3490,7 +3499,10 @@ private fun HomePage(
                     )
                 }
 
-                GlassCard(modifier = Modifier.weight(1f), design = design) {
+                GlassCard(
+    modifier = Modifier.weight(1f),
+    design = expenseDesign
+) {
                     Text("कुल खर्च", color = Color.LightGray)
                     Text(
                         "₹${money(expense)}",
