@@ -961,8 +961,8 @@ Box(
         }
 ) {
                         entryCardDesign = designs["pieces_entry_card"] ?: ScreenDesign(),
-                    rateCardDesign = designs["pieces_rate_card"] ?: ScreenDesign(),
-                    titleDesign = designs["pieces_title"] ?: ScreenDesign(),
+rateCardDesign = designs["pieces_rate_card"] ?: ScreenDesign(),
+titleDesign = designs["pieces_title"] ?: ScreenDesign(),
     when (page) {
                 0 -> HomePage(
     design = designs["home"] ?: ScreenDesign(),
@@ -993,6 +993,9 @@ piecePhotoUri = null
 
                 2 -> PiecePage(
                     design = designs["pieces"] ?: ScreenDesign(),
+                    entryCardDesign = designs["pieces_entry_card"] ?: ScreenDesign(),
+                    rateCardDesign = designs["pieces_rate_card"] ?: ScreenDesign(),
+                    titleDesign = designs["pieces_title"] ?: ScreenDesign(),
                     rates = rates,
                     records = records,
                     selectedPiece = selectedPiece,
