@@ -4727,11 +4727,12 @@ private fun DesignStudio(
     designs: Map<String, ScreenDesign>,
     onDesignChange: (String, ScreenDesign) -> Unit
 ) {
-    var selectedScreen by remember {
-        var copiedDesign by remember {
-    mutableStateOf<ScreenDesign?>(null)
-        }
-       mutableStateOf("home")
+        var selectedScreen by remember {
+        mutableStateOf("home")
+    }
+
+    var copiedDesign by remember {
+        mutableStateOf<ScreenDesign?>(null)
     }
 
     var selectedCategory by remember {
@@ -6025,40 +6026,69 @@ Button(
             color = Color.LightGray
         )
 
-        Button(
+                Button(
             onClick = { menuExpanded = true },
             modifier = Modifier.fillMaxWidth()
         ) {
             Text(
                 when (selectedScreen) {
-    "home" -> "Home Dashboard"
-    "home_title" -> "Home Title"
-    "income_card" -> "Income Card"
-    "expense_card" -> "Expense Card"
-    "balance_card" -> "Balance Card"
-    "main_buttons" -> "Main Buttons"
-    "pieces" -> "Pieces Screen"
-    "pieces_title" -> "Pieces Title"
-    "pieces_entry_card" -> "Pieces Entry Card"
-    "pieces_rate_card" -> "Pieces Rate Card"
-    "history" -> "History Screen"
-    "history_piece_card" -> "History Piece Card"
-    "history_entry_card" -> "History Entry Card"
-    "settings" -> "Settings Screen"
-    "settings_header" -> "Settings Header"
-    "settings_rate_card" -> "Settings Rate Card"
-    "settings_menu" -> "Settings Menu"
-    "settings_icon" -> "Settings Icon"
-    "clock" -> "Clock"
-    "clock_date" -> "Clock Date"
-    "clock_custom_text" -> "Clock Custom Text"
-    else -> selectedScreen
-}
+                    "home" -> "Home Dashboard"
+                    "home_title" -> "Home Title"
+                    "income_card" -> "Income Card"
+                    "expense_card" -> "Expense Card"
+                    "balance_card" -> "Balance Card"
+                    "main_buttons" -> "Main Buttons"
+                    "pieces" -> "Pieces Screen"
+                    "pieces_title" -> "Pieces Title"
+                    "pieces_entry_card" -> "Pieces Entry Card"
+                    "pieces_rate_card" -> "Pieces Rate Card"
+                    "history" -> "History Screen"
+                    "history_piece_card" -> "History Piece Card"
+                    "history_entry_card" -> "History Entry Card"
+                    "settings" -> "Settings Screen"
+                    "settings_header" -> "Settings Header"
+                    "settings_rate_card" -> "Settings Rate Card"
+                    "settings_menu" -> "Settings Menu"
+                    "settings_icon" -> "Settings Icon"
+                    "clock" -> "Clock"
+                    "clock_date" -> "Clock Date"
+                    "clock_custom_text" -> "Clock Custom Text"
+                    else -> selectedScreen
+                }
+            )
+        }
+
+        DropdownMenu(
+            expanded = menuExpanded,
+            onDismissRequest = { menuExpanded = false }
+        ) {
+            designScreens.forEach { screen ->
+                DropdownMenuItem(
+                    text = {
+                        Text(
+                            when (screen) {
                                 "home" -> "Home Dashboard"
+                                "home_title" -> "Home Title"
+                                "income_card" -> "Income Card"
+                                "expense_card" -> "Expense Card"
+                                "balance_card" -> "Balance Card"
+                                "main_buttons" -> "Main Buttons"
                                 "pieces" -> "Pieces Screen"
+                                "pieces_title" -> "Pieces Title"
+                                "pieces_entry_card" -> "Pieces Entry Card"
+                                "pieces_rate_card" -> "Pieces Rate Card"
                                 "history" -> "History Screen"
+                                "history_piece_card" -> "History Piece Card"
+                                "history_entry_card" -> "History Entry Card"
                                 "settings" -> "Settings Screen"
-                                else -> "Settings Menu / Icon"
+                                "settings_header" -> "Settings Header"
+                                "settings_rate_card" -> "Settings Rate Card"
+                                "settings_menu" -> "Settings Menu"
+                                "settings_icon" -> "Settings Icon"
+                                "clock" -> "Clock"
+                                "clock_date" -> "Clock Date"
+                                "clock_custom_text" -> "Clock Custom Text"
+                                else -> screen
                             }
                         )
                     },
@@ -6102,9 +6132,6 @@ Row(
             fontSize = 12.sp
         )
     }
-}
-}
-}
 }
 
 
