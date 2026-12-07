@@ -3572,6 +3572,9 @@ private fun HomePage(
 @Composable
 private fun PiecePage(
     design: ScreenDesign,
+    entryCardDesign: ScreenDesign,
+    rateCardDesign: ScreenDesign,
+    titleDesign: ScreenDesign,
     rates: List<PieceRate>,
     records: List<PieceRecord>,
     selectedPiece: String,
@@ -3589,13 +3592,13 @@ private fun PiecePage(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item {
-            GlassCard(design = design) {
-                Text(
-                    "पीस का हिसाब",
-                    color = Color.White,
-                    fontSize = 21.sp,
-                    fontWeight = FontWeight.Bold
-                )
+            GlassCard(design = entryCardDesign) {
+        "पीस का हिसाब",
+        color = Color.White,
+        fontSize = 21.sp,
+        fontWeight = FontWeight.Bold
+    )
+}
 
                 Text(
                     "सेव किए हुए पीस का नाम चुनें",
@@ -3688,7 +3691,7 @@ private fun PiecePage(
         }
 
         items(rates) { rate ->
-            GlassCard(design = design) {
+            GlassCard(design = rateCardDesign) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
