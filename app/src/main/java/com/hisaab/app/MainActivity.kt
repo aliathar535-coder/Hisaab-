@@ -960,6 +960,9 @@ Box(
             )
         }
 ) {
+                        entryCardDesign = designs["pieces_entry_card"] ?: ScreenDesign(),
+                    rateCardDesign = designs["pieces_rate_card"] ?: ScreenDesign(),
+                    titleDesign = designs["pieces_title"] ?: ScreenDesign(),
     when (page) {
                 0 -> HomePage(
     design = designs["home"] ?: ScreenDesign(),
@@ -3592,13 +3595,16 @@ private fun PiecePage(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item {
+                        GlassCard(design = titleDesign) {
+                Text(
+                    "पीस का हिसाब",
+                    color = Color.White,
+                    fontSize = 21.sp,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+
             GlassCard(design = entryCardDesign) {
-        "पीस का हिसाब",
-        color = Color.White,
-        fontSize = 21.sp,
-        fontWeight = FontWeight.Bold
-    )
-}
 
                 Text(
                     "सेव किए हुए पीस का नाम चुनें",
