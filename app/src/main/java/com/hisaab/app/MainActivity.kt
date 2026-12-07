@@ -1077,6 +1077,8 @@ piecePhotoUri = null
 3 -> SettingsPage(
     designs = designs,
     onDesignChange = updateScreenDesign,
+     headerDesign = designs["settings_header"] ?: ScreenDesign(),
+    rateCardDesign = designs["settings_rate_card"] ?: ScreenDesign(),
     pieceName = pieceName,
     onPieceName = { pieceName = it },
     pieceRate = pieceRate,
@@ -1270,6 +1272,8 @@ piecePhotoUri = null
                 SettingsPage(
                     designs = designs,
                     onDesignChange = updateScreenDesign,
+                    headerDesign = designs["settings_header"] ?: ScreenDesign(),
+                    rateCardDesign = designs["settings_rate_card"] ?: ScreenDesign(),
                     pieceName = pieceName,
                     onPieceName = { pieceName = it },
                     pieceRate = pieceRate,
@@ -4643,7 +4647,7 @@ private fun SettingsPage(
                
 
         item {
-            GlassCard(design = designs["settings"] ?: ScreenDesign()) {
+                        GlassCard(design = headerDesign) {
                 Text(
                     "सेटिंग",
                     color = Color.White,
@@ -4659,7 +4663,7 @@ private fun SettingsPage(
         }
 
         item {
-            GlassCard(design = designs["settings"] ?: ScreenDesign()) {
+                        GlassCard(design = rateCardDesign) {
                 Text(
                     "नया पीस रेट जोड़ें",
                     color = Color.White,
