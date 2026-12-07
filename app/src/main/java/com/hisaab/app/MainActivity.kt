@@ -4633,6 +4633,8 @@ presetColors.chunked(6).forEach { colorRow ->
 private fun SettingsPage(
     designs: Map<String, ScreenDesign>,
     onDesignChange: (String, ScreenDesign) -> Unit,
+    headerDesign: ScreenDesign,
+    rateCardDesign: ScreenDesign,
     pieceName: String,
     onPieceName: (String) -> Unit,
     pieceRate: String,
