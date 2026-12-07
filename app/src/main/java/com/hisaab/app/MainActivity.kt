@@ -960,9 +960,7 @@ Box(
             )
         }
 ) {
-                        entryCardDesign = designs["pieces_entry_card"] ?: ScreenDesign(),
-rateCardDesign = designs["pieces_rate_card"] ?: ScreenDesign(),
-titleDesign = designs["pieces_title"] ?: ScreenDesign(),
+                        
     when (page) {
                 0 -> HomePage(
     design = designs["home"] ?: ScreenDesign(),
