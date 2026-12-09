@@ -4644,83 +4644,120 @@ private fun SettingsPage(
     LazyColumn(
         Modifier.fillMaxSize(),
         contentPadding = PaddingValues(16.dp),
+
+@Composable
+private fun SettingsPage(
+    designs: Map<String, ScreenDesign>,
+    onDesignChange: (String, ScreenDesign) -> Unit,
+    headerDesign: ScreenDesign,
+    rateCardDesign: ScreenDesign,
+    pieceName: String,
+    onPieceName: (String) -> Unit,
+    pieceRate: String,
+    onPieceRate: (String) -> Unit,
+    onSaveRate: () -> Unit
+) {
+    var openSection by remember {
+        mutableStateOf("rates")
+    }
+
+    LazyColumn(
+        Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-               
-
         item {
-                        GlassCard(design = headerDesign) {
+            GlassCard(design = headerDesign) {
                 Text(
                     "सेटिंग",
                     color = Color.White,
                     fontSize = 23.sp,
                     fontWeight = FontWeight.Bold
                 )
-
                 Text(
-                    "पीस के नाम और रेट यहाँ सेव करें।",
+                    "हर सुविधा अलग पैनल में खोलें।",
                     color = Color.LightGray
                 )
             }
         }
 
         item {
+            Card(
+                onClick = {
+                    openSection =
+                        if (openSection == "rates") "" else "rates"
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(Modifier.padding(14.dp)) {
+                    Text(
+                        if (openSection == "rates") "−  पीस रेट सेटिंग" else "＋  पीस रेट सेटिंग",
+                        color = Color(0xFF17324A),
+                        fontWeight = FontWeight.Bold
+                    )
+
+                    if (openSection == "rates") {
+                        Spacer(Modifier.height(12.dp))
+
                         GlassCard(design = rateCardDesign) {
-                Text(
-                    "नया पीस रेट जोड़ें",
-                    color = Color.White,
-                    fontWeight = FontWeight.Bold
-                )
+                            OutlinedTextField(
+                                value = pieceName,
+                                onValueChange = onPieceName,
+                                label = { Text("पीस का नाम") },
+                                modifier = Modifier.fillMaxWidth()
+                            )
 
-                OutlinedTextField(
-                    value = pieceName,
-                    onValueChange = onPieceName,
-                    label = { Text("पीस का नाम") },
-                    modifier = Modifier.fillMaxWidth()
-                )
+                            OutlinedTextField(
+                                value = pieceRate,
+                                onValueChange = onPieceRate,
+                                label = { Text("एक पीस का रेट ₹") },
+                                keyboardOptions = KeyboardOptions(
+                                    keyboardType = KeyboardType.Decimal
+                                ),
+                                modifier = Modifier.fillMaxWidth()
+                            )
 
-                OutlinedTextField(
-                    value = pieceRate,
-                    onValueChange = onPieceRate,
-                    label = { Text("एक पीस का रेट ₹") },
-                    keyboardOptions = KeyboardOptions(
-                        keyboardType = KeyboardType.Decimal
-                    ),
-                    modifier = Modifier.fillMaxWidth()
-                )
-
-                Button(
-                    onClick = onSaveRate,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text("रेट सेव करें")
+                            Button(
+                                onClick = onSaveRate,
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Text("रेट सेव करें")
+                            }
+                        }
+                    }
                 }
             }
         }
 
-       
-item {
-    DesignStudio(
-        designs = designs,
-        onDesignChange = onDesignChange
-    )
-}
-
         item {
-            GlassCard(design = designs["settings"] ?: ScreenDesign()) {
-                Text(
-                    "आगे के फीचर",
-                    color = Color.White,
-                    fontWeight = FontWeight.Bold
-                )
-                Text(
-                    "फोटो स्टूडियो, घड़ी, डिजाइन स्टूडियो और बैकअप अगले चरणों में जोड़े जाएँगे।",
-                    color = Color.LightGray
-                )
+            Card(
+                onClick = {
+                    openSection =
+                        if (openSection == "design") "" else "design"
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(Modifier.padding(14.dp)) {
+                    Text(
+                        if (openSection == "design") "−  MASTER DESIGN STUDIO"
+                        else "＋  MASTER DESIGN STUDIO",
+                        color = Color(0xFF17324A),
+                        fontWeight = FontWeight.Bold
+                    )
+
+                    if (openSection == "design") {
+                        Spacer(Modifier.height(12.dp))
+                        DesignStudio(
+                            designs = designs,
+                            onDesignChange = onDesignChange
+                        )
+                    }
+                }
             }
         }
     }
 }
+
 
 @Composable
 private fun DesignStudio(
