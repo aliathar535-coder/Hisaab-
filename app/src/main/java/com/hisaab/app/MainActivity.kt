@@ -5275,7 +5275,6 @@ Slider(
     valueRange = 0f..1f
 )
 
-Text(
 
 TextButton(
     onClick = {
@@ -5319,52 +5318,8 @@ if (showGradientPositions) {
         )
     }
 }
-
-TextButton(
-    onClick = {
-        showGradientPositions = !showGradientPositions
-    }
-) {
-    Text(
-        if (showGradientPositions) "− FIVE COLOUR POSITION CONTROL"
-        else "＋ FIVE COLOUR POSITION CONTROL",
-        color = Color(0xFF8FEAFF),
-        fontWeight = FontWeight.Bold
-    )
-}
-
-if (showGradientPositions) {
-    (0 until 5).forEach { index ->
-        val position = design.colorPositions.getOrElse(index) {
-            index / 4f
         }
-
-        Text(
-            "रंग ${index + 1}: ${(position * 100).toInt()}%",
-            color = Color.White
-        )
-
-        Slider(
-            value = position,
-            onValueChange = { newPosition ->
-                val positions = (0 until 5).map { i ->
-                    if (i == index) newPosition
-                    else design.colorPositions.getOrElse(i) {
-                        i / 4f
-                    }
-                }
-                onDesignChange(
-                    selectedScreen,
-                    design.copy(colorPositions = positions)
-                )
-            },
-            valueRange = 0f..1f
-        )
-    }
-}
-
-}
-            
+        
             selectedGradientStyle?.let { style ->
                 val stylePreviewColors = (
                     style.colors + manualColors.drop(style.colors.size)
