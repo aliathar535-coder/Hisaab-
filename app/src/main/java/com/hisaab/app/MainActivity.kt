@@ -4961,18 +4961,31 @@ private fun DesignStudio(
     "Holographic" to "holographic"
 )
 
+    
     val gradientStyles = remember {
-   (1..60).map { index ->
+        (1..50).map { index ->
             val family = gradientFamilies[(index - 1) / 2]
             val variant = if (index % 2 == 0) 2 else 1
 
-            val hue1 = ((index * 31) % 360).toFloat()
-            val hue2 = (hue1 + 65f) % 360f
-            val hue3 = (hue1 + 155f) % 360f
+            val baseHue = ((index - 1) * 137.508f) % 360f
 
-            val colors = listOf(hue1, hue2, hue3).map { hue ->
+            val hueOffsets = listOf(0f, 48f, 112f, 196f, 278f)
+
+            val colors = hueOffsets.mapIndexed { colorIndex, offset ->
+                val hue = (baseHue + offset) % 360f
+                val saturation = when ((index + colorIndex) % 3) {
+                    0 -> 0.95f
+                    1 -> 0.78f
+                    else -> 0.88f
+                }
+                val brightness = when ((index + colorIndex) % 3) {
+                    0 -> 0.96f
+                    1 -> 0.82f
+                    else -> 0.90f
+                }
+
                 android.graphics.Color.HSVToColor(
-                    floatArrayOf(hue, 0.78f, 0.95f)
+                    floatArrayOf(hue, saturation, brightness)
                 ).toLong() and 0xFFFFFFFFL
             }
 
@@ -4982,12 +4995,13 @@ private fun DesignStudio(
                 category = "Gradient",
                 colors = colors,
                 effect = family.second,
-                angle = ((index * 17) % 360).toFloat(),
+                angle = ((index * 47) % 360).toFloat(),
                 depth = 8f + (index % 5) * 4f,
-                glow = (index % 10) / 10f
+                glow = 0.2f + (index % 8) * 0.1f
             )
         }
     }
+
         val colorGallery = remember {
         (0 until 30).map { index ->
             val baseHue = (index * 37f) % 360f
@@ -5313,8 +5327,9 @@ TextButton(
     }
 ) {
     Text(
-        if (showGradientGallery) "− 60 GRADIENT STYLES"
-        else "＋ 60 GRADIENT STYLES",
+        
+        if (showGradientGallery) "− 50 UNIQUE GRADIENT STYLES"
+        else "＋ 50 UNIQUE GRADIENT STYLES",
         color = Color(0xFF8FEAFF),
         fontWeight = FontWeight.Bold,
         fontSize = 17.sp
