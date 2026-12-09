@@ -4970,127 +4970,142 @@ GlassCard(
 
         
         
-Text(
-    "QUICK CONTROLS",
-    color = Color(0xFF8FEAFF),
-    fontSize = 11.sp,
-    fontWeight = FontWeight.Bold
-)
+// बदलाव 1: लाइन 4973 से 5093 तक पूरा बदलो
 
-Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-    Column(Modifier.weight(1f)) {
-        val currentAngle = if (selectedCategory == "Gradient") {
-            selectedGradientStyle?.angle ?: design.gradientAngle
-        } else {
-            design.gradientAngle
-        }
-
-        Text("Angle: ${currentAngle.toInt()}°", color = Color.White, fontSize = 10.sp)
-
-        Slider(
-            value = currentAngle,
-            onValueChange = {
-                if (selectedCategory == "Gradient" && selectedGradientStyle != null) {
-                    selectedGradientStyle = selectedGradientStyle?.copy(angle = it)
-                } else {
-                    onDesignChange(selectedScreen, design.copy(gradientAngle = it))
-                }
-            },
-            valueRange = 0f..360f,
-            modifier = Modifier.height(20.dp)
-        )
-    }
-
-    Column(Modifier.weight(1f)) {
-        Text("Intensity: ${(design.shading * 100).toInt()}%", color = Color.White, fontSize = 10.sp)
-        Slider(
-            value = design.shading,
-            onValueChange = {
-                onDesignChange(selectedScreen, design.copy(shading = it))
-            },
-            valueRange = 0f..1f,
-            modifier = Modifier.height(20.dp)
-        )
-    }
-}
-
-        
-        
-Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-    Column(Modifier.weight(1f)) {
-        Text("Transparency: ${(design.transparency * 100).toInt()}%", color = Color.White, fontSize = 10.sp)
-        Slider(
-            value = design.transparency,
-            onValueChange = {
-                onDesignChange(selectedScreen, design.copy(transparency = it))
-            },
-            valueRange = 0.1f..1f,
-            modifier = Modifier.height(20.dp)
-        )
-    }
-
-    Column(Modifier.weight(1f)) {
-        val currentGlow = if (selectedCategory == "Gradient") {
-            selectedGradientStyle?.glow ?: design.glow
-        } else {
-            design.glow
-        }
-
-        Text("Glow: ${(currentGlow * 100).toInt()}%", color = Color.White, fontSize = 10.sp)
-        Slider(
-            value = currentGlow,
-            onValueChange = {
-                if (selectedCategory == "Gradient" && selectedGradientStyle != null) {
-                    selectedGradientStyle = selectedGradientStyle?.copy(glow = it)
-                } else {
-                    onDesignChange(selectedScreen, design.copy(glow = it))
-                }
-            },
-            valueRange = 0f..1f,
-            modifier = Modifier.height(20.dp)
-        )
-    }
-}
-
-Row(
-    verticalAlignment = Alignment.CenterVertically,
-    horizontalArrangement = Arrangement.spacedBy(8.dp)
+Card(
+    onClick = {
+        showQuickControls = !showQuickControls
+    },
+    modifier = Modifier.fillMaxWidth()
 ) {
-    Column(Modifier.weight(1f)) {
-        val currentDepth = if (selectedCategory == "Gradient") {
-            selectedGradientStyle?.depth ?: design.depth
-        } else {
-            design.depth
-        }
-
-        Text("3D Depth: ${currentDepth.toInt()}", color = Color.White, fontSize = 10.sp)
-        Slider(
-            value = currentDepth,
-            onValueChange = {
-                if (selectedCategory == "Gradient" && selectedGradientStyle != null) {
-                    selectedGradientStyle = selectedGradientStyle?.copy(depth = it)
-                } else {
-                    onDesignChange(selectedScreen, design.copy(depth = it))
-                }
-            },
-            valueRange = 0f..30f,
-            modifier = Modifier.height(20.dp)
+    Column(
+        Modifier.padding(10.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Text(
+            if (showQuickControls) "−  QUICK CONTROLS"
+            else "＋  QUICK CONTROLS",
+            color = Color(0xFF17324A),
+            fontWeight = FontWeight.Bold
         )
-    }
-    
-            Row(
-                Modifier.weight(1f),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text("3D Glass", color = Color.White, fontSize = 11.sp, modifier = Modifier.weight(1f))
-                Switch(
-                    checked = design.enabled,
-                    onCheckedChange = {
-                        onDesignChange(selectedScreen, design.copy(enabled = it))
+
+        if (showQuickControls) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(Modifier.weight(1f)) {
+                    val currentAngle = if (selectedCategory == "Gradient") {
+                        selectedGradientStyle?.angle ?: design.gradientAngle
+                    } else {
+                        design.gradientAngle
                     }
-                )
+
+                    Text("Angle: ${currentAngle.toInt()}°", color = Color.White, fontSize = 10.sp)
+
+                    Slider(
+                        value = currentAngle,
+                        onValueChange = {
+                            if (selectedCategory == "Gradient" && selectedGradientStyle != null) {
+                                selectedGradientStyle = selectedGradientStyle?.copy(angle = it)
+                            } else {
+                                onDesignChange(selectedScreen, design.copy(gradientAngle = it))
+                            }
+                        },
+                        valueRange = 0f..360f,
+                        modifier = Modifier.height(20.dp)
+                    )
+                }
+
+                Column(Modifier.weight(1f)) {
+                    Text("Intensity: ${(design.shading * 100).toInt()}%", color = Color.White, fontSize = 10.sp)
+                    Slider(
+                        value = design.shading,
+                        onValueChange = {
+                            onDesignChange(selectedScreen, design.copy(shading = it))
+                        },
+                        valueRange = 0f..1f,
+                        modifier = Modifier.height(20.dp)
+                    )
+                }
+            }
+
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(Modifier.weight(1f)) {
+                    Text("Transparency: ${(design.transparency * 100).toInt()}%", color = Color.White, fontSize = 10.sp)
+                    Slider(
+                        value = design.transparency,
+                        onValueChange = {
+                            onDesignChange(selectedScreen, design.copy(transparency = it))
+                        },
+                        valueRange = 0.1f..1f,
+                        modifier = Modifier.height(20.dp)
+                    )
+                }
+
+                Column(Modifier.weight(1f)) {
+                    val currentGlow = if (selectedCategory == "Gradient") {
+                        selectedGradientStyle?.glow ?: design.glow
+                    } else {
+                        design.glow
+                    }
+
+                    Text("Glow: ${(currentGlow * 100).toInt()}%", color = Color.White, fontSize = 10.sp)
+                    Slider(
+                        value = currentGlow,
+                        onValueChange = {
+                            if (selectedCategory == "Gradient" && selectedGradientStyle != null) {
+                                selectedGradientStyle = selectedGradientStyle?.copy(glow = it)
+                            } else {
+                                onDesignChange(selectedScreen, design.copy(glow = it))
+                            }
+                        },
+                        valueRange = 0f..1f,
+                        modifier = Modifier.height(20.dp)
+                    )
+                }
+            }
+
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Column(Modifier.weight(1f)) {
+                    val currentDepth = if (selectedCategory == "Gradient") {
+                        selectedGradientStyle?.depth ?: design.depth
+                    } else {
+                        design.depth
+                    }
+
+                    Text("3D Depth: ${currentDepth.toInt()}", color = Color.White, fontSize = 10.sp)
+                    Slider(
+                        value = currentDepth,
+                        onValueChange = {
+                            if (selectedCategory == "Gradient" && selectedGradientStyle != null) {
+                                selectedGradientStyle = selectedGradientStyle?.copy(depth = it)
+                            } else {
+                                onDesignChange(selectedScreen, design.copy(depth = it))
+                            }
+                        },
+                        valueRange = 0f..30f,
+                        modifier = Modifier.height(20.dp)
+                    )
+                }
+
+                Row(
+                    Modifier.weight(1f),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text("3D Glass", color = Color.White, fontSize = 11.sp, modifier = Modifier.weight(1f))
+                    Switch(
+                        checked = design.enabled,
+                        onCheckedChange = {
+                            onDesignChange(selectedScreen, design.copy(enabled = it))
+                        }
+                    )
+                }
             }
         }
+    }
+}
+
 
         Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
             manualColors.forEachIndexed { index, value ->
