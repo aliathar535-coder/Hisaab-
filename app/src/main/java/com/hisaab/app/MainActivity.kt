@@ -4645,6 +4645,14 @@ private fun SettingsPage(
         mutableStateOf("rates")
     }
 
+    var showGradientWindow by remember {
+        mutableStateOf(false)
+    }
+
+    var gradientPanel by remember {
+        mutableStateOf("")
+    }
+    
     LazyColumn(
         Modifier.fillMaxSize(),
         contentPadding = PaddingValues(16.dp),
@@ -4739,7 +4747,143 @@ private fun SettingsPage(
                 }
             }
         }
+        
+        item {
+            Card(
+                onClick = {
+                    showGradientWindow = true
+                    gradientPanel = ""
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        "GRADIENT",
+                        color = Color(0xFF17324A),
+                        fontWeight = FontWeight.Bold
+                    )
+                    Text("›", fontSize = 25.sp)
+                }
+            }
+        }
+        
     }
+    
+    if (showGradientWindow) {
+        Dialog(
+            onDismissRequest = {
+                showGradientWindow = false
+                gradientPanel = ""
+            },
+            properties = DialogProperties(
+                usePlatformDefaultWidth = false
+            )
+        ) {
+            Surface(
+                modifier = Modifier
+                    .width(320.dp)
+                    .heightIn(max = 520.dp),
+                shape = RoundedCornerShape(22.dp),
+                color = Color(0xFF102B40),
+                tonalElevation = 12.dp
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp)
+                        .verticalScroll(
+                            androidx.compose.foundation.rememberScrollState()
+                        ),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            "GRADIENT STUDIO",
+                            color = Color(0xFF8FEAFF),
+                            fontWeight = FontWeight.Bold
+                        )
+
+                        TextButton(
+                            onClick = {
+                                if (gradientPanel.isNotEmpty()) {
+                                    gradientPanel = ""
+                                } else {
+                                    showGradientWindow = false
+                                }
+                            }
+                        ) {
+                            Text(
+                                if (gradientPanel.isNotEmpty()) "वापस"
+                                else "बंद करें"
+                            )
+                        }
+                    }
+
+                    if (gradientPanel.isEmpty()) {
+                        val gradientOptions = listOf(
+                            "Gradient Type",
+                            "5 Gradient Colors",
+                            "Gradient Angle",
+                            "Color Position",
+                            "Intensity",
+                            "Transparency",
+                            "Shading & Lighting",
+                            "Gradient Presets",
+                            "Live Preview",
+                            "Save / Apply"
+                        )
+
+                        gradientOptions.forEach { option ->
+                            Card(
+                                onClick = {
+                                    gradientPanel = option
+                                },
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(14.dp),
+                                    horizontalArrangement =
+                                        Arrangement.SpaceBetween,
+                                    verticalAlignment =
+                                        Alignment.CenterVertically
+                                ) {
+                                    Text(
+                                        option,
+                                        color = Color(0xFF17324A),
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                    Text("›")
+                                }
+                            }
+                        }
+                    } else {
+                        Text(
+                            gradientPanel,
+                            color = Color(0xFF8FEAFF),
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 18.sp
+                        )
+
+                        Text(
+                            "इस विकल्प की पूरी सेटिंग इसी छोटे Window के अंदर खुलेगी।",
+                            color = Color.White
+                        )
+                    }
+                }
+            }
+        }
+    }
+    
 }
 
 
