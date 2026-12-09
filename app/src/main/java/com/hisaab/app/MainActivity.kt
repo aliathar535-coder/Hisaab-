@@ -4768,6 +4768,10 @@ private fun DesignStudio(
         mutableStateOf(false)
     }
     
+    var showQuickControls by remember {
+        mutableStateOf(false)
+    }
+    
     var selectedGradientStyle by remember {
         mutableStateOf<DesignPreset?>(null)
     }
