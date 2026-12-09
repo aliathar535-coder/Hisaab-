@@ -4641,22 +4641,6 @@ private fun SettingsPage(
     onPieceRate: (String) -> Unit,
     onSaveRate: () -> Unit
 ) {
-    LazyColumn(
-        Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(16.dp),
-
-@Composable
-private fun SettingsPage(
-    designs: Map<String, ScreenDesign>,
-    onDesignChange: (String, ScreenDesign) -> Unit,
-    headerDesign: ScreenDesign,
-    rateCardDesign: ScreenDesign,
-    pieceName: String,
-    onPieceName: (String) -> Unit,
-    pieceRate: String,
-    onPieceRate: (String) -> Unit,
-    onSaveRate: () -> Unit
-) {
     var openSection by remember {
         mutableStateOf("rates")
     }
