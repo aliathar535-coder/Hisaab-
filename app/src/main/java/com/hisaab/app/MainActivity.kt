@@ -5111,26 +5111,7 @@ Card(
 }
 
 
-        Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-            manualColors.forEachIndexed { index, value ->
-                Card(
-                    onClick = {
-                        selectedManualColor = index
-                        val hsv = FloatArray(3)
-                        android.graphics.Color.colorToHSV(value.toInt(), hsv)
-                        hue = hsv[0]
-                        saturation = hsv[1]
-                        brightness = hsv[2]
-                        manualColorDialogOpen = true
-                    },
-                    modifier = Modifier.weight(1f).height(25.dp)
-                ) {
-                    Box(
-                        Modifier.fillMaxSize().background(Color(value))
-                    )
-                }
-            }
-        }
+        
 
         Column(
             modifier = Modifier
