@@ -5343,7 +5343,7 @@ if (showGradientGallery) {
         fontSize = 12.sp
     )
 
-    gradientStyles.chunked(5).forEach { styleRow ->
+    gradientStyles.chunked(3).forEach { styleRow ->
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(6.dp)
