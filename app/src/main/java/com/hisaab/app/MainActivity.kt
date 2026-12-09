@@ -4772,6 +4772,14 @@ private fun DesignStudio(
         mutableStateOf(false)
     }
     
+    var showGradientGallery by remember {
+        mutableStateOf(false)
+    }
+
+    var showGradientPositions by remember {
+        mutableStateOf(false)
+    }
+    
     var selectedGradientStyle by remember {
         mutableStateOf<DesignPreset?>(null)
     }
@@ -5154,71 +5162,84 @@ Card(
         }
      
         if (selectedCategory == "Gradient") {
-        Text(
-            "60 GRADIENT STYLES",
-            color = Color(0xFF8FEAFF),
-            fontWeight = FontWeight.Bold,
-            fontSize = 17.sp
-        )
+        
+TextButton(
+    onClick = {
+        showGradientGallery = !showGradientGallery
+    }
+) {
+    Text(
+        if (showGradientGallery) "− 60 GRADIENT STYLES"
+        else "＋ 60 GRADIENT STYLES",
+        color = Color(0xFF8FEAFF),
+        fontWeight = FontWeight.Bold,
+        fontSize = 17.sp
+    )
+}
 
-        Text(
-            "किसी भी बॉक्स को टच करके उसका Preview चुनें।",
-            color = Color.LightGray,
-            fontSize = 12.sp
-        )
-        gradientStyles.chunked(5).forEach { styleRow ->
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                styleRow.forEach { style ->
-                    val sampleColors = style.colors.map { Color(it) }
-                    
-val sampleBrush = makeGradientBrush(
-    type = style.effect,
-    colors = sampleColors,
-    positions = sampleColors.indices.map {
-        if (sampleColors.size <= 1) 0f
-        else it.toFloat() / (sampleColors.size - 1)
-    },
-    start = Offset(
-    90f - kotlin.math.cos(Math.toRadians(style.angle.toDouble())).toFloat() * 90f,
-    50f - kotlin.math.sin(Math.toRadians(style.angle.toDouble())).toFloat() * 50f
-),
-end = Offset(
-    90f + kotlin.math.cos(Math.toRadians(style.angle.toDouble())).toFloat() * 90f,
-    50f + kotlin.math.sin(Math.toRadians(style.angle.toDouble())).toFloat() * 50f
-),
-    center = Offset(90f, 50f),
-    width = 180f,
-    height = 100f
-)
-                    Card(
-                        onClick = {
-                            selectedGradientStyle = style
-                        },
+if (showGradientGallery) {
+    Text(
+        "किसी भी बॉक्स को टच करके उसका Preview चुनें।",
+        color = Color.LightGray,
+        fontSize = 12.sp
+    )
+
+    gradientStyles.chunked(5).forEach { styleRow ->
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            styleRow.forEach { style ->
+                val sampleColors = style.colors.map { Color(it) }
+
+                val sampleBrush = makeGradientBrush(
+                    type = style.effect,
+                    colors = sampleColors,
+                    positions = sampleColors.indices.map {
+                        if (sampleColors.size <= 1) 0f
+                        else it.toFloat() / (sampleColors.size - 1)
+                    },
+                    start = Offset(
+                        90f - kotlin.math.cos(Math.toRadians(style.angle.toDouble())).toFloat() * 90f,
+                        50f - kotlin.math.sin(Math.toRadians(style.angle.toDouble())).toFloat() * 50f
+                    ),
+                    end = Offset(
+                        90f + kotlin.math.cos(Math.toRadians(style.angle.toDouble())).toFloat() * 90f,
+                        50f + kotlin.math.sin(Math.toRadians(style.angle.toDouble())).toFloat() * 50f
+                    ),
+                    center = Offset(90f, 50f),
+                    width = 180f,
+                    height = 100f
+                )
+
+                Card(
+                    onClick = {
+                        selectedGradientStyle = style
+                    },
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(48.dp),
+                    shape = RoundedCornerShape(8.dp)
+                ) {
+                    Box(
                         modifier = Modifier
-                            .weight(1f)
-                            .height(48.dp),
-                        shape = RoundedCornerShape(8.dp)
+                            .fillMaxSize()
+                            .background(sampleBrush),
+                        contentAlignment = Alignment.Center
                     ) {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .background(sampleBrush),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(
-                                style.id.substringAfter("_"),
-                                color = Color.White,
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 13.sp
-                            )
-                        }
+                        Text(
+                            style.id.substringAfter("_"),
+                            color = Color.White,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 13.sp
+                        )
                     }
                 }
             }
         }
+    }
+}
+
 
         Text(
     "GRADIENT DIRECTION: ${design.gradientAngle.toInt()}°",
@@ -5255,37 +5276,93 @@ Slider(
 )
 
 Text(
-    "FIVE COLOUR POSITION CONTROL",
-    color = Color(0xFF8FEAFF),
-    fontWeight = FontWeight.Bold
-)
 
-(0 until 5).forEach { index ->
-    val position = design.colorPositions.getOrElse(index) {
-        index / 4f
+TextButton(
+    onClick = {
+        showGradientPositions = !showGradientPositions
     }
-
+) {
     Text(
-        "रंग ${index + 1}: ${(position * 100).toInt()}%",
-        color = Color.White
+        if (showGradientPositions) "− FIVE COLOUR POSITION CONTROL"
+        else "＋ FIVE COLOUR POSITION CONTROL",
+        color = Color(0xFF8FEAFF),
+        fontWeight = FontWeight.Bold
     )
+}
 
-    Slider(
-        value = position,
-        onValueChange = { newPosition ->
-            val positions = (0 until 5).map { i ->
-                if (i == index) newPosition
-                else design.colorPositions.getOrElse(i) {
-                    i / 4f
+if (showGradientPositions) {
+    (0 until 5).forEach { index ->
+        val position = design.colorPositions.getOrElse(index) {
+            index / 4f
+        }
+
+        Text(
+            "रंग ${index + 1}: ${(position * 100).toInt()}%",
+            color = Color.White
+        )
+
+        Slider(
+            value = position,
+            onValueChange = { newPosition ->
+                val positions = (0 until 5).map { i ->
+                    if (i == index) newPosition
+                    else design.colorPositions.getOrElse(i) {
+                        i / 4f
+                    }
                 }
-            }
-            onDesignChange(
-                selectedScreen,
-                design.copy(colorPositions = positions)
-            )
-        },
-        valueRange = 0f..1f
+                onDesignChange(
+                    selectedScreen,
+                    design.copy(colorPositions = positions)
+                )
+            },
+            valueRange = 0f..1f
+        )
+    }
+}
+
+TextButton(
+    onClick = {
+        showGradientPositions = !showGradientPositions
+    }
+) {
+    Text(
+        if (showGradientPositions) "− FIVE COLOUR POSITION CONTROL"
+        else "＋ FIVE COLOUR POSITION CONTROL",
+        color = Color(0xFF8FEAFF),
+        fontWeight = FontWeight.Bold
     )
+}
+
+if (showGradientPositions) {
+    (0 until 5).forEach { index ->
+        val position = design.colorPositions.getOrElse(index) {
+            index / 4f
+        }
+
+        Text(
+            "रंग ${index + 1}: ${(position * 100).toInt()}%",
+            color = Color.White
+        )
+
+        Slider(
+            value = position,
+            onValueChange = { newPosition ->
+                val positions = (0 until 5).map { i ->
+                    if (i == index) newPosition
+                    else design.colorPositions.getOrElse(i) {
+                        i / 4f
+                    }
+                }
+                onDesignChange(
+                    selectedScreen,
+                    design.copy(colorPositions = positions)
+                )
+            },
+            valueRange = 0f..1f
+        )
+    }
+}
+
 }
             
             selectedGradientStyle?.let { style ->
