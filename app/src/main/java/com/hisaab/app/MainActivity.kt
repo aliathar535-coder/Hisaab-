@@ -98,9 +98,14 @@ private data class ScreenDesign(
     val gradientAngle: Float = 45f,
     val gradientType: String = "linear",
     val shading: Float = 0.35f,
-    val colorPositions: List<Float> = listOf(0f, 0.25f, 0.5f, 0.75f, 1f)
+        val colorPositions: List<Float> = listOf(0f, 0.25f, 0.5f, 0.75f, 1f),
+    val windowBackgroundColor: Long = 0xFF102B40L,
+    val windowTextColor: Long = 0xFFFFFFFFL,
+    val windowSecondaryTextColor: Long = 0xFFCFD8E8L,
+    val optionCardColor: Long = 0xFF24445CL,
+    val optionTextColor: Long = 0xFFFFFFFFL,
+    val windowOverlayAlpha: Float = 0.35f
 )
-
 private data class HistoryCardStyle(
     val backgroundColor: Long = 0xFF263B59L,
     val textColor: Long = 0xFFFFFFFFL,
@@ -7325,6 +7330,24 @@ shading = item.optDouble(
 ).toFloat()
 ,
 colorPositions = item.optJSONArray("colorPositions")?.let { array ->
+                    windowBackgroundColor = item.optLong(
+                    "windowBackgroundColor", 0xFF102B40L
+                ),
+                windowTextColor = item.optLong(
+                    "windowTextColor", 0xFFFFFFFFL
+                ),
+                windowSecondaryTextColor = item.optLong(
+                    "windowSecondaryTextColor", 0xFFCFD8E8L
+                ),
+                optionCardColor = item.optLong(
+                    "optionCardColor", 0xFF24445CL
+                ),
+                optionTextColor = item.optLong(
+                    "optionTextColor", 0xFFFFFFFFL
+                ),
+                windowOverlayAlpha = item.optDouble(
+                    "windowOverlayAlpha", 0.35
+                ).toFloat()
     (0 until array.length())
         .map { array.optDouble(it).toFloat() }
         .take(5)
@@ -7364,6 +7387,12 @@ design.colorPositions.take(5).forEach { position ->
 item.put("gradientType", design.gradientType)
 item.put("shading", design.shading)
 item.put("colorPositions", positionArray)
+        item.put("windowBackgroundColor", design.windowBackgroundColor)
+        item.put("windowTextColor", design.windowTextColor)
+        item.put("windowSecondaryTextColor", design.windowSecondaryTextColor)
+        item.put("optionCardColor", design.optionCardColor)
+        item.put("optionTextColor", design.optionTextColor)
+        item.put("windowOverlayAlpha", design.windowOverlayAlpha)
         json.put(screen, item)
     }
 
