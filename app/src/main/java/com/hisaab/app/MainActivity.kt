@@ -4680,6 +4680,13 @@ private fun SettingsPage(
                     openSection =
                         if (openSection == "rates") "" else "rates"
                 },
+                                shape = RoundedCornerShape(22.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = Color(0xFFE5F5F1)
+                ),
+                elevation = CardDefaults.cardElevation(
+                    defaultElevation = 6.dp
+                ),
                 modifier = Modifier.fillMaxWidth()
             ) {
                                 Column(Modifier.padding(14.dp)) {
@@ -4741,6 +4748,13 @@ private fun SettingsPage(
                     openSection =
                         if (openSection == "design") "" else "design"
                 },
+                                shape = RoundedCornerShape(22.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = Color(0xFFF0EAFE)
+                ),
+                elevation = CardDefaults.cardElevation(
+                    defaultElevation = 6.dp
+                ),
                 modifier = Modifier.fillMaxWidth()
             ) {
                                 Column(Modifier.padding(14.dp)) {
@@ -4780,6 +4794,13 @@ private fun SettingsPage(
                     showGradientWindow = true
                     gradientPanel = ""
                 },
+                                shape = RoundedCornerShape(22.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = Color(0xFFE8EEFF)
+                ),
+                elevation = CardDefaults.cardElevation(
+                    defaultElevation = 6.dp
+                ),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Row(
