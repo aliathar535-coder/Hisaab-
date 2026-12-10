@@ -4682,12 +4682,25 @@ private fun SettingsPage(
                 },
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Column(Modifier.padding(14.dp)) {
-                    Text(
-                        if (openSection == "rates") "−  पीस रेट सेटिंग" else "＋  पीस रेट सेटिंग",
-                        color = Color(0xFF17324A),
-                        fontWeight = FontWeight.Bold
-                    )
+                                Column(Modifier.padding(14.dp)) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(44.dp)
+                                .background(Color(0xFF176B61), RoundedCornerShape(14.dp)),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text("₹", color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+                        }
+                        Column(Modifier.weight(1f)) {
+                            Text("पीस रेट सेटिंग", color = Color(0xFF17324A), fontWeight = FontWeight.Bold)
+                            Text("पीस का नाम और रेट सेव करें", color = Color.Gray, fontSize = 12.sp)
+                        }
+                        Text(if (openSection == "rates") "−" else "›", fontSize = 25.sp)
+                    }
 
                     if (openSection == "rates") {
                         Spacer(Modifier.height(12.dp))
