@@ -4730,13 +4730,25 @@ private fun SettingsPage(
                 },
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Column(Modifier.padding(14.dp)) {
-                    Text(
-                        if (openSection == "design") "−  MASTER DESIGN STUDIO"
-                        else "＋  MASTER DESIGN STUDIO",
-                        color = Color(0xFF17324A),
-                        fontWeight = FontWeight.Bold
-                    )
+                                Column(Modifier.padding(14.dp)) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(44.dp)
+                                .background(Color(0xFF493B78), RoundedCornerShape(14.dp)),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text("🎨", fontSize = 23.sp)
+                        }
+                        Column(Modifier.weight(1f)) {
+                            Text("MASTER DESIGN STUDIO", color = Color(0xFF17324A), fontWeight = FontWeight.Bold)
+                            Text("रंग, आकार और स्टाइल", color = Color.Gray, fontSize = 12.sp)
+                        }
+                        Text(if (openSection == "design") "−" else "›", fontSize = 25.sp)
+                    }
 
                     if (openSection == "design") {
                         Spacer(Modifier.height(12.dp))
@@ -4764,12 +4776,24 @@ private fun SettingsPage(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(
-                        "GRADIENT",
-                        color = Color(0xFF17324A),
-                        fontWeight = FontWeight.Bold
-                    )
-                    Text("›", fontSize = 25.sp)
+                                        Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(44.dp)
+                                .background(Color(0xFF263F73), RoundedCornerShape(14.dp)),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text("🌈", fontSize = 23.sp)
+                        }
+                        Column(Modifier.weight(1f)) {
+                            Text("GRADIENT STUDIO", color = Color(0xFF17324A), fontWeight = FontWeight.Bold)
+                            Text("रंग और डिजाइन बदलें", color = Color.Gray, fontSize = 12.sp)
+                        }
+                        Text("›", fontSize = 27.sp, color = Color(0xFF263F73))
+                    }
                 }
             }
         }
