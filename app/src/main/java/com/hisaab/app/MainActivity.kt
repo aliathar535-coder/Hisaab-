@@ -7305,6 +7305,7 @@ return allDesignKeys.associateWith { screen ->
                     item.optLong("color2", 0xFF334270L)
                 )
 
+            
             ScreenDesign(
                 enabled = item.optBoolean("enabled", true),
                 color1 = item.optLong("color1", 0x664D8CA6L),
@@ -7316,21 +7317,23 @@ return allDesignKeys.associateWith { screen ->
                 depth = item.optDouble(
                     "depth", 12.0
                 ).toFloat(),
-                glow = item.optDouble(
-    "glow", 0.5
-).toFloat(),
-gradientAngle = item.optDouble(
-    "gradientAngle", 45.0
-).toFloat(),
-gradientType = item.optString(
-    "gradientType", "linear"
-),
-shading = item.optDouble(
-    "shading", 0.35
-).toFloat()
-,
-colorPositions = item.optJSONArray("colorPositions")?.let { array ->
-                    windowBackgroundColor = item.optLong(
+                glow = item.optDouble("glow", 0.5).toFloat(),
+                gradientAngle = item.optDouble(
+                    "gradientAngle", 45.0
+                ).toFloat(),
+                gradientType = item.optString(
+                    "gradientType", "linear"
+                ),
+                shading = item.optDouble(
+                    "shading", 0.35
+                ).toFloat(),
+                colorPositions = item.optJSONArray("colorPositions")?.let { array ->
+                    (0 until array.length())
+                        .map { array.optDouble(it).toFloat() }
+                        .take(5)
+                }?.takeIf { it.size == 5 }
+                    ?: listOf(0f, 0.25f, 0.5f, 0.75f, 1f),
+                windowBackgroundColor = item.optLong(
                     "windowBackgroundColor", 0xFF102B40L
                 ),
                 windowTextColor = item.optLong(
@@ -7348,12 +7351,8 @@ colorPositions = item.optJSONArray("colorPositions")?.let { array ->
                 windowOverlayAlpha = item.optDouble(
                     "windowOverlayAlpha", 0.35
                 ).toFloat()
-    (0 until array.length())
-        .map { array.optDouble(it).toFloat() }
-        .take(5)
-}?.takeIf { it.size == 5 }
-    ?: listOf(0f, 0.25f, 0.5f, 0.75f, 1f)
             )
+            
         }
     }
 }
