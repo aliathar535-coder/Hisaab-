@@ -5090,7 +5090,7 @@ private fun SettingsPage(
                             
                             "5 Gradient Colors" -> {
                                 
-                                    
+                               Text(     
                                     "हर रंग की जगह तय करें",
                                     color = Color(gradientWindowDesign.windowTextColor),
                                     fontWeight = FontWeight.Bold
