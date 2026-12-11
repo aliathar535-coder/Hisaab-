@@ -5214,6 +5214,49 @@ private fun SettingsPage(
                                 }
                             }
                             
+                            "Color Position" -> {
+                                Text(
+                                    "हर रंग की जगह तय करें",
+                                    color = Color(gradientWindowDesign.windowTextColor),
+                                    fontWeight = FontWeight.Bold
+                                )
+
+                                (0 until 5).forEach { index ->
+                                    val position =
+                                        gradientWindowDesign.colorPositions.getOrElse(index) {
+                                            index / 4f
+                                        }
+
+                                    Text(
+                                        "रंग ${index + 1} — ${(position * 100).toInt()}%",
+                                        color = Color(
+                                            gradientWindowDesign.windowSecondaryTextColor
+                                        )
+                                    )
+
+                                    Slider(
+                                        value = position,
+                                        onValueChange = { newPosition ->
+                                            val updatedPositions =
+                                                (0 until 5).map { i ->
+                                                    if (i == index) newPosition
+                                                    else gradientWindowDesign.colorPositions.getOrElse(i) {
+                                                        i / 4f
+                                                    }
+                                                }
+
+                                            onDesignChange(
+                                                "gradient_window",
+                                                gradientWindowDesign.copy(
+                                                    colorPositions = updatedPositions
+                                                )
+                                            )
+                                        },
+                                        valueRange = 0f..1f
+                                    )
+                                }
+                            }
+                            
                             "Gradient Type" -> {
                                 Text(
                                     "Gradient का प्रकार चुनें",
