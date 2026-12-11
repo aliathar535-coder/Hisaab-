@@ -5014,6 +5014,52 @@ private fun SettingsPage(
                                 )
                             }
 
+                            
+                            "Gradient Type" -> {
+                                Text(
+                                    "Gradient का प्रकार चुनें",
+                                    color = Color(gradientWindowDesign.windowSecondaryTextColor)
+                                )
+
+                                listOf(
+                                    "linear" to "Linear",
+                                    "radial" to "Radial",
+                                    "sweep" to "Sweep",
+                                    "mirror" to "Mirror",
+                                    "diagonal" to "Diagonal",
+                                    "horizontal" to "Horizontal",
+                                    "vertical" to "Vertical",
+                                    "reflected" to "Reflected",
+                                    "diamond" to "Diamond",
+                                    "crystal" to "Crystal",
+                                    "spiral" to "Spiral",
+                                    "vortex" to "Vortex"
+                                ).forEach { (type, label) ->
+                                    TextButton(
+                                        onClick = {
+                                            onDesignChange(
+                                                "gradient_window",
+                                                gradientWindowDesign.copy(
+                                                    gradientType = type
+                                                )
+                                            )
+                                        },
+                                        modifier = Modifier.fillMaxWidth()
+                                    ) {
+                                        Text(
+                                            if (gradientWindowDesign.gradientType == type) {
+                                                "✓ $label"
+                                            } else {
+                                                label
+                                            },
+                                            color = Color(
+                                                gradientWindowDesign.windowTextColor
+                                            )
+                                        )
+                                    }
+                                }
+                            }
+
                             else -> {
                                 Text(
                                     "इस विकल्प का कंट्रोल अगले सुधार में जोड़ा जाएगा।",
