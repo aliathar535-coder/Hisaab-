@@ -5089,139 +5089,8 @@ private fun SettingsPage(
 
                             
                             "5 Gradient Colors" -> {
-                                val currentGradientColors =
-                                    (gradientWindowDesign.colors + listOf(
-                                        0xFFFF3B5CL,
-                                        0xFFFFB52EL,
-                                        0xFF35D6A0L,
-                                        0xFF398BFFL,
-                                        0xFFA76BFFL
-                                    )).take(5)
-
-                                Text(
-                                    "पाँच रंग चुनें",
-                                    color = Color(gradientWindowDesign.windowTextColor)
-                                )
-
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.spacedBy(5.dp)
-                                ) {
-                                    (0 until 5).forEach { index ->
-                                        Card(
-                                            
-                                            onClick = {
-                                                selectedGradientColorIndex = index
-
-                                                val hsv = FloatArray(3)
-                                                android.graphics.Color.colorToHSV(
-                                                    currentGradientColors[index].toInt(),
-                                                    hsv
-                                                )
-
-                                                gradientColorHue = hsv[0]
-                                                gradientColorSaturation = hsv[1]
-                                                gradientColorBrightness = hsv[2]
-                                                gradientColorAlpha =
-                                                    android.graphics.Color.alpha(
-                                                        currentGradientColors[index].toInt()
-                                                    ) / 255f
-
-                                                showGradientColorPicker = true
-                                            },
-
-                                            modifier = Modifier
-                                                .weight(1f)
-                                                .height(42.dp)
-                                                .border(
-                                                    if (selectedGradientColorIndex == index) 3.dp else 1.dp,
-                                                    if (selectedGradientColorIndex == index)
-                                                        Color.White else Color.Gray,
-                                                    RoundedCornerShape(8.dp)
-                                                ),
-                                            colors = CardDefaults.cardColors(
-                                                containerColor = Color(currentGradientColors[index])
-                                            )
-                                        ) {}
-                                    }
-                                }
-
-                                Text(
-                                    "रंग ${selectedGradientColorIndex + 1}",
-                                    color = Color(gradientWindowDesign.windowTextColor)
-                                )
-
-                                Text(
-                                    "रंग का प्रकार: ${gradientColorHue.toInt()}°",
-                                    color = Color(gradientWindowDesign.windowSecondaryTextColor)
-                                )
-                                Slider(
-                                    value = gradientColorHue,
-                                    onValueChange = { gradientColorHue = it },
-                                    valueRange = 0f..360f
-                                )
-
-                                Text(
-                                    "रंग की गहराई: ${(gradientColorSaturation * 100).toInt()}%",
-                                    color = Color(gradientWindowDesign.windowSecondaryTextColor)
-                                )
-                                Slider(
-                                    value = gradientColorSaturation,
-                                    onValueChange = { gradientColorSaturation = it },
-                                    valueRange = 0f..1f
-                                )
-
-                                Text(
-                                    "हल्का / गहरा: ${(gradientColorBrightness * 100).toInt()}%",
-                                    color = Color(gradientWindowDesign.windowSecondaryTextColor)
-                                )
-                                Slider(
-                                    value = gradientColorBrightness,
-                                    onValueChange = { gradientColorBrightness = it },
-                                    valueRange = 0f..1f
-                                )
-
-                                Text(
-                                    "पारदर्शिता: ${(gradientColorAlpha * 100).toInt()}%",
-                                    color = Color(gradientWindowDesign.windowSecondaryTextColor)
-                                )
-                                Slider(
-                                    value = gradientColorAlpha,
-                                    onValueChange = { gradientColorAlpha = it },
-                                    valueRange = 0f..1f
-                                )
-
-                                Button(
-                                    onClick = {
-                                        val newColor =
-                                            android.graphics.Color.HSVToColor(
-                                                (gradientColorAlpha * 255).toInt(),
-                                                floatArrayOf(
-                                                    gradientColorHue,
-                                                    gradientColorSaturation,
-                                                    gradientColorBrightness
-                                                )
-                                            ).toLong() and 0xFFFFFFFFL
-
-                                        val updatedColors =
-                                            currentGradientColors.toMutableList()
-                                        updatedColors[selectedGradientColorIndex] = newColor
-
-                                        onDesignChange(
-                                            "gradient_window",
-                                            gradientWindowDesign.copy(
-                                                colors = updatedColors
-                                            )
-                                        )
-                                    },
-                                    modifier = Modifier.fillMaxWidth()
-                                ) {
-                                    Text("रंग सेव करें")
-                                }
-                            }
-                            
-                            "Color Position" -> {
-                                Text(
+                                
+                                    
                                     "हर रंग की जगह तय करें",
                                     color = Color(gradientWindowDesign.windowTextColor),
                                     fontWeight = FontWeight.Bold
@@ -5781,14 +5650,23 @@ colors = CardDefaults.cardColors(
                                         )
                                     ).toLong() and 0xFFFFFFFFL
 
+                                
                                 val updatedColors =
-                                    (gradientWindowDesign.colors + listOf(
-                                        0xFFFF3B5CL,
-                                        0xFFFFB52EL,
-                                        0xFF35D6A0L,
-                                        0xFF398BFFL,
-                                        0xFFA76BFFL
-                                    )).take(5).toMutableList()
+                                    List(gradientColorCount) { index ->
+                                        gradientWindowDesign.colors.getOrNull(index)
+                                            ?: if (index < 5) {
+                                                listOf(
+                                                    0xFFFF3B5CL,
+                                                    0xFFFFB52EL,
+                                                    0xFF35D6A0L,
+                                                    0xFF398BFFL,
+                                                    0xFFA76BFFL
+                                                )[index]
+                                            } else {
+                                                0xFF398BFFL
+                                            }
+                                    }.toMutableList()
+
 
                                 updatedColors[selectedGradientColorIndex] =
                                     newColor
