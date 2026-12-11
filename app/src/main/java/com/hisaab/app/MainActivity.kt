@@ -5439,12 +5439,31 @@ private fun SettingsPage(
                                                 )
                                             )
                                         },
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .padding(vertical = 3.dp),
-                                        colors = CardDefaults.cardColors(
-                                            containerColor = Color(presetColors.first())
-                                        )
+                                       
+modifier = Modifier
+    .fillMaxWidth()
+    .padding(vertical = 3.dp)
+    .drawBehind {
+        val center = Offset(size.width / 2f, size.height / 2f)
+        val brush = makeGradientBrush(
+            type = presetType,
+            colors = presetColors.map { Color(it) },
+            positions = listOf(0f, 0.25f, 0.5f, 0.75f, 1f),
+            start = Offset(0f, 0f),
+            end = Offset(size.width, size.height),
+            center = center,
+            width = size.width,
+            height = size.height
+        )
+        drawRoundRect(
+            brush = brush,
+            cornerRadius = CornerRadius(14.dp.toPx())
+        )
+    },
+colors = CardDefaults.cardColors(
+    containerColor = Color.Transparent
+)
+
                                     ) {
                                         Column(
                                             modifier = Modifier.padding(10.dp)
