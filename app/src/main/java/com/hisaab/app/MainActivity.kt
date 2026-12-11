@@ -4659,7 +4659,31 @@ private fun SettingsPage(
         var gradientPanel by remember {
         mutableStateOf("")
     }
+    
+    var showGradientColorPicker by remember {
+        mutableStateOf(false)
+    }
 
+    var selectedGradientColorIndex by remember {
+        mutableIntStateOf(0)
+    }
+
+    var gradientColorHue by remember {
+        mutableFloatStateOf(210f)
+    }
+
+    var gradientColorSaturation by remember {
+        mutableFloatStateOf(0.75f)
+    }
+
+    var gradientColorBrightness by remember {
+        mutableFloatStateOf(0.85f)
+    }
+
+    var gradientColorAlpha by remember {
+        mutableFloatStateOf(1f)
+    }
+    
     val gradientWindowDesign =
         designs["gradient_window"] ?: ScreenDesign()
     LazyColumn(
