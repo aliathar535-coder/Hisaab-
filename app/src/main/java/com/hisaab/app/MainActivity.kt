@@ -5202,7 +5202,191 @@ GlassCard(
     }
 }
 
-        
+       
+// WINDOW COLOR STUDIO
+Card(
+    modifier = Modifier.fillMaxWidth(),
+    colors = CardDefaults.cardColors(
+        containerColor = Color(design.optionCardColor)
+    )
+) {
+    Column(
+        modifier = Modifier.padding(10.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Text(
+            "WINDOW COLOR STUDIO",
+            color = Color(design.windowTextColor),
+            fontWeight = FontWeight.Bold
+        )
+
+        Text(
+            "LIVE WINDOW PREVIEW",
+            color = Color(design.windowSecondaryTextColor),
+            fontSize = 11.sp
+        )
+
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            colors = CardDefaults.cardColors(
+                containerColor = Color(design.windowBackgroundColor)
+            )
+        ) {
+            Column(
+                modifier = Modifier.padding(12.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Text(
+                    "HISAAB SETTINGS",
+                    color = Color(design.windowTextColor),
+                    fontWeight = FontWeight.Bold
+                )
+                Text(
+                    "यह मुख्य Window का नमूना है।",
+                    color = Color(design.windowSecondaryTextColor)
+                )
+                Card(
+                    colors = CardDefaults.cardColors(
+                        containerColor = Color(design.optionCardColor)
+                    )
+                ) {
+                    Text(
+                        "SETTING OPTION",
+                        modifier = Modifier.padding(12.dp),
+                        color = Color(design.optionTextColor)
+                    )
+                }
+            }
+        }
+
+        val windowColors = listOf(
+            0xFF102B40L,
+            0xFF263F73L,
+            0xFF174D43L,
+            0xFF56345FL,
+            0xFF713D32L,
+            0xFF20252EL,
+            0xFFF0F3F8L,
+            0xFFFFE8C7L,
+            0xFFE2F5EFL,
+            0xFFFFFFFFL
+        )
+
+        Text("Window Background", color = Color(design.windowTextColor))
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            windowColors.forEach { shade ->
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(28.dp)
+                        .background(
+                            Color(shade),
+                            RoundedCornerShape(7.dp)
+                        )
+                        .border(
+                            1.dp,
+                            Color.Gray,
+                            RoundedCornerShape(7.dp)
+                        )
+                        .clickable {
+                            onDesignChange(
+                                selectedScreen,
+                                design.copy(windowBackgroundColor = shade)
+                            )
+                        }
+                )
+            }
+        }
+
+        Text("Heading Text Color", color = Color(design.windowTextColor))
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            windowColors.forEach { shade ->
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(28.dp)
+                        .background(Color(shade), RoundedCornerShape(7.dp))
+                        .clickable {
+                            onDesignChange(
+                                selectedScreen,
+                                design.copy(windowTextColor = shade)
+                            )
+                        }
+                )
+            }
+        }
+
+        Text("Secondary Text Color", color = Color(design.windowTextColor))
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            windowColors.forEach { shade ->
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(28.dp)
+                        .background(Color(shade), RoundedCornerShape(7.dp))
+                        .clickable {
+                            onDesignChange(
+                                selectedScreen,
+                                design.copy(windowSecondaryTextColor = shade)
+                            )
+                        }
+                )
+            }
+        }
+
+        Text("Option Box Color", color = Color(design.windowTextColor))
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            windowColors.forEach { shade ->
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(28.dp)
+                        .background(Color(shade), RoundedCornerShape(7.dp))
+                        .clickable {
+                            onDesignChange(
+                                selectedScreen,
+                                design.copy(optionCardColor = shade)
+                            )
+                        }
+                )
+            }
+        }
+
+        Text("Option Text Color", color = Color(design.windowTextColor))
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            windowColors.forEach { shade ->
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(28.dp)
+                        .background(Color(shade), RoundedCornerShape(7.dp))
+                        .clickable {
+                            onDesignChange(
+                                selectedScreen,
+                                design.copy(optionTextColor = shade)
+                            )
+                        }
+                )
+            }
+        }
+
+        Text(
+            "Background Overlay: ${(design.windowOverlayAlpha * 100).toInt()}%",
+            color = Color(design.windowTextColor)
+        )
+        Slider(
+            value = design.windowOverlayAlpha,
+            onValueChange = {
+                onDesignChange(
+                    selectedScreen,
+                    design.copy(windowOverlayAlpha = it)
+                )
+            },
+            valueRange = 0f..0.9f
+        )
+    }
+}
+
         
 // बदलाव 1: लाइन 4973 से 5093 तक पूरा बदलो
 
