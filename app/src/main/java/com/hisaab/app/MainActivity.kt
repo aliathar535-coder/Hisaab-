@@ -5366,7 +5366,7 @@ private fun SettingsPage(
                                     Triple("01 • Aurora", "linear", listOf(0xFF00F5D4L, 0xFF00BBF9L, 0xFF4361EEL, 0xFF7209B7L, 0xFFF72585L)),
                                     Triple("02 • Sunset", "diagonal", listOf(0xFFFF4D6DL, 0xFFFF758FL, 0xFFFF9E00L, 0xFFFFC857L, 0xFFFFE29AL)),
                                     Triple("03 • Ocean", "radial", listOf(0xFF03045EL, 0xFF0077B6L, 0xFF00B4D8L, 0xFF48CAE4L, 0xFFCAF0F8L)),
-                                    Triple("04 • Galaxy", "sweep", listOf(0xFF10002BL, 0xFF5A189AL, 0xFF9D4EDD L, 0xFFE0AAFFL, 0xFF240046L)),
+                                    Triple("04 • Galaxy", "sweep", listOf(0xFF10002BL, 0xFF5A189AL, 0xFF9D4EDDL, 0xFFE0AAFFL, 0xFF240046L)),
                                     Triple("05 • Emerald", "mirror", listOf(0xFF004B23L, 0xFF008000L, 0xFF38B000L, 0xFF70E000L, 0xFFCCFF33L)),
                                     Triple("06 • Fire", "vortex", listOf(0xFF590D22L, 0xFF800F2FL, 0xFFC9184AL, 0xFFFF4D00L, 0xFFFFC300L)),
                                     Triple("07 • Diamond", "diamond", listOf(0xFF14213DL, 0xFF4361EEL, 0xFF90E0EFL, 0xFFFFFFFFL, 0xFF3A0CA3L)),
