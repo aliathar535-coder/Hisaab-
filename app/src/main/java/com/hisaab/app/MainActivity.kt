@@ -5445,6 +5445,33 @@ private fun SettingsPage(
                                     }
                                 }
                              }
+
+                                                    "Save / Apply" -> {
+                                Text(
+                                    "तुम्हारा Gradient सुरक्षित है",
+                                    color = Color(gradientWindowDesign.windowTextColor),
+                                    fontWeight = FontWeight.Bold
+                                )
+
+                                Text(
+                                    "रंग, कोण, Gradient Type, Shading और Glow अपने आप सेव होते हैं।",
+                                    color = Color(gradientWindowDesign.windowSecondaryTextColor),
+                                    fontSize = 12.sp
+                                )
+
+                                Button(
+                                    onClick = {
+                                        onDesignChange(
+                                            "gradient_window",
+                                            gradientWindowDesign
+                                        )
+                                        gradientPanel = ""
+                                    },
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Text("✓ सेव करें और वापस जाएँ")
+                                }
+                              }
                             else -> {
                                 Text(
                                     "इस विकल्प का कंट्रोल अगले सुधार में जोड़ा जाएगा।",
