@@ -4933,7 +4933,7 @@ private fun SettingsPage(
                                 }
                             }
                         }
-                    } else {
+                                        } else {
                         Text(
                             gradientPanel,
                             color = Color(gradientWindowDesign.windowTextColor),
@@ -4941,10 +4941,86 @@ private fun SettingsPage(
                             fontSize = 18.sp
                         )
 
-                        Text(
-                            "इस विकल्प की पूरी सेटिंग इसी छोटे Window के अंदर खुलेगी।",
-                            color = Color(gradientWindowDesign.windowSecondaryTextColor)
-                        )
+                        when (gradientPanel) {
+                            "Gradient Angle" -> {
+                                Text(
+                                    "कोण: ${gradientWindowDesign.gradientAngle.toInt()}°",
+                                    color = Color(gradientWindowDesign.windowSecondaryTextColor)
+                                )
+                                Slider(
+                                    value = gradientWindowDesign.gradientAngle,
+                                    onValueChange = {
+                                        onDesignChange(
+                                            "gradient_window",
+                                            gradientWindowDesign.copy(
+                                                gradientAngle = it
+                                            )
+                                        )
+                                    },
+                                    valueRange = 0f..360f
+                                )
+                            }
+
+                            "Transparency" -> {
+                                Text(
+                                    "पारदर्शिता: ${(gradientWindowDesign.transparency * 100).toInt()}%",
+                                    color = Color(gradientWindowDesign.windowSecondaryTextColor)
+                                )
+                                Slider(
+                                    value = gradientWindowDesign.transparency,
+                                    onValueChange = {
+                                        onDesignChange(
+                                            "gradient_window",
+                                            gradientWindowDesign.copy(
+                                                transparency = it
+                                            )
+                                        )
+                                    },
+                                    valueRange = 0f..1f
+                                )
+                            }
+
+                            "Intensity" -> {
+                                Text(
+                                    "Glow: ${(gradientWindowDesign.glow * 100).toInt()}%",
+                                    color = Color(gradientWindowDesign.windowSecondaryTextColor)
+                                )
+                                Slider(
+                                    value = gradientWindowDesign.glow,
+                                    onValueChange = {
+                                        onDesignChange(
+                                            "gradient_window",
+                                            gradientWindowDesign.copy(glow = it)
+                                        )
+                                    },
+                                    valueRange = 0f..1f
+                                )
+                            }
+
+                            "Shading & Lighting" -> {
+                                Text(
+                                    "Shading: ${(gradientWindowDesign.shading * 100).toInt()}%",
+                                    color = Color(gradientWindowDesign.windowSecondaryTextColor)
+                                )
+                                Slider(
+                                    value = gradientWindowDesign.shading,
+                                    onValueChange = {
+                                        onDesignChange(
+                                            "gradient_window",
+                                            gradientWindowDesign.copy(shading = it)
+                                        )
+                                    },
+                                    valueRange = 0f..1f
+                                )
+                            }
+
+                            else -> {
+                                Text(
+                                    "इस विकल्प का कंट्रोल अगले सुधार में जोड़ा जाएगा।",
+                                    color = Color(gradientWindowDesign.windowSecondaryTextColor)
+                                )
+                            }
+                        }
                     }
                 }
             }
