@@ -4686,6 +4686,23 @@ private fun SettingsPage(
     
     val gradientWindowDesign =
         designs["gradient_window"] ?: ScreenDesign()
+        
+    val gradientWindowColors =
+        (gradientWindowDesign.colors + listOf(
+            0xFFFF3B5CL,
+            0xFFFFB52EL,
+            0xFF35D6A0L,
+            0xFF398BFFL,
+            0xFFA76BFFL
+        )).take(5).map { Color(it) }
+
+    val gradientWindowPositions =
+        gradientWindowColors.indices.map { index ->
+            gradientWindowDesign.colorPositions.getOrElse(index) {
+                index.toFloat() /
+                    (gradientWindowColors.size - 1).coerceAtLeast(1)
+            }
+        }
     LazyColumn(
         Modifier.fillMaxSize(),
         contentPadding = PaddingValues(16.dp),
@@ -4877,11 +4894,43 @@ private fun SettingsPage(
             )
         ) {
                         Surface(
+                
                 modifier = Modifier
                     .width(320.dp)
-                    .heightIn(max = 520.dp),
+                    .heightIn(max = 520.dp)
+                    .drawWithCache {
+                        val center = Offset(
+                            size.width / 2f,
+                            size.height / 2f
+                        )
+                        val angle = Math.toRadians(
+                            gradientWindowDesign.gradientAngle.toDouble()
+                        )
+                        val dx = kotlin.math.cos(angle).toFloat() *
+                            size.width / 2f
+                        val dy = kotlin.math.sin(angle).toFloat() *
+                            size.height / 2f
+
+                        val brush = makeGradientBrush(
+                            type = gradientWindowDesign.gradientType,
+                            colors = gradientWindowColors,
+                            positions = gradientWindowPositions,
+                            start = Offset(center.x - dx, center.y - dy),
+                            end = Offset(center.x + dx, center.y + dy),
+                            center = center,
+                            width = size.width,
+                            height = size.height
+                        )
+
+                        onDrawBehind {
+                            drawRoundRect(
+                                brush = brush,
+                                cornerRadius = CornerRadius(22.dp.toPx())
+                            )
+                        }
+                    },
                 shape = RoundedCornerShape(22.dp),
-                color = Color(gradientWindowDesign.windowBackgroundColor),
+                color = Color.Transparent,
                 tonalElevation = 12.dp
             ) {
                 Column(
@@ -5207,6 +5256,60 @@ private fun SettingsPage(
                                             )
                                         )
                                     }
+                                }
+                            }
+
+                            
+                            "Live Preview" -> {
+                                Text(
+                                    "तुम्हारा Gradient Preview",
+                                    color = Color(gradientWindowDesign.windowTextColor),
+                                    fontWeight = FontWeight.Bold
+                                )
+
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(120.dp)
+                                        .drawWithCache {
+                                            val center = Offset(
+                                                size.width / 2f,
+                                                size.height / 2f
+                                            )
+                                            val angle = Math.toRadians(
+                                                gradientWindowDesign.gradientAngle.toDouble()
+                                            )
+                                            val dx = kotlin.math.cos(angle).toFloat() *
+                                                size.width / 2f
+                                            val dy = kotlin.math.sin(angle).toFloat() *
+                                                size.height / 2f
+
+                                            val brush = makeGradientBrush(
+                                                type = gradientWindowDesign.gradientType,
+                                                colors = gradientWindowColors,
+                                                positions = gradientWindowPositions,
+                                                start = Offset(center.x - dx, center.y - dy),
+                                                end = Offset(center.x + dx, center.y + dy),
+                                                center = center,
+                                                width = size.width,
+                                                height = size.height
+                                            )
+
+                                            onDrawBehind {
+                                                drawRoundRect(
+                                                    brush = brush,
+                                                    cornerRadius = CornerRadius(14.dp.toPx())
+                                                )
+                                            }
+                                        },
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Text(
+                                        "HISAAB",
+                                        color = Color.White,
+                                        fontSize = 22.sp,
+                                        fontWeight = FontWeight.Bold
+                                    )
                                 }
                             }
 
