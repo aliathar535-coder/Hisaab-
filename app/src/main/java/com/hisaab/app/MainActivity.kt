@@ -220,7 +220,7 @@ private val designScreens = listOf(
     "settings_icon",
     "clock",
     "clock_date",
-    "clock_custom_text"
+    "clock_custom_text",
     "gradient_window"
 )
 
@@ -4656,12 +4656,12 @@ private fun SettingsPage(
         mutableStateOf(false)
     }
 
-    var gradientPanel by remember {
+        var gradientPanel by remember {
         mutableStateOf("")
-            val gradientWindowDesign =
-        designs["gradient_window"] ?: ScreenDesign()
     }
-    
+
+    val gradientWindowDesign =
+        designs["gradient_window"] ?: ScreenDesign()
     LazyColumn(
         Modifier.fillMaxSize(),
         contentPadding = PaddingValues(16.dp),
