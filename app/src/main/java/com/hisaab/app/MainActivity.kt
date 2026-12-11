@@ -5356,6 +5356,95 @@ private fun SettingsPage(
                                 }
                             }
 
+                                                      "Gradient Presets" -> {
+                                Text(
+                                    "अपना पसंदीदा प्रीमियम Gradient चुनें",
+                                    color = Color(gradientWindowDesign.windowSecondaryTextColor)
+                                )
+
+                                val gradientPresets = listOf(
+                                    Triple("01 • Aurora", "linear", listOf(0xFF00F5D4L, 0xFF00BBF9L, 0xFF4361EEL, 0xFF7209B7L, 0xFFF72585L)),
+                                    Triple("02 • Sunset", "diagonal", listOf(0xFFFF4D6DL, 0xFFFF758FL, 0xFFFF9E00L, 0xFFFFC857L, 0xFFFFE29AL)),
+                                    Triple("03 • Ocean", "radial", listOf(0xFF03045EL, 0xFF0077B6L, 0xFF00B4D8L, 0xFF48CAE4L, 0xFFCAF0F8L)),
+                                    Triple("04 • Galaxy", "sweep", listOf(0xFF10002BL, 0xFF5A189AL, 0xFF9D4EDD L, 0xFFE0AAFFL, 0xFF240046L)),
+                                    Triple("05 • Emerald", "mirror", listOf(0xFF004B23L, 0xFF008000L, 0xFF38B000L, 0xFF70E000L, 0xFFCCFF33L)),
+                                    Triple("06 • Fire", "vortex", listOf(0xFF590D22L, 0xFF800F2FL, 0xFFC9184AL, 0xFFFF4D00L, 0xFFFFC300L)),
+                                    Triple("07 • Diamond", "diamond", listOf(0xFF14213DL, 0xFF4361EEL, 0xFF90E0EFL, 0xFFFFFFFFL, 0xFF3A0CA3L)),
+                                    Triple("08 • Royal", "reflected", listOf(0xFF240046L, 0xFF7B2CBFL, 0xFFC77DFFL, 0xFFE0AAFFL, 0xFF3C096CL)),
+                                    Triple("09 • Rose Gold", "linear", listOf(0xFF6D213CL, 0xFFAD6A6CL, 0xFFE6B8A2L, 0xFFFFD6A5L, 0xFF9D8189L)),
+                                    Triple("10 • Ice", "crystal", listOf(0xFF03045EL, 0xFF48CAE4L, 0xFFADE8F4L, 0xFFFFFFFFL, 0xFF90DBF4L)),
+                                    Triple("11 • Neon", "sweep", listOf(0xFF080808L, 0xFF39FF14L, 0xFF00F5FFL, 0xFFFF00E5L, 0xFF7209B7L)),
+                                    Triple("12 • Copper", "horizontal", listOf(0xFF4A2511L, 0xFF9C4A1AL, 0xFFCD7F32L, 0xFFE6A15CL, 0xFFFFD7A0L))
+                                )
+
+                                gradientPresets.forEach { preset ->
+                                    val presetName = preset.first
+                                    val presetType = preset.second
+                                    val presetColors = preset.third
+
+                                    Card(
+                                        onClick = {
+                                            onDesignChange(
+                                                "gradient_window",
+                                                gradientWindowDesign.copy(
+                                                    colors = presetColors,
+                                                    color1 = presetColors.first(),
+                                                    color2 = presetColors.last(),
+                                                    gradientType = presetType,
+                                                    gradientAngle = 45f,
+                                                    colorPositions = listOf(
+                                                        0f, 0.25f, 0.5f, 0.75f, 1f
+                                                    ),
+                                                    shading = 0.35f,
+                                                    glow = 0.5f
+                                                )
+                                            )
+                                        },
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .padding(vertical = 3.dp),
+                                        colors = CardDefaults.cardColors(
+                                            containerColor = Color(presetColors.first())
+                                        )
+                                    ) {
+                                        Column(
+                                            modifier = Modifier.padding(10.dp)
+                                        ) {
+                                            Text(
+                                                presetName,
+                                                color = Color.White,
+                                                fontWeight = FontWeight.Bold
+                                            )
+
+                                            Row(
+                                                modifier = Modifier
+                                                    .fillMaxWidth()
+                                                    .padding(top = 7.dp),
+                                                horizontalArrangement =
+                                                    Arrangement.spacedBy(5.dp)
+                                            ) {
+                                                presetColors.forEach { presetColor ->
+                                                    Box(
+                                                        modifier = Modifier
+                                                            .weight(1f)
+                                                            .height(15.dp)
+                                                            .background(
+                                                                Color(presetColor),
+                                                                RoundedCornerShape(5.dp)
+                                                            )
+                                                    )
+                                                }
+                                            }
+
+                                            Text(
+                                                "इस Gradient को लागू करें",
+                                                color = Color.White,
+                                                fontSize = 11.sp
+                                            )
+                                        }
+                                    }
+                                }
+                             }
                             else -> {
                                 Text(
                                     "इस विकल्प का कंट्रोल अगले सुधार में जोड़ा जाएगा।",
