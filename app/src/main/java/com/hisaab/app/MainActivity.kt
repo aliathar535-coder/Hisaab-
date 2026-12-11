@@ -221,6 +221,7 @@ private val designScreens = listOf(
     "clock",
     "clock_date",
     "clock_custom_text"
+    "gradient_window"
 )
 
 private data class PieceRecord(
@@ -4657,6 +4658,8 @@ private fun SettingsPage(
 
     var gradientPanel by remember {
         mutableStateOf("")
+            val gradientWindowDesign =
+        designs["gradient_window"] ?: ScreenDesign()
     }
     
     LazyColumn(
@@ -4849,12 +4852,12 @@ private fun SettingsPage(
                 usePlatformDefaultWidth = false
             )
         ) {
-            Surface(
+                        Surface(
                 modifier = Modifier
                     .width(320.dp)
                     .heightIn(max = 520.dp),
                 shape = RoundedCornerShape(22.dp),
-                color = Color(0xFF102B40),
+                color = Color(gradientWindowDesign.windowBackgroundColor),
                 tonalElevation = 12.dp
             ) {
                 Column(
@@ -4873,7 +4876,7 @@ private fun SettingsPage(
                     ) {
                         Text(
                             "GRADIENT STUDIO",
-                            color = Color(0xFF8FEAFF),
+                            color = Color(gradientWindowDesign.windowTextColor),
                             fontWeight = FontWeight.Bold
                         )
 
@@ -4923,7 +4926,7 @@ private fun SettingsPage(
                                 ) {
                                     Text(
                                         option,
-                                        color = Color(0xFF17324A),
+                                        color = Color(gradientWindowDesign.optionTextColor),
                                         fontWeight = FontWeight.Bold
                                     )
                                     Text("›")
@@ -4933,14 +4936,14 @@ private fun SettingsPage(
                     } else {
                         Text(
                             gradientPanel,
-                            color = Color(0xFF8FEAFF),
+                            color = Color(gradientWindowDesign.windowTextColor),
                             fontWeight = FontWeight.Bold,
                             fontSize = 18.sp
                         )
 
                         Text(
                             "इस विकल्प की पूरी सेटिंग इसी छोटे Window के अंदर खुलेगी।",
-                            color = Color.White
+                            color = Color(gradientWindowDesign.windowSecondaryTextColor)
                         )
                     }
                 }
