@@ -5109,13 +5109,16 @@ private fun SettingsPage(
                                 ) {
                                     (0 until 5).forEach { index ->
                                         Card(
+                                            
                                             onClick = {
                                                 selectedGradientColorIndex = index
+
                                                 val hsv = FloatArray(3)
                                                 android.graphics.Color.colorToHSV(
                                                     currentGradientColors[index].toInt(),
                                                     hsv
                                                 )
+
                                                 gradientColorHue = hsv[0]
                                                 gradientColorSaturation = hsv[1]
                                                 gradientColorBrightness = hsv[2]
@@ -5123,7 +5126,10 @@ private fun SettingsPage(
                                                     android.graphics.Color.alpha(
                                                         currentGradientColors[index].toInt()
                                                     ) / 255f
+
+                                                showGradientColorPicker = true
                                             },
+
                                             modifier = Modifier
                                                 .weight(1f)
                                                 .height(42.dp)
@@ -5534,6 +5540,279 @@ colors = CardDefaults.cardColors(
         }
     }
     
+    if (showGradientColorPicker) {
+        Dialog(
+            onDismissRequest = {
+                showGradientColorPicker = false
+            },
+            properties = DialogProperties(
+                usePlatformDefaultWidth = false
+            )
+        ) {
+            Surface(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(14.dp),
+                shape = RoundedCornerShape(24.dp),
+                color = Color(0xFF101C2C)
+            ) {
+                Column(
+                    modifier = Modifier
+                        .padding(18.dp)
+                        .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column {
+                            Text(
+                                "MASTER COLOUR LAB",
+                                color = Color.White,
+                                fontSize = 18.sp,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Text(
+                                "रंग ${selectedGradientColorIndex + 1} • Advanced Picker",
+                                color = Color(0xFF9EB5CC),
+                                fontSize = 12.sp
+                            )
+                        }
+                        TextButton(
+                            onClick = {
+                                showGradientColorPicker = false
+                            }
+                        ) {
+                            Text("✕", color = Color.White)
+                        }
+                    }
+
+                    val livePickerColor = Color(
+                        android.graphics.Color.HSVToColor(
+                            (gradientColorAlpha * 255).toInt(),
+                            floatArrayOf(
+                                gradientColorHue,
+                                gradientColorSaturation,
+                                gradientColorBrightness
+                            )
+                        )
+                    )
+
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(48.dp)
+                            .background(
+                                livePickerColor,
+                                RoundedCornerShape(12.dp)
+                            ),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            "LIVE COLOUR PREVIEW",
+                            color = Color.White,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+
+                    Text(
+                        "COLOUR WHEEL",
+                        color = Color.White,
+                        fontWeight = FontWeight.Bold
+                    )
+
+                    Box(
+                        modifier = Modifier.fillMaxWidth(),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Canvas(
+                            modifier = Modifier
+                                .size(230.dp)
+                                .pointerInput(Unit) {
+                                    detectTapGestures { point ->
+                                        val centerX = size.width / 2f
+                                        val centerY = size.height / 2f
+                                        val dx = point.x - centerX
+                                        val dy = point.y - centerY
+                                        val distance = kotlin.math.sqrt(
+                                            dx * dx + dy * dy
+                                        )
+                                        val radius = size.width / 2f
+
+                                        gradientColorHue = (
+                                            kotlin.math.atan2(dy, dx) *
+                                                180f / kotlin.math.PI.toFloat() +
+                                                360f
+                                            ) % 360f
+
+                                        gradientColorSaturation =
+                                            (distance / radius).coerceIn(0f, 1f)
+                                    }
+                                }
+                        ) {
+                            val center = Offset(
+                                size.width / 2f,
+                                size.height / 2f
+                            )
+                            val radius = size.minDimension / 2f
+
+                            drawCircle(
+                                brush = Brush.sweepGradient(
+                                    colors = listOf(
+                                        Color.Red,
+                                        Color.Yellow,
+                                        Color.Green,
+                                        Color.Cyan,
+                                        Color.Blue,
+                                        Color.Magenta,
+                                        Color.Red
+                                    ),
+                                    center = center
+                                ),
+                                radius = radius,
+                                center = center
+                            )
+
+                            drawCircle(
+                                brush = Brush.radialGradient(
+                                    colors = listOf(
+                                        Color.White,
+                                        Color.Transparent
+                                    ),
+                                    center = center,
+                                    radius = radius
+                                ),
+                                radius = radius,
+                                center = center
+                            )
+
+                            drawCircle(
+                                color = Color.White,
+                                radius = 5.dp.toPx(),
+                                center = Offset(
+                                    center.x + kotlin.math.cos(
+                                        gradientColorHue *
+                                            kotlin.math.PI.toFloat() / 180f
+                                    ) * gradientColorSaturation * radius,
+                                    center.y + kotlin.math.sin(
+                                        gradientColorHue *
+                                            kotlin.math.PI.toFloat() / 180f
+                                    ) * gradientColorSaturation * radius
+                                ),
+                                style = Stroke(width = 3.dp.toPx())
+                            )
+                        }
+                    }
+
+                    Divider(color = Color(0xFF34485D))
+
+                    Text(
+                        "HUE • ${gradientColorHue.toInt()}°",
+                        color = Color.White
+                    )
+                    Slider(
+                        value = gradientColorHue,
+                        onValueChange = {
+                            gradientColorHue = it
+                        },
+                        valueRange = 0f..360f
+                    )
+
+                    Text(
+                        "SATURATION • ${(gradientColorSaturation * 100).toInt()}%",
+                        color = Color.White
+                    )
+                    Slider(
+                        value = gradientColorSaturation,
+                        onValueChange = {
+                            gradientColorSaturation = it
+                        },
+                        valueRange = 0f..1f
+                    )
+
+                    Text(
+                        "BRIGHTNESS • ${(gradientColorBrightness * 100).toInt()}%",
+                        color = Color.White
+                    )
+                    Slider(
+                        value = gradientColorBrightness,
+                        onValueChange = {
+                            gradientColorBrightness = it
+                        },
+                        valueRange = 0f..1f
+                    )
+
+                    Text(
+                        "OPACITY • ${(gradientColorAlpha * 100).toInt()}%",
+                        color = Color.White
+                    )
+                    Slider(
+                        value = gradientColorAlpha,
+                        onValueChange = {
+                            gradientColorAlpha = it
+                        },
+                        valueRange = 0f..1f
+                    )
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        TextButton(
+                            onClick = {
+                                showGradientColorPicker = false
+                            },
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Text("रद्द करें")
+                        }
+
+                        Button(
+                            onClick = {
+                                val newColor =
+                                    android.graphics.Color.HSVToColor(
+                                        (gradientColorAlpha * 255).toInt(),
+                                        floatArrayOf(
+                                            gradientColorHue,
+                                            gradientColorSaturation,
+                                            gradientColorBrightness
+                                        )
+                                    ).toLong() and 0xFFFFFFFFL
+
+                                val updatedColors =
+                                    (gradientWindowDesign.colors + listOf(
+                                        0xFFFF3B5CL,
+                                        0xFFFFB52EL,
+                                        0xFF35D6A0L,
+                                        0xFF398BFFL,
+                                        0xFFA76BFFL
+                                    )).take(5).toMutableList()
+
+                                updatedColors[selectedGradientColorIndex] =
+                                    newColor
+
+                                onDesignChange(
+                                    "gradient_window",
+                                    gradientWindowDesign.copy(
+                                        colors = updatedColors,
+                                        color1 = updatedColors.first(),
+                                        color2 = updatedColors.last()
+                                    )
+                                )
+
+                                showGradientColorPicker = false
+                            },
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Text("✓ APPLY COLOUR")
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 
