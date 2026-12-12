@@ -33,6 +33,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.material3.TextButton
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -4688,13 +4689,10 @@ private fun SettingsPage(
         designs["gradient_window"] ?: ScreenDesign()
         
     val gradientWindowColors =
-        (gradientWindowDesign.colors + listOf(
-            0xFFFF3B5CL,
-            0xFFFFB52EL,
-            0xFF35D6A0L,
-            0xFF398BFFL,
-            0xFFA76BFFL
-        )).take(5).map { Color(it) }
+    gradientWindowDesign.colors
+        .take(20)
+        .ifEmpty { listOf(0xFF4D8CA6L) }
+        .map { Color(it) }
 
     val gradientWindowPositions =
         gradientWindowColors.indices.map { index ->
@@ -5089,34 +5087,41 @@ private fun SettingsPage(
 
                             
                             
+
 "5 Gradient Colors" -> {
     val swatchColors =
-        (gradientWindowDesign.colors + listOf(
-            0xFFFF3B5CL,
-            0xFFFFB52EL,
-            0xFF35D6A0L,
-            0xFF398BFFL,
-            0xFFA76BFFL
-        )).take(5)
+        gradientWindowDesign.colors.take(20).ifEmpty {
+            listOf(0xFF4D8CA6L)
+        }
+
+    val palette = listOf(
+        0xFFFF3B5CL,
+        0xFFFFB52EL,
+        0xFF35D6A0L,
+        0xFF398BFFL,
+        0xFFA76BFFL
+    )
 
     Text(
-        "पाँच रंग",
+        "COLOUR STOPS • ${swatchColors.size}/20",
         color = Color(gradientWindowDesign.windowTextColor),
         fontWeight = FontWeight.Bold
     )
 
     Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(6.dp)
+        modifier = Modifier
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(7.dp)
     ) {
-        (0 until 5).forEach { index ->
+        swatchColors.forEachIndexed { index, color ->
             Card(
                 onClick = {
                     selectedGradientColorIndex = index
 
                     val hsv = FloatArray(3)
                     android.graphics.Color.colorToHSV(
-                        swatchColors[index].toInt(),
+                        color.toInt(),
                         hsv
                     )
 
@@ -5125,48 +5130,108 @@ private fun SettingsPage(
                     gradientColorBrightness = hsv[2]
                     gradientColorAlpha =
                         android.graphics.Color.alpha(
-                            swatchColors[index].toInt()
+                            color.toInt()
                         ) / 255f
 
                     showGradientColorPicker = true
                 },
                 modifier = Modifier
-                    .weight(1f)
-                    .height(32.dp)
+                    .size(38.dp)
                     .border(
                         if (selectedGradientColorIndex == index)
                             2.dp else 1.dp,
                         if (selectedGradientColorIndex == index)
                             Color.White else Color.Gray,
-                        RoundedCornerShape(7.dp)
+                        RoundedCornerShape(8.dp)
                     ),
-                shape = RoundedCornerShape(7.dp),
+                shape = RoundedCornerShape(8.dp),
                 colors = CardDefaults.cardColors(
-                    containerColor = Color(swatchColors[index])
+                    containerColor = Color(color)
                 )
             ) {}
         }
     }
 
-    Text(
-        "रंग ${selectedGradientColorIndex + 1} चुना हुआ है",
-        color = Color(gradientWindowDesign.windowSecondaryTextColor)
-    )
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        TextButton(
+            enabled = swatchColors.size < 20,
+            onClick = {
+                val nextColors = swatchColors +
+                    palette[swatchColors.size % palette.size]
 
-    Text(
-        "रंगों की जगह",
-        color = Color(gradientWindowDesign.windowTextColor),
-        fontWeight = FontWeight.Bold
-    )
+                val last = nextColors.lastIndex
 
-    (0 until 5).forEach { index ->
+                onDesignChange(
+                    "gradient_window",
+                    gradientWindowDesign.copy(
+                        colors = nextColors,
+                        colorPositions = nextColors.indices.map {
+                            if (last == 0) 0f
+                            else it.toFloat() / last
+                        }
+                    )
+                )
+
+                selectedGradientColorIndex = last
+            },
+            modifier = Modifier.weight(1f)
+        ) {
+            Text("＋ रंग जोड़ें")
+        }
+
+        TextButton(
+            enabled = swatchColors.size > 1,
+            onClick = {
+                val nextColors = swatchColors.dropLast(1)
+                val last = nextColors.lastIndex
+
+                onDesignChange(
+                    "gradient_window",
+                    gradientWindowDesign.copy(
+                        colors = nextColors,
+                        color1 = nextColors.first(),
+                        color2 = nextColors.last(),
+                        colorPositions = nextColors.indices.map {
+                            if (last == 0) 0f
+                            else it.toFloat() / last
+                        }
+                    )
+                )
+
+                selectedGradientColorIndex =
+                    selectedGradientColorIndex.coerceAtMost(last)
+            },
+            modifier = Modifier.weight(1f)
+        ) {
+            Text("− रंग हटाएँ")
+        }
+    }
+
+    if (swatchColors.size == 1) {
+        Text(
+            "SOLID COLOUR • एक रंग का इस्तेमाल हो रहा है",
+            color = Color(0xFF8FEAFF)
+        )
+    } else {
+        val selectedIndex =
+            selectedGradientColorIndex.coerceIn(
+                0,
+                swatchColors.lastIndex
+            )
+
         val position =
-            gradientWindowDesign.colorPositions.getOrElse(index) {
-                index / 4f
+            gradientWindowDesign.colorPositions.getOrElse(
+                selectedIndex
+            ) {
+                selectedIndex.toFloat() /
+                    swatchColors.lastIndex
             }
 
         Text(
-            "रंग ${index + 1} — ${(position * 100).toInt()}%",
+            "रंग ${selectedIndex + 1} की जगह • ${(position * 100).toInt()}%",
             color = Color(
                 gradientWindowDesign.windowSecondaryTextColor
             )
@@ -5175,17 +5240,19 @@ private fun SettingsPage(
         Slider(
             value = position,
             onValueChange = { newPosition ->
-                val updatedPositions =
-                    (0 until 5).map { i ->
-                        if (i == index) newPosition
-                        else gradientWindowDesign.colorPositions
-                            .getOrElse(i) { i / 4f }
-                    }
+                val positions = swatchColors.indices.map { i ->
+                    if (i == selectedIndex) newPosition
+                    else gradientWindowDesign.colorPositions
+                        .getOrElse(i) {
+                            i.toFloat() /
+                                swatchColors.lastIndex
+                        }
+                }
 
                 onDesignChange(
                     "gradient_window",
                     gradientWindowDesign.copy(
-                        colorPositions = updatedPositions
+                        colorPositions = positions
                     )
                 )
             },
@@ -5194,7 +5261,7 @@ private fun SettingsPage(
     }
 }
 
-                            
+
                             "Gradient Type" -> {
                                 Text(
                                     "Gradient का प्रकार चुनें",
@@ -7413,6 +7480,9 @@ private fun makeGradientBrush(
 ): Brush {
     val c = colors.ifEmpty {
         listOf(Color.Blue, Color.Cyan, Color.Magenta)
+    }
+    if (c.size == 1) {
+    return androidx.compose.ui.graphics.SolidColor(c.first())
     }
 
     val directionAngle = kotlin.math.atan2(
