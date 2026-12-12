@@ -5715,7 +5715,7 @@ colors = CardDefaults.cardColors(
 
                                 
                                 val updatedColors =
-                                    List(gradientColorCount) { index ->
+                                    List(maxOf(5, gradientWindowDesign.colors.size)) { index ->
                                         gradientWindowDesign.colors.getOrNull(index)
                                             ?: if (index < 5) {
                                                 listOf(
