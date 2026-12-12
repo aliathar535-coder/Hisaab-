@@ -5088,49 +5088,112 @@ private fun SettingsPage(
                             }
 
                             
-                            "5 Gradient Colors" -> {
-                                
-                               Text(     
-                                    "हर रंग की जगह तय करें",
-                                    color = Color(gradientWindowDesign.windowTextColor),
-                                    fontWeight = FontWeight.Bold
-                                )
+                            
+"5 Gradient Colors" -> {
+    val swatchColors =
+        (gradientWindowDesign.colors + listOf(
+            0xFFFF3B5CL,
+            0xFFFFB52EL,
+            0xFF35D6A0L,
+            0xFF398BFFL,
+            0xFFA76BFFL
+        )).take(5)
 
-                                (0 until 5).forEach { index ->
-                                    val position =
-                                        gradientWindowDesign.colorPositions.getOrElse(index) {
-                                            index / 4f
-                                        }
+    Text(
+        "पाँच रंग",
+        color = Color(gradientWindowDesign.windowTextColor),
+        fontWeight = FontWeight.Bold
+    )
 
-                                    Text(
-                                        "रंग ${index + 1} — ${(position * 100).toInt()}%",
-                                        color = Color(
-                                            gradientWindowDesign.windowSecondaryTextColor
-                                        )
-                                    )
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        (0 until 5).forEach { index ->
+            Card(
+                onClick = {
+                    selectedGradientColorIndex = index
 
-                                    Slider(
-                                        value = position,
-                                        onValueChange = { newPosition ->
-                                            val updatedPositions =
-                                                (0 until 5).map { i ->
-                                                    if (i == index) newPosition
-                                                    else gradientWindowDesign.colorPositions.getOrElse(i) {
-                                                        i / 4f
-                                                    }
-                                                }
+                    val hsv = FloatArray(3)
+                    android.graphics.Color.colorToHSV(
+                        swatchColors[index].toInt(),
+                        hsv
+                    )
 
-                                            onDesignChange(
-                                                "gradient_window",
-                                                gradientWindowDesign.copy(
-                                                    colorPositions = updatedPositions
-                                                )
-                                            )
-                                        },
-                                        valueRange = 0f..1f
-                                    )
-                                }
-                            }
+                    gradientColorHue = hsv[0]
+                    gradientColorSaturation = hsv[1]
+                    gradientColorBrightness = hsv[2]
+                    gradientColorAlpha =
+                        android.graphics.Color.alpha(
+                            swatchColors[index].toInt()
+                        ) / 255f
+
+                    showGradientColorPicker = true
+                },
+                modifier = Modifier
+                    .weight(1f)
+                    .height(32.dp)
+                    .border(
+                        if (selectedGradientColorIndex == index)
+                            2.dp else 1.dp,
+                        if (selectedGradientColorIndex == index)
+                            Color.White else Color.Gray,
+                        RoundedCornerShape(7.dp)
+                    ),
+                shape = RoundedCornerShape(7.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = Color(swatchColors[index])
+                )
+            ) {}
+        }
+    }
+
+    Text(
+        "रंग ${selectedGradientColorIndex + 1} चुना हुआ है",
+        color = Color(gradientWindowDesign.windowSecondaryTextColor)
+    )
+
+    Text(
+        "रंगों की जगह",
+        color = Color(gradientWindowDesign.windowTextColor),
+        fontWeight = FontWeight.Bold
+    )
+
+    (0 until 5).forEach { index ->
+        val position =
+            gradientWindowDesign.colorPositions.getOrElse(index) {
+                index / 4f
+            }
+
+        Text(
+            "रंग ${index + 1} — ${(position * 100).toInt()}%",
+            color = Color(
+                gradientWindowDesign.windowSecondaryTextColor
+            )
+        )
+
+        Slider(
+            value = position,
+            onValueChange = { newPosition ->
+                val updatedPositions =
+                    (0 until 5).map { i ->
+                        if (i == index) newPosition
+                        else gradientWindowDesign.colorPositions
+                            .getOrElse(i) { i / 4f }
+                    }
+
+                onDesignChange(
+                    "gradient_window",
+                    gradientWindowDesign.copy(
+                        colorPositions = updatedPositions
+                    )
+                )
+            },
+            valueRange = 0f..1f
+        )
+    }
+}
+
                             
                             "Gradient Type" -> {
                                 Text(
