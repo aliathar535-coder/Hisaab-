@@ -8288,7 +8288,7 @@ return allDesignKeys.associateWith { screen ->
             val colorList = savedColors?.let { array ->
                 (0 until array.length())
                     .map { array.optLong(it) }
-                    .take(5)
+                    .take(20)
             }?.takeIf { it.isNotEmpty() }
                 ?: listOf(
                     item.optLong("color1", 0xFF4D8CA6L),
@@ -8320,8 +8320,8 @@ return allDesignKeys.associateWith { screen ->
                 colorPositions = item.optJSONArray("colorPositions")?.let { array ->
                     (0 until array.length())
                         .map { array.optDouble(it).toFloat() }
-                        .take(5)
-                }?.takeIf { it.size == 5 }
+                        .take(20)
+                }?.takeIf { it.size >= 5 }
                     ?: listOf(0f, 0.25f, 0.5f, 0.75f, 1f),
                 windowBackgroundColor = item.optLong(
                     "windowBackgroundColor", 0xFF102B40L
@@ -8357,12 +8357,12 @@ private fun saveDesigns(
         val item = JSONObject()
         val colorArray = JSONArray()
 
-        design.colors.take(5).forEach { color ->
+        design.colors.take(20).forEach { color ->
             colorArray.put(color)
         }
 val positionArray = JSONArray()
 
-design.colorPositions.take(5).forEach { position ->
+design.colorPositions.take(20).forEach { position ->
     positionArray.put(position.toDouble())
 }
         item.put("enabled", design.enabled)
