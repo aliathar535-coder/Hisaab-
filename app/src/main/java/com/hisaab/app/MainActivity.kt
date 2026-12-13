@@ -7482,6 +7482,7 @@ Row(
                     "clock" -> "Clock"
                     "clock_date" -> "Clock Date"
                     "clock_custom_text" -> "Clock Custom Text"
+                    "gradient_window" -> "Gradient Window"
                     else -> selectedScreen
                 }
             )
@@ -7517,6 +7518,7 @@ Row(
                                 "clock" -> "Clock"
                                 "clock_date" -> "Clock Date"
                                 "clock_custom_text" -> "Clock Custom Text"
+                                "gradient_window" -> "Gradient Window"
                                 else -> screen
                             }
                         )
