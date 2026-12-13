@@ -8236,8 +8236,6 @@ private fun HistoryStyledCard(
 
                 val colors = activeColors.map { Color(it) }
 
-                val colors = activeColors.map { Color(it) }
-
                                 val angle = Math.toRadians(
                     (if (useMasterDesign) screenDesign!!.gradientAngle
                     else style.gradientAngle).toDouble()
