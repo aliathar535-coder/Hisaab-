@@ -8243,7 +8243,7 @@ private fun HistoryStyledCard(
                         style.gradientColors.take(5)
                             .ifEmpty { listOf(style.backgroundColor) }
                 }
-                    hasCustomWindowBackground ->
+                                        hasCustomWindowBackground ->
                         listOf(screenDesign!!.windowBackgroundColor)
 
                     useMasterDesign ->
