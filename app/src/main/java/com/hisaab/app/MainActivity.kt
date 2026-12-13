@@ -7368,16 +7368,37 @@ Row(
                         Text("रद्द करें")
                     }
 
-                    TextButton(
+                                        TextButton(
                         onClick = {
-                            manualColors =
+                            val updatedColors =
                                 manualColors.toMutableList().also {
                                     it[selectedManualColor] = pickedColor
                                 }
 
+                            manualColors = updatedColors
+
+                            val positions = updatedColors.indices.map { index ->
+                                if (updatedColors.size <= 1) 0f
+                                else index.toFloat() / (updatedColors.size - 1)
+                            }
+
+                            onDesignChange(
+                                selectedScreen,
+                                design.copy(
+                                    color1 = updatedColors.first(),
+                                    color2 = updatedColors.getOrElse(1) {
+                                        updatedColors.first()
+                                    },
+                                    colors = updatedColors,
+                                    colorPositions = positions
+                                )
+                            )
+
                             manualColorDialogOpen = false
                         }
                     ) {
+                        Text("रंग सेव करें")
+                                        }
                         Text("रंग सेव करें")
                     }
                 }
