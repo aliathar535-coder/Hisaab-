@@ -8225,7 +8225,7 @@ private fun HistoryStyledCard(
                         screenDesign.windowBackgroundColor != defaultDesign.windowBackgroundColor
                     )
 
-                                val hasCustomWindowBackground =
+                                                val hasCustomWindowBackground =
                     screenDesign != null &&
                     screenDesign.windowBackgroundColor != defaultDesign.windowBackgroundColor
 
@@ -8233,6 +8233,16 @@ private fun HistoryStyledCard(
                     hasCustomGradientColors ->
                         screenDesign!!.colors.take(20)
 
+                    hasCustomWindowBackground ->
+                        listOf(screenDesign!!.windowBackgroundColor)
+
+                    useMasterDesign ->
+                        defaultDesign.colors
+
+                    else ->
+                        style.gradientColors.take(5)
+                            .ifEmpty { listOf(style.backgroundColor) }
+                }
                     hasCustomWindowBackground ->
                         listOf(screenDesign!!.windowBackgroundColor)
 
