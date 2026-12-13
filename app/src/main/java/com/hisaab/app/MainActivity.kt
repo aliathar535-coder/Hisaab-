@@ -5822,8 +5822,7 @@ colors = CardDefaults.cardColors(
                                         colorPositions = updatedPositions
                                     )
                                 )
-                             )
-                         )
+                             
                                 showGradientColorPicker = false
                             },
                             modifier = Modifier.weight(1f)
