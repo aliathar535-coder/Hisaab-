@@ -4748,7 +4748,7 @@ private fun SettingsPage(
         }
         val settingsMenuColor = Color((designs["settings_menu"] ?: ScreenDesign()).colors.firstOrNull() ?: 0xFFE5F5F1L)
       val settingsRatesMenuColor = Color((designs["settings_rates_menu"] ?: ScreenDesign()).colors.firstOrNull() ?: 0xFFE5F5F1L)
-    val settingsDesignMenuColor = Color((designs["settings_design_menu"] ?: ScreenDesign()).colors.firstOrNull() ?: 0xFFF0EAFE L)
+    val settingsDesignMenuColor = Color((designs["settings_design_menu"] ?: ScreenDesign()).colors.firstOrNull() ?: 0xFFF0EAFEL)
     val settingsGradientMenuColor = Color((designs["settings_gradient_menu"] ?: ScreenDesign()).colors.firstOrNull() ?: 0xFFE8EEFFL)
     LazyColumn(
         Modifier.fillMaxSize(),
