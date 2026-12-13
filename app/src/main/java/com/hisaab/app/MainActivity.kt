@@ -8241,7 +8241,7 @@ private fun HistoryStyledCard(
 
                     else ->
                         style.gradientColors.take(5)
-                            .ifEmpty { listOf(styhasCustomWindowBackgroundle.backgroundColor) }
+                       .ifEmpty { listOf(style.backgroundColor) }
                 }
 
                 val colors = activeColors.map { Color(it) }
