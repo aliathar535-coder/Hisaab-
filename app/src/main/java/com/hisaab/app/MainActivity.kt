@@ -970,30 +970,35 @@ Box(
         }
 ) {
                         
-    when (page) {  
-    homeTitleDesign = designs["home_title"] ?: ScreenDesign(),
-    mainButtonsDesign = designs["main_buttons"] ?: ScreenDesign(),
-                    expense = expense,
-                    balance = balance,
-                    records = records,
-                    onIncome = {
-                        isIncome = true
-                        title = ""
-                        amount = ""
-                       entryPieceName = ""
-entryQuantity = ""
-piecePhoto = null
-piecePhotoUri = null
-                        dialog = "entry"
-                    },
-                    onExpense = {
-                        isIncome = false
-                        title = ""
-                        amount = ""
-                        dialog = "entry"
-                    }
-                )
-
+        when (page) {
+        0 -> HomePage(
+            design = designs["home"] ?: ScreenDesign(),
+            balanceDesign = designs["balance_card"] ?: ScreenDesign(),
+            incomeDesign = designs["income_card"] ?: ScreenDesign(),
+            expenseDesign = designs["expense_card"] ?: ScreenDesign(),
+            homeTitleDesign = designs["home_title"] ?: ScreenDesign(),
+            mainButtonsDesign = designs["main_buttons"] ?: ScreenDesign(),
+            income = income,
+            expense = expense,
+            balance = balance,
+            records = records,
+            onIncome = {
+                isIncome = true
+                title = ""
+                amount = ""
+                entryPieceName = ""
+                entryQuantity = ""
+                piecePhoto = null
+                piecePhotoUri = null
+                dialog = "entry"
+            },
+            onExpense = {
+                isIncome = false
+                title = ""
+                amount = ""
+                dialog = "entry"
+            }
+        )
                 2 -> PiecePage(
                     design = designs["pieces"] ?: ScreenDesign(),
                     entryCardDesign = designs["pieces_entry_card"] ?: ScreenDesign(),
