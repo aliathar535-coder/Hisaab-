@@ -5782,21 +5782,35 @@ colors = CardDefaults.cardColors(
                                     ).toLong() and 0xFFFFFFFFL
 
                                 
-                                val updatedColors =
-                                    List(maxOf(5, gradientWindowDesign.colors.size)) { index ->
-                                        gradientWindowDesign.colors.getOrNull(index)
-                                            ?: if (index < 5) {
-                                                listOf(
-                                                    0xFFFF3B5CL,
-                                                    0xFFFFB52EL,
-                                                    0xFF35D6A0L,
-                                                    0xFF398BFFL,
-                                                    0xFFA76BFFL
-                                                )[index]
-                                            } else {
-                                                0xFF398BFFL
-                                            }
-                                    }.toMutableList()
+                                                                val updatedColors =
+                                    gradientWindowDesign.colors
+                                        .take(20)
+                                        .ifEmpty {
+                                            listOf(0xFF4D8CA6L)
+                                        }
+                                        .toMutableList()
+
+                                val safeSelectedIndex =
+                                    selectedGradientColorIndex.coerceIn(
+                                        0,
+                                        updatedColors.lastIndex
+                                    )
+
+                                updatedColors[safeSelectedIndex] = newColor
+
+                                val updatedPositions =
+                                    if (
+                                        gradientWindowDesign.colorPositions.size ==
+                                        updatedColors.size
+                                    ) {
+                                        gradientWindowDesign.colorPositions
+                                    } else {
+                                        updatedColors.indices.map { index ->
+                                            if (updatedColors.size <= 1) 0f
+                                            else index.toFloat() /
+                                                (updatedColors.size - 1)
+                                        }
+                                    }
 
 
                                 updatedColors[selectedGradientColorIndex] =
@@ -5808,6 +5822,7 @@ colors = CardDefaults.cardColors(
                                         colors = updatedColors,
                                         color1 = updatedColors.first(),
                                         color2 = updatedColors.last()
+                                        colorPositions = updatedPositions
                                     )
                                 )
 
@@ -8392,9 +8407,8 @@ return allDesignKeys.associateWith { screen ->
                     (0 until array.length())
                         .map { array.optDouble(it).toFloat() }
                         .take(20)
-                }?.takeIf { it.size >= 5 }
-                    ?: listOf(0f, 0.25f, 0.5f, 0.75f, 1f),
-                windowBackgroundColor = item.optLong(
+                }?.takeIf { it.isNotEmpty() }
+                 ?: listOf(0f, 0.25f, 0.5f, 0.75f, 1f),
                     "windowBackgroundColor", 0xFF102B40L
                 ),
                 windowTextColor = item.optLong(
