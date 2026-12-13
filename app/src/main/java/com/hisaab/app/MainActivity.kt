@@ -6574,7 +6574,8 @@ TextButton(
     }
 ) {
     Text(
-        if (showGradientPositions) "− FIVE COLOUR POSITION CONTROL"
+        if (showGradientPositions) "− COLOUR POSITION CONTROL"
+else "＋ COLOUR POSITION CONTROL",
         else "＋ FIVE COLOUR POSITION CONTROL",
         color = Color(0xFF8FEAFF),
         fontWeight = FontWeight.Bold
