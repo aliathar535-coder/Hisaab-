@@ -1046,7 +1046,8 @@ Box(
     design = designs["history"] ?: ScreenDesign(),
     pieceCardStyle = pieceHistoryStyle,
     entryCardStyle = entryHistoryStyle,
-    
+    pieceDesign = designs["history_piece_card"] ?: ScreenDesign(),
+    entryDesign = designs["history_entry_card"] ?: ScreenDesign(),
     onPieceStyleChange = { style ->
         pieceHistoryStyle = style
         saveHistoryCardStyle(
