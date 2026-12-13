@@ -8343,6 +8343,7 @@ private fun savePieces(
         .apply()
 }
 
+
 private fun loadDesigns(
     prefs: android.content.SharedPreferences
 ): Map<String, ScreenDesign> {
@@ -8352,15 +8353,15 @@ private fun loadDesigns(
     )
 
     val allDesignKeys = LinkedHashSet<String>().apply {
-    addAll(designScreens)
+        addAll(designScreens)
 
-    val savedKeys = json.keys()
-    while (savedKeys.hasNext()) {
-        add(savedKeys.next())
+        val savedKeys = json.keys()
+        while (savedKeys.hasNext()) {
+            add(savedKeys.next())
+        }
     }
-}
 
-return allDesignKeys.associateWith { screen ->
+    return allDesignKeys.associateWith { screen ->
         val item = json.optJSONObject(screen)
 
         if (item == null) {
@@ -8378,7 +8379,21 @@ return allDesignKeys.associateWith { screen ->
                     item.optLong("color2", 0xFF334270L)
                 )
 
-            
+            val savedPositions =
+                item.optJSONArray("colorPositions")?.let { array ->
+                    (0 until array.length())
+                        .map { array.optDouble(it).toFloat() }
+                        .take(20)
+                }
+
+            val positions =
+                savedPositions?.takeIf {
+                    it.size == colorList.size
+                } ?: colorList.indices.map { index ->
+                    if (colorList.size <= 1) 0f
+                    else index.toFloat() / (colorList.size - 1)
+                }
+
             ScreenDesign(
                 enabled = item.optBoolean("enabled", true),
                 color1 = item.optLong("color1", 0x664D8CA6L),
@@ -8400,12 +8415,8 @@ return allDesignKeys.associateWith { screen ->
                 shading = item.optDouble(
                     "shading", 0.35
                 ).toFloat(),
-                colorPositions = item.optJSONArray("colorPositions")?.let { array ->
-                    (0 until array.length())
-                        .map { array.optDouble(it).toFloat() }
-                        .take(20)
-                }?.takeIf { it.isNotEmpty() }
-                 ?: listOf(0f, 0.25f, 0.5f, 0.75f, 1f),
+                colorPositions = positions,
+                windowBackgroundColor = item.optLong(
                     "windowBackgroundColor", 0xFF102B40L
                 ),
                 windowTextColor = item.optLong(
@@ -8424,10 +8435,10 @@ return allDesignKeys.associateWith { screen ->
                     "windowOverlayAlpha", 0.35
                 ).toFloat()
             )
-            
         }
     }
 }
+
 
 private fun saveDesigns(
     prefs: android.content.SharedPreferences,
