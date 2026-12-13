@@ -223,6 +223,9 @@ private val designScreens = listOf(
     "settings_rate_card",
     "settings_menu",
     "settings_icon",
+    "settings_rates_menu",
+    "settings_design_menu",
+    "settings_gradient_menu",
     "clock",
     "clock_date",
     "clock_custom_text",
@@ -4744,6 +4747,9 @@ private fun SettingsPage(
             }
         }
         val settingsMenuColor = Color((designs["settings_menu"] ?: ScreenDesign()).colors.firstOrNull() ?: 0xFFE5F5F1L)
+      val settingsRatesMenuColor = Color((designs["settings_rates_menu"] ?: ScreenDesign()).colors.firstOrNull() ?: 0xFFE5F5F1L)
+    val settingsDesignMenuColor = Color((designs["settings_design_menu"] ?: ScreenDesign()).colors.firstOrNull() ?: 0xFFF0EAFE L)
+    val settingsGradientMenuColor = Color((designs["settings_gradient_menu"] ?: ScreenDesign()).colors.firstOrNull() ?: 0xFFE8EEFFL)
     LazyColumn(
         Modifier.fillMaxSize(),
         contentPadding = PaddingValues(16.dp),
@@ -4772,7 +4778,7 @@ private fun SettingsPage(
                 },
                                 shape = RoundedCornerShape(22.dp),
                 colors = CardDefaults.cardColors(
-                containerColor = settingsMenuColor
+                containerColor = settingsRatesMenuColor
                 ),
                 elevation = CardDefaults.cardElevation(
                     defaultElevation = 6.dp
@@ -4840,7 +4846,7 @@ private fun SettingsPage(
                 },
                                 shape = RoundedCornerShape(22.dp),
                 colors = CardDefaults.cardColors(
-                containerColor = settingsMenuColor
+                containerColor = settingsDesignMenuColor
                 ),
                 elevation = CardDefaults.cardElevation(
                     defaultElevation = 6.dp
@@ -4886,7 +4892,7 @@ private fun SettingsPage(
                 },
                                 shape = RoundedCornerShape(22.dp),
                 colors = CardDefaults.cardColors(
-                containerColor = settingsMenuColor
+                containerColor = settingsGradientMenuColor
                 ),
                 elevation = CardDefaults.cardElevation(
                     defaultElevation = 6.dp
