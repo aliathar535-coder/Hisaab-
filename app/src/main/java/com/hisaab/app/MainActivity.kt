@@ -213,6 +213,7 @@ private val designScreens = listOf(
     "pieces_title",
     "pieces_entry_card",
     "pieces_rate_card",
+    "pieces_saved_title",
     "history",
     "history_piece_card",
     "history_entry_card",
@@ -1006,6 +1007,7 @@ Box(
                     entryCardDesign = designs["pieces_entry_card"] ?: ScreenDesign(),
                     rateCardDesign = designs["pieces_rate_card"] ?: ScreenDesign(),
                     titleDesign = designs["pieces_title"] ?: ScreenDesign(),
+                    savedPiecesTitleDesign = designs["pieces_saved_title"] ?: ScreenDesign(),
                     rates = rates,
                     records = records,
                     selectedPiece = selectedPiece,
@@ -3602,6 +3604,7 @@ private fun PiecePage(
     rateCardDesign: ScreenDesign,
     titleDesign: ScreenDesign,
     rates: List<PieceRate>,
+    savedPiecesTitleDesign: ScreenDesign,
     records: List<PieceRecord>,
     selectedPiece: String,
     onSelect: (String) -> Unit,
@@ -3712,7 +3715,7 @@ private fun PiecePage(
         }
 
                 item {
-            GlassCard(design = design) {
+            GlassCard(design = savedPiecesTitleDesign) {
                 Text(
                     "सेव किए हुए पीस",
                     color = Color.White,
