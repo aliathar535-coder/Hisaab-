@@ -7607,8 +7607,10 @@ private fun makeGradientBrush(
             (2.0 * Math.PI)
     ).toFloat()
 
-    val stops = c.mapIndexed { i, color ->
-        val position = positions.getOrElse(i) {
+        val stops = c.mapIndexed { i, color ->
+        val position = if (positions.size == c.size) {
+            positions[i]
+        } else {
             if (c.size <= 1) 0f
             else i.toFloat() / (c.size - 1)
         }.coerceIn(0f, 1f)
