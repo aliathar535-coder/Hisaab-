@@ -6582,23 +6582,26 @@ TextButton(
 }
 
 if (showGradientPositions) {
-    (0 until 5).forEach { index ->
+    liveColors.indices.forEach { index ->
         val position = design.colorPositions.getOrElse(index) {
-            index / 4f
+            if (liveColors.size <= 1) 0f
+            else index.toFloat() / (liveColors.size - 1)
         }
 
         Text(
             "रंग ${index + 1}: ${(position * 100).toInt()}%",
-            color = Color.White
+            color = Color.White,
+            fontSize = 11.sp
         )
 
         Slider(
-            value = position,
+            value = position.coerceIn(0f, 1f),
             onValueChange = { newPosition ->
-                val positions = (0 until 5).map { i ->
+                val positions = liveColors.indices.map { i ->
                     if (i == index) newPosition
                     else design.colorPositions.getOrElse(i) {
-                        i / 4f
+                        if (liveColors.size <= 1) 0f
+                        else i.toFloat() / (liveColors.size - 1)
                     }
                 }
                 onDesignChange(
@@ -6606,7 +6609,8 @@ if (showGradientPositions) {
                     design.copy(colorPositions = positions)
                 )
             },
-            valueRange = 0f..1f
+            valueRange = 0f..1f,
+            modifier = Modifier.height(24.dp)
         )
     }
 }
@@ -6614,8 +6618,8 @@ if (showGradientPositions) {
         
             selectedGradientStyle?.let { style ->
                 val stylePreviewColors = (
-                    style.colors + manualColors.drop(style.colors.size)
-                ).take(5)
+    style.colors + manualColors.drop(style.colors.size)
+).take(20)
 
                                 val previewPositions = stylePreviewColors.indices.map { index ->
                     design.colorPositions.getOrElse(index) {
@@ -6668,9 +6672,12 @@ if (showGradientPositions) {
                     onDesignChange(
                         selectedScreen,
                         design.copy(
-                            color1 = style.colors[0],
-                            color2 = style.colors[1],
-                            colors = (style.colors + manualColors.drop(style.colors.size)).take(5),
+                            color1 = stylePreviewColors.first(),
+color2 = stylePreviewColors.getOrElse(1) {
+    stylePreviewColors.first()
+},
+colors = stylePreviewColors,
+colorPositions = previewPositions,
                             gradientType = style.effect,
                             gradientAngle = style.angle,
                             depth = style.depth,
@@ -6994,7 +7001,29 @@ Row(
         Text("− रंग हटाएँ")
     }
 }
- 
+ Button(
+    onClick = {
+        val positions = manualColors.indices.map { index ->
+            if (manualColors.size <= 1) 0f
+            else index.toFloat() / (manualColors.size - 1)
+        }
+
+        onDesignChange(
+            selectedScreen,
+            design.copy(
+                color1 = manualColors.first(),
+                color2 = manualColors.getOrElse(1) {
+                    manualColors.first()
+                },
+                colors = manualColors,
+                colorPositions = positions
+            )
+        )
+    },
+    modifier = Modifier.fillMaxWidth()
+) {
+    Text("मेरे सभी ${manualColors.size} रंग APPLY करें")
+ }
     if (manualColorDialogOpen) {
     val metrics = LocalContext.current.resources.displayMetrics
     val density = metrics.density
