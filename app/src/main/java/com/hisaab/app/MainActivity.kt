@@ -5983,7 +5983,7 @@ private fun DesignStudio(
 var manualColors by remember(selectedScreen, design.colors) {
     mutableStateOf(
         (
-            design.colors.take(5) +
+            design.colors.take(20) +
             listOf(
                 0xFFFF3B5CL,
                 0xFFFFB52EL,
@@ -5991,7 +5991,7 @@ var manualColors by remember(selectedScreen, design.colors) {
                 0xFF398BFFL,
                 0xFFA76BFFL
             )
-        ).take(5)
+        ).take(20)
     )
 }
 
@@ -6035,7 +6035,7 @@ val selectedColors = livePreset?.colors
         design.colors
     }
 
-val liveColors = (selectedColors + manualColors.drop(selectedColors.size)).take(5)
+val liveColors = (selectedColors + manualColors.drop(selectedColors.size)).take(20)
 val liveEffect = livePreset?.effect ?: design.gradientType
 
 val liveAngle = if (selectedCategory == "Gradient") {
@@ -6907,20 +6907,22 @@ glow = preset.glow
         Divider(color = Color(0xFF52718A))
         
 Text(
-    "MANUAL COLOUR STUDIO — 5 COLOURS",
+    "MANUAL COLOUR STUDIO — ${manualColors.size}/20",
     color = Color(0xFF8FEAFF),
     fontWeight = FontWeight.Bold
 )
 
 Text(
-    "हर बॉक्स का रंग अलग-अलग बदल सकते हो।",
+    "हर रंग को अलग चुनकर Advanced Picker से बदलें।",
     color = Color.LightGray,
     fontSize = 12.sp
 )
 
 Row(
-    modifier = Modifier.fillMaxWidth(),
-    horizontalArrangement = Arrangement.spacedBy(6.dp)
+    modifier = Modifier
+        .fillMaxWidth()
+        .horizontalScroll(rememberScrollState()),
+    horizontalArrangement = Arrangement.spacedBy(7.dp)
 ) {
     manualColors.forEachIndexed { index, value ->
         Card(
@@ -6938,10 +6940,8 @@ Row(
                 brightness = hsv[2]
                 manualColorDialogOpen = true
             },
-            modifier = Modifier
-                .weight(1f)
-                .height(58.dp),
-            shape = RoundedCornerShape(10.dp)
+            modifier = Modifier.size(42.dp),
+            shape = RoundedCornerShape(9.dp)
         ) {
             Box(
                 modifier = Modifier
@@ -6952,11 +6952,46 @@ Row(
                 Text(
                     "${index + 1}",
                     color = Color.White,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 18.sp
+                    fontWeight = FontWeight.Bold
                 )
             }
         }
+    }
+}
+
+Row(
+    modifier = Modifier.fillMaxWidth(),
+    horizontalArrangement = Arrangement.spacedBy(8.dp)
+) {
+    TextButton(
+        enabled = manualColors.size < 20,
+        onClick = {
+            val palette = listOf(
+                0xFFFF3B5CL,
+                0xFFFFB52EL,
+                0xFF35D6A0L,
+                0xFF398BFFL,
+                0xFFA76BFFL
+            )
+            manualColors = manualColors +
+                palette[manualColors.size % palette.size]
+            selectedManualColor = manualColors.lastIndex
+        },
+        modifier = Modifier.weight(1f)
+    ) {
+        Text("＋ रंग जोड़ें")
+    }
+
+    TextButton(
+        enabled = manualColors.size > 1,
+        onClick = {
+            manualColors = manualColors.dropLast(1)
+            selectedManualColor =
+                selectedManualColor.coerceAtMost(manualColors.lastIndex)
+        },
+        modifier = Modifier.weight(1f)
+    ) {
+        Text("− रंग हटाएँ")
     }
 }
  
