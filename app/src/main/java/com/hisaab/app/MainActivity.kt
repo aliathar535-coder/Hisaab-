@@ -216,6 +216,7 @@ private val designScreens = listOf(
     "pieces_saved_title",
     "history",
     "history_piece_card",
+    "history_title",
     "history_entry_card",
     "settings",
     "settings_header",
@@ -1049,6 +1050,7 @@ Box(
 1 -> HistoryPage(
     design = designs["history"] ?: ScreenDesign(),
     pieceCardStyle = pieceHistoryStyle,
+    historyTitleDesign = designs["history_title"] ?: ScreenDesign(),
     entryCardStyle = entryHistoryStyle,
     pieceDesign = designs["history_piece_card"] ?: ScreenDesign(),
     entryDesign = designs["history_entry_card"] ?: ScreenDesign(),
@@ -3754,7 +3756,7 @@ private fun PiecePage(
 @Composable
 private fun HistoryPage(
     design: ScreenDesign,
-    
+    historyTitleDesign: ScreenDesign,
     pieceCardStyle: HistoryCardStyle,
     entryCardStyle: HistoryCardStyle,
         pieceDesign: ScreenDesign,
@@ -3808,7 +3810,7 @@ val historyListState = rememberLazyListState()
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
                         item {
-            GlassCard(design = design) {
+            GlassCard(design = historyTitleDesign) {
                 Text(
                     "पूरी हिस्ट्री",
                     color = Color.White,
