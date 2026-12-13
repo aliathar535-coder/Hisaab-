@@ -4735,6 +4735,7 @@ private fun SettingsPage(
                     (gradientWindowColors.size - 1).coerceAtLeast(1)
             }
         }
+        val settingsMenuColor = Color((designs["settings_menu"] ?: ScreenDesign()).colors.firstOrNull() ?: 0xFFE5F5F1L)
     LazyColumn(
         Modifier.fillMaxSize(),
         contentPadding = PaddingValues(16.dp),
@@ -4763,7 +4764,7 @@ private fun SettingsPage(
                 },
                                 shape = RoundedCornerShape(22.dp),
                 colors = CardDefaults.cardColors(
-                    containerColor = Color(0xFFE5F5F1)
+                containerColor = settingsMenuColor
                 ),
                 elevation = CardDefaults.cardElevation(
                     defaultElevation = 6.dp
@@ -4831,7 +4832,7 @@ private fun SettingsPage(
                 },
                                 shape = RoundedCornerShape(22.dp),
                 colors = CardDefaults.cardColors(
-                    containerColor = Color(0xFFF0EAFE)
+                containerColor = settingsMenuColor
                 ),
                 elevation = CardDefaults.cardElevation(
                     defaultElevation = 6.dp
@@ -4877,7 +4878,7 @@ private fun SettingsPage(
                 },
                                 shape = RoundedCornerShape(22.dp),
                 colors = CardDefaults.cardColors(
-                    containerColor = Color(0xFFE8EEFF)
+                containerColor = settingsMenuColor
                 ),
                 elevation = CardDefaults.cardElevation(
                     defaultElevation = 6.dp
