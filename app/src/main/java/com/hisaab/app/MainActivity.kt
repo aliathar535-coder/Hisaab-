@@ -204,6 +204,7 @@ private val designPresets = designCategories.flatMapIndexed { categoryIndex, cat
 private val designScreens = listOf(
     "home",
     "home_title",
+    "home_recent_card",
     "income_card",
     "expense_card",
     "balance_card",
@@ -978,6 +979,7 @@ Box(
             expenseDesign = designs["expense_card"] ?: ScreenDesign(),
             homeTitleDesign = designs["home_title"] ?: ScreenDesign(),
             mainButtonsDesign = designs["main_buttons"] ?: ScreenDesign(),
+            recentCardDesign = designs["home_recent_card"] ?: ScreenDesign(),
             income = income,
             expense = expense,
             balance = balance,
@@ -3477,6 +3479,7 @@ private fun HomePage(
     expenseDesign: ScreenDesign,
     homeTitleDesign: ScreenDesign,
     mainButtonsDesign: ScreenDesign,
+    recentCardDesign: ScreenDesign,
     income: Double,
     expense: Double,
     balance: Double,
@@ -3568,7 +3571,7 @@ private fun HomePage(
                 }
 
         items(records.takeLast(5).reversed()) { record ->
-            GlassCard(design = design) {
+            GlassCard(design = recentCardDesign) {
                 Text(
                     record.name,
                     color = Color.White,
