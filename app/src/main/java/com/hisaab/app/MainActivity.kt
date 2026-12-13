@@ -3766,7 +3766,15 @@ private fun HistoryPage(
     var showClearConfirm by remember { mutableStateOf(false) }
     var zoomPhotoPath by remember { mutableStateOf<String?>(null) }
     var editingHistoryStyle by remember { mutableStateOf<String?>(null) }
-
+    val defaultHistoryDesign = ScreenDesign()
+    val piecePrimaryText = if (pieceDesign.windowTextColor != defaultHistoryDesign.windowTextColor)
+        Color(pieceDesign.windowTextColor) else Color(pieceCardStyle.textColor)
+    val pieceSecondaryText = if (pieceDesign.windowSecondaryTextColor != defaultHistoryDesign.windowSecondaryTextColor)
+        Color(pieceDesign.windowSecondaryTextColor) else Color(pieceCardStyle.secondaryTextColor)
+    val entryPrimaryText = if (entryDesign.windowTextColor != defaultHistoryDesign.windowTextColor)
+        Color(entryDesign.windowTextColor) else Color(entryCardStyle.textColor)
+    val entrySecondaryText = if (entryDesign.windowSecondaryTextColor != defaultHistoryDesign.windowSecondaryTextColor)
+        Color(entryDesign.windowSecondaryTextColor) else Color(entryCardStyle.secondaryTextColor)
     BackHandler(enabled = zoomPhotoPath != null) {
         zoomPhotoPath = null
     }
@@ -3861,7 +3869,7 @@ val historyPhoto by produceState<androidx.compose.ui.graphics.ImageBitmap?>(
                         ) {
                             Text(
                                 record.name,
-                                color = Color(pieceCardStyle.textColor),
+                                color = piecePrimaryText,
 
                                 fontWeight = FontWeight.Bold,
                                 fontSize = pieceCardStyle.fontSize.sp
@@ -3869,7 +3877,7 @@ val historyPhoto by produceState<androidx.compose.ui.graphics.ImageBitmap?>(
 
                             Text(
                                 "${record.quantity} पीस × ₹${money(record.rate)}",
-                            color = Color(pieceCardStyle.secondaryTextColor)
+                            color = pieceSecondaryText
                             )
 
                             Text(
@@ -3880,7 +3888,7 @@ val historyPhoto by produceState<androidx.compose.ui.graphics.ImageBitmap?>(
 
                             Text(
                                 record.time,
-                            color = Color(pieceCardStyle.secondaryTextColor),
+                           color = pieceSecondaryText
                             fontSize = 11.sp
                             )
                         }
@@ -3946,7 +3954,7 @@ val historyPhoto by produceState<androidx.compose.ui.graphics.ImageBitmap?>(
                     ) {
                         Text(
                             entry.title,
-                            color = Color(entryCardStyle.textColor),
+                            color = entryPrimaryText,
                             fontSize = entryCardStyle.fontSize.sp
                         )
 
@@ -3958,7 +3966,7 @@ val historyPhoto by produceState<androidx.compose.ui.graphics.ImageBitmap?>(
 
                         Text(
                             entry.time,
-                          color = Color(entryCardStyle.secondaryTextColor),
+                          color = entrySecondaryText,
                            fontSize = 11.sp
                         )
                     }
