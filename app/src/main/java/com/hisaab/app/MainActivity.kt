@@ -8212,9 +8212,9 @@ private fun HistoryStyledCard(
 
                 val colors = activeColors.map { Color(it) }
 
-                val angle = Math.toRadians(
-                    (screenDesign?.gradientAngle
-                        ?: style.gradientAngle).toDouble()
+                                val angle = Math.toRadians(
+                    (if (useMasterDesign) screenDesign!!.gradientAngle
+                    else style.gradientAngle).toDouble()
                 )
 
                 val center = Offset(
@@ -8228,14 +8228,17 @@ private fun HistoryStyledCard(
                 val dy = kotlin.math.sin(angle).toFloat() *
                     size.height / 2f
 
-                val positions = screenDesign?.colorPositions
-                    ?: colors.indices.map {
+                                val positions = if (useMasterDesign) {
+                    screenDesign!!.colorPositions
+                } else {
+                    colors.indices.map {
                         if (colors.size <= 1) 0f
                         else it.toFloat() / (colors.size - 1)
                     }
+                }
 
                 val brush = makeGradientBrush(
-                    type = screenDesign?.gradientType ?: "linear",
+                    type = if (useMasterDesign) screenDesign!!.gradientType else "linear",
                     colors = colors,
                     positions = positions,
                     start = Offset(center.x - dx, center.y - dy),
