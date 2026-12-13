@@ -3801,10 +3801,8 @@ val historyListState = rememberLazyListState()
         ),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-                item {
-            GlassCard(
-                design = design
-            ) {
+                        item {
+            GlassCard(design = design) {
                 Text(
                     "पूरी हिस्ट्री",
                     color = Color.White,
@@ -3825,20 +3823,7 @@ val historyListState = rememberLazyListState()
             ) {
                 Text("पूरी हिस्ट्री साफ करें")
             }
-                }
-            Spacer(Modifier.height(8.dp))
-
-            Button(
-                onClick = { showClearConfirm = true },
-                enabled = records.isNotEmpty() || entries.isNotEmpty(),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = Color(0xFF9A4355)
-                ),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text("पूरी हिस्ट्री साफ करें")
-            }
-        }
+                        }
 
         itemsIndexed(
             records.indices.reversed().toList(),
