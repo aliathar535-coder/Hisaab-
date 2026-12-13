@@ -3750,7 +3750,8 @@ private fun HistoryPage(
     
     pieceCardStyle: HistoryCardStyle,
     entryCardStyle: HistoryCardStyle,
-    
+        pieceDesign: ScreenDesign,
+    entryDesign: ScreenDesign,
             records: List<PieceRecord>,
     entries: List<Entry>,
     onPieceStyleChange: (HistoryCardStyle) -> Unit,
@@ -3844,7 +3845,10 @@ val historyPhoto by produceState<androidx.compose.ui.graphics.ImageBitmap?>(
     }
 }
 
-            HistoryStyledCard(style = pieceCardStyle) {
+            HistoryStyledCard(
+    style = pieceCardStyle,
+    screenDesign = pieceDesign
+) {
                 Column(
                     modifier = Modifier.fillMaxWidth()
                 ) {
@@ -3929,7 +3933,10 @@ val historyPhoto by produceState<androidx.compose.ui.graphics.ImageBitmap?>(
         ) { _, index ->
             val entry = entries[index]
 
-            HistoryStyledCard(style = entryCardStyle) {
+            HistoryStyledCard(
+    style = entryCardStyle,
+    screenDesign = entryDesign
+) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -8167,11 +8174,10 @@ if (design.gradientType == "liquid-flow") {
 @Composable
 private fun HistoryStyledCard(
     style: HistoryCardStyle,
+    screenDesign: ScreenDesign? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    val shape = RoundedCornerShape(
-        style.cornerRadius.dp
-    )
+    val shape = RoundedCornerShape(style.cornerRadius.dp)
 
     Column(
         modifier = Modifier
@@ -8187,42 +8193,57 @@ private fun HistoryStyledCard(
             )
             .shadow(8.dp, shape)
             .drawWithCache {
-    val colors = style.gradientColors
-        .take(5)
-        .ifEmpty { listOf(style.backgroundColor) }
-        .map { Color(it) }
+                val activeColors = screenDesign?.colors
+                    ?.take(20)
+                    ?.takeIf { it.isNotEmpty() }
+                    ?: style.gradientColors
+                        .take(5)
+                        .ifEmpty { listOf(style.backgroundColor) }
 
-    val angle = Math.toRadians(
-        style.gradientAngle.toDouble()
-    )
+                val colors = activeColors.map { Color(it) }
 
-    val center = Offset(
-        size.width / 2f,
-        size.height / 2f
-    )
+                val angle = Math.toRadians(
+                    (screenDesign?.gradientAngle
+                        ?: style.gradientAngle).toDouble()
+                )
 
-    val dx = kotlin.math.cos(angle).toFloat() *
-        size.width / 2f
+                val center = Offset(
+                    size.width / 2f,
+                    size.height / 2f
+                )
 
-    val dy = kotlin.math.sin(angle).toFloat() *
-        size.height / 2f
+                val dx = kotlin.math.cos(angle).toFloat() *
+                    size.width / 2f
 
-    val brush = Brush.linearGradient(
-        colors = colors,
-        start = Offset(center.x - dx, center.y - dy),
-        end = Offset(center.x + dx, center.y + dy)
-    )
+                val dy = kotlin.math.sin(angle).toFloat() *
+                    size.height / 2f
 
-    onDrawBehind {
-        drawRoundRect(
-            brush = brush,
-            cornerRadius = CornerRadius(
-                style.cornerRadius.dp.toPx()
-            )
-        )
-    }
+                val positions = screenDesign?.colorPositions
+                    ?: colors.indices.map {
+                        if (colors.size <= 1) 0f
+                        else it.toFloat() / (colors.size - 1)
+                    }
+
+                val brush = makeGradientBrush(
+                    type = screenDesign?.gradientType ?: "linear",
+                    colors = colors,
+                    positions = positions,
+                    start = Offset(center.x - dx, center.y - dy),
+                    end = Offset(center.x + dx, center.y + dy),
+                    center = center,
+                    width = size.width,
+                    height = size.height
+                )
+
+                onDrawBehind {
+                    drawRoundRect(
+                        brush = brush,
+                        cornerRadius = CornerRadius(
+                            style.cornerRadius.dp.toPx()
+                        )
+                    )
+                }
             }
-            
             .border(
                 style.borderWidth.dp,
                 Color(style.borderColor),
