@@ -5813,19 +5813,17 @@ colors = CardDefaults.cardColors(
                                     }
 
 
-                                updatedColors[selectedGradientColorIndex] =
-                                    newColor
-
-                                onDesignChange(
+                                                                onDesignChange(
                                     "gradient_window",
                                     gradientWindowDesign.copy(
                                         colors = updatedColors,
                                         color1 = updatedColors.first(),
-                                        color2 = updatedColors.last()
+                                        color2 = updatedColors.last(),
                                         colorPositions = updatedPositions
                                     )
                                 )
-
+                             )
+                         )
                                 showGradientColorPicker = false
                             },
                             modifier = Modifier.weight(1f)
