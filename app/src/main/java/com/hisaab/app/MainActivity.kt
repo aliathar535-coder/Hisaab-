@@ -3888,7 +3888,7 @@ val historyPhoto by produceState<androidx.compose.ui.graphics.ImageBitmap?>(
 
                             Text(
                                 record.time,
-                           color = pieceSecondaryText
+                           color = pieceSecondaryText,
                             fontSize = 11.sp
                             )
                         }
