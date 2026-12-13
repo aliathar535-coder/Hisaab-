@@ -6015,20 +6015,13 @@ private fun DesignStudio(
 
 var manualColors by remember(selectedScreen, design.colors) {
     mutableStateOf(
-        (
-            design.colors.take(20) +
-            listOf(
-                0xFFFF3B5CL,
-                0xFFFFB52EL,
-                0xFF35D6A0L,
-                0xFF398BFFL,
-                0xFFA76BFFL
-            )
-        ).take(20)
+        design.colors.take(20).ifEmpty {
+            listOf(0xFF4D8CA6L)
+        }
     )
 }
 
-var selectedManualColor by remember {
+var selectedManualColor by remember(selectedScreen, design.colors) {
     mutableIntStateOf(0)
 }
 
