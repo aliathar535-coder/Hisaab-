@@ -8211,21 +8211,30 @@ private fun HistoryStyledCard(
             )
             .shadow(8.dp, shape)
             .drawWithCache {
-                                val defaultDesign = ScreenDesign()
+                                                val defaultDesign = ScreenDesign()
+                val hasCustomGradientColors =
+                    screenDesign != null &&
+                    screenDesign.colors != defaultDesign.colors
+
                 val useMasterDesign = screenDesign != null &&
                     (
-                        screenDesign.colors != defaultDesign.colors ||
+                        hasCustomGradientColors ||
                         screenDesign.gradientAngle != defaultDesign.gradientAngle ||
                         screenDesign.gradientType != defaultDesign.gradientType ||
-                        screenDesign.colorPositions != defaultDesign.colorPositions
+                        screenDesign.colorPositions != defaultDesign.colorPositions ||
+                        screenDesign.windowBackgroundColor != defaultDesign.windowBackgroundColor
                     )
 
-                val activeColors = if (useMasterDesign) {
+                val activeColors = if (hasCustomGradientColors) {
                     screenDesign!!.colors.take(20)
+                } else if (useMasterDesign) {
+                    listOf(screenDesign!!.windowBackgroundColor)
                 } else {
                     style.gradientColors.take(5)
                         .ifEmpty { listOf(style.backgroundColor) }
                 }
+
+                val colors = activeColors.map { Color(it) }
 
                 val colors = activeColors.map { Color(it) }
 
