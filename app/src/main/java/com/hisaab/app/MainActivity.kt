@@ -3775,6 +3775,15 @@ private fun HistoryPage(
         Color(entryDesign.windowTextColor) else Color(entryCardStyle.textColor)
     val entrySecondaryText = if (entryDesign.windowSecondaryTextColor != defaultHistoryDesign.windowSecondaryTextColor)
         Color(entryDesign.windowSecondaryTextColor) else Color(entryCardStyle.secondaryTextColor)
+       val pieceAccentText =
+        if (pieceDesign.optionTextColor != defaultHistoryDesign.optionTextColor)
+            Color(pieceDesign.optionTextColor)
+        else Color(pieceCardStyle.accentColor)
+
+    val entryAccentText =
+        if (entryDesign.optionTextColor != defaultHistoryDesign.optionTextColor)
+            Color(entryDesign.optionTextColor)
+        else Color(entryCardStyle.accentColor)
     BackHandler(enabled = zoomPhotoPath != null) {
         zoomPhotoPath = null
     }
@@ -3882,7 +3891,7 @@ val historyPhoto by produceState<androidx.compose.ui.graphics.ImageBitmap?>(
 
                             Text(
                                 "कुल ₹${money(record.total)}",
-                            color = Color(pieceCardStyle.accentColor),
+                            color = pieceAccentText,
                             fontSize = 19.sp
                             )
 
@@ -3961,7 +3970,7 @@ val historyPhoto by produceState<androidx.compose.ui.graphics.ImageBitmap?>(
                         Text(
                             (if (entry.income) "+ " else "- ") +
                                 "₹${money(entry.amount)}",
-                            color = Color(entryCardStyle.accentColor)
+                            color = entryAccentText
                         )
 
                         Text(
