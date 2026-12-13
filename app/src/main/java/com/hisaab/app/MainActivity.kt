@@ -970,13 +970,9 @@ Box(
         }
 ) {
                         
-    when (page) {
-                0 -> HomePage(
-    design = designs["home"] ?: ScreenDesign(),
-                        balanceDesign = designs["balance_card"] ?: ScreenDesign(),
-    incomeDesign = designs["income_card"] ?: ScreenDesign(),
-    expenseDesign = designs["expense_card"] ?: ScreenDesign(),
-    income = income,
+    when (page) {  
+    homeTitleDesign = designs["home_title"] ?: ScreenDesign(),
+    mainButtonsDesign = designs["main_buttons"] ?: ScreenDesign(),
                     expense = expense,
                     balance = balance,
                     records = records,
@@ -3473,6 +3469,8 @@ private fun HomePage(
     balanceDesign: ScreenDesign,
     incomeDesign: ScreenDesign,
     expenseDesign: ScreenDesign,
+    homeTitleDesign: ScreenDesign,
+    mainButtonsDesign: ScreenDesign,
     income: Double,
     expense: Double,
     balance: Double,
@@ -3530,36 +3528,38 @@ private fun HomePage(
             }
         }
 
-        item {
-            Button(
-                onClick = onIncome,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Icon(Icons.Default.Add, null)
-                Text("कमाई जोड़ें")
-            }
-        }
+                item {
+            GlassCard(design = mainButtonsDesign) {
+                Button(
+                    onClick = onIncome,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Icon(Icons.Default.Add, null)
+                    Text("कमाई जोड़ें")
+                }
 
-        item {
-            Button(
-                onClick = onExpense,
-                modifier = Modifier.fillMaxWidth(),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = Color(0xFF9A4355)
+                Button(
+                    onClick = onExpense,
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Color(0xFF9A4355)
+                    )
+                ) {
+                    Text("खर्च जोड़ें")
+                }
+            }
+                }
+
+                item {
+            GlassCard(design = homeTitleDesign) {
+                Text(
+                    "हाल की पीस एंट्री",
+                    color = Color.White,
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Bold
                 )
-            ) {
-                Text("खर्च जोड़ें")
             }
-        }
-
-        item {
-            Text(
-                "हाल की पीस एंट्री",
-                color = Color.White,
-                fontSize = 18.sp,
-                fontWeight = FontWeight.Bold
-            )
-        }
+                }
 
         items(records.takeLast(5).reversed()) { record ->
             GlassCard(design = design) {
