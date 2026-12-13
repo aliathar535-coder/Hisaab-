@@ -7398,7 +7398,8 @@ Row(
                         }
                     ) {
                         Text("रंग सेव करें")
-
+                    }
+                }
                 // RESIZE CORNER
                 Box(
                     modifier = Modifier
