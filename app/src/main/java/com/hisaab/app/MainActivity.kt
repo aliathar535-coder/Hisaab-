@@ -3707,14 +3707,15 @@ private fun PiecePage(
             }
         }
 
-        item {
-            Text(
-                "सेव किए हुए पीस",
-                color = Color.White,
-                fontWeight = FontWeight.Bold
-            )
+                item {
+            GlassCard(design = design) {
+                Text(
+                    "सेव किए हुए पीस",
+                    color = Color.White,
+                    fontWeight = FontWeight.Bold
+                )
+            }
         }
-
         items(rates) { rate ->
             GlassCard(design = rateCardDesign) {
                 Row(
