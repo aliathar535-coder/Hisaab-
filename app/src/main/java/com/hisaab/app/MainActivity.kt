@@ -7412,23 +7412,7 @@ Row(
             }
         }
     }
-}
-Button(
-    onClick = {
-        onDesignChange(
-            selectedScreen,
-            design.copy(
-                color1 = manualColors[0],
-                color2 = manualColors[1],
-                colors = manualColors
-            )
-        )
-    },
-    modifier = Modifier.fillMaxWidth()
-) {
-    Text("पाँचों रंग APPLY करें")
-}
-
+    }
 
 
            Divider(color = Color(0xFF52718A))
