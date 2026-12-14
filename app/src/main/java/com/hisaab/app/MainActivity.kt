@@ -3507,17 +3507,17 @@ private fun HomePage(
     ) {
         item {
             GlassCard(design = balanceDesign) {
-                Text("कुल बैलेंस", color = Color.LightGray)
+                Text("कुल बैलेंस", color = Color(balanceDesign.bodyTextColor)
                 Text(
                     "₹ ${money(balance)}",
-                    color = Color.White,
+                    color = Color(balanceDesign.titleTextColor)
                     fontSize = 32.sp,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
                     if (balance >= 0) "आपका बचा हुआ पैसा"
                     else "खर्च कमाई से अधिक है",
-                    color = mint
+                    color = Color(balanceDesign.subtitleTextColor)
                 )
             }
         }
@@ -3528,10 +3528,10 @@ private fun HomePage(
     modifier = Modifier.weight(1f),
     design = incomeDesign
 ) {
-                    Text("कुल कमाई", color = Color.LightGray)
+                    Text("कुल कमाई", color = Color(incomeDesign.bodyTextColor)
                     Text(
                         "₹${money(income)}",
-                        color = mint,
+                        color = Color(incomeDesign.titleTextColor)
                         fontWeight = FontWeight.Bold
                     )
                 }
