@@ -4857,7 +4857,7 @@ private fun SettingsPage(
                         }
                         Column(Modifier.weight(1f)) {
                             Text("MASTER DESIGN STUDIO", color = Color((designs["settings_design_menu"] ?: ScreenDesign()).titleTextColor), fontWeight = FontWeight.Bold)
-                            Text("रंग, आकार औरText("रंग, आकार और स्टाइल", color = Color((designs["settings_design_menu"] ?: ScreenDesign()).subtitleTextColor), fontSize = 12.sp)
+                            Text("रंग, आकार और स्टाइल", color = Color((designs["settings_design_menu"] ?: ScreenDesign()).subtitleTextColor), fontSize = 12.sp)
                         }
                         Text(if (openSection == "design") "−" else "›", fontSize = 25.sp)
                     }
@@ -4901,7 +4901,7 @@ private fun SettingsPage(
                             Text("🌈", fontSize = 23.sp)
                         }
                         Column(Modifier.weight(1f)) {
-                            TextText("GRADIENT STUDIO", color = Color((designs["settings_gradient_menu"] ?: ScreenDesign()).titleTextColor), fontWeight = FontWeight.Bold)
+                            Text("GRADIENT STUDIO", color = Color((designs["settings_gradient_menu"] ?: ScreenDesign()).titleTextColor), fontWeight = FontWeight.Bold)
                             Text("रंग और डिजाइन बदलें", color = Color((designs["settings_gradient_menu"] ?: ScreenDesign()).subtitleTextColor), fontSize = 12.sp)
                         }
                         Text("›", fontSize = 27.sp, color = Color(0xFF263F73))
