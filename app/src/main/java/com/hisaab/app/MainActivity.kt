@@ -3583,24 +3583,24 @@ private fun HomePage(
             }
                 }
 
-        items(records.takeLast(5).reversed()) { record ->
+                items(records.takeLast(5).reversed()) { record ->
             GlassCard(design = recentCardDesign) {
                 Text(
                     record.name,
-                    color = Color.White,
+                    color = Color(recentCardDesign.titleTextColor),
                     fontWeight = FontWeight.Bold
                 )
                 Text(
                     "${record.quantity} पीस × ₹${money(record.rate)}",
-                    color = Color.LightGray
+                    color = Color(recentCardDesign.bodyTextColor)
                 )
                 Text(
                     "₹${money(record.total)}",
-                    color = mint
+                    color = Color(recentCardDesign.subtitleTextColor)
                 )
                 Text(
                     record.time,
-                    color = Color.Gray,
+                    color = Color(recentCardDesign.bodyTextColor),
                     fontSize = 11.sp
                 )
             }
