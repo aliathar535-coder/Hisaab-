@@ -7550,6 +7550,90 @@ Row(
             }
         }
 
+Card(
+    modifier = Modifier.fillMaxWidth(),
+    colors = CardDefaults.cardColors(
+        containerColor = Color(design.optionCardColor)
+    )
+) {
+    Column(
+        modifier = Modifier.padding(10.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Text(
+            "TEXT COLOUR STUDIO",
+            color = Color(design.windowTextColor),
+            fontWeight = FontWeight.Bold
+        )
+
+        Text(
+            "शीर्षक का नमूना",
+            color = Color(design.titleTextColor),
+            fontWeight = FontWeight.Bold
+        )
+
+        val textColorOptions = listOf(
+            0xFFFFFFFFL, 0xFF000000L, 0xFF17324AL,
+            0xFF176B61L, 0xFF263F73L, 0xFF8E24AAL,
+            0xFFE53935L, 0xFFFF9800L, 0xFF43A047L,
+            0xFF00ACC1L, 0xFFFF4081L, 0xFFFFD600L
+        )
+
+        Text("TITLE TEXT COLOR", color = Color(design.windowTextColor))
+
+        Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+            textColorOptions.forEach { shade ->
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(28.dp)
+                        .background(Color(shade), RoundedCornerShape(6.dp))
+                        .border(
+                            if (design.titleTextColor == shade) 3.dp else 1.dp,
+                            Color.Cyan,
+                            RoundedCornerShape(6.dp)
+                        )
+                        .clickable {
+                            onDesignChange(
+                                selectedScreen,
+                                design.copy(titleTextColor = shade)
+                            )
+                        }
+                )
+            }
+        }
+
+        Text(
+            "छोटे विवरण का नमूना",
+            color = Color(design.subtitleTextColor),
+            fontSize = 12.sp
+        )
+
+        Text("SUBTITLE TEXT COLOR", color = Color(design.windowTextColor))
+
+        Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+            textColorOptions.forEach { shade ->
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(28.dp)
+                        .background(Color(shade), RoundedCornerShape(6.dp))
+                        .border(
+                            if (design.subtitleTextColor == shade) 3.dp else 1.dp,
+                            Color.Cyan,
+                            RoundedCornerShape(6.dp)
+                        )
+                        .clickable {
+                            onDesignChange(
+                                selectedScreen,
+                                design.copy(subtitleTextColor = shade)
+                            )
+                        }
+                )
+            }
+        }
+    }
+}
         
 Row(
     modifier = Modifier.fillMaxWidth(),
