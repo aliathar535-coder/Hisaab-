@@ -3528,10 +3528,10 @@ private fun HomePage(
     modifier = Modifier.weight(1f),
     design = incomeDesign
 ) {
-                    color = Color(incomeDesign.titleTextColor),
+                                        Text("कुल कमाई", color = Color(incomeDesign.bodyTextColor))
                     Text(
                         "₹${money(income)}",
-                        color = Color(incomeDesign.titleTextColor)
+                        color = Color(incomeDesign.titleTextColor),
                         fontWeight = FontWeight.Bold
                     )
                 }
