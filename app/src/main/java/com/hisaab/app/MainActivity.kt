@@ -3543,7 +3543,7 @@ private fun HomePage(
                     Text("कुल खर्च", color = Color(expenseDesign.bodyTextColor))
                     Text(
                         "₹${money(expense)}",
-                        color = Color(expenseDesign.titleTextColor)
+                        color = Color(expenseDesign.titleTextColor),
                         fontWeight = FontWeight.Bold
                     )
                 }
