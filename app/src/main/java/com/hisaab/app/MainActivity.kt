@@ -8362,30 +8362,41 @@ if (design.gradientType == "liquid-flow") {
         content = {
     CompositionLocalProvider(
         LocalContentColor provides Color(design.bodyTextColor),
-                LocalTextStyle provides LocalTextStyle.current.copy(
-            brush = Brush.linearGradient(
-                colorStops = safeColors.mapIndexed { index, shade ->
-    Pair(
-        (
-            design.colorPositions.getOrNull(index)
-                ?: index.toFloat() / (safeColors.size - 1).coerceAtLeast(1)
-        ).coerceIn(0f, 1f),
-        shade
-    )
-}.toTypedArray(),
-                start = Offset.Zero,
-                end = Offset(
-                    kotlin.math.cos(Math.toRadians(design.gradientAngle.toDouble())).toFloat() * 1000f,
-                    kotlin.math.sin(Math.toRadians(design.gradientAngle.toDouble())).toFloat() * 1000f
+                                LocalTextStyle provides LocalTextStyle.current.copy(
+                    brush = Brush.linearGradient(
+                        colorStops = safeColors.mapIndexed { index, shade ->
+                            Pair(
+                                (
+                                    design.colorPositions.getOrNull(index)
+                                        ?: index.toFloat() / (safeColors.size - 1).coerceAtLeast(1)
+                                ).coerceIn(0f, 1f),
+                                shade
+                            )
+                        }.toTypedArray(),
+                        start = Offset.Zero,
+                        end = Offset(
+                            kotlin.math.cos(Math.toRadians(design.gradientAngle.toDouble())).toFloat() * 1000f,
+                            kotlin.math.sin(Math.toRadians(design.gradientAngle.toDouble())).toFloat() * 1000f
+                        )
+                    ),
+                    shadow = if (design.textGlow > 0f || design.textDepth > 0f) {
+                        androidx.compose.ui.graphics.Shadow(
+                            color = Color(design.iconColor).copy(
+                                alpha = (design.textGlow / 20f).coerceIn(0f, 1f)
+                            ),
+                            offset = Offset(
+                                design.textDepth,
+                                design.textDepth
+                            ),
+                            blurRadius = design.textGlow
+                        )
+                    } else {
+                        null
+                    }
                 )
-            )
-        )
-    ) {
-        content()
-    }
-}
-    )
-}
+           }
+      )
+  }
 @Composable
 private fun HistoryStyledCard(
     style: HistoryCardStyle,
