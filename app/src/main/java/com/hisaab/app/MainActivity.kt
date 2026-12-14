@@ -8396,7 +8396,7 @@ if (design.gradientType == "liquid-flow") {
             .padding(16.dp),
                 content = {
             CompositionLocalProvider(
-                LocalContentColor provides Color(design.bodyTextColor),
+                LocalContentColor provides Color(design.iconColor),
                 LocalTextStyle provides LocalTextStyle.current.copy(
                     brush = Brush.linearGradient(
                         colorStops = safeColors.mapIndexed { index, shade ->
