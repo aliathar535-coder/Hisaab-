@@ -4771,20 +4771,13 @@ private fun SettingsPage(
         }
 
         item {
-            Card(
-                onClick = {
-                    openSection =
-                        if (openSection == "rates") "" else "rates"
-                },
-                                shape = RoundedCornerShape(22.dp),
-                colors = CardDefaults.cardColors(
-                containerColor = settingsRatesMenuColor
-                ),
-                elevation = CardDefaults.cardElevation(
-                    defaultElevation = 6.dp
-                ),
-                modifier = Modifier.fillMaxWidth()
-            ) {
+            GlassCard(
+    modifier = Modifier.fillMaxWidth().clickable {
+        openSection =
+            if (openSection == "rates") "" else "rates"
+    },
+    design = designs["settings_rates_menu"] ?: ScreenDesign()
+) {
                                 Column(Modifier.padding(14.dp)) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
@@ -4839,20 +4832,14 @@ private fun SettingsPage(
         }
 
         item {
-            Card(
-                onClick = {
-                    openSection =
-                        if (openSection == "design") "" else "design"
-                },
-                                shape = RoundedCornerShape(22.dp),
-                colors = CardDefaults.cardColors(
-                containerColor = settingsDesignMenuColor
-                ),
-                elevation = CardDefaults.cardElevation(
-                    defaultElevation = 6.dp
-                ),
-                modifier = Modifier.fillMaxWidth()
-            ) {
+            GlassCard(
+    modifier = Modifier.fillMaxWidth().clickable {
+        openSection =
+            if (openSection == "design") "" else "design"
+    },
+    design = designs["settings_design_menu"] ?: ScreenDesign()
+) {
+
                                 Column(Modifier.padding(14.dp)) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
@@ -4885,20 +4872,13 @@ private fun SettingsPage(
         }
         
         item {
-            Card(
-                onClick = {
-                    showGradientWindow = true
-                    gradientPanel = ""
-                },
-                                shape = RoundedCornerShape(22.dp),
-                colors = CardDefaults.cardColors(
-                containerColor = settingsGradientMenuColor
-                ),
-                elevation = CardDefaults.cardElevation(
-                    defaultElevation = 6.dp
-                ),
-                modifier = Modifier.fillMaxWidth()
-            ) {
+            GlassCard(
+    modifier = Modifier.fillMaxWidth().clickable {
+        showGradientWindow = true
+        gradientPanel = ""
+    },
+    design = designs["settings_gradient_menu"] ?: ScreenDesign()
+) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
