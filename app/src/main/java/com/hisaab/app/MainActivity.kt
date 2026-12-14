@@ -3540,10 +3540,10 @@ private fun HomePage(
     modifier = Modifier.weight(1f),
     design = expenseDesign
 ) {
-                    Text("कुल खर्च", color = Color.LightGray)
+                    Text("कुल खर्च", color = Color(expenseDesign.bodyTextColor))
                     Text(
                         "₹${money(expense)}",
-                        color = red,
+                        color = Color(expenseDesign.titleTextColor)
                         fontWeight = FontWeight.Bold
                     )
                 }
