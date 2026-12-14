@@ -8359,7 +8359,13 @@ if (design.gradientType == "liquid-flow") {
     shape = shape
 )
             .padding(16.dp),
-        content = content
+        content = {
+    CompositionLocalProvider(
+        LocalContentColor provides Color(design.bodyTextColor)
+    ) {
+        content()
+    }
+}
     )
 }
 @Composable
