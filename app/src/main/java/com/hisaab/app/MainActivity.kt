@@ -110,6 +110,8 @@ private data class ScreenDesign(
     val subtitleTextColor: Long = 0xFF808080L,
     val bodyTextColor: Long = 0xFF17324AL,
     val iconColor: Long = 0xFF176B61L,
+    val textGlow: Float = 0f,
+    val textDepth: Float = 0f,
     val windowOverlayAlpha: Float = 0.35f
 )
     private data class HistoryCardStyle(
@@ -7715,6 +7717,39 @@ Card(
             }
         }
     }
+    Text(
+        "TEXT GLOW  ${design.textGlow.toInt()}",
+        color = Color(design.windowTextColor),
+        fontWeight = FontWeight.Bold
+    )
+
+    Slider(
+        value = design.textGlow,
+        onValueChange = {
+            onDesignChange(
+                selectedScreen,
+                design.copy(textGlow = it)
+            )
+        },
+        valueRange = 0f..20f
+    )
+
+    Text(
+        "TEXT 3D DEPTH  ${design.textDepth.toInt()}",
+        color = Color(design.windowTextColor),
+        fontWeight = FontWeight.Bold
+    )
+
+    Slider(
+        value = design.textDepth,
+        onValueChange = {
+            onDesignChange(
+                selectedScreen,
+                design.copy(textDepth = it)
+            )
+        },
+        valueRange = 0f..8f
+    )
 }
     Row(
     modifier = Modifier.fillMaxWidth(),
