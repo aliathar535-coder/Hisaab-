@@ -106,6 +106,8 @@ private data class ScreenDesign(
     val windowSecondaryTextColor: Long = 0xFFCFD8E8L,
     val optionCardColor: Long = 0xFF24445CL,
     val optionTextColor: Long = 0xFFFFFFFFL,
+    val titleTextColor: Long = 0xFF17324AL,
+    val subtitleTextColor: Long = 0xFF808080L,
     val windowOverlayAlpha: Float = 0.35f
 )
 private data class HistoryCardStyle(
@@ -4792,8 +4794,8 @@ private fun SettingsPage(
                             Text("₹", color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.Bold)
                         }
                         Column(Modifier.weight(1f)) {
-                            Text("पीस रेट सेटिंग", color = Color(0xFF17324A), fontWeight = FontWeight.Bold)
-                            Text("पीस का नाम और रेट सेव करें", color = Color.Gray, fontSize = 12.sp)
+                            Text("पीस रेट सेटिंग", color = Color((designs["settings_rates_menu"] ?: ScreenDesign()).titleTextColor), fontWeight = FontWeight.Bold)
+                            Text("पीस का नाम और रेट सेव करें", color = Color((designs["settings_rates_menu"] ?: ScreenDesign()).subtitleTextColor), fontSize = 12.sp)
                         }
                         Text(if (openSection == "rates") "−" else "›", fontSize = 25.sp)
                     }
@@ -4854,8 +4856,8 @@ private fun SettingsPage(
                             Text("🎨", fontSize = 23.sp)
                         }
                         Column(Modifier.weight(1f)) {
-                            Text("MASTER DESIGN STUDIO", color = Color(0xFF17324A), fontWeight = FontWeight.Bold)
-                            Text("रंग, आकार और स्टाइल", color = Color.Gray, fontSize = 12.sp)
+                            Text("MASTER DESIGN STUDIO", color = Color((designs["settings_design_menu"] ?: ScreenDesign()).titleTextColor), fontWeight = FontWeight.Bold)
+                            Text("रंग, आकार औरText("रंग, आकार और स्टाइल", color = Color((designs["settings_design_menu"] ?: ScreenDesign()).subtitleTextColor), fontSize = 12.sp)
                         }
                         Text(if (openSection == "design") "−" else "›", fontSize = 25.sp)
                     }
@@ -4899,8 +4901,8 @@ private fun SettingsPage(
                             Text("🌈", fontSize = 23.sp)
                         }
                         Column(Modifier.weight(1f)) {
-                            Text("GRADIENT STUDIO", color = Color(0xFF17324A), fontWeight = FontWeight.Bold)
-                            Text("रंग और डिजाइन बदलें", color = Color.Gray, fontSize = 12.sp)
+                            TextText("GRADIENT STUDIO", color = Color((designs["settings_gradient_menu"] ?: ScreenDesign()).titleTextColor), fontWeight = FontWeight.Bold)
+                            Text("रंग और डिजाइन बदलें", color = Color((designs["settings_gradient_menu"] ?: ScreenDesign()).subtitleTextColor), fontSize = 12.sp)
                         }
                         Text("›", fontSize = 27.sp, color = Color(0xFF263F73))
                     }
