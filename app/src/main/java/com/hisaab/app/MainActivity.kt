@@ -8362,6 +8362,16 @@ if (design.gradientType == "liquid-flow") {
         content = {
     CompositionLocalProvider(
         LocalContentColor provides Color(design.bodyTextColor)
+                LocalTextStyle provides LocalTextStyle.current.copy(
+            brush = Brush.linearGradient(
+                colors = safeColors,
+                start = Offset.Zero,
+                end = Offset(
+                    kotlin.math.cos(Math.toRadians(design.gradientAngle.toDouble())).toFloat() * 1000f,
+                    kotlin.math.sin(Math.toRadians(design.gradientAngle.toDouble())).toFloat() * 1000f
+                )
+            )
+        )
     ) {
         content()
     }
