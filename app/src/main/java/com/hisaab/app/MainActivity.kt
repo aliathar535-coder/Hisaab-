@@ -108,9 +108,11 @@ private data class ScreenDesign(
     val optionTextColor: Long = 0xFFFFFFFFL,
     val titleTextColor: Long = 0xFF17324AL,
     val subtitleTextColor: Long = 0xFF808080L,
+    val bodyTextColor: Long = 0xFF17324AL,
+    val iconColor: Long = 0xFF176B61L,
     val windowOverlayAlpha: Float = 0.35f
 )
-private data class HistoryCardStyle(
+    private data class HistoryCardStyle(
     val backgroundColor: Long = 0xFF263B59L,
     val textColor: Long = 0xFFFFFFFFL,
     val secondaryTextColor: Long = 0xFFCFD8E8L,
@@ -4791,13 +4793,13 @@ private fun SettingsPage(
                                 .background(Color(0xFF176B61), RoundedCornerShape(14.dp)),
                             contentAlignment = Alignment.Center
                         ) {
-                            Text("₹", color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+                            Text("₹", color = Color((designs["settings_rates_menu"] ?: ScreenDesign()).iconColor), fontSize = 24.sp, fontWeight = FontWeight.Bold)
                         }
                         Column(Modifier.weight(1f)) {
                             Text("पीस रेट सेटिंग", color = Color((designs["settings_rates_menu"] ?: ScreenDesign()).titleTextColor), fontWeight = FontWeight.Bold)
                             Text("पीस का नाम और रेट सेव करें", color = Color((designs["settings_rates_menu"] ?: ScreenDesign()).subtitleTextColor), fontSize = 12.sp)
                         }
-                        Text(if (openSection == "rates") "−" else "›", fontSize = 25.sp)
+                        Text(if (openSection == "rates") "−" else "›", fontSize = 25.sp, color = Color((designs["settings_rates_menu"] ?: ScreenDesign()).iconColor))
                     }
 
                     if (openSection == "rates") {
@@ -4853,7 +4855,7 @@ private fun SettingsPage(
                                 .background(Color(0xFF493B78), RoundedCornerShape(14.dp)),
                             contentAlignment = Alignment.Center
                         ) {
-                            Text("🎨", fontSize = 23.sp)
+                            Text("🎨", color = Color((designs["settings_design_menu"] ?: ScreenDesign()).iconColor), fontSize = 23.sp)
                         }
                         Column(Modifier.weight(1f)) {
                             Text("MASTER DESIGN STUDIO", color = Color((designs["settings_design_menu"] ?: ScreenDesign()).titleTextColor), fontWeight = FontWeight.Bold)
@@ -4898,13 +4900,13 @@ private fun SettingsPage(
                                 .background(Color(0xFF263F73), RoundedCornerShape(14.dp)),
                             contentAlignment = Alignment.Center
                         ) {
-                            Text("🌈", fontSize = 23.sp)
+                            Text("🌈", color = Color((designs["settings_gradient_menu"] ?: ScreenDesign()).iconColor), fontSize = 23.sp)
                         }
                         Column(Modifier.weight(1f)) {
                             Text("GRADIENT STUDIO", color = Color((designs["settings_gradient_menu"] ?: ScreenDesign()).titleTextColor), fontWeight = FontWeight.Bold)
                             Text("रंग और डिजाइन बदलें", color = Color((designs["settings_gradient_menu"] ?: ScreenDesign()).subtitleTextColor), fontSize = 12.sp)
                         }
-                        Text("›", fontSize = 27.sp, color = Color(0xFF263F73))
+                        Text("›", fontSize = 27.sp, color = Color((designs["settings_gradient_menu"] ?: ScreenDesign()).iconColor))
                     }
                 }
             }
@@ -7635,7 +7637,86 @@ Card(
     }
 }
         
-Row(
+Card(
+    modifier = Modifier.fillMaxWidth(),
+    colors = CardDefaults.cardColors(
+        containerColor = Color(design.optionCardColor)
+    )
+) {
+    Column(
+        modifier = Modifier.padding(10.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        val detailColorOptions = listOf(
+            0xFFFFFFFFL, 0xFF000000L, 0xFF17324AL,
+            0xFF176B61L, 0xFF263F73L, 0xFF8E24AAL,
+            0xFFE53935L, 0xFFFF9800L, 0xFF43A047L,
+            0xFF00ACC1L, 0xFFFF4081L, 0xFFFFD600L
+        )
+
+        Text(
+            "बॉक्स के अंदर का टेक्स्ट",
+            color = Color(design.bodyTextColor),
+            fontWeight = FontWeight.Bold
+        )
+
+        Text("BODY TEXT COLOR", color = Color(design.windowTextColor))
+
+        Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+            detailColorOptions.forEach { shade ->
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(28.dp)
+                        .background(Color(shade), RoundedCornerShape(6.dp))
+                        .border(
+                            if (design.bodyTextColor == shade) 3.dp else 1.dp,
+                            Color.Cyan,
+                            RoundedCornerShape(6.dp)
+                        )
+                        .clickable {
+                            onDesignChange(
+                                selectedScreen,
+                                design.copy(bodyTextColor = shade)
+                            )
+                        }
+                )
+            }
+        }
+
+        Text(
+            "आइकन का नमूना  ₹  ›  ✦",
+            color = Color(design.iconColor),
+            fontSize = 22.sp,
+            fontWeight = FontWeight.Bold
+        )
+
+        Text("ICON COLOR", color = Color(design.windowTextColor))
+
+        Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+            detailColorOptions.forEach { shade ->
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(28.dp)
+                        .background(Color(shade), RoundedCornerShape(6.dp))
+                        .border(
+                            if (design.iconColor == shade) 3.dp else 1.dp,
+                            Color.Cyan,
+                            RoundedCornerShape(6.dp)
+                        )
+                        .clickable {
+                            onDesignChange(
+                                selectedScreen,
+                                design.copy(iconColor = shade)
+                            )
+                        }
+                )
+            }
+        }
+    }
+}
+    Row(
     modifier = Modifier.fillMaxWidth(),
     horizontalArrangement = Arrangement.spacedBy(8.dp)
 ) {
