@@ -992,6 +992,8 @@ Box(
             expenseDesign = designs["expense_card"] ?: ScreenDesign(),
             homeTitleDesign = designs["home_title"] ?: ScreenDesign(),
             mainButtonsDesign = designs["main_buttons"] ?: ScreenDesign(),
+            incomeActionButtonDesign = designs["income_action_button"] ?: ScreenDesign(),
+            expenseActionButtonDesign = designs["expense_action_button"] ?: ScreenDesign(),
             recentCardDesign = designs["home_recent_card"] ?: ScreenDesign(),
             income = income,
             expense = expense,
@@ -3484,6 +3486,8 @@ backgroundTransparency: Float = 0f
             center = Offset(center.x - 1.dp.toPx(), center.y - 1.dp.toPx())
         )
     }
+    incomeActionButtonDesign: ScreenDesign,
+    expenseActionButtonDesign: ScreenDesign,
 }
 
 @Composable
@@ -3552,27 +3556,42 @@ private fun HomePage(
             }
         }
 
-                item {
+                        item {
             GlassCard(design = mainButtonsDesign) {
-                Button(
-                    onClick = onIncome,
-                    modifier = Modifier.fillMaxWidth()
+                GlassCard(
+                    modifier = Modifier.fillMaxWidth(),
+                    design = incomeActionButtonDesign
                 ) {
-                    Icon(Icons.Default.Add, null)
-                    Text("कमाई जोड़ें")
+                    Button(
+                        onClick = onIncome,
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = Color.Transparent,
+                            contentColor = Color(incomeActionButtonDesign.bodyTextColor)
+                        )
+                    ) {
+                        Icon(Icons.Default.Add, null)
+                        Text("कमाई जोड़ें")
+                    }
                 }
 
-                Button(
-                    onClick = onExpense,
+                GlassCard(
                     modifier = Modifier.fillMaxWidth(),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = Color(0xFF9A4355)
-                    )
+                    design = expenseActionButtonDesign
                 ) {
-                    Text("खर्च जोड़ें")
+                    Button(
+                        onClick = onExpense,
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = Color.Transparent,
+                            contentColor = Color(expenseActionButtonDesign.bodyTextColor)
+                        )
+                    ) {
+                        Text("खर्च जोड़ें")
+                    }
                 }
             }
-                }
+                        }
 
                 item {
             GlassCard(design = homeTitleDesign) {
