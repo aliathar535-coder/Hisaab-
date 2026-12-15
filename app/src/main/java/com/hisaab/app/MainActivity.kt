@@ -4777,7 +4777,54 @@ private fun SettingsPage(
                 )
             }
         }
-
+        item {
+            GlassCard(
+                modifier = Modifier.fillMaxWidth(),
+                design = designs["settings_menu"] ?: ScreenDesign()
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(14.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            "सभी पेजों का 3D",
+                            color = Color.White,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            "एक स्विच से सभी पेजों का 3D चालू या बंद करें",
+                            color = Color.LightGray,
+                            fontSize = 11.sp
+                        )
+                    }
+                    Switch(
+                        checked = designScreens.all {
+                            (designs[it] ?: ScreenDesign()).enabled
+                        },
+                        onCheckedChange = { turnOn ->
+                            designScreens.forEach { screen ->
+                                val current =
+                                    designs[screen] ?: ScreenDesign()
+                                onDesignChange(
+                                    screen,
+                                    current.copy(
+                                        enabled = turnOn,
+                                        depth = if (turnOn) {
+                                            current.depth.coerceAtLeast(12f)
+                                        } else {
+                                            current.depth
+                                        }
+                                    )
+                                )
+                            }
+                        }
+                    )
+                }
+            }
+        }
         item {
             GlassCard(
     modifier = Modifier.fillMaxWidth().clickable {
