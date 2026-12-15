@@ -3486,8 +3486,6 @@ backgroundTransparency: Float = 0f
             center = Offset(center.x - 1.dp.toPx(), center.y - 1.dp.toPx())
         )
     }
-    incomeActionButtonDesign: ScreenDesign,
-    expenseActionButtonDesign: ScreenDesign,
 }
 
 @Composable
@@ -3498,6 +3496,8 @@ private fun HomePage(
     expenseDesign: ScreenDesign,
     homeTitleDesign: ScreenDesign,
     mainButtonsDesign: ScreenDesign,
+    incomeActionButtonDesign: ScreenDesign,
+    expenseActionButtonDesign: ScreenDesign,
     recentCardDesign: ScreenDesign,
     income: Double,
     expense: Double,
