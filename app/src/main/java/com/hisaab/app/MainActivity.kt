@@ -7589,6 +7589,8 @@ Row(
                                 "expense_card" -> "Expense Card"
                                 "balance_card" -> "Balance Card"
                                 "main_buttons" -> "Main Buttons"
+                                "income_action_button" -> "Income Add Button"
+                                "expense_action_button" -> "Expense Add Button"
                                 "pieces" -> "Pieces Screen"
                                 "pieces_title" -> "Pieces Title"
                                 "pieces_entry_card" -> "Pieces Entry Card"
