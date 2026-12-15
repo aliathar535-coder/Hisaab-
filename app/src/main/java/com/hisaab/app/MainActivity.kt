@@ -3701,7 +3701,6 @@ Text(
     color = Color(entryCardDesign.bodyTextColor),
     fontSize = 12.sp
 )
-                                )
                             }
                         }
                     }
