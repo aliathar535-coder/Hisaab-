@@ -87,7 +87,7 @@ private data class PieceRate(
    
 
 private data class ScreenDesign(
-    val enabled: Boolean = true,
+    val enabled: Boolean = false,
     val color1: Long = 0x664D8CA6L,
     val color2: Long = 0x44334270L,
     val colors: List<Long> = listOf(
@@ -8782,7 +8782,7 @@ private fun loadDesigns(
                 }
 
             ScreenDesign(
-                enabled = item.optBoolean("enabled", true),
+                enabled = item.optBoolean("enabled", false),
                 color1 = item.optLong("color1", 0x664D8CA6L),
                 color2 = item.optLong("color2", 0x44334270L),
                 colors = colorList,
