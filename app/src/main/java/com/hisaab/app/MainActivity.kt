@@ -3655,11 +3655,11 @@ private fun PiecePage(
         item {
                         GlassCard(design = titleDesign) {
                 Text(
-                    "पीस का हिसाब",
-                    color = Color.White,
-                    fontSize = 21.sp,
-                    fontWeight = FontWeight.Bold
-                )
+    "पीस का हिसाब",
+    color = Color(titleDesign.titleTextColor),
+    fontSize = 21.sp,
+    fontWeight = FontWeight.Bold
+)
             }
 
             GlassCard(design = entryCardDesign) {
@@ -3693,13 +3693,14 @@ private fun PiecePage(
 
                             Column(Modifier.weight(1f)) {
                                 Text(
-                                    rate.name,
-                                    color = Color.White
-                                )
-                                Text(
-                                    "रेट ₹${money(rate.rate)}",
-                                    color = mint,
-                                    fontSize = 12.sp
+    rate.name,
+    color = Color(entryCardDesign.titleTextColor)
+)
+Text(
+    "रेट ₹${money(rate.rate)}",
+    color = Color(entryCardDesign.bodyTextColor),
+    fontSize = 12.sp
+)
                                 )
                             }
                         }
@@ -3740,7 +3741,10 @@ private fun PiecePage(
                         quantity.toIntOrNull()?.let { it > 0 } == true &&
                         selectedRate > 0
                 ) {
-                    Text("पीस का हिसाब सेव करें")
+                    Text(
+    "पीस का हिसाब सेव करें",
+    color = Color(entryCardDesign.bodyTextColor)
+)
                 }
             }
         }
@@ -3760,8 +3764,8 @@ private fun PiecePage(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column(Modifier.weight(1f)) {
-                        Text(rate.name, color = Color.White)
-                        Text(
+        
+   Text(
     rate.name,
     color = Color(rateCardDesign.titleTextColor)
 )
