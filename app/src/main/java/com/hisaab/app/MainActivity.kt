@@ -3665,9 +3665,9 @@ private fun PiecePage(
             GlassCard(design = entryCardDesign) {
 
                 Text(
-                    "सेव किए हुए पीस का नाम चुनें",
-                    color = Color.LightGray
-                )
+    "सेव किए हुए पीस का नाम चुनें",
+    color = Color(entryCardDesign.subtitleTextColor)
+)
 
                 Spacer(Modifier.height(12.dp))
 
@@ -3721,17 +3721,16 @@ private fun PiecePage(
                 Spacer(Modifier.height(12.dp))
 
                 Text(
-                    "रेट: ₹${money(selectedRate)}",
-                    color = Color.White
-                )
+    "रेट: ₹${money(selectedRate)}",
+    color = Color(entryCardDesign.bodyTextColor)
+)
 
                 Text(
-                    "कुल कमाई: ₹${money(pieceTotal)}",
-                    color = mint,
-                    fontSize = 25.sp,
-                    fontWeight = FontWeight.Bold
-                )
-
+    "कुल कमाई: ₹${money(pieceTotal)}",
+    color = Color(entryCardDesign.titleTextColor),
+    fontSize = 25.sp,
+    fontWeight = FontWeight.Bold
+)
                 Spacer(Modifier.height(10.dp))
 
                 Button(
@@ -3749,10 +3748,10 @@ private fun PiecePage(
                 item {
             GlassCard(design = savedPiecesTitleDesign) {
                 Text(
-                    "सेव किए हुए पीस",
-                    color = Color.White,
-                    fontWeight = FontWeight.Bold
-                )
+    "सेव किए हुए पीस",
+    color = Color(savedPiecesTitleDesign.titleTextColor),
+    fontWeight = FontWeight.Bold
+)
             }
         }
         items(rates) { rate ->
@@ -3763,9 +3762,13 @@ private fun PiecePage(
                     Column(Modifier.weight(1f)) {
                         Text(rate.name, color = Color.White)
                         Text(
-                            "₹${money(rate.rate)} प्रति पीस",
-                            color = mint
-                        )
+    rate.name,
+    color = Color(rateCardDesign.titleTextColor)
+)
+Text(
+    "₹${money(rate.rate)} प्रति पीस",
+    color = Color(rateCardDesign.bodyTextColor)
+)
                     }
 
                     TextButton(
