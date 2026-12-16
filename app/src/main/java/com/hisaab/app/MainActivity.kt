@@ -6787,7 +6787,8 @@ colorPositions = previewPositions,
                             gradientType = style.effect,
                             gradientAngle = style.angle,
                             depth = style.depth,
-                            glow = style.glow
+                            glow = style.glow,
+                            gradientEnabled = true
                         )
                     )
                 },
@@ -7007,7 +7008,8 @@ glow = preset.glow
                         design.copy(
                             color1 = colors[0],
                             color2 = colors[1],
-                            colors = colors
+                            colors = colors,
+                            gradientEnabled = true
                         )
                     )
                 },
