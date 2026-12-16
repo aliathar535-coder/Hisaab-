@@ -145,7 +145,7 @@ private data class MainCardStyle(
     val textColor: Long = 0xFFFFFFFFL,
     val fontSize: Float = 16f,
     val fontStyle: String = "bold",
-    val text3D: Boolean = true,
+    val text3D: Boolean = false,
     val cornerRadius: Float = 25f,
     val gradientColors: List<Long> = listOf(
         0xFF263B59L,
@@ -434,7 +434,7 @@ private fun loadClockConfig(
         dateFontFamily = json.optString("dateFontFamily", "sans"),
         yearFontFamily = json.optString("yearFontFamily", "sans"),
         dayFontWeight = json.optString("dayFontWeight", "bold"),
-        text3D = json.optBoolean("text3D", true),
+        text3D = json.optBoolean("text3D", false),
         yearTextSize = json.optDouble("yearTextSize", 12.0).toFloat(),
         dateFontWeight = json.optString("dateFontWeight", "bold"),
         yearFontWeight = json.optString("yearFontWeight", "bold"),
@@ -8893,6 +8893,12 @@ private fun loadDesigns(
                 optionTextColor = item.optLong(
                     "optionTextColor", 0xFFFFFFFFL
                 ),
+                titleTextColor = item.optLong("titleTextColor", 0xFF17324AL),
+subtitleTextColor = item.optLong("subtitleTextColor", 0xFF808080L),
+bodyTextColor = item.optLong("bodyTextColor", 0xFF17324AL),
+iconColor = item.optLong("iconColor", 0xFF176B61L),
+textGlow = item.optDouble("textGlow", 0.0).toFloat(),
+textDepth = item.optDouble("textDepth", 0.0).toFloat(),
                 windowOverlayAlpha = item.optDouble(
                     "windowOverlayAlpha", 0.35
                 ).toFloat()
@@ -8936,6 +8942,12 @@ item.put("colorPositions", positionArray)
         item.put("windowSecondaryTextColor", design.windowSecondaryTextColor)
         item.put("optionCardColor", design.optionCardColor)
         item.put("optionTextColor", design.optionTextColor)
+        item.put("titleTextColor", design.titleTextColor)
+item.put("subtitleTextColor", design.subtitleTextColor)
+item.put("bodyTextColor", design.bodyTextColor)
+item.put("iconColor", design.iconColor)
+item.put("textGlow", design.textGlow)
+item.put("textDepth", design.textDepth)
         item.put("windowOverlayAlpha", design.windowOverlayAlpha)
         json.put(screen, item)
     }
