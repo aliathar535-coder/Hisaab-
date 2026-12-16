@@ -3710,8 +3710,14 @@ Text(
                     value = quantity,
                     onValueChange = onQuantity,
                     label = {
-                        Text("कितने पीस बनाए?")
-                    },
+    Text(
+        "कितने पीस बनाए?",
+        color = Color(entryCardDesign.subtitleTextColor)
+    )
+},
+textStyle = LocalTextStyle.current.copy(
+    color = Color(entryCardDesign.bodyTextColor)
+),
                     keyboardOptions = KeyboardOptions(
                         keyboardType = KeyboardType.Number
                     ),
@@ -3734,12 +3740,16 @@ Text(
                 Spacer(Modifier.height(10.dp))
 
                 Button(
-                    onClick = onSave,
-                    modifier = Modifier.fillMaxWidth(),
-                    enabled = selectedPiece.isNotBlank() &&
-                        quantity.toIntOrNull()?.let { it > 0 } == true &&
-                        selectedRate > 0
-                ) {
+    onClick = onSave,
+    modifier = Modifier.fillMaxWidth(),
+    colors = ButtonDefaults.buttonColors(
+        containerColor = Color(entryCardDesign.optionCardColor),
+        contentColor = Color(entryCardDesign.optionTextColor)
+    ),
+    enabled = selectedPiece.isNotBlank() &&
+        quantity.toIntOrNull()?.let { it > 0 } == true &&
+        selectedRate > 0
+) {
                     Text(
     "पीस का हिसाब सेव करें",
     color = Color(entryCardDesign.bodyTextColor)
