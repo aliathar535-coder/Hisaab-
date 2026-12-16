@@ -8526,7 +8526,6 @@ if (design.gradientEnabled && design.gradientType == "liquid-flow") {
                         content()
                  }
             }
-        }
     )
 }
 @Composable
