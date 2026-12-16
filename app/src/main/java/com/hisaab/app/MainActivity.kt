@@ -8251,14 +8251,23 @@ private fun GlassCard(
                         )
                     }
 
-                    // Main face.
+                                        // Main face.
                     drawRoundRect(
-                        brush = baseBrush,
+                        brush = if (design.gradientEnabled) {
+                            baseBrush
+                        } else {
+                            Brush.linearGradient(
+                                colors = listOf(
+                                    Color(0xFFF4F6F8),
+                                    Color(0xFFE9EEF2)
+                                )
+                            )
+                        },
                         cornerRadius = corner
                     )
 
                    // Mesh effect: angle-controlled glowing color fields.
-if (design.gradientType == "mesh") {
+if (design.gradientEnabled && design.gradientType == "mesh") {
     val meshRadius = size.minDimension * 0.65f
     val meshRotation = Math.toRadians(
         (design.gradientAngle - 45f).toDouble()
@@ -8344,8 +8353,9 @@ if (design.gradientType == "spiral") {
                   
             // Aurora Glow: angle-controlled flowing light.
 if (
-    design.gradientType == "aurora" ||
-    design.gradientType == "aurora-glow"
+    design.gradientEnabled &&
+    (design.gradientType == "aurora" ||
+     design.gradientType == "aurora-glow")
 ) {
     val auroraColors = safeColors
 
@@ -8386,7 +8396,7 @@ if (
         }
     }
 }// Liquid Flow: angle-controlled colorful liquid waves.
-if (design.gradientType == "liquid-flow") {
+if (design.gradientEnabled && design.gradientType == "liquid-flow") {
     rotate(
         degrees = design.gradientAngle - 45f,
         pivot = center
@@ -8475,25 +8485,27 @@ if (design.gradientType == "liquid-flow") {
 )
             .padding(16.dp),
                 content = {
-            CompositionLocalProvider(
-                LocalContentColor provides Color(design.iconColor),
-                LocalTextStyle provides LocalTextStyle.current.copy(
-                    brush = Brush.linearGradient(
-                        colorStops = safeColors.mapIndexed { index, shade ->
-                            Pair(
-                                (
-                                    design.colorPositions.getOrNull(index)
-                                        ?: index.toFloat() / (safeColors.size - 1).coerceAtLeast(1)
-                                ).coerceIn(0f, 1f),
-                                shade
+                            LocalTextStyle provides LocalTextStyle.current.copy(
+                    brush = if (design.gradientEnabled) {
+                        Brush.linearGradient(
+                            colorStops = safeColors.mapIndexed { index, shade ->
+                                Pair(
+                                    (
+                                        design.colorPositions.getOrNull(index)
+                                            ?: index.toFloat() / (safeColors.size - 1).coerceAtLeast(1)
+                                    ).coerceIn(0f, 1f),
+                                    shade
+                                )
+                            }.toTypedArray(),
+                            start = Offset.Zero,
+                            end = Offset(
+                                kotlin.math.cos(Math.toRadians(design.gradientAngle.toDouble())).toFloat() * 1000f,
+                                kotlin.math.sin(Math.toRadians(design.gradientAngle.toDouble())).toFloat() * 1000f
                             )
-                        }.toTypedArray(),
-                        start = Offset.Zero,
-                        end = Offset(
-                            kotlin.math.cos(Math.toRadians(design.gradientAngle.toDouble())).toFloat() * 1000f,
-                            kotlin.math.sin(Math.toRadians(design.gradientAngle.toDouble())).toFloat() * 1000f
                         )
-                    ),
+                    } else {
+                        null
+                    },
                     shadow = if (design.textGlow > 0f || design.textDepth > 0f) {
                         androidx.compose.ui.graphics.Shadow(
                             color = Color(design.iconColor).copy(
