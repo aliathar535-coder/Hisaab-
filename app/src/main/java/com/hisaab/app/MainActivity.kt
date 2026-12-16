@@ -88,6 +88,7 @@ private data class PieceRate(
 
 private data class ScreenDesign(
     val enabled: Boolean = false,
+    val gradientEnabled: Boolean = false,
     val color1: Long = 0x664D8CA6L,
     val color2: Long = 0x44334270L,
     val colors: List<Long> = listOf(
@@ -7123,6 +7124,7 @@ Row(
                 colors = manualColors,
                 colorPositions = positions
             )
+               gradientEnabled = true
         )
     },
     modifier = Modifier.fillMaxWidth()
@@ -7467,6 +7469,7 @@ Row(
                                     },
                                     colors = updatedColors,
                                     colorPositions = positions
+                                    gradientEnabled = true
                                 )
                             )
 
@@ -8858,6 +8861,11 @@ private fun loadDesigns(
 
             ScreenDesign(
                 enabled = item.optBoolean("enabled", false),
+                                gradientEnabled = item.optBoolean(
+                    "gradientEnabled",
+                    colorList != listOf(0xFF4D8CA6L, 0xFF334270L) ||
+                        item.optString("gradientType", "linear") != "linear"
+                ),
                 color1 = item.optLong("color1", 0x664D8CA6L),
                 color2 = item.optLong("color2", 0x44334270L),
                 colors = colorList,
@@ -8927,6 +8935,7 @@ design.colorPositions.take(20).forEach { position ->
     positionArray.put(position.toDouble())
 }
         item.put("enabled", design.enabled)
+        item.put("gradientEnabled", design.gradientEnabled)
         item.put("color1", design.color1)
         item.put("color2", design.color2)
         item.put("colors", colorArray)
