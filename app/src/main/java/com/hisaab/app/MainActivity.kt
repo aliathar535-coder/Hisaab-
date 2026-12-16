@@ -1257,8 +1257,7 @@ Box(
             valueRange = 0.35f..0.90f
         )
     }
-                        }
-                        }
+}
             Row(
     modifier = Modifier
         .fillMaxWidth()
@@ -4851,9 +4850,7 @@ private fun SettingsPage(
             }
         )
     }
-        }
-            }
-        }
+}
         item {
             GlassCard(
     modifier = Modifier.fillMaxWidth().clickable {
