@@ -7122,9 +7122,9 @@ Row(
                     manualColors.first()
                 },
                 colors = manualColors,
-                colorPositions = positions
+                                colorPositions = positions,
+                gradientEnabled = true
             )
-               gradientEnabled = true
         )
     },
     modifier = Modifier.fillMaxWidth()
@@ -7468,7 +7468,7 @@ Row(
                                         updatedColors.first()
                                     },
                                     colors = updatedColors,
-                                    colorPositions = positions
+                                   colorPositions = positions,
                                     gradientEnabled = true
                                 )
                             )
@@ -8307,7 +8307,7 @@ if (design.gradientEnabled && design.gradientType == "mesh") {
     }
 }
                   // Spiral effect: angle-controlled colorful curved path.
-if (design.gradientType == "spiral") {
+if (design.gradientEnabled && design.gradientType == "spiral") {
     val spiralCenter = Offset(
         size.width / 2f,
         size.height / 2f
@@ -8484,42 +8484,45 @@ if (design.gradientEnabled && design.gradientType == "liquid-flow") {
     shape = shape
 )
             .padding(16.dp),
-                content = {
-                            LocalTextStyle provides LocalTextStyle.current.copy(
-                    brush = if (design.gradientEnabled) {
-                        Brush.linearGradient(
-                            colorStops = safeColors.mapIndexed { index, shade ->
-                                Pair(
-                                    (
-                                        design.colorPositions.getOrNull(index)
-                                            ?: index.toFloat() / (safeColors.size - 1).coerceAtLeast(1)
-                                    ).coerceIn(0f, 1f),
-                                    shade
+                                content = {
+                    CompositionLocalProvider(
+                        LocalContentColor provides Color(design.iconColor),
+                        LocalTextStyle provides LocalTextStyle.current.copy(
+                            brush = if (design.gradientEnabled) {
+                                Brush.linearGradient(
+                                    colorStops = safeColors.mapIndexed { index, shade ->
+                                        Pair(
+                                            (
+                                                design.colorPositions.getOrNull(index)
+                                                    ?: index.toFloat() / (safeColors.size - 1).coerceAtLeast(1)
+                                            ).coerceIn(0f, 1f),
+                                            shade
+                                        )
+                                    }.toTypedArray(),
+                                    start = Offset.Zero,
+                                    end = Offset(
+                                        kotlin.math.cos(Math.toRadians(design.gradientAngle.toDouble())).toFloat() * 1000f,
+                                        kotlin.math.sin(Math.toRadians(design.gradientAngle.toDouble())).toFloat() * 1000f
+                                    )
                                 )
-                            }.toTypedArray(),
-                            start = Offset.Zero,
-                            end = Offset(
-                                kotlin.math.cos(Math.toRadians(design.gradientAngle.toDouble())).toFloat() * 1000f,
-                                kotlin.math.sin(Math.toRadians(design.gradientAngle.toDouble())).toFloat() * 1000f
-                            )
+                            } else {
+                                null
+                            },
+                            shadow = if (design.textGlow > 0f || design.textDepth > 0f) {
+                                androidx.compose.ui.graphics.Shadow(
+                                    color = Color(design.iconColor).copy(
+                                        alpha = (design.textGlow / 20f).coerceIn(0f, 1f)
+                                    ),
+                                    offset = Offset(design.textDepth, design.textDepth),
+                                    blurRadius = design.textGlow
+                                )
+                            } else {
+                                null
+                            }
                         )
-                    } else {
-                        null
-                    },
-                    shadow = if (design.textGlow > 0f || design.textDepth > 0f) {
-                        androidx.compose.ui.graphics.Shadow(
-                            color = Color(design.iconColor).copy(
-                                alpha = (design.textGlow / 20f).coerceIn(0f, 1f)
-                            ),
-                            offset = Offset(design.textDepth, design.textDepth),
-                            blurRadius = design.textGlow
-                        )
-                    } else {
-                        null
-                    }
-                )
-            ) {
-                content()
+                    ) {
+                        content()
+                 }
             }
         }
     )
