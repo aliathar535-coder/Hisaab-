@@ -1210,7 +1210,9 @@ Box(
             }
 
                         Row(
-    modifier = Modifier.fillMaxWidth().height(48.dp),
+    modifier = Modifier
+        .fillMaxWidth()
+        .height(34.dp),
     verticalAlignment = Alignment.CenterVertically,
     horizontalArrangement = Arrangement.spacedBy(6.dp)
 ) {
@@ -1221,7 +1223,9 @@ Box(
             fontSize = 9.sp
         )
         Slider(
-            modifier = Modifier.fillMaxWidth().height(22.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(16.dp),
             value = settingsPanelWidth,
             onValueChange = {
                 settingsPanelWidth = it
@@ -1240,7 +1244,9 @@ Box(
             fontSize = 9.sp
         )
         Slider(
-            modifier = Modifier.fillMaxWidth().height(22.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(16.dp),
             value = settingsPanelHeight,
             onValueChange = {
                 settingsPanelHeight = it
@@ -1252,47 +1258,42 @@ Box(
         )
     }
                         }
+                        }
             Row(
-    modifier = Modifier.fillMaxWidth().height(34.dp),
+    modifier = Modifier
+        .fillMaxWidth()
+        .height(26.dp),
     verticalAlignment = Alignment.CenterVertically,
     horizontalArrangement = Arrangement.SpaceEvenly
 ) {
-    Text("जगह:", color = Color.White, fontSize = 10.sp)
+    Text("जगह:", color = Color.White, fontSize = 9.sp)
 
-    TextButton(
-        onClick = {
-            settingsPanelPosition = "top_start"
-            prefs.edit().putString("settings_panel_position", "top_start").apply()
-        }
-    ) {
-        Text("↖", color = Color.White, fontSize = 16.sp)
+    TextButton(onClick = {
+        settingsPanelPosition = "top_start"
+        prefs.edit().putString("settings_panel_position", "top_start").apply()
+    }) {
+        Text("↖", color = Color.White, fontSize = 13.sp)
     }
 
-    TextButton(
-        onClick = {
-            settingsPanelPosition = "top_end"
-            prefs.edit().putString("settings_panel_position", "top_end").apply()
-        }
-    ) {
-        Text("↗", color = Color.White, fontSize = 16.sp)
+    TextButton(onClick = {
+        settingsPanelPosition = "top_end"
+        prefs.edit().putString("settings_panel_position", "top_end").apply()
+    }) {
+        Text("↗", color = Color.White, fontSize = 13.sp)
     }
 
-    TextButton(
-        onClick = {
-            settingsPanelPosition = "bottom_start"
-            prefs.edit().putString("settings_panel_position", "bottom_start").apply()
-        }
-    ) {
-        Text("↙", color = Color.White, fontSize = 16.sp)
+    TextButton(onClick = {
+        settingsPanelPosition = "bottom_start"
+        prefs.edit().putString("settings_panel_position", "bottom_start").apply()
+    }) {
+        Text("↙", color = Color.White, fontSize = 13.sp)
     }
 
-    TextButton(
-        onClick = {
-            settingsPanelPosition = "bottom_end"
-            prefs.edit().putString("settings_panel_position", "bottom_end").apply()
-        }
-    ) {
-        Text("↘", color = Color.White, fontSize = 16.sp)
+    TextButton(onClick = {
+        settingsPanelPosition = "bottom_end"
+        prefs.edit().putString("settings_panel_position", "bottom_end").apply()
+    }) {
+        Text("↘", color = Color.White, fontSize = 13.sp)
     }
             }
             
@@ -4813,51 +4814,44 @@ private fun SettingsPage(
             }
         }
         item {
-            GlassCard(
-                modifier = Modifier.fillMaxWidth(),
-                design = designs["settings_menu"] ?: ScreenDesign()
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(14.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column(Modifier.weight(1f)) {
-                        Text(
-                            "सभी पेजों का 3D",
-                            color = Color.White,
-                            fontWeight = FontWeight.Bold
-                        )
-                        Text(
-                            "एक स्विच से सभी पेजों का 3D चालू या बंद करें",
-                            color = Color.LightGray,
-                            fontSize = 11.sp
-                        )
-                    }
-                    Switch(
-                        checked = designScreens.all {
-                            (designs[it] ?: ScreenDesign()).enabled
-                        },
-                        onCheckedChange = { turnOn ->
-                            designScreens.forEach { screen ->
-                                val current =
-                                    designs[screen] ?: ScreenDesign()
-                                onDesignChange(
-                                    screen,
-                                    current.copy(
-                                        enabled = turnOn,
-                                        depth = if (turnOn) {
-                                            current.depth.coerceAtLeast(12f)
-                                        } else {
-                                            current.depth
-                                        }
-                                    )
-                                )
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 6.dp, vertical = 3.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            "सभी पेजों का 3D",
+            modifier = Modifier.weight(1f),
+            color = Color.White,
+            fontSize = 13.sp,
+            fontWeight = FontWeight.Bold
+        )
+
+        Switch(
+            checked = designScreens.all {
+                (designs[it] ?: ScreenDesign()).enabled
+            },
+            onCheckedChange = { turnOn ->
+                designScreens.forEach { screen ->
+                    val current =
+                        designs[screen] ?: ScreenDesign()
+                    onDesignChange(
+                        screen,
+                        current.copy(
+                            enabled = turnOn,
+                            depth = if (turnOn) {
+                                current.depth.coerceAtLeast(12f)
+                            } else {
+                                current.depth
                             }
-                        }
+                        )
                     )
                 }
+            }
+        )
+    }
+        }
             }
         }
         item {
