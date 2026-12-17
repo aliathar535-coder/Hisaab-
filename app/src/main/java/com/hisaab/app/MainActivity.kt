@@ -451,16 +451,15 @@ private fun applyMasterClockTextDesign(
         )
 
         return base.copy(
-            color = Color.Unspecified,
-            brush = Brush.linearGradient(
-                colorStops = stops,
-                start = Offset.Zero,
-                end = Offset(
-                    cos(angle).toFloat() * 1000f,
-                    sin(angle).toFloat() * 1000f
-                )
-            )
+    brush = Brush.linearGradient(
+        colorStops = stops,
+        start = Offset.Zero,
+        end = Offset(
+            cos(angle).toFloat() * 1000f,
+            sin(angle).toFloat() * 1000f
         )
+    )
+)
     }
 
     val selectedColor =
@@ -471,9 +470,8 @@ private fun applyMasterClockTextDesign(
         }
 
     return base.copy(
-        color = selectedColor,
-        brush = null
-    )
+    color = selectedColor
+)
 }
 
 private fun loadClockConfig(
