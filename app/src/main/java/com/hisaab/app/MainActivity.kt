@@ -3822,36 +3822,41 @@ private fun HistoryPage(
     var zoomPhotoPath by remember { mutableStateOf<String?>(null) }
     var editingHistoryStyle by remember { mutableStateOf<String?>(null) }
     val defaultHistoryDesign = ScreenDesign()
-    
-    val piecePrimaryText =
-        if (pieceDesign.titleTextColor != defaultHistoryDesign.titleTextColor)
-            Color(pieceDesign.titleTextColor)
-        else Color(pieceCardStyle.textColor)
+val piecePrimaryText =
+    if (pieceDesign.gradientEnabled) Color.Unspecified
+    else if (pieceDesign.titleTextColor != defaultHistoryDesign.titleTextColor)
+        Color(pieceDesign.titleTextColor)
+    else Color(pieceCardStyle.textColor)
 
     val pieceSecondaryText =
-        if (pieceDesign.subtitleTextColor != defaultHistoryDesign.subtitleTextColor)
-            Color(pieceDesign.subtitleTextColor)
-        else Color(pieceCardStyle.secondaryTextColor)
+    if (pieceDesign.gradientEnabled) Color.Unspecified
+    else if (pieceDesign.subtitleTextColor != defaultHistoryDesign.subtitleTextColor)
+        Color(pieceDesign.subtitleTextColor)
+    else Color(pieceCardStyle.secondaryTextColor)
 
     val entryPrimaryText =
-        if (entryDesign.titleTextColor != defaultHistoryDesign.titleTextColor)
-            Color(entryDesign.titleTextColor)
-        else Color(entryCardStyle.textColor)
+    if (entryDesign.gradientEnabled) Color.Unspecified
+    else if (entryDesign.titleTextColor != defaultHistoryDesign.titleTextColor)
+        Color(entryDesign.titleTextColor)
+    else Color(entryCardStyle.textColor)
 
     val entrySecondaryText =
-        if (entryDesign.subtitleTextColor != defaultHistoryDesign.subtitleTextColor)
-            Color(entryDesign.subtitleTextColor)
-        else Color(entryCardStyle.secondaryTextColor)
+    if (entryDesign.gradientEnabled) Color.Unspecified
+    else if (entryDesign.subtitleTextColor != defaultHistoryDesign.subtitleTextColor)
+        Color(entryDesign.subtitleTextColor)
+    else Color(entryCardStyle.secondaryTextColor)
 
     val pieceAccentText =
-        if (pieceDesign.bodyTextColor != defaultHistoryDesign.bodyTextColor)
-            Color(pieceDesign.bodyTextColor)
-        else Color(pieceCardStyle.accentColor)
+    if (pieceDesign.gradientEnabled) Color.Unspecified
+    else if (pieceDesign.bodyTextColor != defaultHistoryDesign.bodyTextColor)
+        Color(pieceDesign.bodyTextColor)
+    else Color(pieceCardStyle.accentColor)
 
     val entryAccentText =
-        if (entryDesign.bodyTextColor != defaultHistoryDesign.bodyTextColor)
-            Color(entryDesign.bodyTextColor)
-        else Color(entryCardStyle.accentColor)
+    if (entryDesign.gradientEnabled) Color.Unspecified
+    else if (entryDesign.bodyTextColor != defaultHistoryDesign.bodyTextColor)
+        Color(entryDesign.bodyTextColor)
+    else Color(entryCardStyle.accentColor)
         
     BackHandler(enabled = zoomPhotoPath != null) {
         zoomPhotoPath = null
