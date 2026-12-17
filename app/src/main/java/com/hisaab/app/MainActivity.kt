@@ -3852,8 +3852,7 @@ private fun HistoryPage(
         if (entryDesign.bodyTextColor != defaultHistoryDesign.bodyTextColor)
             Color(entryDesign.bodyTextColor)
         else Color(entryCardStyle.accentColor)
-
-        else Color(entryCardStyle.accentColor)
+        
     BackHandler(enabled = zoomPhotoPath != null) {
         zoomPhotoPath = null
     }
