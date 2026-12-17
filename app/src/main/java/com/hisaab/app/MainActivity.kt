@@ -8311,13 +8311,11 @@ private fun GlassCard(
                     drawRoundRect(
                         brush = if (design.gradientEnabled) {
                             baseBrush
-                        } else {
                             
 } else {
     androidx.compose.ui.graphics.SolidColor(safeColors.first())
 },
 
-                        },
                         cornerRadius = corner
                     )
                                         if (
