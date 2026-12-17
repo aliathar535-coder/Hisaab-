@@ -8747,6 +8747,145 @@ private fun HistoryStyledCard(
                             style.cornerRadius.dp.toPx()
                         )
                     )
+                                        if (useMasterGradient) {
+                        val effectType = screenDesign!!.gradientType
+                        val effectColors = activeColors
+                        val effectAngle = screenDesign.gradientAngle
+
+                        // Mesh color fields
+                        if (effectType == "mesh") {
+                            val radius = size.minDimension * 0.65f
+                            val points = listOf(
+                                Offset(size.width * 0.22f, size.height * 0.30f),
+                                Offset(size.width * 0.72f, size.height * 0.28f),
+                                Offset(size.width * 0.50f, size.height * 0.78f)
+                            )
+                            points.forEachIndexed { index, point ->
+                                drawCircle(
+                                    brush = Brush.radialGradient(
+                                        colors = listOf(
+                                            effectColors[index % effectColors.size]
+                                                .copy(alpha = 0.55f),
+                                            Color.Transparent
+                                        ),
+                                        center = point,
+                                        radius = radius
+                                    ),
+                                    radius = radius,
+                                    center = point
+                                )
+                            }
+                        }
+
+                        // Spiral color path
+                        if (effectType == "spiral") {
+                            val spiralCenter = center
+                            var previousPoint = spiralCenter
+                            val rotation = Math.toRadians(
+                                (effectAngle - 45f).toDouble()
+                            )
+                            val cosR = kotlin.math.cos(rotation).toFloat()
+                            val sinR = kotlin.math.sin(rotation).toFloat()
+
+                            for (step in 1..100) {
+                                val theta = step * 0.16f
+                                val distance = size.minDimension *
+                                    (0.04f + step / 100f * 0.42f)
+                                val x = kotlin.math.cos(theta.toDouble()).toFloat() * distance
+                                val y = kotlin.math.sin(theta.toDouble()).toFloat() *
+                                    distance * 0.65f
+                                val point = Offset(
+                                    center.x + x * cosR - y * sinR,
+                                    center.y + x * sinR + y * cosR
+                                )
+                                drawLine(
+                                    color = effectColors[step % effectColors.size]
+                                        .copy(alpha = 0.75f),
+                                    start = previousPoint,
+                                    end = point,
+                                    strokeWidth = size.minDimension * 0.012f
+                                )
+                                previousPoint = point
+                            }
+                        }
+
+                        // Aurora glow
+                        if (effectType == "aurora" ||
+                            effectType == "aurora-glow"
+                        ) {
+                            rotate(
+                                degrees = effectAngle - 45f,
+                                pivot = center
+                            ) {
+                                for (index in 0..2) {
+                                    drawRoundRect(
+                                        brush = Brush.linearGradient(
+                                            colors = listOf(
+                                                Color.Transparent,
+                                                effectColors[index % effectColors.size]
+                                                    .copy(alpha = 0.48f),
+                                                Color.Transparent
+                                            ),
+                                            start = Offset(
+                                                size.width * index * 0.25f,
+                                                size.height
+                                            ),
+                                            end = Offset(
+                                                size.width * (0.45f + index * 0.2f),
+                                                0f
+                                            )
+                                        ),
+                                        topLeft = Offset(
+                                            size.width * index * 0.08f,
+                                            size.height * index * 0.12f
+                                        ),
+                                        size = androidx.compose.ui.geometry.Size(
+                                            size.width * 0.85f,
+                                            size.height * 0.76f
+                                        ),
+                                        cornerRadius = CornerRadius(
+                                            style.cornerRadius.dp.toPx()
+                                        )
+                                    )
+                                }
+                            }
+                        }
+
+                        // Liquid Flow
+                        if (effectType == "liquid-flow") {
+                            rotate(
+                                degrees = effectAngle - 45f,
+                                pivot = center
+                            ) {
+                                for (index in 0..3) {
+                                    val liquidColor =
+                                        effectColors[index % effectColors.size]
+                                    drawOval(
+                                        brush = Brush.radialGradient(
+                                            colors = listOf(
+                                                liquidColor.copy(alpha = 0.72f),
+                                                liquidColor.copy(alpha = 0.18f),
+                                                Color.Transparent
+                                            ),
+                                            center = Offset(
+                                                size.width * (0.18f + index * 0.22f),
+                                                size.height * (0.30f + (index % 2) * 0.35f)
+                                            ),
+                                            radius = size.minDimension * 0.62f
+                                        ),
+                                        topLeft = Offset(
+                                            size.width * index * 0.12f,
+                                            size.height * (index % 2) * 0.18f
+                                        ),
+                                        size = androidx.compose.ui.geometry.Size(
+                                            size.width * 0.72f,
+                                            size.height * 0.72f
+                                        )
+                                    )
+                                }
+                            }
+                        }
+                    }
                 }
             }
             .border(
