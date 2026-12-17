@@ -3767,7 +3767,7 @@ textStyle = LocalTextStyle.current.copy(
     modifier = Modifier.fillMaxWidth(),
     colors = ButtonDefaults.buttonColors(
         containerColor = Color(entryCardDesign.optionCardColor),
-        contentColor = Color(entryCardDesign.optionTextColor)
+        contentColor = if (entryCardDesign.gradientEnabled) Color.Unspecified else Color(entryCardDesign.optionTextColor)
     ),
     enabled = selectedPiece.isNotBlank() &&
         quantity.toIntOrNull()?.let { it > 0 } == true &&
@@ -3775,7 +3775,7 @@ textStyle = LocalTextStyle.current.copy(
 ) {
                     Text(
     "पीस का हिसाब सेव करें",
-    color = Color(entryCardDesign.optionTextColor)
+    color = if (entryCardDesign.gradientEnabled) Color.Unspecified else Color(entryCardDesign.optionTextColor)
 )
                 }
             }
@@ -3785,7 +3785,7 @@ textStyle = LocalTextStyle.current.copy(
             GlassCard(design = savedPiecesTitleDesign) {
                 Text(
     "सेव किए हुए पीस",
-    color = Color(savedPiecesTitleDesign.titleTextColor),
+    color = if (savedPiecesTitleDesign.gradientEnabled) Color.Unspecified else Color(savedPiecesTitleDesign.titleTextColor),
     fontWeight = FontWeight.Bold
 )
             }
@@ -3799,11 +3799,11 @@ textStyle = LocalTextStyle.current.copy(
         
    Text(
     rate.name,
-    color = Color(rateCardDesign.titleTextColor)
+    color = if (rateCardDesign.gradientEnabled) Color.Unspecified else Color(rateCardDesign.titleTextColor)
 )
 Text(
     "₹${money(rate.rate)} प्रति पीस",
-    color = Color(rateCardDesign.bodyTextColor)
+   color = if (rateCardDesign.gradientEnabled) Color.Unspecified else Color(rateCardDesign.bodyTextColor)
 )
                     }
 
