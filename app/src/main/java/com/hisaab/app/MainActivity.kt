@@ -3994,7 +3994,7 @@ val historyPhoto by produceState<androidx.compose.ui.graphics.ImageBitmap?>(
 
                         Text(
                             "फोटो बड़ी देखने के लिए टच करें",
-                            color = Color.LightGray,
+                            color = pieceSecondaryText,
                             fontSize = 11.sp
                         )
                     }
