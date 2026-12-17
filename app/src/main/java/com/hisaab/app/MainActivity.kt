@@ -426,6 +426,56 @@ private fun clockTextStyle(
     }
 }
 
+private fun applyMasterClockTextDesign(
+    base: androidx.compose.ui.text.TextStyle,
+    fallbackColor: Color,
+    design: ScreenDesign
+): androidx.compose.ui.text.TextStyle {
+    val colors = design.colors
+        .take(20)
+        .map { Color(it) }
+
+    if (design.gradientEnabled && colors.size >= 2) {
+        val stops = colors.mapIndexed { index, color ->
+            val position =
+                if (design.colorPositions.size == colors.size) {
+                    design.colorPositions[index].coerceIn(0f, 1f)
+                } else {
+                    index.toFloat() / (colors.size - 1)
+                }
+            position to color
+        }.sortedBy { it.first }.toTypedArray()
+
+        val angle = Math.toRadians(
+            design.gradientAngle.toDouble()
+        )
+
+        return base.copy(
+            color = Color.Unspecified,
+            brush = Brush.linearGradient(
+                colorStops = stops,
+                start = Offset.Zero,
+                end = Offset(
+                    cos(angle).toFloat() * 1000f,
+                    sin(angle).toFloat() * 1000f
+                )
+            )
+        )
+    }
+
+    val selectedColor =
+        if (design.titleTextColor != ScreenDesign().titleTextColor) {
+            Color(design.titleTextColor)
+        } else {
+            fallbackColor
+        }
+
+    return base.copy(
+        color = selectedColor,
+        brush = null
+    )
+}
+
 private fun loadClockConfig(
     prefs: android.content.SharedPreferences
 ): ClockDateConfig {
