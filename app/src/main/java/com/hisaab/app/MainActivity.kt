@@ -6211,12 +6211,13 @@ GlassCard(
     modifier = Modifier
         .fillMaxWidth()
         .height(72.dp),
-    design = design.copy(
+        design = design.copy(
         colors = liveColors,
         gradientType = liveEffect,
         gradientAngle = liveAngle,
         depth = liveDepth,
         glow = liveGlow,
+        gradientEnabled = true,
         colorPositions = design.colorPositions
     )
 ) {
@@ -6955,7 +6956,10 @@ selectedPreset?.let { preset ->
                     },
                     depth = preset.depth,
                     glow = preset.glow,
-                    gradientEnabled = if (selectedCategory == "Metallic Effects") {
+                       gradientEnabled = if (
+                        selectedCategory == "Gradient" ||
+                        selectedCategory == "Metallic Effects"
+                    ) {
                         true
                     } else {
                         design.gradientEnabled
