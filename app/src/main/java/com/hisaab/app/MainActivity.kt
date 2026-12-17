@@ -469,7 +469,7 @@ private fun applyMasterClockTextDesign(
             fallbackColor
         }
 
-    return base.copy(
+    return base.copy(brush = null).copy(
     color = selectedColor
 )
 }
