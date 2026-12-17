@@ -3536,17 +3536,17 @@ private fun HomePage(
     ) {
         item {
             GlassCard(design = balanceDesign) {
-                Text("कुल बैलेंस", color = Color(balanceDesign.bodyTextColor))
+                Text("कुल बैलेंस", color = if (balanceDesign.gradientEnabled) Color.Unspecified else Color(balanceDesign.bodyTextColor))
                 Text(
                     "₹ ${money(balance)}",
-                    color = Color(balanceDesign.titleTextColor),
+                    color = if (balanceDesign.gradientEnabled) Color.Unspecified else Color(balanceDesign.titleTextColor),
                     fontSize = 32.sp,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
                     if (balance >= 0) "आपका बचा हुआ पैसा"
                     else "खर्च कमाई से अधिक है",
-                    color = Color(balanceDesign.subtitleTextColor)
+                    color = if (balanceDesign.gradientEnabled) Color.Unspecified else Color(balanceDesign.subtitleTextColor)
                 )
             }
         }
@@ -3557,7 +3557,7 @@ private fun HomePage(
     modifier = Modifier.weight(1f),
     design = incomeDesign
 ) {
-                                        Text("कुल कमाई", color = Color(incomeDesign.bodyTextColor))
+              Text("कुल कमाई", color = if (incomeDesign.gradientEnabled) Color.Unspecified else Color(incomeDesign.bodyTextColor))
                     Text(
                         "₹${money(income)}",
                         color = if (incomeDesign.gradientEnabled) Color.Unspecified else Color(incomeDesign.titleTextColor),
