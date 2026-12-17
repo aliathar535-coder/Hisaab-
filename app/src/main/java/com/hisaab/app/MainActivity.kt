@@ -3560,7 +3560,7 @@ private fun HomePage(
                                         Text("कुल कमाई", color = Color(incomeDesign.bodyTextColor))
                     Text(
                         "₹${money(income)}",
-                        color = Color(incomeDesign.titleTextColor),
+                        color = if (incomeDesign.gradientEnabled) Color.Unspecified else Color(incomeDesign.titleTextColor),
                         fontWeight = FontWeight.Bold
                     )
                 }
@@ -3569,10 +3569,10 @@ private fun HomePage(
     modifier = Modifier.weight(1f),
     design = expenseDesign
 ) {
-                    Text("कुल खर्च", color = Color(expenseDesign.bodyTextColor))
+                    Text("कुल खर्च", color = if (expenseDesign.gradientEnabled) Color.Unspecified else Color(expenseDesign.bodyTextColor))
                     Text(
                         "₹${money(expense)}",
-                        color = Color(expenseDesign.titleTextColor),
+                        color = if (expenseDesign.gradientEnabled) Color.Unspecified else Color(expenseDesign.titleTextColor),
                         fontWeight = FontWeight.Bold
                     )
                 }
@@ -3590,7 +3590,7 @@ private fun HomePage(
                         modifier = Modifier.fillMaxWidth(),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = Color.Transparent,
-                            contentColor = Color(incomeActionButtonDesign.bodyTextColor)
+                            contentColor = if (incomeActionButtonDesign.gradientEnabled) Color.Unspecified else Color(incomeActionButtonDesign.bodyTextColor)
                         )
                     ) {
                         Icon(Icons.Default.Add, null)
@@ -3607,7 +3607,7 @@ private fun HomePage(
                         modifier = Modifier.fillMaxWidth(),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = Color.Transparent,
-                            contentColor = Color(expenseActionButtonDesign.bodyTextColor)
+                            contentColor = if (expenseActionButtonDesign.gradientEnabled) Color.Unspecified else Color(expenseActionButtonDesign.bodyTextColor)
                         )
                     ) {
                         Text("खर्च जोड़ें")
