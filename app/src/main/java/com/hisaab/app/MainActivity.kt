@@ -4911,12 +4911,11 @@ private fun SettingsPage(
                                 .size(44.dp)
                                 .background(Color(0xFF176B61), RoundedCornerShape(14.dp)),
                             contentAlignment = Alignment.Center
-                        ) {
-                            Text("₹", color = Color((designs["settings_rates_menu"] ?: ScreenDesign()).iconColor), fontSize = 24.sp, fontWeight = FontWeight.Bold)
+                        ) {Text("₹", color = if ((designs["settings_rates_menu"] ?: ScreenDesign()).gradientEnabled) Color.Unspecified else Color((designs["settings_rates_menu"] ?: ScreenDesign()).iconColor), fontSize = 24.sp, fontWeight = FontWeight.Bold)
                         }
                         Column(Modifier.weight(1f)) {
-                            Text("पीस रेट सेटिंग", color = Color((designs["settings_rates_menu"] ?: ScreenDesign()).titleTextColor), fontWeight = FontWeight.Bold)
-                            Text("पीस का नाम और रेट सेव करें", color = Color((designs["settings_rates_menu"] ?: ScreenDesign()).subtitleTextColor), fontSize = 12.sp)
+                            Text("पीस रेट सेटिंग", color = if ((designs["settings_rates_menu"] ?: ScreenDesign()).gradientEnabled) Color.Unspecified else Color((designs["settings_rates_menu"] ?: ScreenDesign()).titleTextColor), fontWeight = FontWeight.Bold)
+                            Text("पीस का नाम और रेट सेव करें", color = if ((designs["settings_rates_menu"] ?: ScreenDesign()).gradientEnabled) Color.Unspecified else Color((designs["settings_rates_menu"] ?: ScreenDesign()).subtitleTextColor), fontSize = 12.sp)
                         }
                         Text(if (openSection == "rates") "−" else "›", fontSize = 25.sp, color = Color((designs["settings_rates_menu"] ?: ScreenDesign()).iconColor))
                     }
@@ -4974,10 +4973,10 @@ private fun SettingsPage(
                                 .background(Color(0xFF493B78), RoundedCornerShape(14.dp)),
                             contentAlignment = Alignment.Center
                         ) {
-                            Text("🎨", color = Color((designs["settings_design_menu"] ?: ScreenDesign()).iconColor), fontSize = 23.sp)
+                            Text("🎨", color = if ((designs["settings_design_menu"] ?: ScreenDesign()).gradientEnabled) Color.Unspecified else Color((designs["settings_design_menu"] ?: ScreenDesign()).iconColor), fontSize = 23.sp)
                         }
                         Column(Modifier.weight(1f)) {
-                            Text("MASTER DESIGN STUDIO", color = Color((designs["settings_design_menu"] ?: ScreenDesign()).titleTextColor), fontWeight = FontWeight.Bold)
+                            Text("MASTER DESIGN STUDIO", color = if ((designs["settings_design_menu"] ?: ScreenDesign()).gradientEnabled) Color.Unspecified else Color((designs["settings_design_menu"] ?: ScreenDesign()).titleTextColor), fontWeight = FontWeight.Bold)
                             Text("रंग, आकार और स्टाइल", color = if ((designs["settings_design_menu"] ?: ScreenDesign()).gradientEnabled) Color.Unspecified else Color((designs["settings_design_menu"] ?: ScreenDesign()).subtitleTextColor), fontSize = 12.sp)
                         }
                         Text(if (openSection == "design") "−" else "›", fontSize = 25.sp)
