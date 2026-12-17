@@ -3598,7 +3598,7 @@ private fun HomePage(
             GlassCard(design = homeTitleDesign) {
                 Text(
                     "हाल की पीस एंट्री",
-                    color = Color.White,
+                    color = Color(homeTitleDesign.titleTextColor),
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold
                 )
@@ -3860,7 +3860,7 @@ val historyListState = rememberLazyListState()
             GlassCard(design = historyTitleDesign) {
                 Text(
                     "पूरी हिस्ट्री",
-                    color = Color.White,
+                    color = Color(historyTitleDesign.titleTextColor),
                     fontSize = 23.sp,
                     fontWeight = FontWeight.Bold
                 )
@@ -4803,13 +4803,13 @@ private fun SettingsPage(
             GlassCard(design = headerDesign) {
                 Text(
                     "सेटिंग",
-                    color = Color.White,
+                    color = Color(headerDesign.titleTextColor),
                     fontSize = 23.sp,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
                     "हर सुविधा अलग पैनल में खोलें।",
-                    color = Color.LightGray
+                    color = Color(headerDesign.subtitleTextColor)
                 )
             }
         }
