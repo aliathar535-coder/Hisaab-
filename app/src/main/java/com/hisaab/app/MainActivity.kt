@@ -975,7 +975,7 @@ Spacer(
                         Icon(
                             Icons.Default.Settings,
                             "Settings",
-                            tint = Color.White
+                            tint = Color((designs["settings_icon"] ?: ScreenDesign()).iconColor)
                         )
                     }
                     }
