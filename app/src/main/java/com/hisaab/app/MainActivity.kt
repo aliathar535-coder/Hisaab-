@@ -1185,8 +1185,10 @@ Box(
                         settingsPanelOffsetY.roundToInt()
                     )
                 }
-                .background(Color(0xEE101B2B))
-                .padding(8.dp)
+                .designBackground(
+    designs["settings_menu"] ?: ScreenDesign()
+)
+.padding(8.dp)
         ) {
             
             Row(
@@ -4836,7 +4838,11 @@ private fun SettingsPage(
     val settingsDesignMenuColor = Color((designs["settings_design_menu"] ?: ScreenDesign()).colors.firstOrNull() ?: 0xFFF0EAFEL)
     val settingsGradientMenuColor = Color((designs["settings_gradient_menu"] ?: ScreenDesign()).colors.firstOrNull() ?: 0xFFE8EEFFL)
     LazyColumn(
-        Modifier.fillMaxSize(),
+        Modifier
+    .fillMaxSize()
+    .designBackground(
+        designs["settings"] ?: ScreenDesign()
+    ),
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
@@ -8163,6 +8169,45 @@ private fun makeGradientBrush(
                 start = start,
                 end = end
             )
+    }
+}
+private fun Modifier.designBackground(
+    design: ScreenDesign
+): Modifier = this.drawWithCache {
+    val colors = design.colors
+        .take(20)
+        .ifEmpty { listOf(0xFF101B2BL) }
+        .map { Color(it) }
+
+    val center = Offset(
+        size.width / 2f,
+        size.height / 2f
+    )
+
+    val angle = Math.toRadians(
+        design.gradientAngle.toDouble()
+    )
+
+    val dx = cos(angle).toFloat() * size.width / 2f
+    val dy = sin(angle).toFloat() * size.height / 2f
+
+    val brush = if (design.gradientEnabled) {
+        makeGradientBrush(
+            type = design.gradientType,
+            colors = colors,
+            positions = design.colorPositions,
+            start = Offset(center.x - dx, center.y - dy),
+            end = Offset(center.x + dx, center.y + dy),
+            center = center,
+            width = size.width,
+            height = size.height
+        )
+    } else {
+        androidx.compose.ui.graphics.SolidColor(colors.first())
+    }
+
+    onDrawBehind {
+        drawRect(brush = brush)
     }
 }
 
