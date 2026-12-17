@@ -4844,13 +4844,13 @@ private fun SettingsPage(
             GlassCard(design = headerDesign) {
                 Text(
                     "सेटिंग",
-                    color = Color(headerDesign.titleTextColor),
+                    color = if (headerDesign.gradientEnabled) Color.Unspecified else Color(headerDesign.titleTextColor),
                     fontSize = 23.sp,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
                     "हर सुविधा अलग पैनल में खोलें।",
-                    color = Color(headerDesign.subtitleTextColor)
+                    color = if (headerDesign.gradientEnabled) Color.Unspecified else Color(headerDesign.subtitleTextColor)
                 )
             }
         }
@@ -4917,7 +4917,7 @@ private fun SettingsPage(
                             Text("पीस रेट सेटिंग", color = if ((designs["settings_rates_menu"] ?: ScreenDesign()).gradientEnabled) Color.Unspecified else Color((designs["settings_rates_menu"] ?: ScreenDesign()).titleTextColor), fontWeight = FontWeight.Bold)
                             Text("पीस का नाम और रेट सेव करें", color = if ((designs["settings_rates_menu"] ?: ScreenDesign()).gradientEnabled) Color.Unspecified else Color((designs["settings_rates_menu"] ?: ScreenDesign()).subtitleTextColor), fontSize = 12.sp)
                         }
-                        Text(if (openSection == "rates") "−" else "›", fontSize = 25.sp, color = Color((designs["settings_rates_menu"] ?: ScreenDesign()).iconColor))
+                        Text(if (openSection == "rates") "−" else "›", fontSize = 25.sp, color = if ((designs["settings_rates_menu"] ?: ScreenDesign()).gradientEnabled) Color.Unspecified else Color((designs["settings_rates_menu"] ?: ScreenDesign()).iconColor))
                     }
 
                     if (openSection == "rates") {
@@ -4979,7 +4979,9 @@ private fun SettingsPage(
                             Text("MASTER DESIGN STUDIO", color = if ((designs["settings_design_menu"] ?: ScreenDesign()).gradientEnabled) Color.Unspecified else Color((designs["settings_design_menu"] ?: ScreenDesign()).titleTextColor), fontWeight = FontWeight.Bold)
                             Text("रंग, आकार और स्टाइल", color = if ((designs["settings_design_menu"] ?: ScreenDesign()).gradientEnabled) Color.Unspecified else Color((designs["settings_design_menu"] ?: ScreenDesign()).subtitleTextColor), fontSize = 12.sp)
                         }
-                        Text(if (openSection == "design") "−" else "›", fontSize = 25.sp)
+                
+    Text(if (openSection == "design") "−" else "›", fontSize = 25.sp, color = if ((designs["settings_design_menu"] ?: ScreenDesign()).gradientEnabled) Color.Unspecified else Color((designs["settings_design_menu"] ?: ScreenDesign()).iconColor))
+                
                     }
 
                     if (openSection == "design") {
