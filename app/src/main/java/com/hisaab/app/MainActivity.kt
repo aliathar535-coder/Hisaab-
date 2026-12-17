@@ -181,31 +181,53 @@ private val designCategories = listOf(
     "Glass Effects",
     "Metallic Effects"
 )
+
 private val designPresets = designCategories.flatMapIndexed { categoryIndex, category ->
+    val metallicStyles = listOf(
+        Triple("Silver", "metal-silver", listOf(0xFF343A40L, 0xFFBFC7CEL, 0xFF707A83L, 0xFFF8FAFCL, 0xFF525B64L)),
+        Triple("Gold", "metal-gold", listOf(0xFF4B3100L, 0xFFD6A43BL, 0xFFFFE7A0L, 0xFF9B6B12L, 0xFFFFF0B8L)),
+        Triple("Rose Gold", "metal-rose-gold", listOf(0xFF613B42L, 0xFFE8A6A2L, 0xFFFFE0D8L, 0xFFAD666BL, 0xFFFFC5B8L)),
+        Triple("Chrome", "metal-chrome", listOf(0xFF101820L, 0xFFE9F4FFL, 0xFF52616BL, 0xFFFFFFFFL, 0xFF202A33L)),
+        Triple("Brushed Metal", "metal-brushed", listOf(0xFF343B42L, 0xFFB7C0C8L, 0xFF59636DL, 0xFFE4E9EDL, 0xFF414950L))
+    )
+
     (1..30).map { index ->
-        val hue1 = ((index * 37 + categoryIndex * 29) % 360).toFloat()
-        val hue2 = (hue1 + 55f) % 360f
+        if (category == "Metallic Effects") {
+            val metal = metallicStyles[(index - 1) % metallicStyles.size]
+            DesignPreset(
+                id = "${categoryIndex}_${index}",
+                name = "${metal.first} ${((index - 1) / 5 + 1).toString().padStart(2, '0')}",
+                category = category,
+                colors = metal.third,
+                effect = metal.second,
+                angle = (index * 12f) % 360f,
+                depth = 12f,
+                glow = 0.6f
+            )
+        } else {
+            val hue1 = ((index * 37 + categoryIndex * 29) % 360).toFloat()
+            val hue2 = (hue1 + 55f) % 360f
+            val color1 = android.graphics.Color.HSVToColor(
+                floatArrayOf(hue1, 0.72f, 0.95f)
+            ).toLong() and 0xFFFFFFFFL
+            val color2 = android.graphics.Color.HSVToColor(
+                floatArrayOf(hue2, 0.68f, 0.78f)
+            ).toLong() and 0xFFFFFFFFL
 
-        val color1 = android.graphics.Color.HSVToColor(
-            floatArrayOf(hue1, 0.72f, 0.95f)
-        ).toLong() and 0xFFFFFFFFL
-
-        val color2 = android.graphics.Color.HSVToColor(
-            floatArrayOf(hue2, 0.68f, 0.78f)
-        ).toLong() and 0xFFFFFFFFL
-
-        DesignPreset(
-            id = "${categoryIndex}_${index}",
-            name = "$category ${index.toString().padStart(2, '0')}",
-            category = category,
-            colors = listOf(color1, color2),
-            effect = category,
-            angle = (index * 12f) % 360f,
-            depth = 5f + (index % 6) * 5f,
-            glow = (index % 10) / 10f
-        )
+            DesignPreset(
+                id = "${categoryIndex}_${index}",
+                name = "$category ${index.toString().padStart(2, '0')}",
+                category = category,
+                colors = listOf(color1, color2),
+                effect = category,
+                angle = (index * 12f) % 360f,
+                depth = 5f + (index % 6) * 5f,
+                glow = (index % 10) / 10f
+            )
+        }
     }
 }
+
 
 
 private val designScreens = listOf(
