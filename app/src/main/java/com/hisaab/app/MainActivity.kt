@@ -3620,7 +3620,7 @@ private fun HomePage(
             GlassCard(design = homeTitleDesign) {
                 Text(
                     "हाल की पीस एंट्री",
-                    color = Color(homeTitleDesign.titleTextColor),
+                    color = if (homeTitleDesign.gradientEnabled) Color.Unspecified else Color(homeTitleDesign.titleTextColor),
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold
                 )
@@ -3631,20 +3631,20 @@ private fun HomePage(
             GlassCard(design = recentCardDesign) {
                 Text(
                     record.name,
-                    color = Color(recentCardDesign.titleTextColor),
+                    color = if (recentCardDesign.gradientEnabled) Color.Unspecified else Color(recentCardDesign.titleTextColor),
                     fontWeight = FontWeight.Bold
                 )
                 Text(
                     "${record.quantity} पीस × ₹${money(record.rate)}",
-                    color = Color(recentCardDesign.bodyTextColor)
+                    color = if (recentCardDesign.gradientEnabled) Color.Unspecified else Color(recentCardDesign.bodyTextColor)
                 )
                 Text(
                     "₹${money(record.total)}",
-                    color = Color(recentCardDesign.subtitleTextColor)
+                    color = if (recentCardDesign.gradientEnabled) Color.Unspecified else Color(recentCardDesign.subtitleTextColor)
                 )
                 Text(
                     record.time,
-                    color = Color(recentCardDesign.bodyTextColor),
+                    color = if (recentCardDesign.gradientEnabled) Color.Unspecified else Color(recentCardDesign.bodyTextColor),
                     fontSize = 11.sp
                 )
             }
