@@ -986,7 +986,7 @@ style = applyMasterClockTextDesign(
         Text(
         SimpleDateFormat("yyyy", Locale.getDefault())
             .format(Date(clockNow)),
-        color = Color(clockConfig.yearColor),
+        color = Color.Unspecified,
         fontSize = clockConfig.yearTextSize.sp,
         fontWeight = clockFontWeight(clockConfig.yearFontWeight),
         fontFamily = clockFontFamily(clockConfig.yearFontFamily),
