@@ -1198,7 +1198,7 @@ Box(
 ) {
     Text(
         "Settings Window",
-        color = Color.White,
+        color = Color((designs["settings_menu"] ?: ScreenDesign()).titleTextColor),
         fontSize = 13.sp,
         fontWeight = FontWeight.Bold,
         modifier = Modifier
@@ -1221,7 +1221,7 @@ Box(
             settingsPanelMinimized = true
         }
     ) {
-        Text("Hide", color = Color.White, fontSize = 11.sp)
+        Text("Hide", color = Color((designs["settings_menu"] ?: ScreenDesign()).bodyTextColor), fontSize = 11.sp)
     }
 
     TextButton(
@@ -1230,7 +1230,7 @@ Box(
             settingsPanelMinimized = false
         }
     ) {
-        Text("✕", color = Color.White, fontSize = 14.sp)
+        Text("✕", color = Color((designs["settings_menu"] ?: ScreenDesign()).iconColor), fontSize = 14.sp)
     }
             }
 
