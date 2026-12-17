@@ -3721,7 +3721,7 @@ private fun PiecePage(
 )
 Text(
     "रेट ₹${money(rate.rate)}",
-    color = Color(entryCardDesign.bodyTextColor),
+    color = if (entryCardDesign.gradientEnabled) Color.Unspecified else Color(entryCardDesign.bodyTextColor),
     fontSize = 12.sp
 )
                             }
@@ -3735,11 +3735,11 @@ Text(
                     label = {
     Text(
         "कितने पीस बनाए?",
-        color = Color(entryCardDesign.subtitleTextColor)
+        color = if (entryCardDesign.gradientEnabled) Color.Unspecified else Color(entryCardDesign.subtitleTextColor)
     )
 },
 textStyle = LocalTextStyle.current.copy(
-    color = Color(entryCardDesign.bodyTextColor)
+    color = if (entryCardDesign.gradientEnabled) Color.Unspecified else Color(entryCardDesign.bodyTextColor)
 ),
                     keyboardOptions = KeyboardOptions(
                         keyboardType = KeyboardType.Number
@@ -3751,12 +3751,12 @@ textStyle = LocalTextStyle.current.copy(
 
                 Text(
     "रेट: ₹${money(selectedRate)}",
-    color = Color(entryCardDesign.bodyTextColor)
+    color = if (entryCardDesign.gradientEnabled) Color.Unspecified else Color(entryCardDesign.bodyTextColor)
 )
 
                 Text(
     "कुल कमाई: ₹${money(pieceTotal)}",
-    color = Color(entryCardDesign.titleTextColor),
+    color = if (entryCardDesign.gradientEnabled) Color.Unspecified else Color(entryCardDesign.titleTextColor),
     fontSize = 25.sp,
     fontWeight = FontWeight.Bold
 )
