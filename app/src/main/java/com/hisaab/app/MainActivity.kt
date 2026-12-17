@@ -3679,7 +3679,7 @@ private fun PiecePage(
                         GlassCard(design = titleDesign) {
                 Text(
     "पीस का हिसाब",
-    color = Color(titleDesign.titleTextColor),
+    color = if (titleDesign.gradientEnabled) Color.Unspecified else Color(titleDesign.titleTextColor),
     fontSize = 21.sp,
     fontWeight = FontWeight.Bold
 )
@@ -3689,7 +3689,7 @@ private fun PiecePage(
 
                 Text(
     "सेव किए हुए पीस का नाम चुनें",
-    color = Color(entryCardDesign.subtitleTextColor)
+    color = if (entryCardDesign.gradientEnabled) Color.Unspecified else Color(entryCardDesign.subtitleTextColor)
 )
 
                 Spacer(Modifier.height(12.dp))
@@ -3717,7 +3717,7 @@ private fun PiecePage(
                             Column(Modifier.weight(1f)) {
                                 Text(
     rate.name,
-    color = Color(entryCardDesign.titleTextColor)
+    color = if (entryCardDesign.gradientEnabled) Color.Unspecified else Color(entryCardDesign.titleTextColor)
 )
 Text(
     "रेट ₹${money(rate.rate)}",
