@@ -6945,21 +6945,21 @@ selectedPreset?.let { preset ->
                     color2 = preset.colors[1],
                     colors = preset.colors,
                     gradientAngle = preset.angle,
-gradientType = if (
-    selectedCategory == "Gradient" ||
-    selectedCategory == "Metallic Effects"
-) {
-    preset.effect
-} else {
-    design.gradientType
-},
-depth = preset.depth,
-glow = preset.glow
-gradientEnabled = if (selectedCategory == "Metallic Effects") {
-    true
-} else {
-    design.gradientEnabled
-},
+                    gradientType = if (
+                        selectedCategory == "Gradient" ||
+                        selectedCategory == "Metallic Effects"
+                    ) {
+                        preset.effect
+                    } else {
+                        design.gradientType
+                    },
+                    depth = preset.depth,
+                    glow = preset.glow,
+                    gradientEnabled = if (selectedCategory == "Metallic Effects") {
+                        true
+                    } else {
+                        design.gradientEnabled
+                    },
                 )
             )
         },
