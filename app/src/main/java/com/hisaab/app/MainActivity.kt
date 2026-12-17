@@ -8317,6 +8317,29 @@ private fun GlassCard(
                         },
                         cornerRadius = corner
                     )
+                                        if (
+                        design.gradientEnabled &&
+                        design.gradientType == "metal-brushed"
+                    ) {
+                        val stripeGap = 5.dp.toPx().coerceAtLeast(1f)
+                        var stripeY = stripeGap
+                        var stripeIndex = 0
+
+                        while (stripeY < size.height) {
+                            drawLine(
+                                color = if (stripeIndex % 2 == 0) {
+                                    Color.White.copy(alpha = 0.20f)
+                                } else {
+                                    Color.Black.copy(alpha = 0.12f)
+                                },
+                                start = Offset(0f, stripeY),
+                                end = Offset(size.width, stripeY),
+                                strokeWidth = 0.7.dp.toPx()
+                            )
+                            stripeY += stripeGap
+                            stripeIndex++
+                        }
+                                        }
 
                    // Mesh effect: angle-controlled glowing color fields.
 if (design.gradientEnabled && design.gradientType == "mesh") {
@@ -8747,6 +8770,29 @@ private fun HistoryStyledCard(
                             style.cornerRadius.dp.toPx()
                         )
                     )
+                                        if (
+                        useMasterGradient &&
+                        screenDesign!!.gradientType == "metal-brushed"
+                    ) {
+                        val stripeGap = 5.dp.toPx().coerceAtLeast(1f)
+                        var stripeY = stripeGap
+                        var stripeIndex = 0
+
+                        while (stripeY < size.height) {
+                            drawLine(
+                                color = if (stripeIndex % 2 == 0) {
+                                    Color.White.copy(alpha = 0.20f)
+                                } else {
+                                    Color.Black.copy(alpha = 0.12f)
+                                },
+                                start = Offset(0f, stripeY),
+                                end = Offset(size.width, stripeY),
+                                strokeWidth = 0.7.dp.toPx()
+                            )
+                            stripeY += stripeGap
+                            stripeIndex++
+                        }
+                                        }
                                         if (useMasterGradient) {
                         val effectType = screenDesign!!.gradientType
                         val effectColors = activeColors
