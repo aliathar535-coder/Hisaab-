@@ -6945,13 +6945,21 @@ selectedPreset?.let { preset ->
                     color2 = preset.colors[1],
                     colors = preset.colors,
                     gradientAngle = preset.angle,
-gradientType = if (selectedCategory == "Gradient") {
+gradientType = if (
+    selectedCategory == "Gradient" ||
+    selectedCategory == "Metallic Effects"
+) {
     preset.effect
 } else {
     design.gradientType
 },
 depth = preset.depth,
 glow = preset.glow
+gradientEnabled = if (selectedCategory == "Metallic Effects") {
+    true
+} else {
+    design.gradientEnabled
+},
                 )
             )
         },
@@ -8122,9 +8130,10 @@ private fun makeGradientBrush(
                 center = center
             )
 
-        "chrome" ->
+                "chrome", "metal-silver", "metal-gold",
+        "metal-rose-gold", "metal-chrome", "metal-brushed" ->
             Brush.linearGradient(
-                colorStops = mirrorStops,
+                colorStops = stops,
                 start = start,
                 end = end
             )
