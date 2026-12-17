@@ -8542,6 +8542,7 @@ if (design.gradientEnabled && design.gradientType == "liquid-flow") {
             }
     )
 }
+
 @Composable
 private fun HistoryStyledCard(
     style: HistoryCardStyle,
@@ -8549,6 +8550,63 @@ private fun HistoryStyledCard(
     content: @Composable ColumnScope.() -> Unit
 ) {
     val shape = RoundedCornerShape(style.cornerRadius.dp)
+    val defaultDesign = ScreenDesign()
+
+    val hasMasterCustomization = screenDesign != null &&
+        (
+            screenDesign.colors != defaultDesign.colors ||
+            screenDesign.gradientAngle != defaultDesign.gradientAngle ||
+            screenDesign.gradientType != defaultDesign.gradientType ||
+            screenDesign.colorPositions != defaultDesign.colorPositions ||
+            screenDesign.windowBackgroundColor != defaultDesign.windowBackgroundColor
+        )
+
+    val masterColors = screenDesign?.colors
+        ?.take(20)
+        ?.map { Color(it) }
+        ?.ifEmpty { listOf(Color(style.backgroundColor)) }
+        ?: emptyList()
+
+    val textColors = if (masterColors.size == 1) {
+        listOf(masterColors.first(), masterColors.first())
+    } else {
+        masterColors
+    }
+
+    val textBrush = if (screenDesign?.gradientEnabled == true) {
+        Brush.linearGradient(
+            colors = textColors,
+            start = Offset.Zero,
+            end = Offset(
+                kotlin.math.cos(
+                    Math.toRadians(screenDesign.gradientAngle.toDouble())
+                ).toFloat() * 1000f,
+                kotlin.math.sin(
+                    Math.toRadians(screenDesign.gradientAngle.toDouble())
+                ).toFloat() * 1000f
+            )
+        )
+    } else {
+        null
+    }
+
+    val textShadow = if (
+        screenDesign != null &&
+        (screenDesign.textGlow > 0f || screenDesign.textDepth > 0f)
+    ) {
+        androidx.compose.ui.graphics.Shadow(
+            color = Color(screenDesign.iconColor).copy(
+                alpha = (screenDesign.textGlow / 20f).coerceIn(0f, 1f)
+            ),
+            offset = Offset(
+                screenDesign.textDepth,
+                screenDesign.textDepth
+            ),
+            blurRadius = screenDesign.textGlow
+        )
+    } else {
+        null
+    }
 
     Column(
         modifier = Modifier
@@ -8564,44 +8622,43 @@ private fun HistoryStyledCard(
             )
             .shadow(8.dp, shape)
             .drawWithCache {
-                                                val defaultDesign = ScreenDesign()
-                val hasCustomGradientColors =
-                    screenDesign != null &&
-                    screenDesign.colors != defaultDesign.colors
+                val useMasterGradient =
+                    screenDesign?.gradientEnabled == true
 
-                val useMasterDesign = screenDesign != null &&
-                    (
-                        hasCustomGradientColors ||
-                        screenDesign.gradientAngle != defaultDesign.gradientAngle ||
-                        screenDesign.gradientType != defaultDesign.gradientType ||
-                        screenDesign.colorPositions != defaultDesign.colorPositions ||
-                        screenDesign.windowBackgroundColor != defaultDesign.windowBackgroundColor
-                    )
+                val useMasterSolid =
+                    !useMasterGradient && hasMasterCustomization
 
-                                                val hasCustomWindowBackground =
-                    screenDesign != null &&
-                    screenDesign.windowBackgroundColor != defaultDesign.windowBackgroundColor
+                val oldColors = style.gradientColors
+                    .take(5)
+                    .ifEmpty { listOf(style.backgroundColor) }
+                    .map { Color(it) }
 
                 val activeColors = when {
-                    hasCustomGradientColors ->
-                        screenDesign!!.colors.take(20)
-
-                    hasCustomWindowBackground ->
-                        listOf(screenDesign!!.windowBackgroundColor)
-
-                    useMasterDesign ->
-                        defaultDesign.colors
-
-                    else ->
-                        style.gradientColors.take(5)
-                       .ifEmpty { listOf(style.backgroundColor) }
+                    useMasterGradient -> masterColors
+                    useMasterSolid -> listOf(
+                        Color(
+                            if (
+                                screenDesign!!.windowBackgroundColor !=
+                                defaultDesign.windowBackgroundColor
+                            ) {
+                                screenDesign.windowBackgroundColor
+                            } else {
+                                screenDesign.colors.firstOrNull()
+                                    ?: style.backgroundColor
+                            }
+                        )
+                    )
+                    else -> oldColors
                 }
 
-                val colors = activeColors.map { Color(it) }
-
-                                val angle = Math.toRadians(
-                    (if (useMasterDesign) screenDesign!!.gradientAngle
-                    else style.gradientAngle).toDouble()
+                val angle = Math.toRadians(
+                    (
+                        if (useMasterGradient) {
+                            screenDesign!!.gradientAngle
+                        } else {
+                            style.gradientAngle
+                        }
+                    ).toDouble()
                 )
 
                 val center = Offset(
@@ -8615,18 +8672,22 @@ private fun HistoryStyledCard(
                 val dy = kotlin.math.sin(angle).toFloat() *
                     size.height / 2f
 
-                                val positions = if (useMasterDesign) {
+                val positions = if (useMasterGradient) {
                     screenDesign!!.colorPositions
                 } else {
-                    colors.indices.map {
-                        if (colors.size <= 1) 0f
-                        else it.toFloat() / (colors.size - 1)
+                    activeColors.indices.map {
+                        if (activeColors.size <= 1) 0f
+                        else it.toFloat() / (activeColors.size - 1)
                     }
                 }
 
                 val brush = makeGradientBrush(
-                    type = if (useMasterDesign) screenDesign!!.gradientType else "linear",
-                    colors = colors,
+                    type = if (useMasterGradient) {
+                        screenDesign!!.gradientType
+                    } else {
+                        "linear"
+                    },
+                    colors = activeColors,
                     positions = positions,
                     start = Offset(center.x - dx, center.y - dy),
                     end = Offset(center.x + dx, center.y + dy),
@@ -8653,9 +8714,23 @@ private fun HistoryStyledCard(
                 horizontal = style.horizontalPadding.dp,
                 vertical = style.verticalPadding.dp
             ),
-        content = content
+        content = {
+            CompositionLocalProvider(
+                LocalContentColor provides (
+                    screenDesign?.iconColor?.let { Color(it) }
+                        ?: Color.Unspecified
+                ),
+                LocalTextStyle provides LocalTextStyle.current.copy(
+                    brush = textBrush,
+                    shadow = textShadow
+                )
+            ) {
+                content()
+            }
+        }
     )
 }
+
 
 private fun now(): String {
     return SimpleDateFormat(
