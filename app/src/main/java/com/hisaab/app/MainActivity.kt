@@ -4978,7 +4978,7 @@ private fun SettingsPage(
                         }
                         Column(Modifier.weight(1f)) {
                             Text("MASTER DESIGN STUDIO", color = Color((designs["settings_design_menu"] ?: ScreenDesign()).titleTextColor), fontWeight = FontWeight.Bold)
-                            Text("रंग, आकार और स्टाइल", color = Color((designs["settings_design_menu"] ?: ScreenDesign()).subtitleTextColor), fontSize = 12.sp)
+                            Text("रंग, आकार और स्टाइल", color = if ((designs["settings_design_menu"] ?: ScreenDesign()).gradientEnabled) Color.Unspecified else Color((designs["settings_design_menu"] ?: ScreenDesign()).subtitleTextColor), fontSize = 12.sp)
                         }
                         Text(if (openSection == "design") "−" else "›", fontSize = 25.sp)
                     }
@@ -5019,13 +5019,13 @@ private fun SettingsPage(
                                 .background(Color(0xFF263F73), RoundedCornerShape(14.dp)),
                             contentAlignment = Alignment.Center
                         ) {
-                            Text("🌈", color = Color((designs["settings_gradient_menu"] ?: ScreenDesign()).iconColor), fontSize = 23.sp)
+                            Text("🌈", color = if ((designs["settings_gradient_menu"] ?: ScreenDesign()).gradientEnabled) Color.Unspecified else Color((designs["settings_gradient_menu"] ?: ScreenDesign()).iconColor), fontSize = 23.sp)
                         }
                         Column(Modifier.weight(1f)) {
-                            Text("GRADIENT STUDIO", color = Color((designs["settings_gradient_menu"] ?: ScreenDesign()).titleTextColor), fontWeight = FontWeight.Bold)
-                            Text("रंग और डिजाइन बदलें", color = Color((designs["settings_gradient_menu"] ?: ScreenDesign()).subtitleTextColor), fontSize = 12.sp)
+                            Text("GRADIENT STUDIO", color = if ((designs["settings_gradient_menu"] ?: ScreenDesign()).gradientEnabled) Color.Unspecified else Color((designs["settings_gradient_menu"] ?: ScreenDesign()).titleTextColor), fontWeight = FontWeight.Bold)
+                            Text("रंग और डिजाइन बदलें", color = if ((designs["settings_gradient_menu"] ?: ScreenDesign()).gradientEnabled) Color.Unspecified else Color((designs["settings_gradient_menu"] ?: ScreenDesign()).subtitleTextColor), fontSize = 12.sp)
                         }
-                        Text("›", fontSize = 27.sp, color = Color((designs["settings_gradient_menu"] ?: ScreenDesign()).iconColor))
+                        Text("›", fontSize = 27.sp, color = if ((designs["settings_gradient_menu"] ?: ScreenDesign()).gradientEnabled) Color.Unspecified else Color((designs["settings_gradient_menu"] ?: ScreenDesign()).iconColor))
                     }
                 }
             }
