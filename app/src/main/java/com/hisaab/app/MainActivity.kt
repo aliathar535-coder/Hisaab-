@@ -8578,9 +8578,17 @@ private fun HistoryStyledCard(
         masterColors
     }
 
-    val textBrush = if (screenDesign?.gradientEnabled == true) {
+        val textBrush = if (screenDesign?.gradientEnabled == true) {
         Brush.linearGradient(
-            colors = textColors,
+            colorStops = textColors.mapIndexed { index, color ->
+                val position = (
+                    screenDesign.colorPositions.getOrNull(index)
+                        ?: index.toFloat() /
+                            (textColors.size - 1).coerceAtLeast(1)
+                ).coerceIn(0f, 1f)
+
+                position to color
+            }.toTypedArray(),
             start = Offset.Zero,
             end = Offset(
                 kotlin.math.cos(
