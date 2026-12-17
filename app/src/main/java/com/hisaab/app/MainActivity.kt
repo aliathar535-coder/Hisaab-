@@ -8339,7 +8339,42 @@ private fun GlassCard(
                             stripeY += stripeGap
                             stripeIndex++
                         }
-                                        }
+                    }
+                            val metalType = if (design.gradientEnabled) {
+                        design.gradientType
+                    } else {
+                        ""
+                    }
+
+                    if (metalType in listOf(
+                            "metal-silver",
+                            "metal-gold",
+                            "metal-rose-gold",
+                            "metal-chrome"
+                        )
+                    ) {
+                        val shineColor = when (metalType) {
+                            "metal-gold" -> Color(0xFFFFE7A0)
+                            "metal-rose-gold" -> Color(0xFFFFC5C8)
+                            "metal-chrome" -> Color.White
+                            else -> Color(0xFFEAF4FF)
+                        }
+
+                        drawRoundRect(
+                            brush = Brush.linearGradient(
+                                colors = listOf(
+                                    Color.Transparent,
+                                    shineColor.copy(alpha = 0.16f),
+                                    Color.White.copy(alpha = 0.48f),
+                                    shineColor.copy(alpha = 0.18f),
+                                    Color.Transparent
+                                ),
+                                start = Offset(size.width * 0.12f, 0f),
+                                end = Offset(size.width * 0.88f, size.height)
+                            ),
+                            cornerRadius = corner
+                        )
+                    }     
 
                    // Mesh effect: angle-controlled glowing color fields.
 if (design.gradientEnabled && design.gradientType == "mesh") {
@@ -8793,6 +8828,43 @@ private fun HistoryStyledCard(
                             stripeIndex++
                         }
                                         }
+                                                            val metalType = if (useMasterGradient) {
+                        screenDesign!!.gradientType
+                    } else {
+                        ""
+                    }
+
+                    if (metalType in listOf(
+                            "metal-silver",
+                            "metal-gold",
+                            "metal-rose-gold",
+                            "metal-chrome"
+                        )
+                    ) {
+                        val shineColor = when (metalType) {
+                            "metal-gold" -> Color(0xFFFFE7A0)
+                            "metal-rose-gold" -> Color(0xFFFFC5C8)
+                            "metal-chrome" -> Color.White
+                            else -> Color(0xFFEAF4FF)
+                        }
+
+                        drawRoundRect(
+                            brush = Brush.linearGradient(
+                                colors = listOf(
+                                    Color.Transparent,
+                                    shineColor.copy(alpha = 0.16f),
+                                    Color.White.copy(alpha = 0.48f),
+                                    shineColor.copy(alpha = 0.18f),
+                                    Color.Transparent
+                                ),
+                                start = Offset(size.width * 0.12f, 0f),
+                                end = Offset(size.width * 0.88f, size.height)
+                            ),
+                            cornerRadius = CornerRadius(
+                                style.cornerRadius.dp.toPx()
+                            )
+                        )
+                    }
                                         if (useMasterGradient) {
                         val effectType = screenDesign!!.gradientType
                         val effectColors = activeColors
