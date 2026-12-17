@@ -3901,7 +3901,7 @@ val historyListState = rememberLazyListState()
             GlassCard(design = historyTitleDesign) {
                 Text(
                     "पूरी हिस्ट्री",
-                    color = Color(historyTitleDesign.titleTextColor),
+                    color = if (historyTitleDesign.gradientEnabled) Color.Unspecified else Color(historyTitleDesign.titleTextColor),
                     fontSize = 23.sp,
                     fontWeight = FontWeight.Bold
                 )
