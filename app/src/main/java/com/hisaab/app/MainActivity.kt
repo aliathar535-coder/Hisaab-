@@ -1646,13 +1646,17 @@ Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
             clockConfig.customText.isNotBlank()
         ) {
             Text(
-    clockConfig.customText,
-    color = Color(clockConfig.customTextColor),
-    fontSize = clockConfig.customTextSize.sp,
-    fontWeight = clockFontWeight(clockConfig.customTextFontWeight),
-fontFamily = clockFontFamily(clockConfig.customTextFontFamily),
-style = clockTextStyle(Color(clockConfig.customTextColor), clockConfig)
-)
+                clockConfig.customText,
+                color = Color.Unspecified,
+                fontSize = clockConfig.customTextSize.sp,
+                fontWeight = clockFontWeight(clockConfig.customTextFontWeight),
+                fontFamily = clockFontFamily(clockConfig.customTextFontFamily),
+                style = applyMasterClockTextDesign(
+                    clockTextStyle(Color(clockConfig.customTextColor), clockConfig),
+                    Color(clockConfig.customTextColor),
+                    clockCustomTextDesign
+                )
+            )
         }
 
         if (clockConfig.mode == "Analog") {
