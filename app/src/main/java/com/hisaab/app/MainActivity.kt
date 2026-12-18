@@ -3277,10 +3277,31 @@ masterDesign: ScreenDesign = ScreenDesign()
                     shape = shape
                 )
         )
-        Text(
+                Text(
             text = timeText,
-            color = accent,
-            fontSize = textSize.sp,
+            color = if (masterDesign.gradientEnabled && masterColors.size < 2) {
+                masterColors.firstOrNull() ?: accent
+            } else {
+                accent
+            },
+            style = if (masterDesign.gradientEnabled && masterColors.size >= 2) {
+                androidx.compose.ui.text.TextStyle(
+                    brush = masterGradientBrush,
+                    fontSize = textSize.sp,
+                    fontWeight = weight,
+                    fontFamily = selectedFontFamily,
+                    letterSpacing = letterSpace,
+                    fontStyle = if (textItalic) FontStyle.Italic else FontStyle.Normal
+                )
+            } else {
+                androidx.compose.ui.text.TextStyle(
+                    fontSize = textSize.sp,
+                    fontWeight = weight,
+                    fontFamily = selectedFontFamily,
+                    letterSpacing = letterSpace,
+                    fontStyle = if (textItalic) FontStyle.Italic else FontStyle.Normal
+                )
+            },
             fontWeight = weight,
             fontFamily = selectedFontFamily,
             letterSpacing = letterSpace,
