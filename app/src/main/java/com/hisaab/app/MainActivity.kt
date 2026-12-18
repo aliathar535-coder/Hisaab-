@@ -3277,36 +3277,20 @@ masterDesign: ScreenDesign = ScreenDesign()
                     shape = shape
                 )
         )
-                Text(
+                        Text(
             text = timeText,
-            color = if (masterDesign.gradientEnabled && masterColors.size < 2) {
-                masterColors.firstOrNull() ?: accent
-            } else {
-                accent
-            },
-            style = if (masterDesign.gradientEnabled && masterColors.size >= 2) {
-                androidx.compose.ui.text.TextStyle(
-                    brush = masterGradientBrush,
-                    fontSize = textSize.sp,
-                    fontWeight = weight,
-                    fontFamily = selectedFontFamily,
-                    letterSpacing = letterSpace,
-                    fontStyle = if (textItalic) FontStyle.Italic else FontStyle.Normal
-                )
-            } else {
-                androidx.compose.ui.text.TextStyle(
-                    fontSize = textSize.sp,
-                    fontWeight = weight,
-                    fontFamily = selectedFontFamily,
-                    letterSpacing = letterSpace,
-                    fontStyle = if (textItalic) FontStyle.Italic else FontStyle.Normal
-                )
-            },
+            color = accent,
+            fontSize = textSize.sp,
             fontWeight = weight,
             fontFamily = selectedFontFamily,
             letterSpacing = letterSpace,
             style = androidx.compose.ui.text.TextStyle(
-                                fontStyle = if (textItalic) FontStyle.Italic else FontStyle.Normal,
+                brush = if (masterDesign.gradientEnabled && masterColors.size >= 2) {
+                    masterGradientBrush
+                } else {
+                    null
+                },
+                fontStyle = if (textItalic) FontStyle.Italic else FontStyle.Normal,
                 shadow = if (text3D || index % 4 == 1) {
                     androidx.compose.ui.graphics.Shadow(
                         color = accent.copy(alpha = 0.65f),
@@ -3318,6 +3302,9 @@ masterDesign: ScreenDesign = ScreenDesign()
                     )
                 } else {
                     null
+                }
+            )
+        )
                 }
             )
         )
