@@ -3604,7 +3604,6 @@ masterDesign: ScreenDesign = ScreenDesign()
         if (showSeconds) {
             hand(secondAngle, radius * 0.72f, 1.2.dp.toPx(), accent)
         }
-        }
 
         // Center cap
         drawCircle(
