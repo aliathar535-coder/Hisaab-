@@ -2775,7 +2775,8 @@ masterDesign: ScreenDesign = ScreenDesign()
                 },
                 brush = if (masterDesign.gradientEnabled && masterColors.size >= 2) {
                     masterGradientBrush
-                } else {androidx.compose.ui.graphics.SolidColor(accent)
+                } else {
+    androidx.compose.ui.graphics.SolidColor(accent)
                 },
                 shape = shape
             )
