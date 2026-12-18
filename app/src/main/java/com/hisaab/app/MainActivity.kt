@@ -1691,11 +1691,15 @@ backgroundTransparency = clockConfig.clockBackgroundAlpha,
             Text(
                 SimpleDateFormat("EEEE", Locale.getDefault())
                     .format(Date(clockNow)),
-                color = Color(clockConfig.dayColor),
+                color = Color.Unspecified,
                 fontSize = clockConfig.dayTextSize.sp,
                 fontWeight = clockFontWeight(clockConfig.dayFontWeight),
-fontFamily = clockFontFamily(clockConfig.dayFontFamily),
-style = clockTextStyle(Color(clockConfig.dayColor), clockConfig)
+                fontFamily = clockFontFamily(clockConfig.dayFontFamily),
+                style = applyMasterClockTextDesign(
+                    clockTextStyle(Color(clockConfig.dayColor), clockConfig),
+                    Color(clockConfig.dayColor),
+                    clockDateDesign
+                )
             )
         }
 
@@ -1704,33 +1708,45 @@ style = clockTextStyle(Color(clockConfig.dayColor), clockConfig)
             clockConfig.customText.isNotBlank()
         ) {
             Text(
-    clockConfig.customText,
-    color = Color(clockConfig.customTextColor),
-    fontSize = clockConfig.customTextSize.sp,
-    fontWeight = clockFontWeight(clockConfig.customTextFontWeight),
-fontFamily = clockFontFamily(clockConfig.customTextFontFamily),
-style = clockTextStyle(Color(clockConfig.customTextColor), clockConfig)
-)
+                clockConfig.customText,
+                color = Color.Unspecified,
+                fontSize = clockConfig.customTextSize.sp,
+                fontWeight = clockFontWeight(clockConfig.customTextFontWeight),
+                fontFamily = clockFontFamily(clockConfig.customTextFontFamily),
+                style = applyMasterClockTextDesign(
+                    clockTextStyle(Color(clockConfig.customTextColor), clockConfig),
+                    Color(clockConfig.customTextColor),
+                    clockCustomTextDesign
+                )
+            )
         }
 
         if (clockConfig.showDate) {
-            Text(
+                        Text(
                 SimpleDateFormat("dd MMM", Locale.getDefault())
                     .format(Date(clockNow)),
-                color = Color(clockConfig.dateColor),
+                color = Color.Unspecified,
                 fontSize = clockConfig.dateTextSize.sp,
-fontWeight = clockFontWeight(clockConfig.dateFontWeight),
-fontFamily = clockFontFamily(clockConfig.dateFontFamily),
-style = clockTextStyle(Color(clockConfig.dateColor), clockConfig)
+                fontWeight = clockFontWeight(clockConfig.dateFontWeight),
+                fontFamily = clockFontFamily(clockConfig.dateFontFamily),
+                style = applyMasterClockTextDesign(
+                    clockTextStyle(Color(clockConfig.dateColor), clockConfig),
+                    Color(clockConfig.dateColor),
+                    clockDateDesign
+                )
             )
-            Text(
+                        Text(
                 SimpleDateFormat("yyyy", Locale.getDefault())
                     .format(Date(clockNow)),
-                color = Color(clockConfig.yearColor),
+                color = Color.Unspecified,
                 fontSize = clockConfig.yearTextSize.sp,
                 fontWeight = clockFontWeight(clockConfig.yearFontWeight),
-fontFamily = clockFontFamily(clockConfig.yearFontFamily),
-style = clockTextStyle(Color(clockConfig.yearColor), clockConfig)
+                fontFamily = clockFontFamily(clockConfig.yearFontFamily),
+                style = applyMasterClockTextDesign(
+                    clockTextStyle(Color(clockConfig.yearColor), clockConfig),
+                    Color(clockConfig.yearColor),
+                    clockDateDesign
+                )
             )
         }
 
@@ -1738,17 +1754,18 @@ style = clockTextStyle(Color(clockConfig.yearColor), clockConfig)
             clockConfig.customTextPosition == "bottom" &&
             clockConfig.customText.isNotBlank()
         ) {
-                Text(
-                clockConfig.customText,
-                color = Color(clockConfig.customTextColor),
-                fontSize = clockConfig.customTextSize.sp,
-                fontWeight = clockFontWeight(clockConfig.customTextFontWeight),
-                fontFamily = clockFontFamily(clockConfig.customTextFontFamily),
-                style = clockTextStyle(
-                    Color(clockConfig.customTextColor),
-                    clockConfig
+                                Text(
+                    clockConfig.customText,
+                    color = Color.Unspecified,
+                    fontSize = clockConfig.customTextSize.sp,
+                    fontWeight = clockFontWeight(clockConfig.customTextFontWeight),
+                    fontFamily = clockFontFamily(clockConfig.customTextFontFamily),
+                    style = applyMasterClockTextDesign(
+                        clockTextStyle(Color(clockConfig.customTextColor), clockConfig),
+                        Color(clockConfig.customTextColor),
+                        clockCustomTextDesign
+                    )
                 )
-            )
         }
     }
 }
