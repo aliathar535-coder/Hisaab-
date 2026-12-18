@@ -2775,8 +2775,7 @@ masterDesign: ScreenDesign = ScreenDesign()
                 },
                 brush = if (masterDesign.gradientEnabled && masterColors.size >= 2) {
                     masterGradientBrush
-                } else {
-                    Brush.solidColor(accent)
+                } else {androidx.compose.ui.graphics.SolidColor(accent)
                 },
                 shape = shape
             )
@@ -2951,7 +2950,7 @@ masterDesign: ScreenDesign = ScreenDesign()
             brush = if (masterDesign.gradientEnabled && masterColors.size >= 2) {
                 masterGradientBrush
             } else {
-                Brush.solidColor(accent)
+                androidx.compose.ui.graphics.SolidColor(accent)
             },
             radius = radius * 0.94f,
             center = center,
@@ -2965,7 +2964,7 @@ masterDesign: ScreenDesign = ScreenDesign()
                 brush = if (masterDesign.gradientEnabled && masterColors.size >= 2) {
                     masterGradientBrush
                 } else {
-                    Brush.solidColor(accent.copy(alpha = 0.55f))
+                 androidx.compose.ui.graphics.SolidColor(accent.copy(alpha = 0.55f))
                 },
                 radius = radius * 0.85f,
                 center = center,
@@ -3008,9 +3007,7 @@ masterDesign: ScreenDesign = ScreenDesign()
                 brush = if (masterDesign.gradientEnabled && masterColors.size >= 2) {
                     masterGradientBrush
                 } else {
-                    Brush.solidColor(accent.copy(
-                        alpha = if (isHour) 1f else 0.55f
-                    ))
+                    androidx.compose.ui.graphics.SolidColor(accent.copy(alpha = if (isHour) 1f else 0.55f))
                 },
                 start = start,
                 end = end,
