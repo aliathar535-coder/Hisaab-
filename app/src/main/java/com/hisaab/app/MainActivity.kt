@@ -1807,7 +1807,7 @@ style = clockTextStyle(Color(clockConfig.yearColor), clockConfig)
         hourHandColor = Color(clockConfig.hourHandColor),
         minuteHandColor = Color(clockConfig.minuteHandColor),
         secondHandColor = Color(clockConfig.secondHandColor),
-        sizeDp = 30
+        sizeDp = 30,
         masterDesign = clockFaceDesign
     )
 } else {
@@ -1823,7 +1823,7 @@ style = clockTextStyle(Color(clockConfig.yearColor), clockConfig)
         showAmPm = clockConfig.showAmPm,
         digitalFontFamily = clockConfig.digitalFontFamily,
                 textItalic = clockConfig.textItalic,
-        sizeDp = 42
+        sizeDp = 42,
         masterDesign = clockFaceDesign
     )
                                         }
