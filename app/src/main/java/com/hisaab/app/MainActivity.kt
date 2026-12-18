@@ -3228,15 +3228,19 @@ masterDesign: ScreenDesign = ScreenDesign()
                 },
                 shape = shape
             )
-            .background(
-                brush = Brush.linearGradient(
-                                                            colors = when (index % 4) {
-                        0 -> listOf(surface, surface.copy(alpha = 0.75f * backgroundOpacity))
-                        1 -> listOf(surface, accent.copy(alpha = 0.30f * backgroundOpacity))
-                        2 -> listOf(accent.copy(alpha = 0.22f * backgroundOpacity), surface)
-                        else -> listOf(surface, Color.Black.copy(alpha = backgroundOpacity))
-                    }
-                ),
+                        .background(
+                brush = if (masterDesign.gradientEnabled && masterColors.size >= 2) {
+                    masterGradientBrush
+                } else {
+                    Brush.linearGradient(
+                        colors = when (index % 4) {
+                            0 -> listOf(surface, surface.copy(alpha = 0.75f * backgroundOpacity))
+                            1 -> listOf(surface, accent.copy(alpha = 0.30f * backgroundOpacity))
+                            2 -> listOf(accent.copy(alpha = 0.22f * backgroundOpacity), surface)
+                            else -> listOf(surface, Color.Black.copy(alpha = backgroundOpacity))
+                        }
+                    )
+                },
                 shape = shape
             )
                         .border(
