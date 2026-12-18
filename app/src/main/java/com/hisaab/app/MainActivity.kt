@@ -3168,13 +3168,13 @@ masterDesign: ScreenDesign = ScreenDesign()
         Color(0xFF3A2A18), Color(0xFF1C3045),
         Color(0xFF35203A), Color(0xFF171F2D)
     )
-
-            val masterColors = masterDesign.colors.map { Color(it) }
-    val masterColor = if (
+       val index = (design - 1).coerceIn(0, 19)
+       val masterColors = masterDesign.colors.map { Color(it) }
+       val masterColor = if (
         masterDesign.titleTextColor != ScreenDesign().titleTextColor
-    ) Color(masterDesign.titleTextColor) else clockColor
-    val masterGradientBrush = Brush.linearGradient(
-        colors = masterColors.ifEmpty { listOf(clockColor, clockColor) },
+      ) Color(masterDesign.titleTextColor) else clockColor
+       val masterGradientBrush = Brush.linearGradient(
+       colors = masterColors.ifEmpty { listOf(clockColor, clockColor) },
         start = Offset.Zero,
         end = Offset(
             kotlin.math.cos(Math.toRadians(masterDesign.gradientAngle.toDouble())).toFloat() * 1000f,
