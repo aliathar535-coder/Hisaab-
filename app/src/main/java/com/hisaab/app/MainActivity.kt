@@ -735,6 +735,7 @@ var clockConfig by remember {
 }
 val clockDateDesign = designs["clock_date"] ?: ScreenDesign()
 val clockCustomTextDesign = designs["clock_custom_text"] ?: ScreenDesign()
+val clockFaceDesign = designs["clock"] ?: ScreenDesign()
 
 var activeClockPicker by remember {
     mutableIntStateOf(-1)
@@ -910,7 +911,8 @@ style = applyMasterClockTextDesign(
         minuteHandColor = Color(clockConfig.minuteHandColor),
         secondHandColor = Color(clockConfig.secondHandColor),
         sizeDp = clockConfig.clockSizeDp.toInt(),
-backgroundTransparency = clockConfig.clockBackgroundAlpha
+backgroundTransparency = clockConfig.clockBackgroundAlpha,
+       masterDesign = clockFaceDesign     
     )
 
 } else {
@@ -928,7 +930,8 @@ backgroundTransparency = clockConfig.clockBackgroundAlpha
         digitalFontFamily = clockConfig.digitalFontFamily,
                 textItalic = clockConfig.textItalic,
         sizeDp = clockConfig.clockSizeDp.toInt(),
-backgroundTransparency = clockConfig.clockBackgroundAlpha
+backgroundTransparency = clockConfig.clockBackgroundAlpha,
+        masterDesign = clockFaceDesign
     )
 
         }
@@ -1662,7 +1665,8 @@ style = clockTextStyle(Color(clockConfig.customTextColor), clockConfig)
                 minuteHandColor = Color(clockConfig.minuteHandColor),
                 secondHandColor = Color(clockConfig.secondHandColor),
                 sizeDp = clockConfig.clockSizeDp.toInt(),
-backgroundTransparency = clockConfig.clockBackgroundAlpha
+backgroundTransparency = clockConfig.clockBackgroundAlpha,
+                masterDesign = clockFaceDesign
             )
         } else {
             DigitalClockFace(
@@ -1678,7 +1682,8 @@ backgroundTransparency = clockConfig.clockBackgroundAlpha
                 digitalFontFamily = clockConfig.digitalFontFamily,
                 textItalic = clockConfig.textItalic,
                 sizeDp = clockConfig.clockSizeDp.toInt(),
-backgroundTransparency = clockConfig.clockBackgroundAlpha
+backgroundTransparency = clockConfig.clockBackgroundAlpha,
+                masterDesign = clockFaceDesign
             )
         }
 
@@ -1803,6 +1808,7 @@ style = clockTextStyle(Color(clockConfig.yearColor), clockConfig)
         minuteHandColor = Color(clockConfig.minuteHandColor),
         secondHandColor = Color(clockConfig.secondHandColor),
         sizeDp = 30
+        masterDesign = clockFaceDesign
     )
 } else {
     DigitalClockFace(
@@ -1818,6 +1824,7 @@ style = clockTextStyle(Color(clockConfig.yearColor), clockConfig)
         digitalFontFamily = clockConfig.digitalFontFamily,
                 textItalic = clockConfig.textItalic,
         sizeDp = 42
+        masterDesign = clockFaceDesign
     )
                                         }
                                         }
@@ -3119,7 +3126,8 @@ private fun DigitalClockFace(
     digitalFontFamily: String,
         textItalic: Boolean,
     sizeDp: Int = 140,
-backgroundTransparency: Float = 0f
+backgroundTransparency: Float = 0f,
+masterDesign: ScreenDesign = ScreenDesign()
 ) {
     val format = when {
         use24Hour && showSeconds -> "HH:mm:ss"
@@ -3290,7 +3298,8 @@ private fun AnalogClockFace(
     minuteHandColor: Color,
     secondHandColor: Color,
     sizeDp: Int = 140,
-backgroundTransparency: Float = 0f
+backgroundTransparency: Float = 0f,
+masterDesign: ScreenDesign = ScreenDesign()
 ) {
     val calendar = java.util.Calendar.getInstance().apply {
         timeInMillis = timeMillis
