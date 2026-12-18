@@ -3357,7 +3357,19 @@ masterDesign: ScreenDesign = ScreenDesign()
         blue = faces[index].blue * 0.55f + clockColor.blue * 0.45f,
         alpha = backgroundOpacity
     )
-        val accent = clockColor
+            val masterColors = masterDesign.colors.map { Color(it) }
+    val masterColor = if (
+        masterDesign.titleTextColor != ScreenDesign().titleTextColor
+    ) Color(masterDesign.titleTextColor) else clockColor
+    val masterGradientBrush = Brush.linearGradient(
+        colors = masterColors.ifEmpty { listOf(clockColor, clockColor) },
+        start = Offset.Zero,
+        end = Offset(
+            kotlin.math.cos(Math.toRadians(masterDesign.gradientAngle.toDouble())).toFloat() * 1000f,
+            kotlin.math.sin(Math.toRadians(masterDesign.gradientAngle.toDouble())).toFloat() * 1000f
+        )
+    )
+    val accent = masterColor
     val roman = index in 4..7 || index in 16..19
     val noNumbers = index in listOf(2, 6, 10, 14, 18)
     val largeNumbers = index in listOf(1, 5, 9, 13, 17)
