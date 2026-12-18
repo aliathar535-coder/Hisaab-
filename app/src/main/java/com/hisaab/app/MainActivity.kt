@@ -3169,8 +3169,19 @@ masterDesign: ScreenDesign = ScreenDesign()
         Color(0xFF35203A), Color(0xFF171F2D)
     )
 
-        val index = (design - 1).coerceIn(0, 19)
-    val accent = clockColor
+            val masterColors = masterDesign.colors.map { Color(it) }
+    val masterColor = if (
+        masterDesign.titleTextColor != ScreenDesign().titleTextColor
+    ) Color(masterDesign.titleTextColor) else clockColor
+    val masterGradientBrush = Brush.linearGradient(
+        colors = masterColors.ifEmpty { listOf(clockColor, clockColor) },
+        start = Offset.Zero,
+        end = Offset(
+            kotlin.math.cos(Math.toRadians(masterDesign.gradientAngle.toDouble())).toFloat() * 1000f,
+            kotlin.math.sin(Math.toRadians(masterDesign.gradientAngle.toDouble())).toFloat() * 1000f
+        )
+    )
+    val accent = masterColor
     val backgroundOpacity = 1f - backgroundTransparency.coerceIn(0f, 1f)
 
     val surface = Color(
@@ -3228,16 +3239,18 @@ masterDesign: ScreenDesign = ScreenDesign()
                 ),
                 shape = shape
             )
-            .border(
+                        .border(
                 width = when (index % 4) {
                     0 -> 1.dp
                     1 -> 2.dp
                     2 -> 1.5.dp
                     else -> 0.7.dp
                 },
-                color = accent.copy(
-                    alpha = if (index % 3 == 0) 0.95f else 0.65f
-                ),
+                brush = if (masterDesign.gradientEnabled && masterColors.size >= 2) {
+                    masterGradientBrush
+                } else {
+                    Brush.solidColor(accent)
+                },
                 shape = shape
             )
                         .padding(
@@ -3344,7 +3357,7 @@ masterDesign: ScreenDesign = ScreenDesign()
         blue = faces[index].blue * 0.55f + clockColor.blue * 0.45f,
         alpha = backgroundOpacity
     )
-    val accent = clockColor
+        val accent = clockColor
     val roman = index in 4..7 || index in 16..19
     val noNumbers = index in listOf(2, 6, 10, 14, 18)
     val largeNumbers = index in listOf(1, 5, 9, 13, 17)
@@ -3363,11 +3376,19 @@ masterDesign: ScreenDesign = ScreenDesign()
             center = Offset(center.x, center.y + 3.dp.toPx())
         )
 
-        drawCircle(
-            color = faceColor,
-            radius = radius * 0.94f,
-            center = center
-        )
+                if (masterDesign.gradientEnabled && masterColors.size >= 2) {
+            drawCircle(
+                brush = masterGradientBrush,
+                radius = radius * 0.94f,
+                center = center
+            )
+        } else {
+            drawCircle(
+                color = faceColor,
+                radius = radius * 0.94f,
+                center = center
+            )
+                }
         drawCircle(
             brush = androidx.compose.ui.graphics.Brush.linearGradient(
                                 colors = listOf(
@@ -3464,12 +3485,12 @@ masterDesign: ScreenDesign = ScreenDesign()
                 isAntiAlias = true
                 textAlign = android.graphics.Paint.Align.CENTER
                 textSize = radius * if (largeNumbers) 0.19f else 0.15f
-    color = android.graphics.Color.argb(
-    255,
-    (clockColor.red * 255).toInt(),
-    (clockColor.green * 255).toInt(),
-    (clockColor.blue * 255).toInt()
-)
+                    color = android.graphics.Color.argb(
+                    255,
+                    (accent.red * 255).toInt(),
+                    (accent.green * 255).toInt(),
+                    (accent.blue * 255).toInt()
+                )
                 typeface = when {
                     roman -> android.graphics.Typeface.create(
                         "serif",
@@ -3556,11 +3577,12 @@ masterDesign: ScreenDesign = ScreenDesign()
         val secondAngle =
             Math.PI * second / 30.0 - Math.PI / 2.0
 
-        hand(hourAngle, radius * 0.40f, 4.dp.toPx(), hourHandColor)
-        hand(minuteAngle, radius * 0.61f, 2.5.dp.toPx(), minuteHandColor)
+                hand(hourAngle, radius * 0.40f, 4.dp.toPx(), accent)
+        hand(minuteAngle, radius * 0.61f, 2.5.dp.toPx(), accent)
 
         if (showSeconds) {
-            hand(secondAngle, radius * 0.72f, 1.2.dp.toPx(), secondHandColor)
+            hand(secondAngle, radius * 0.72f, 1.2.dp.toPx(), accent)
+        }
         }
 
         // Center cap
