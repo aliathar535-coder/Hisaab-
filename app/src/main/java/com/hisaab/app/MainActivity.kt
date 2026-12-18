@@ -3424,19 +3424,26 @@ masterDesign: ScreenDesign = ScreenDesign()
             center = center
         )
         // Main border
-        drawCircle(
-            color = accent,
+                drawCircle(
+            brush = if (masterDesign.gradientEnabled && masterColors.size >= 2) {
+                masterGradientBrush
+            } else {
+                Brush.solidColor(accent)
+            },
             radius = radius * 0.94f,
             center = center,
             style = Stroke(
                 width = if (boldMarkers) 5.dp.toPx() else 2.dp.toPx()
             )
         )
-
         // Inner decorative ring
         if (doubleRing) {
-            drawCircle(
-                color = accent.copy(alpha = 0.55f),
+                        drawCircle(
+                brush = if (masterDesign.gradientEnabled && masterColors.size >= 2) {
+                    masterGradientBrush
+                } else {
+                    Brush.solidColor(accent.copy(alpha = 0.55f))
+                },
                 radius = radius * 0.85f,
                 center = center,
                 style = Stroke(width = 1.5.dp.toPx())
@@ -3474,10 +3481,14 @@ masterDesign: ScreenDesign = ScreenDesign()
                 center.y + (inner * kotlin.math.sin(angle)).toFloat()
             )
 
-            drawLine(
-                color = accent.copy(
-                    alpha = if (isHour) 1f else 0.55f
-                ),
+                        drawLine(
+                brush = if (masterDesign.gradientEnabled && masterColors.size >= 2) {
+                    masterGradientBrush
+                } else {
+                    Brush.solidColor(accent.copy(
+                        alpha = if (isHour) 1f else 0.55f
+                    ))
+                },
                 start = start,
                 end = end,
                 strokeWidth = when {
@@ -3580,14 +3591,24 @@ masterDesign: ScreenDesign = ScreenDesign()
                 cap = androidx.compose.ui.graphics.StrokeCap.Round
             )
 
-            drawLine(
-                color = color,
-                start = center,
-                end = end,
-                strokeWidth = width,
-                cap = androidx.compose.ui.graphics.StrokeCap.Round
-            )
-        }
+                        if (masterDesign.gradientEnabled && masterColors.size >= 2) {
+                drawLine(
+                    brush = masterGradientBrush,
+                    start = center,
+                    end = end,
+                    strokeWidth = width,
+                    cap = androidx.compose.ui.graphics.StrokeCap.Round
+                )
+            } else {
+                drawLine(
+                    color = color,
+                    start = center,
+                    end = end,
+                    strokeWidth = width,
+                    cap = androidx.compose.ui.graphics.StrokeCap.Round
+                )
+           }
+    }
 
         val hourAngle =
             Math.PI * (hour + minute / 60.0) / 6.0 - Math.PI / 2.0
