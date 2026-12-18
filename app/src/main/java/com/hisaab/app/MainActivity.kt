@@ -1898,13 +1898,6 @@ OutlinedButton(
         "50 स्टाइल देखें  •  ${clockConfig.textPreset + 1} चुना हुआ"
     )
 }
-TextButton(
-    onClick = {
-        openClockColorPicker(11, clockConfig.settingsTextColor)
-    }
-) {
-    Text("सेटिंग टेक्स्ट का रंग चुनें")
-}
 
 Text(
     "डिजिटल घड़ी का फ़ॉन्ट",
