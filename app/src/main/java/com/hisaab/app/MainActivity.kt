@@ -7554,6 +7554,21 @@ Card(
         },
         valueRange = 0f..8f
     )
+    Text(
+    "GRADIENT TEXT",
+    color = Color(design.windowTextColor),
+    fontWeight = FontWeight.Bold
+)
+
+Switch(
+    checked = design.textGradientEnabled,
+    onCheckedChange = {
+        onDesignChange(
+            selectedScreen,
+            design.copy(textGradientEnabled = it)
+        )
+    }
+)
 }
     Row(
     modifier = Modifier.fillMaxWidth(),
