@@ -6509,7 +6509,7 @@ if (showGradientPositions) {
 Button(
     onClick = {
         onDesignChange(
-            "__all__",
+            selectedScreen,
             design.copy(
                 color1 = stylePreviewColors.first(),
                 color2 = stylePreviewColors.getOrElse(1) {
