@@ -6500,7 +6500,7 @@ colorPositions = previewPositions,
                             gradientAngle = style.angle,
                             depth = style.depth,
                             glow = style.glow,
-                            gradientEnabled = true
+                            gradientEnabled = true,
                             textGradientEnabled = true
                         )
                     )
