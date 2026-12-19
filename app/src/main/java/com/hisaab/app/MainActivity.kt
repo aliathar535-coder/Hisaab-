@@ -436,7 +436,7 @@ private fun applyMasterClockTextDesign(
         .take(20)
         .map { Color(it) }
 
-    if (design.gradientEnabled && colors.size >= 2) {
+    if (design.textGradientEnabled && colors.size >= 2) {
         val stops = colors.mapIndexed { index, color ->
             val position =
                 if (design.colorPositions.size == colors.size) {
@@ -8391,7 +8391,7 @@ private fun HistoryStyledCard(
         masterColors
     }
 
-        val textBrush = if (screenDesign?.gradientEnabled == true) {
+val textBrush = if (screenDesign?.textGradientEnabled == true) {
         Brush.linearGradient(
             colorStops = textColors.mapIndexed { index, color ->
                 val position = (
