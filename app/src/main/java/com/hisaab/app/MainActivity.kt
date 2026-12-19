@@ -3215,7 +3215,7 @@ private fun HomePage(
     onExpense: () -> Unit
 ) {
     LazyColumn(
-        Modifier.fillMaxSize(),
+         Modifier.fillMaxSize().designBackground(design),
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(13.dp)
     ) {
