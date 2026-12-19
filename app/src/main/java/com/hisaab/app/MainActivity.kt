@@ -654,7 +654,28 @@ var entryHistoryStyle by remember {
 
 val updateScreenDesign: (String, ScreenDesign) -> Unit =
     { screen, design ->
-        val updated = designs + (screen to design)
+        val updated = if (screen == "__all__") {
+            designScreens.fold(designs) { result, target ->
+                val current = result[target] ?: ScreenDesign()
+                result + (
+                    target to current.copy(
+                        color1 = design.color1,
+                        color2 = design.color2,
+                        colors = design.colors,
+                        colorPositions = design.colorPositions,
+                        gradientType = design.gradientType,
+                        gradientAngle = design.gradientAngle,
+                        depth = design.depth,
+                        glow = design.glow,
+                        gradientEnabled = true,
+                        textGradientEnabled = true
+                    )
+                )
+            }
+        } else {
+            designs + (screen to design)
+        }
+
         designs = updated
         saveDesigns(prefs, updated)
     }
@@ -6485,30 +6506,30 @@ if (showGradientPositions) {
                 }
 
 
-            Button(
-                onClick = {
-                    onDesignChange(
-                        selectedScreen,
-                        design.copy(
-                            color1 = stylePreviewColors.first(),
-color2 = stylePreviewColors.getOrElse(1) {
-    stylePreviewColors.first()
-},
-colors = stylePreviewColors,
-colorPositions = previewPositions,
-                            gradientType = style.effect,
-                            gradientAngle = style.angle,
-                            depth = style.depth,
-                            glow = style.glow,
-                            gradientEnabled = true,
-                            textGradientEnabled = true
-                        )
-                    )
+Button(
+    onClick = {
+        onDesignChange(
+            "__all__",
+            design.copy(
+                color1 = stylePreviewColors.first(),
+                color2 = stylePreviewColors.getOrElse(1) {
+                    stylePreviewColors.first()
                 },
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text("इस Gradient को APPLY करें")
-            }
+                colors = stylePreviewColors,
+                colorPositions = previewPositions,
+                gradientType = style.effect,
+                gradientAngle = style.angle,
+                depth = style.depth,
+                glow = style.glow,
+                gradientEnabled = true,
+                textGradientEnabled = true
+            )
+        )
+    },
+    modifier = Modifier.fillMaxWidth()
+) {
+    Text("इस Gradient को APPLY करें")
+}
         }
         }
 
