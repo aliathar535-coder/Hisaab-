@@ -681,6 +681,9 @@ val updateScreenDesign: (String, ScreenDesign) -> Unit =
     }
     
     var page by remember { mutableStateOf(0) }
+    var selectedDesignTarget by remember {
+    mutableStateOf("home")
+    }
 
 var showSettingsPanel by remember {
     mutableStateOf(false)
