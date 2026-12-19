@@ -5887,6 +5887,7 @@ GlassCard(
         depth = liveDepth,
         glow = liveGlow,
         gradientEnabled = true,
+        textGradientEnabled = true,
         colorPositions = design.colorPositions
     )
 ) {
@@ -5896,7 +5897,7 @@ GlassCard(
     ) {
         Text(
             livePreset?.name ?: "HISAAB LIVE PREVIEW",
-            color = Color.White,
+            color = Color.Unspecified,
             fontWeight = FontWeight.Bold
         )
     }
@@ -6500,6 +6501,7 @@ colorPositions = previewPositions,
                             depth = style.depth,
                             glow = style.glow,
                             gradientEnabled = true
+                            textGradientEnabled = true
                         )
                     )
                 },
