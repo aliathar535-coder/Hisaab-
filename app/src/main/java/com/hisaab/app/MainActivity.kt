@@ -112,6 +112,7 @@ private data class ScreenDesign(
     val bodyTextColor: Long = 0xFF17324AL,
     val iconColor: Long = 0xFF176B61L,
     val textGlow: Float = 0f,
+    val textGradientEnabled: Boolean = false,
     val textDepth: Float = 0f,
     val windowOverlayAlpha: Float = 0.35f
 )
@@ -9019,6 +9020,7 @@ private fun loadDesigns(
 subtitleTextColor = item.optLong("subtitleTextColor", 0xFF808080L),
 bodyTextColor = item.optLong("bodyTextColor", 0xFF17324AL),
 iconColor = item.optLong("iconColor", 0xFF176B61L),
+textGradientEnabled = item.optBoolean("textGradientEnabled", false),               
 textGlow = item.optDouble("textGlow", 0.0).toFloat(),
 textDepth = item.optDouble("textDepth", 0.0).toFloat(),
                 windowOverlayAlpha = item.optDouble(
@@ -9069,6 +9071,7 @@ item.put("colorPositions", positionArray)
 item.put("subtitleTextColor", design.subtitleTextColor)
 item.put("bodyTextColor", design.bodyTextColor)
 item.put("iconColor", design.iconColor)
+item.put("textGradientEnabled", design.textGradientEnabled)
 item.put("textGlow", design.textGlow)
 item.put("textDepth", design.textDepth)
         item.put("windowOverlayAlpha", design.windowOverlayAlpha)
