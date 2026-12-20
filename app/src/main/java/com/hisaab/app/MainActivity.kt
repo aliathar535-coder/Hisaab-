@@ -1162,7 +1162,7 @@ longPressSeconds = longPressSeconds
                             quantity = ""
                         }
                     },
-                    onDeleteRate = { name ->
+                                        onDeleteRate = { name ->
                         rates = rates.filterNot {
                             it.name == name
                         }
@@ -1171,10 +1171,10 @@ longPressSeconds = longPressSeconds
                         if (selectedPiece == name) {
                             selectedPiece = ""
                         }
-                    }
+                    },
+                    longPressSeconds = longPressSeconds,
+                    onDesignTargetLongPress = onDesignTargetLongPress
                 )
-
-
 1 -> HistoryPage(
     design = designs["history"] ?: ScreenDesign(),
     pieceCardStyle = pieceHistoryStyle,
@@ -3487,7 +3487,14 @@ private fun PiecePage(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item {
-                        GlassCard(design = titleDesign) {
+                                    GlassCard(
+                modifier = Modifier.hisaabLongPress(
+                    longPressSeconds,
+                    "pieces_title",
+                    onDesignTargetLongPress
+                ),
+                design = titleDesign
+            ) {
                 Text(
     "पीस का हिसाब",
     color = if (titleDesign.gradientEnabled) Color.Unspecified else Color(titleDesign.titleTextColor),
@@ -3496,7 +3503,14 @@ private fun PiecePage(
 )
             }
 
-            GlassCard(design = entryCardDesign) {
+                        GlassCard(
+                modifier = Modifier.hisaabLongPress(
+                    longPressSeconds,
+                    "pieces_entry_card",
+                    onDesignTargetLongPress
+                ),
+                design = entryCardDesign
+            ) {
 
                 Text(
     "सेव किए हुए पीस का नाम चुनें",
@@ -3593,7 +3607,14 @@ textStyle = LocalTextStyle.current.copy(
         }
 
                 item {
-            GlassCard(design = savedPiecesTitleDesign) {
+                        GlassCard(
+                modifier = Modifier.hisaabLongPress(
+                    longPressSeconds,
+                    "pieces_saved_title",
+                    onDesignTargetLongPress
+                ),
+                design = savedPiecesTitleDesign
+            ) {
                 Text(
     "सेव किए हुए पीस",
     color = if (savedPiecesTitleDesign.gradientEnabled) Color.Unspecified else Color(savedPiecesTitleDesign.titleTextColor),
@@ -3602,7 +3623,14 @@ textStyle = LocalTextStyle.current.copy(
             }
         }
         items(rates) { rate ->
-            GlassCard(design = rateCardDesign) {
+                        GlassCard(
+                modifier = Modifier.hisaabLongPress(
+                    longPressSeconds,
+                    "pieces_rate_card",
+                    onDesignTargetLongPress
+                ),
+                design = rateCardDesign
+            ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
