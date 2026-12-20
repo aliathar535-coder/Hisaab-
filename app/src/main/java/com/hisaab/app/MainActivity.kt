@@ -2471,6 +2471,18 @@ if (showTextPresetDialog) {
 
 if (dialog == "entry") {
     AlertDialog(
+        modifier = Modifier
+            .designBackground(
+                designs["entry_dialog"] ?: ScreenDesign()
+            )
+            .hisaabLongPress(
+                longPressSeconds,
+                "entry_dialog",
+                { target ->
+                    selectedDesignTarget = target
+                    showSettingsPanel = true
+                }
+            ),
         onDismissRequest = {
             dialog = ""
         },
