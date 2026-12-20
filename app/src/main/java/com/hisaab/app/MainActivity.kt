@@ -1411,7 +1411,8 @@ Box(
                             pieceName = ""
                             pieceRate = ""
                         }
-                    }
+                    },
+                    initialDesignTarget = selectedDesignTarget
                 )
             }
         }
@@ -4465,10 +4466,14 @@ private fun SettingsPage(
     onPieceName: (String) -> Unit,
     pieceRate: String,
     onPieceRate: (String) -> Unit,
-    onSaveRate: () -> Unit
+    onSaveRate: () -> Unit,
+    initialDesignTarget: String = ""
 ) {
-    var openSection by remember {
-        mutableStateOf("rates")
+    var openSection by remember(initialDesignTarget) {
+        mutableStateOf(
+            if (initialDesignTarget.isBlank()) "rates"
+            else "design"
+        )
     }
 
     var showGradientWindow by remember {
@@ -4679,9 +4684,10 @@ private fun SettingsPage(
                     if (openSection == "design") {
                         Spacer(Modifier.height(12.dp))
                         DesignStudio(
-                            designs = designs,
-                            onDesignChange = onDesignChange
-                        )
+    designs = designs,
+    onDesignChange = onDesignChange,
+    initialScreen = initialDesignTarget
+)
                     }
                 }
             }
@@ -5684,12 +5690,12 @@ colors = CardDefaults.cardColors(
 @Composable
 private fun DesignStudio(
     designs: Map<String, ScreenDesign>,
-    onDesignChange: (String, ScreenDesign) -> Unit
+    onDesignChange: (String, ScreenDesign) -> Unit,
+    initialScreen: String = ""
 ) {
-        var selectedScreen by remember {
-        mutableStateOf("home")
+    var selectedScreen by remember(initialScreen) {
+        mutableStateOf(initialScreen.ifBlank { "home" })
     }
-
     var copiedDesign by remember {
         mutableStateOf<ScreenDesign?>(null)
     }
