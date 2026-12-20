@@ -3469,11 +3469,20 @@ private fun PiecePage(
     onQuantity: (String) -> Unit,
     selectedRate: Double,
     pieceTotal: Double,
-    onSave: () -> Unit,
-    onDeleteRate: (String) -> Unit
+        onSave: () -> Unit,
+    onDeleteRate: (String) -> Unit,
+    longPressSeconds: Float,
+    onDesignTargetLongPress: (String) -> Unit
 ) {
-    LazyColumn(
-        Modifier.fillMaxSize(),
+        LazyColumn(
+        Modifier
+            .fillMaxSize()
+            .designBackground(design)
+            .hisaabLongPress(
+                longPressSeconds,
+                "pieces",
+                onDesignTargetLongPress
+            ),
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
