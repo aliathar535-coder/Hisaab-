@@ -245,6 +245,7 @@ private val designScreens = listOf(
     "income_action_button",
     "expense_action_button",
     "main_buttons",
+    "entry_dialog",
     "pieces",
     "pieces_title",
     "pieces_entry_card",
