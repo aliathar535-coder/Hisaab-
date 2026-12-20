@@ -3234,7 +3234,7 @@ private fun Modifier.hisaabLongPress(
 
         down.consume()
 
-        val longPress = awaitLongPressOrCancellation(down)
+        val longPress = awaitLongPressOrCancellation(down.id)
 
         if (longPress != null) {
             onLongPress(target)
