@@ -3361,38 +3361,43 @@ modifier = Modifier.hisaabLongPress(
         ),
         design = mainButtonsDesign
     ) {
-                    modifier = Modifier.fillMaxWidth(),
-                    design = incomeActionButtonDesign
-                ) {
-                    Button(
-                        onClick = onIncome,
-                        modifier = Modifier.fillMaxWidth(),
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = Color.Transparent,
-                            contentColor = if (incomeActionButtonDesign.gradientEnabled) Color.Unspecified else Color(incomeActionButtonDesign.bodyTextColor)
-                        )
-                    ) {
-                        Icon(Icons.Default.Add, null)
-                        Text("कमाई जोड़ें")
-                    }
-                }
-
-                GlassCard(
-                    modifier = Modifier.fillMaxWidth(),
-                    design = expenseActionButtonDesign
-                ) {
-                    Button(
-                        onClick = onExpense,
-                        modifier = Modifier.fillMaxWidth(),
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = Color.Transparent,
-                            contentColor = if (expenseActionButtonDesign.gradientEnabled) Color.Unspecified else Color(expenseActionButtonDesign.bodyTextColor)
-                        )
-                    ) {
-                        Text("खर्च जोड़ें")
-                    }
-                }
+        GlassCard(
+            modifier = Modifier.fillMaxWidth(),
+            design = incomeActionButtonDesign
+        ) {
+            Button(
+                onClick = onIncome,
+                modifier = Modifier.fillMaxWidth(),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color.Transparent,
+                    contentColor = if (incomeActionButtonDesign.gradientEnabled)
+                        Color.Unspecified
+                    else Color(incomeActionButtonDesign.bodyTextColor)
+                )
+            ) {
+                Icon(Icons.Default.Add, null)
+                Text("कमाई जोड़ें")
             }
+        }
+
+        GlassCard(
+            modifier = Modifier.fillMaxWidth(),
+            design = expenseActionButtonDesign
+        ) {
+            Button(
+                onClick = onExpense,
+                modifier = Modifier.fillMaxWidth(),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color.Transparent,
+                    contentColor = if (expenseActionButtonDesign.gradientEnabled)
+                        Color.Unspecified
+                    else Color(expenseActionButtonDesign.bodyTextColor)
+                )
+            ) {
+                Text("खर्च जोड़ें")
+            }
+        }
+    }
                         }
 
                 item {
