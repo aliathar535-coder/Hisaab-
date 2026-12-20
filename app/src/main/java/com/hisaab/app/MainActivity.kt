@@ -1105,10 +1105,11 @@ Box(
                 amount = ""
                 dialog = "entry"
             },
-            onDesignTargetLongPress = { target ->
-                selectedDesignTarget = target
-                showSettingsPanel = true
-            }
+onDesignTargetLongPress = { target ->
+    selectedDesignTarget = target
+    showSettingsPanel = true
+},
+longPressSeconds = longPressSeconds
         )
                 2 -> PiecePage(
                     design = designs["pieces"] ?: ScreenDesign(),
