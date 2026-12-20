@@ -3221,8 +3221,9 @@ private fun HomePage(
     balance: Double,
     records: List<PieceRecord>,
     onIncome: () -> Unit,
-    onExpense: () -> Unit,
-    onDesignTargetLongPress: (String) -> Unit
+onExpense: () -> Unit,
+onDesignTargetLongPress: (String) -> Unit,
+longPressSeconds: Float
 ) {
     LazyColumn(
         Modifier
@@ -3240,13 +3241,19 @@ private fun HomePage(
     ) {
         item {
             GlassCard(
-                modifier = Modifier.pointerInput(onDesignTargetLongPress) {
-                    detectTapGestures(
-                        onLongPress = {
-                            onDesignTargetLongPress("balance_card")
-                        }
-                    )
-                },
+modifier = Modifier.pointerInput(longPressSeconds) {
+    awaitEachGesture {
+        awaitFirstDown()
+        val released = withTimeoutOrNull(
+            (longPressSeconds * 1000).toLong()
+        ) {
+            waitForUpOrCancellation()
+        }
+        if (released == null) {
+            onDesignTargetLongPress("balance_card")
+        }
+    }
+},
                 design = balanceDesign
             ) {
                 Text(
@@ -3275,13 +3282,19 @@ private fun HomePage(
                 GlassCard(
                     modifier = Modifier
                         .weight(1f)
-                        .pointerInput(onDesignTargetLongPress) {
-                            detectTapGestures(
-                                onLongPress = {
-                                    onDesignTargetLongPress("income_card")
-                                }
-                            )
-                        },
+.pointerInput(longPressSeconds) {
+    awaitEachGesture {
+        awaitFirstDown()
+        val released = withTimeoutOrNull(
+            (longPressSeconds * 1000).toLong()
+        ) {
+            waitForUpOrCancellation()
+        }
+        if (released == null) {
+            onDesignTargetLongPress("income_card")
+        }
+    }
+}
                     design = incomeDesign
                 ) {
                     Text(
@@ -3300,13 +3313,19 @@ private fun HomePage(
                 GlassCard(
                     modifier = Modifier
                         .weight(1f)
-                        .pointerInput(onDesignTargetLongPress) {
-                            detectTapGestures(
-                                onLongPress = {
-                                    onDesignTargetLongPress("expense_card")
-                                }
-                            )
-                        },
+                        .pointerInput(longPressSeconds) {
+    awaitEachGesture {
+        awaitFirstDown()
+        val released = withTimeoutOrNull(
+            (longPressSeconds * 1000).toLong()
+        ) {
+            waitForUpOrCancellation()
+        }
+        if (released == null) {
+            onDesignTargetLongPress("expense_card")
+        }
+    }
+                        }
                     design = expenseDesign
                 ) {
                     Text(
