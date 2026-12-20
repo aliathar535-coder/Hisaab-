@@ -1172,8 +1172,11 @@ longPressSeconds = longPressSeconds
                             selectedPiece = ""
                         }
                     },
-                    longPressSeconds = longPressSeconds,
-                    onDesignTargetLongPress = onDesignTargetLongPress
+                                        longPressSeconds = longPressSeconds,
+                    onDesignTargetLongPress = { target ->
+                        selectedDesignTarget = target
+                        showSettingsPanel = true
+                    }
                 )
 1 -> HistoryPage(
     design = designs["history"] ?: ScreenDesign(),
