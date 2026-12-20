@@ -1104,6 +1104,10 @@ Box(
                 title = ""
                 amount = ""
                 dialog = "entry"
+            },
+            onDesignTargetLongPress = { target ->
+                selectedDesignTarget = target
+                showSettingsPanel = true
             }
         )
                 2 -> PiecePage(
@@ -3216,58 +3220,108 @@ private fun HomePage(
     balance: Double,
     records: List<PieceRecord>,
     onIncome: () -> Unit,
-    onExpense: () -> Unit
+    onExpense: () -> Unit,
+    onDesignTargetLongPress: (String) -> Unit
 ) {
     LazyColumn(
-         Modifier.fillMaxSize().designBackground(design),
+        Modifier
+            .fillMaxSize()
+            .designBackground(design)
+            .pointerInput(onDesignTargetLongPress) {
+                detectTapGestures(
+                    onLongPress = {
+                        onDesignTargetLongPress("home")
+                    }
+                )
+            },
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(13.dp)
     ) {
         item {
-            GlassCard(design = balanceDesign) {
-                Text("कुल बैलेंस", color = if (balanceDesign.gradientEnabled) Color.Unspecified else Color(balanceDesign.bodyTextColor))
+            GlassCard(
+                modifier = Modifier.pointerInput(onDesignTargetLongPress) {
+                    detectTapGestures(
+                        onLongPress = {
+                            onDesignTargetLongPress("balance_card")
+                        }
+                    )
+                },
+                design = balanceDesign
+            ) {
+                Text(
+                    "कुल बैलेंस",
+                    color = if (balanceDesign.gradientEnabled) Color.Unspecified
+                    else Color(balanceDesign.bodyTextColor)
+                )
                 Text(
                     "₹ ${money(balance)}",
-                    color = if (balanceDesign.gradientEnabled) Color.Unspecified else Color(balanceDesign.titleTextColor),
+                    color = if (balanceDesign.gradientEnabled) Color.Unspecified
+                    else Color(balanceDesign.titleTextColor),
                     fontSize = 32.sp,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
                     if (balance >= 0) "आपका बचा हुआ पैसा"
                     else "खर्च कमाई से अधिक है",
-                    color = if (balanceDesign.gradientEnabled) Color.Unspecified else Color(balanceDesign.subtitleTextColor)
+                    color = if (balanceDesign.gradientEnabled) Color.Unspecified
+                    else Color(balanceDesign.subtitleTextColor)
                 )
             }
         }
 
-        item {
+                item {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-               GlassCard(
-    modifier = Modifier.weight(1f),
-    design = incomeDesign
-) {
-              Text("कुल कमाई", color = if (incomeDesign.gradientEnabled) Color.Unspecified else Color(incomeDesign.bodyTextColor))
+                GlassCard(
+                    modifier = Modifier
+                        .weight(1f)
+                        .pointerInput(onDesignTargetLongPress) {
+                            detectTapGestures(
+                                onLongPress = {
+                                    onDesignTargetLongPress("income_card")
+                                }
+                            )
+                        },
+                    design = incomeDesign
+                ) {
+                    Text(
+                        "कुल कमाई",
+                        color = if (incomeDesign.gradientEnabled) Color.Unspecified
+                        else Color(incomeDesign.bodyTextColor)
+                    )
                     Text(
                         "₹${money(income)}",
-                        color = if (incomeDesign.gradientEnabled) Color.Unspecified else Color(incomeDesign.titleTextColor),
+                        color = if (incomeDesign.gradientEnabled) Color.Unspecified
+                        else Color(incomeDesign.titleTextColor),
                         fontWeight = FontWeight.Bold
                     )
                 }
 
                 GlassCard(
-    modifier = Modifier.weight(1f),
-    design = expenseDesign
-) {
-                    Text("कुल खर्च", color = if (expenseDesign.gradientEnabled) Color.Unspecified else Color(expenseDesign.bodyTextColor))
+                    modifier = Modifier
+                        .weight(1f)
+                        .pointerInput(onDesignTargetLongPress) {
+                            detectTapGestures(
+                                onLongPress = {
+                                    onDesignTargetLongPress("expense_card")
+                                }
+                            )
+                        },
+                    design = expenseDesign
+                ) {
+                    Text(
+                        "कुल खर्च",
+                        color = if (expenseDesign.gradientEnabled) Color.Unspecified
+                        else Color(expenseDesign.bodyTextColor)
+                    )
                     Text(
                         "₹${money(expense)}",
-                        color = if (expenseDesign.gradientEnabled) Color.Unspecified else Color(expenseDesign.titleTextColor),
+                        color = if (expenseDesign.gradientEnabled) Color.Unspecified
+                        else Color(expenseDesign.titleTextColor),
                         fontWeight = FontWeight.Bold
                     )
                 }
             }
         }
-
                         item {
             GlassCard(design = mainButtonsDesign) {
                 GlassCard(
