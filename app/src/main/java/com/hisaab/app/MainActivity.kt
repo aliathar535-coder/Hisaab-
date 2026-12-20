@@ -1,6 +1,10 @@
 
 package com.hisaab.app
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.waitForUpOrCancellation
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.math.roundToInt
 import kotlin.math.cos
 import kotlin.math.sin
@@ -681,9 +685,14 @@ val updateScreenDesign: (String, ScreenDesign) -> Unit =
     }
     
     var page by remember { mutableStateOf(0) }
-    var selectedDesignTarget by remember {
+
+var selectedDesignTarget by remember {
     mutableStateOf("home")
-    }
+}
+
+var longPressSeconds by remember {
+    mutableFloatStateOf(2f)
+}
 
 var showSettingsPanel by remember {
     mutableStateOf(false)
@@ -3229,13 +3238,22 @@ longPressSeconds: Float
         Modifier
             .fillMaxSize()
             .designBackground(design)
-            .pointerInput(onDesignTargetLongPress) {
-                detectTapGestures(
-                    onLongPress = {
-                        onDesignTargetLongPress("home")
-                    }
-                )
-            },
+            ..pointerInput(longPressSeconds) {
+    awaitEachGesture {
+        awaitFirstDown()
+
+        val released = withTimeoutOrNull(
+            (longPressSeconds * 1000).toLong()
+        ) {
+            waitForUpOrCancellation()
+            true
+        } ?: false
+
+        if (!released) {
+            onDesignTargetLongPress("home")
+        }
+    }
+            }
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(13.dp)
     ) {
