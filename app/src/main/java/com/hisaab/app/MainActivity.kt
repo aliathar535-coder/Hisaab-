@@ -691,9 +691,11 @@ var selectedDesignTarget by remember {
 }
 
 var longPressSeconds by remember {
-    mutableFloatStateOf(2f)
+    mutableFloatStateOf(
+        prefs.getFloat("long_press_seconds", 2f)
+            .coerceIn(0.5f, 5f)
+    )
 }
-
 var showSettingsPanel by remember {
     mutableStateOf(false)
 }
@@ -1426,7 +1428,14 @@ longPressSeconds = longPressSeconds
                             pieceRate = ""
                         }
                     },
-                    initialDesignTarget = selectedDesignTarget
+                    initialDesignTarget = selectedDesignTarget,
+longPressSeconds = longPressSeconds,
+onSaveLongPressSeconds = { value ->
+    longPressSeconds = value.coerceIn(0.5f, 5f)
+    prefs.edit()
+        .putFloat("long_press_seconds", longPressSeconds)
+        .apply()
+}
                 )
             }
         }
@@ -4532,7 +4541,9 @@ private fun SettingsPage(
     pieceRate: String,
     onPieceRate: (String) -> Unit,
     onSaveRate: () -> Unit,
-    initialDesignTarget: String = ""
+    initialDesignTarget: String = "",
+longPressSeconds: Float = 2f,
+onSaveLongPressSeconds: (Float) -> Unit = {}
 ) {
     var openSection by remember(initialDesignTarget) {
         mutableStateOf(
@@ -4540,7 +4551,13 @@ private fun SettingsPage(
             else "design"
         )
     }
+var showLongPressPanel by remember {
+    mutableStateOf(false)
+}
 
+var draftLongPressSeconds by remember(longPressSeconds) {
+    mutableFloatStateOf(longPressSeconds)
+}
     var showGradientWindow by remember {
         mutableStateOf(false)
     }
@@ -4616,6 +4633,59 @@ private fun SettingsPage(
                 )
             }
         }
+    item {
+    GlassCard(
+        modifier = Modifier.fillMaxWidth(),
+        design = designs["settings_rates_menu"] ?: ScreenDesign()
+    ) {
+        Column(Modifier.padding(14.dp)) {
+
+            Text(
+                "LONG PRESS SETTING",
+                color = Color.White,
+                fontWeight = FontWeight.Bold
+            )
+
+            Text(
+                "समय: ${"%.1f".format(draftLongPressSeconds)} सेकंड",
+                color = Color.White
+            )
+
+            Button(
+                onClick = {
+                    showLongPressPanel = !showLongPressPanel
+                }
+            ) {
+                Text(
+                    if (showLongPressPanel) "बंद करें"
+                    else "समय बदलें"
+                )
+            }
+
+            if (showLongPressPanel) {
+                Slider(
+                    value = draftLongPressSeconds,
+                    onValueChange = {
+                        draftLongPressSeconds = it
+                    },
+                    valueRange = 0.5f..5f,
+                    steps = 8
+                )
+
+                Button(
+                    onClick = {
+                        onSaveLongPressSeconds(
+                            draftLongPressSeconds
+                        )
+                        showLongPressPanel = false
+                    }
+                ) {
+                    Text("Save")
+                }
+            }
+        }
+    }
+    }
         item {
     Row(
         modifier = Modifier
