@@ -3,7 +3,6 @@ package com.hisaab.app
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
-import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.math.roundToInt
 import kotlin.math.cos
@@ -3228,16 +3227,39 @@ private fun Modifier.hisaabLongPress(
     onLongPress: (String) -> Unit
 ): Modifier = pointerInput(seconds, target, onLongPress) {
     awaitEachGesture {
-        awaitFirstDown(requireUnconsumed = false)
+        val down = awaitFirstDown(
+            requireUnconsumed = target == "home"
+        )
 
-        val releasedBeforeTimeout = withTimeoutOrNull(
+        down.consume()
+
+        val completed = withTimeoutOrNull(
             (seconds * 1000).toLong()
         ) {
-            waitForUpOrCancellation()
-            true
+            awaitPointerEventScope {
+                while (true) {
+                    val event = awaitPointerEvent()
+                    val change = event.changes.firstOrNull {
+                        it.id == down.id
+                    } ?: return@awaitPointerEventScope true
+
+                    if (!change.pressed) {
+                        return@awaitPointerEventScope true
+                    }
+
+                    val dx = change.position.x - down.position.x
+                    val dy = change.position.y - down.position.y
+                    val slop = viewConfiguration.touchSlop
+
+                    if (dx * dx + dy * dy > slop * slop) {
+                        return@awaitPointerEventScope true
+                    }
+                }
+                true
+            }
         }
 
-        if (releasedBeforeTimeout == null) {
+        if (completed == null) {
             onLongPress(target)
         }
     }
