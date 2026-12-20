@@ -851,9 +851,15 @@ val entryTotal = entrySelectedRate * entryQty
         )
     ) {
         Column(
-            Modifier
-                .fillMaxSize()
-                .background(
+    Modifier
+        .fillMaxSize()
+        .then(
+            if (page == 0) {
+                Modifier.designBackground(
+                    designs["home"] ?: ScreenDesign()
+                )
+            } else {
+                Modifier.background(
                     Brush.linearGradient(
                         listOf(
                             bg,
@@ -862,7 +868,9 @@ val entryTotal = entrySelectedRate * entryQty
                         )
                     )
                 )
-        ) {
+            }
+        )
+) {
             Row(
                 Modifier
                     .fillMaxWidth()
@@ -3283,12 +3291,11 @@ longPressSeconds: Float
 LazyColumn(
     modifier = Modifier
         .fillMaxSize()
-        .designBackground(design)
         .hisaabLongPress(
-    longPressSeconds,
-    "home",
-    onDesignTargetLongPress
-),
+            longPressSeconds,
+            "home",
+            onDesignTargetLongPress
+        ),
     contentPadding = PaddingValues(16.dp),
     verticalArrangement = Arrangement.spacedBy(13.dp)
 ) {
