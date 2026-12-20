@@ -3233,33 +3233,9 @@ private fun Modifier.hisaabLongPress(
 
         down.consume()
 
-        val completed = withTimeoutOrNull(
-            (seconds * 1000).toLong()
-        ) {
-            awaitPointerEventScope {
-                while (true) {
-                    val event = awaitPointerEvent()
-                    val change = event.changes.firstOrNull {
-                        it.id == down.id
-                    } ?: return@awaitPointerEventScope true
+        val longPress = awaitLongPressOrCancellation(down)
 
-                    if (!change.pressed) {
-                        return@awaitPointerEventScope true
-                    }
-
-                    val dx = change.position.x - down.position.x
-                    val dy = change.position.y - down.position.y
-                    val slop = viewConfiguration.touchSlop
-
-                    if (dx * dx + dy * dy > slop * slop) {
-                        return@awaitPointerEventScope true
-                    }
-                }
-                true
-            }
-        }
-
-        if (completed == null) {
+        if (longPress != null) {
             onLongPress(target)
         }
     }
