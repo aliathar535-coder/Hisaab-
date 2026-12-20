@@ -3416,6 +3416,7 @@ modifier = Modifier.hisaabLongPress(
             Text("खर्च जोड़ें")
         }
     }
+}
 
                 item {
             GlassCard(design = homeTitleDesign) {
