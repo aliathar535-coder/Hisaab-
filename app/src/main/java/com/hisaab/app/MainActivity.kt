@@ -2683,7 +2683,13 @@ if (dialog == "entry") {
                 Text("रद्द करें")
             }
         },
-        containerColor = glass,
+        containerColor = if (
+    (designs["entry_dialog"] ?: ScreenDesign()).gradientEnabled
+) {
+    Color.Transparent
+} else {
+    glass
+},
         titleContentColor = Color.White,
         textContentColor = Color.White
     )
