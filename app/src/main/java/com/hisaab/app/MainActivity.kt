@@ -3222,7 +3222,26 @@ masterDesign: ScreenDesign = ScreenDesign()
         )
     }
 }
+private fun Modifier.hisaabLongPress(
+    seconds: Float,
+    target: String,
+    onLongPress: (String) -> Unit
+): Modifier = pointerInput(seconds, target, onLongPress) {
+    awaitEachGesture {
+        awaitFirstDown(requireUnconsumed = false)
 
+        val releasedBeforeTimeout = withTimeoutOrNull(
+            (seconds * 1000).toLong()
+        ) {
+            waitForUpOrCancellation()
+            true
+        }
+
+        if (releasedBeforeTimeout == null) {
+            onLongPress(target)
+        }
+    }
+}
 @Composable
 private fun HomePage(
     design: ScreenDesign,
@@ -3247,25 +3266,21 @@ LazyColumn(
     modifier = Modifier
         .fillMaxSize()
         .designBackground(design)
-        .pointerInput(onDesignTargetLongPress) {
-            detectTapGestures(
-                onLongPress = {
-                    onDesignTargetLongPress("home")
-                }
-            )
-        },
+        .hisaabLongPress(
+    longPressSeconds,
+    "home",
+    onDesignTargetLongPress
+),
     contentPadding = PaddingValues(16.dp),
     verticalArrangement = Arrangement.spacedBy(13.dp)
 ) {
         item {
             GlassCard(
-modifier = Modifier.pointerInput(onDesignTargetLongPress) {
-    detectTapGestures(
-        onLongPress = {
-            onDesignTargetLongPress("balance_card")
-        }
-    )
-},
+modifier = Modifier.hisaabLongPress(
+    longPressSeconds,
+    "balance_card",
+    onDesignTargetLongPress
+),
                 design = balanceDesign
             ) {
                 Text(
@@ -3293,14 +3308,12 @@ modifier = Modifier.pointerInput(onDesignTargetLongPress) {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 GlassCard(
                     modifier = Modifier
-                        .weight(1f)
-.pointerInput(onDesignTargetLongPress) {
-    detectTapGestures(
-        onLongPress = {
-            onDesignTargetLongPress("income_card")
-        }
-    )
-},
+    .weight(1f)
+    .hisaabLongPress(
+        longPressSeconds,
+        "income_card",
+        onDesignTargetLongPress
+    ),
                     design = incomeDesign
                 ) {
                     Text(
@@ -3319,13 +3332,11 @@ modifier = Modifier.pointerInput(onDesignTargetLongPress) {
                 GlassCard(
                     modifier = Modifier
                         .weight(1f)
-                        .pointerInput(onDesignTargetLongPress) {
-    detectTapGestures(
-        onLongPress = {
-            onDesignTargetLongPress("expense_card")
-        }
-    )
-},
+                        .hisaabLongPress(
+    longPressSeconds,
+    "expense_card",
+    onDesignTargetLongPress
+),
                     design = expenseDesign
                 ) {
                     Text(
