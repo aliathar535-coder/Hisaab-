@@ -3238,39 +3238,28 @@ longPressSeconds: Float
         Modifier
             .fillMaxSize()
             .designBackground(design)
-            ..pointerInput(longPressSeconds) {
-    awaitEachGesture {
-        awaitFirstDown()
-
-        val released = withTimeoutOrNull(
-            (longPressSeconds * 1000).toLong()
-        ) {
-            waitForUpOrCancellation()
-            true
-        } ?: false
-
-        if (!released) {
-            onDesignTargetLongPress("home")
-        }
-    }
+            Modifier
+    .fillMaxSize()
+    .designBackground(design)
+    .pointerInput(onDesignTargetLongPress) {
+        detectTapGestures(
+            onLongPress = {
+                onDesignTargetLongPress("home")
             }
+        )
+    },
+contentPadding = PaddingValues(16.dp),
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(13.dp)
     ) {
         item {
             GlassCard(
-modifier = Modifier.pointerInput(longPressSeconds) {
-    awaitEachGesture {
-        awaitFirstDown()
-        val released = withTimeoutOrNull(
-            (longPressSeconds * 1000).toLong()
-        ) {
-            waitForUpOrCancellation()
-        }
-        if (released == null) {
+modifier = Modifier.pointerInput(onDesignTargetLongPress) {
+    detectTapGestures(
+        onLongPress = {
             onDesignTargetLongPress("balance_card")
         }
-    }
+    )
 },
                 design = balanceDesign
             ) {
@@ -3300,19 +3289,13 @@ modifier = Modifier.pointerInput(longPressSeconds) {
                 GlassCard(
                     modifier = Modifier
                         .weight(1f)
-.pointerInput(longPressSeconds) {
-    awaitEachGesture {
-        awaitFirstDown()
-        val released = withTimeoutOrNull(
-            (longPressSeconds * 1000).toLong()
-        ) {
-            waitForUpOrCancellation()
-        }
-        if (released == null) {
+.pointerInput(onDesignTargetLongPress) {
+    detectTapGestures(
+        onLongPress = {
             onDesignTargetLongPress("income_card")
         }
-    }
-}
+    )
+},
                     design = incomeDesign
                 ) {
                     Text(
@@ -3331,19 +3314,13 @@ modifier = Modifier.pointerInput(longPressSeconds) {
                 GlassCard(
                     modifier = Modifier
                         .weight(1f)
-                        .pointerInput(longPressSeconds) {
-    awaitEachGesture {
-        awaitFirstDown()
-        val released = withTimeoutOrNull(
-            (longPressSeconds * 1000).toLong()
-        ) {
-            waitForUpOrCancellation()
-        }
-        if (released == null) {
+                        .pointerInput(onDesignTargetLongPress) {
+    detectTapGestures(
+        onLongPress = {
             onDesignTargetLongPress("expense_card")
         }
-    }
-                        }
+    )
+},
                     design = expenseDesign
                 ) {
                     Text(
