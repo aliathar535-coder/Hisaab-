@@ -5510,16 +5510,36 @@ colors = CardDefaults.cardColors(
                                 )
 
                                 Button(
-                                    onClick = {
-                                        onDesignChange(
-                                            "gradient_window",
-                                            gradientWindowDesign
-                                        )
-                                        gradientPanel = ""
-                                    },
-                                    modifier = Modifier.fillMaxWidth()
-                                ) {
-                                    Text("✓ सेव करें और वापस जाएँ")
+    onClick = {
+        val target = initialDesignTarget.ifBlank {
+            "home"
+        }
+
+        val targetDesign = designs[target] ?: ScreenDesign()
+
+        onDesignChange(
+            target,
+            targetDesign.copy(
+                color1 = gradientWindowDesign.color1,
+                color2 = gradientWindowDesign.color2,
+                colors = gradientWindowDesign.colors,
+                colorPositions = gradientWindowDesign.colorPositions,
+                gradientType = gradientWindowDesign.gradientType,
+                gradientAngle = gradientWindowDesign.gradientAngle,
+                depth = gradientWindowDesign.depth,
+                glow = gradientWindowDesign.glow,
+                shading = gradientWindowDesign.shading,
+                gradientEnabled = true,
+                textGradientEnabled = true
+            )
+        )
+
+        gradientPanel = ""
+        showGradientWindow = false
+    },
+    modifier = Modifier.fillMaxWidth()
+) {
+    Text("✓ चुनी हुई जगह पर APPLY करें")
                                 }
                               }
                             else -> {
