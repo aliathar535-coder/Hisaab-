@@ -3353,8 +3353,14 @@ modifier = Modifier.hisaabLongPress(
             }
         }
                         item {
-            GlassCard(design = mainButtonsDesign) {
-                GlassCard(
+    GlassCard(
+        modifier = Modifier.hisaabLongPress(
+            longPressSeconds,
+            "main_buttons",
+            onDesignTargetLongPress
+        ),
+        design = mainButtonsDesign
+    ) {
                     modifier = Modifier.fillMaxWidth(),
                     design = incomeActionButtonDesign
                 ) {
