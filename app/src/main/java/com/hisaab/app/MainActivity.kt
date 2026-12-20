@@ -3234,24 +3234,20 @@ onExpense: () -> Unit,
 onDesignTargetLongPress: (String) -> Unit,
 longPressSeconds: Float
 ) {
-    LazyColumn(
-        Modifier
-            .fillMaxSize()
-            .designBackground(design)
-            Modifier
-    .fillMaxSize()
-    .designBackground(design)
-    .pointerInput(onDesignTargetLongPress) {
-        detectTapGestures(
-            onLongPress = {
-                onDesignTargetLongPress("home")
-            }
-        )
-    },
-contentPadding = PaddingValues(16.dp),
-        contentPadding = PaddingValues(16.dp),
-        verticalArrangement = Arrangement.spacedBy(13.dp)
-    ) {
+LazyColumn(
+    modifier = Modifier
+        .fillMaxSize()
+        .designBackground(design)
+        .pointerInput(onDesignTargetLongPress) {
+            detectTapGestures(
+                onLongPress = {
+                    onDesignTargetLongPress("home")
+                }
+            )
+        },
+    contentPadding = PaddingValues(16.dp),
+    verticalArrangement = Arrangement.spacedBy(13.dp)
+) {
         item {
             GlassCard(
 modifier = Modifier.pointerInput(onDesignTargetLongPress) {
