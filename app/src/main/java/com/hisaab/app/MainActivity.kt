@@ -3543,11 +3543,11 @@ private fun PieceBoxFrame(
             heightScale
         ).coerceIn(0.12f, 1.5f)
 
-        val contentScale = minOf(
+                val contentScale = minOf(
             1f,
-            layoutScale / 0.72f
+            layoutScale / 0.45f
         ).coerceIn(0.12f, 1f)
-
+                
         val frameModifier = Modifier
             .offset {
                 IntOffset(
@@ -3703,11 +3703,6 @@ private fun PiecePage(
         LazyColumn(
                 Modifier
             .fillMaxSize()
-            .hisaabLongPress(
-                longPressSeconds,
-                "pieces",
-                onDesignTargetLongPress
-            ),
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
