@@ -6098,27 +6098,22 @@ colors = CardDefaults.cardColors(
 
                                 Button(
     onClick = {
-    if (selectedBoxTargets.isNotEmpty()) {
-        onDesignChange(
-            "__all__",
-            gradientWindowDesign.copy(
-                gradientEnabled = true
+        if (selectedBoxTargets.isNotEmpty()) {
+            onDesignChange(
+                "__all__",
+                gradientWindowDesign.copy(
+                    gradientEnabled = true
+                )
             )
-        )
 
-        gradientPanel = ""
-        showGradientWindow = false
-    }
-},
-
-        gradientPanel = ""
-        showGradientWindow = false
+            gradientPanel = ""
+            showGradientWindow = false
+        }
     },
     modifier = Modifier.fillMaxWidth()
 ) {
     Text("✓ चुने हुए ${selectedBoxTargets.size} बॉक्स पर APPLY करें")
                                 }
-                              }
                             else -> {
                                 Text(
                                     "इस विकल्प का कंट्रोल अगले सुधार में जोड़ा जाएगा।",
