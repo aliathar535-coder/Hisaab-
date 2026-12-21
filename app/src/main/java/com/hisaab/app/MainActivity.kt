@@ -3502,6 +3502,7 @@ modifier = Modifier.hisaabLongPress(
         }
     }
 }
+
 @Composable
 private fun PieceBoxFrame(
     key: String,
@@ -3520,33 +3521,32 @@ private fun PieceBoxFrame(
         val availableWidth = maxWidth.value
 
         val defaultWidth = (availableWidth * 0.92f)
-            .coerceAtLeast(80f)
+            .coerceAtLeast(28f)
 
         val currentWidth = (
             if (layout.width > 0f) layout.width
             else defaultWidth
         ).coerceIn(
-            80f,
-            availableWidth.coerceAtLeast(80f)
+            28f,
+            availableWidth.coerceAtLeast(28f)
         )
 
         val currentHeight = if (layout.height > 0f) {
-            layout.height.coerceAtLeast(55f)
+            layout.height.coerceAtLeast(28f)
         } else {
             180f
         }
 
         val widthScale = currentWidth / defaultWidth
-        val heightScale = if (layout.height > 0f) {
-            currentHeight / 180f
-        } else {
-            1f
-        }
+        val heightScale = currentHeight / 180f
 
+        // पहले बॉक्स छोटा होगा, सामग्री 72% तक सामान्य रहेगी।
+        // इसके बाद बॉक्स और सामग्री साथ-साथ छोटी होंगी।
         val contentScale = minOf(
-            widthScale,
-            heightScale
-        ).coerceIn(0.35f, 1.5f)
+            1f,
+            widthScale / 0.72f,
+            heightScale / 0.72f
+        ).coerceIn(0.12f, 1.5f)
 
         val frameModifier = Modifier
             .offset {
@@ -3584,11 +3584,11 @@ private fun PieceBoxFrame(
                 content(cardModifier)
             }
 
-            // छिपा हुआ MOVE CONTROL
+            // MOVE CONTROL
             Box(
                 modifier = Modifier
                     .align(Alignment.TopEnd)
-                    .size(34.dp)
+                    .size(22.dp)
                     .pointerInput(key) {
                         detectDragGestures { change, amount ->
                             change.consume()
@@ -3623,11 +3623,11 @@ private fun PieceBoxFrame(
                     }
             )
 
-            // छिपा हुआ RESIZE CONTROL
+            // RESIZE CONTROL
             Box(
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
-                    .size(34.dp)
+                    .size(22.dp)
                     .pointerInput(key) {
                         detectDragGestures { change, amount ->
                             change.consume()
@@ -3649,13 +3649,13 @@ private fun PieceBoxFrame(
                             val newWidth = (
                                 oldWidth + amount.x / density
                             ).coerceIn(
-                                80f,
-                                availableWidth.coerceAtLeast(80f)
+                                28f,
+                                availableWidth.coerceAtLeast(28f)
                             )
 
                             val newHeight = (
                                 oldHeight + amount.y / density
-                            ).coerceAtLeast(55f)
+                            ).coerceAtLeast(28f)
 
                             val newX = old.x.coerceIn(
                                 0f,
@@ -3676,6 +3676,7 @@ private fun PieceBoxFrame(
         }
     }
 }
+
 
 @Composable
 private fun PiecePage(
