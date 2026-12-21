@@ -10332,7 +10332,9 @@ private fun TextStudioWindow(
     var textColor by remember { mutableStateOf(Color(0xFFFFD54F)) }
     var glowEnabled by remember { mutableStateOf(true) }
     var selectedStyleId by remember {  mutableIntStateOf(1) }
-
+    val textStyleCatalog = remember {
+    createTextStyleCatalog()}
+    
     Dialog(
         onDismissRequest = onClose,
         properties = DialogProperties(
@@ -10460,7 +10462,7 @@ private fun TextStudioWindow(
         fontWeight = FontWeight.Bold
     )
 
-    createTextStyleCatalog().chunked(2).forEach { styleRow ->
+    textStyleCatalog.chunked(2).forEach { styleRow ->
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -10470,12 +10472,13 @@ private fun TextStudioWindow(
                     modifier = Modifier
                         .weight(1f)
                         .clickable {
-                            fontSize = preset.design.fontSize
-                            fontWeight = preset.design.fontWeight.toFloat()
-                            letterSpacing = preset.design.letterSpacing
-                            textColor = Color(preset.design.textColor)
-                            glowEnabled = preset.design.glow > 0f
-                        },
+    selectedStyleId = preset.id
+    fontSize = preset.design.fontSize
+    fontWeight = preset.design.fontWeight.toFloat()
+    letterSpacing = preset.design.letterSpacing
+    textColor = Color(preset.design.textColor)
+    glowEnabled = preset.design.glow > 0f
+},
                     colors = CardDefaults.cardColors(
                         containerColor = Color(0xFF203958)
                     ),
