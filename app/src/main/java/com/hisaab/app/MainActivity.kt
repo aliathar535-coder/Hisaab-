@@ -10242,7 +10242,75 @@ private fun saveTextDesigns(
         .putString("text_designs", json.toString())
         .apply()
 }
+private data class TextStylePreset(
+    val id: Int,
+    val name: String,
+    val design: TextDesign
+)
 
+private fun createTextStyleCatalog(): List<TextStylePreset> {
+    val families = listOf(
+        "sans", "serif", "monospace", "cursive"
+    )
+
+    val weights = listOf(
+        300, 400, 500, 600, 700, 800, 900
+    )
+
+    val colors = listOf(
+        0xFFFFD54FL, 0xFF00E5FFL, 0xFFFF4081L,
+        0xFF69F0AEL, 0xFFB388FFL, 0xFFFFFFFFL,
+        0xFFFF8A65L, 0xFF80D8FFL, 0xFFFFAB40L,
+        0xFFEA80FCL
+    )
+
+    val names = listOf(
+        "Bubble 3D",
+        "Liquid Glass",
+        "Graffiti",
+        "Chrome Edge",
+        "Neon Pulse",
+        "Gold Foil",
+        "Silver Metal",
+        "Retro Pixel",
+        "Royal Serif",
+        "Digital Matrix"
+    )
+
+    return (0 until 240).map { index ->
+        val family = families[index % families.size]
+        val weight = weights[index % weights.size]
+        val startColor = colors[index % colors.size]
+        val endColor = colors[(index * 3 + 2) % colors.size]
+
+        val design = TextDesign(
+            styleId = index + 1,
+            fontFamily = family,
+            fontSize = 16f + (index % 11) * 1.7f,
+            fontWeight = weight,
+            letterSpacing = -0.5f + (index % 13) * 0.35f,
+            lineHeight = 1f + (index % 7) * 0.12f,
+            textColor = startColor,
+            gradientEnabled = index % 2 == 0,
+            gradientStartColor = startColor,
+            gradientEndColor = endColor,
+            gradientAngle = ((index * 37) % 360).toFloat(),
+            glow = (index % 6) * 0.18f,
+            depth = (index % 8) * 2.5f,
+            italic = index % 3 == 0
+        )
+
+        TextStylePreset(
+            id = index + 1,
+            name = if (index < names.size) {
+                names[index]
+            } else {
+                "Style ${index + 1}"
+            },
+            design = design
+        )
+    }
+}
 @Composable
 private fun TextStudioWindow(
     textDesigns: Map<String, TextDesign>,
