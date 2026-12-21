@@ -5819,11 +5819,9 @@ colors = CardDefaults.cardColors(
 
                                 Button(
     onClick = {
-        val target = selectedScreen.ifBlank {
-    initialDesignTarget.ifBlank {
-        "home"
-    }
-}
+                val target = initialDesignTarget.ifBlank {
+            "home"
+                }
 
 val targetDesign = designs[target] ?: ScreenDesign()
         onDesignChange(
