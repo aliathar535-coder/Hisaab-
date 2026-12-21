@@ -303,7 +303,7 @@ private fun defaultDesignFor(screen: String): ScreenDesign {
         )
 
         "income_card", "income_action_button" -> listOf(
-            0xFF075B42L, 0xFF0B8B5B L, 0xFF21B47AL
+            0xFF075B42L, 0xFF0B8B5BL, 0xFF21B47AL
         )
 
         "expense_card", "expense_action_button" -> listOf(
