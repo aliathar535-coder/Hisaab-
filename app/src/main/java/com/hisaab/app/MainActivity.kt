@@ -1148,7 +1148,12 @@ longPressSeconds = longPressSeconds
                     entryCardDesign = designs["pieces_entry_card"] ?: ScreenDesign(),
                     rateCardDesign = designs["pieces_rate_card"] ?: ScreenDesign(),
                     titleDesign = designs["pieces_title"] ?: ScreenDesign(),
-                    savedPiecesTitleDesign = designs["pieces_saved_title"] ?: ScreenDesign(),
+                                        savedPiecesTitleDesign = designs["pieces_saved_title"] ?: ScreenDesign(),
+                    boxLayouts = pieceBoxLayouts,
+                    onBoxLayoutChange = { key, layout ->
+                        pieceBoxLayouts = pieceBoxLayouts + (key to layout)
+                        savePieceBoxLayouts(prefs, pieceBoxLayouts)
+                    },
                     rates = rates,
                     records = records,
                     selectedPiece = selectedPiece,
@@ -3515,8 +3520,10 @@ private fun PiecePage(
     pieceTotal: Double,
         onSave: () -> Unit,
     onDeleteRate: (String) -> Unit,
-    longPressSeconds: Float,
-    onDesignTargetLongPress: (String) -> Unit
+        longPressSeconds: Float,
+    onDesignTargetLongPress: (String) -> Unit,
+    boxLayouts: Map<String, PieceBoxLayout>,
+    onBoxLayoutChange: (String, PieceBoxLayout) -> Unit
 ) {
         LazyColumn(
                 Modifier
