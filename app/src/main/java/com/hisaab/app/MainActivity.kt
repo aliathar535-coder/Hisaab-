@@ -873,6 +873,9 @@ var showTextPresetDialog by remember {
 var showClockStudio by remember {
     mutableStateOf(false)
 }
+var showTextStudio by remember {
+    mutableStateOf(false)
+}
 var clockStudioWidth by remember {
     mutableFloatStateOf(
         prefs.getFloat("clock_studio_width", 0.58f)
@@ -1595,6 +1598,14 @@ onSaveLongPressSeconds = { value ->
         }
     }
     }
+
+ if (showTextStudio) {
+    TextStudioWindow(
+        onClose = {
+            showTextStudio = false
+        }
+    )
+ }   
     
 if (showClockStudio) {
         Dialog(
@@ -4988,7 +4999,8 @@ private fun SettingsPage(
     selectedBoxTargets: Set<String> = emptySet(),
     onBoxTargetsChange: (Set<String>) -> Unit = {},
     longPressSeconds: Float = 2f,
-    onSaveLongPressSeconds: (Float) -> Unit = {}
+    onSaveLongPressSeconds: (Float) -> Unit = {},
+    onOpenTextStudio: () -> Unit = {}
 ) {
         var selectedDesignTarget by remember(initialDesignTarget) {
         mutableStateOf(initialDesignTarget.ifBlank { "home" })
@@ -5423,6 +5435,51 @@ var draftLongPressSeconds by remember(longPressSeconds) {
                     }
                 }
             }
+        }
+        item {
+    GlassCard(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable {
+                onOpenTextStudio()
+            },
+        design = designs["settings_design_menu"] ?: ScreenDesign()
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                "T",
+                color = Color(0xFF55E7FF),
+                fontSize = 30.sp,
+                fontWeight = FontWeight.ExtraBold
+            )
+
+            Spacer(Modifier.width(12.dp))
+
+            Column(Modifier.weight(1f)) {
+                Text(
+                    "TEXT STUDIO",
+                    color = Color.White,
+                    fontWeight = FontWeight.Bold
+                )
+                Text(
+                    "200+ Unique Styles और Text Effects",
+                    color = Color(0xFFD6E9FF),
+                    fontSize = 12.sp
+                )
+            }
+
+            Text(
+                "›",
+                color = Color(0xFF55E7FF),
+                fontSize = 28.sp
+            )
+        }
+    }
         }
         
         item {
@@ -10075,5 +10132,324 @@ style.gradientColors.take(5).forEach { color ->
 item.put("gradientColors", gradientArray)
 item.put("gradientAngle", style.gradientAngle)
     prefs.edit().putString(key, item.toString()).apply()
+}
+
+
+@Composable
+private fun TextStudioWindow(
+    onClose: () -> Unit
+) {
+    var offsetX by remember { mutableFloatStateOf(0f) }
+    var offsetY by remember { mutableFloatStateOf(0f) }
+    var windowWidth by remember { mutableFloatStateOf(350f) }
+    var windowHeight by remember { mutableFloatStateOf(650f) }
+
+    var activeTab by remember { mutableStateOf("text") }
+    var previewText by remember {
+        mutableStateOf("Balance: ₹45,280")
+    }
+    var fontSize by remember { mutableFloatStateOf(28f) }
+    var fontWeight by remember { mutableFloatStateOf(700f) }
+    var letterSpacing by remember { mutableFloatStateOf(0f) }
+    var textColor by remember { mutableStateOf(Color(0xFFFFD54F)) }
+    var glowEnabled by remember { mutableStateOf(true) }
+
+    Dialog(
+        onDismissRequest = onClose,
+        properties = DialogProperties(
+            usePlatformDefaultWidth = false
+        )
+    ) {
+        Box(
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.Center
+        ) {
+            Column(
+                modifier = Modifier
+                    .offset {
+                        IntOffset(
+                            offsetX.roundToInt(),
+                            offsetY.roundToInt()
+                        )
+                    }
+                    .width(windowWidth.dp)
+                    .height(windowHeight.dp)
+                    .background(
+                        Color(0xFF101A38),
+                        RoundedCornerShape(22.dp)
+                    )
+                    .border(
+                        2.dp,
+                        Color(0xFF35CFFF),
+                        RoundedCornerShape(22.dp)
+                    )
+                    .padding(10.dp)
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .pointerInput(Unit) {
+                            detectDragGestures { _, drag ->
+                                offsetX += drag.x
+                                offsetY += drag.y
+                            }
+                        },
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        "✦ TEXT STUDIO",
+                        color = Color(0xFF65E7FF),
+                        fontSize = 19.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        modifier = Modifier.weight(1f)
+                    )
+
+                    TextButton(onClick = onClose) {
+                        Text("✕", color = Color(0xFFFF647C))
+                    }
+                }
+
+                Text(
+                    "200+ UNIQUE TEXT STYLES",
+                    color = Color(0xFFFFD76A),
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Bold
+                )
+
+                Spacer(Modifier.height(10.dp))
+
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(
+                        containerColor = Color(0xFF071329)
+                    ),
+                    shape = RoundedCornerShape(16.dp)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(18.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            previewText,
+                            color = textColor,
+                            fontSize = fontSize.sp,
+                            fontWeight = if (fontWeight >= 600f) {
+                                FontWeight.Bold
+                            } else {
+                                FontWeight.Normal
+                            },
+                            letterSpacing = letterSpacing.sp,
+                            maxLines = 2
+                        )
+                    }
+                }
+
+                Spacer(Modifier.height(10.dp))
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Button(
+                        onClick = { activeTab = "text" },
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Text("T  TEXT")
+                    }
+
+                    OutlinedButton(
+                        onClick = { activeTab = "box" },
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Text("▦  BOX")
+                    }
+                }
+
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth()
+                        .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(9.dp)
+                ) {
+                    if (activeTab == "text") {
+                        Text(
+                            "QUICK STYLE PRESETS",
+                            color = Color(0xFFFFD76A),
+                            fontWeight = FontWeight.Bold
+                        )
+
+                        Text(
+                            "Neon Glow  •  Gold Foil  •  Metallic 3D",
+                            color = Color.White,
+                            fontSize = 12.sp
+                        )
+                        Text(
+                            "Gradient Fade  •  Vintage  •  Glass",
+                            color = Color.White,
+                            fontSize = 12.sp
+                        )
+
+                        OutlinedButton(
+                            onClick = {
+                                previewText = "पीस का हिसाब: ₹12,850"
+                            },
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text("Preview Text बदलें")
+                        }
+
+                        Text(
+                            "TEXT SIZE: ${fontSize.toInt()}",
+                            color = Color.White
+                        )
+                        Slider(
+                            value = fontSize,
+                            onValueChange = { fontSize = it },
+                            valueRange = 12f..60f
+                        )
+
+                        Text(
+                            "WEIGHT: ${fontWeight.toInt()}",
+                            color = Color.White
+                        )
+                        Slider(
+                            value = fontWeight,
+                            onValueChange = { fontWeight = it },
+                            valueRange = 100f..900f
+                        )
+
+                        Text(
+                            "LETTER SPACING",
+                            color = Color.White
+                        )
+                        Slider(
+                            value = letterSpacing,
+                            onValueChange = { letterSpacing = it },
+                            valueRange = -2f..8f
+                        )
+
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                "Text Glow",
+                                color = Color.White,
+                                modifier = Modifier.weight(1f)
+                            )
+                            Switch(
+                                checked = glowEnabled,
+                                onCheckedChange = {
+                                    glowEnabled = it
+                                }
+                            )
+                        }
+
+                        Row(
+                            horizontalArrangement =
+                                Arrangement.spacedBy(8.dp)
+                        ) {
+                            listOf(
+                                Color.White,
+                                Color(0xFFFFD54F),
+                                Color(0xFF00E5FF),
+                                Color(0xFFFF4081),
+                                Color(0xFF69F0AE),
+                                Color(0xFFB388FF)
+                            ).forEach { color ->
+                                Box(
+                                    modifier = Modifier
+                                        .size(30.dp)
+                                        .background(
+                                            color,
+                                            CircleShape
+                                        )
+                                        .border(
+                                            1.dp,
+                                            Color.White,
+                                            CircleShape
+                                        )
+                                        .clickable {
+                                            textColor = color
+                                        }
+                                )
+                            }
+                        }
+                    } else {
+                        Text(
+                            "BOX SETTING",
+                            color = Color(0xFFFFD76A),
+                            fontWeight = FontWeight.Bold
+                        )
+
+                        Text(
+                            "Frosted Glass • Neon Border",
+                            color = Color.White
+                        )
+                        Text(
+                            "Metallic • 3D Embossed",
+                            color = Color.White
+                        )
+
+                        Text(
+                            "यहाँ केवल बॉक्स का Background बदलेगा।",
+                            color = Color(0xFFB9DFFF),
+                            fontSize = 12.sp
+                        )
+                    }
+                }
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    TextButton(
+                        onClick = {
+                            fontSize = 28f
+                            fontWeight = 700f
+                            letterSpacing = 0f
+                            textColor = Color(0xFFFFD54F)
+                            glowEnabled = true
+                            previewText = "Balance: ₹45,280"
+                        }
+                    ) {
+                        Text("Reset", color = Color(0xFFFF8295))
+                    }
+
+                    Text(
+                        "APPLY TO SELECTED",
+                        color = Color(0xFF69F0AE),
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 11.sp
+                    )
+                }
+
+                Box(
+                    modifier = Modifier.fillMaxWidth(),
+                    contentAlignment = Alignment.BottomEnd
+                ) {
+                    Text(
+                        "◢",
+                        color = Color(0xFF55E7FF),
+                        fontSize = 27.sp,
+                        modifier = Modifier.pointerInput(Unit) {
+                            detectDragGestures { _, drag ->
+                                windowWidth = (
+                                    windowWidth + drag.x
+                                ).coerceIn(280f, 390f)
+
+                                windowHeight = (
+                                    windowHeight + drag.y
+                                ).coerceIn(420f, 780f)
+                            }
+                        }
+                    )
+                }
+            }
+        }
+    }
 }
 
