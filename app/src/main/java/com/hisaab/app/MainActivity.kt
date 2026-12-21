@@ -237,7 +237,26 @@ private val designPresets = designCategories.flatMapIndexed { categoryIndex, cat
     }
 }
 
-
+private val boxDesignTargets = listOf(
+    "balance_card",
+    "income_card",
+    "expense_card",
+    "main_buttons",
+    "home_title",
+    "home_recent_card",
+    "pieces_title",
+    "pieces_entry_card",
+    "pieces_rate_card",
+    "pieces_saved_title",
+    "history_title",
+    "history_piece_card",
+    "history_entry_card",
+    "settings_header",
+    "settings_rate_card",
+    "settings_rates_menu",
+    "settings_design_menu",
+    "settings_gradient_menu"
+)
 
 private val designScreens = listOf(
     "home",
@@ -751,10 +770,14 @@ var entryHistoryStyle by remember {
 }
 
 
+var selectedBoxTargets by remember {
+    mutableStateOf<Set<String>>(emptySet())
+}
+
 val updateScreenDesign: (String, ScreenDesign) -> Unit =
     { screen, design ->
         val updated = if (screen == "__all__") {
-            designScreens.fold(designs) { result, target ->
+            selectedBoxTargets.fold(designs) { result, target ->
                 val current = result[target] ?: ScreenDesign()
                 result + (
                     target to current.copy(
@@ -766,8 +789,8 @@ val updateScreenDesign: (String, ScreenDesign) -> Unit =
                         gradientAngle = design.gradientAngle,
                         depth = design.depth,
                         glow = design.glow,
-                        gradientEnabled = true,
-                        textGradientEnabled = true
+                        shading = design.shading,
+                        gradientEnabled = true
                     )
                 )
             }
@@ -1356,7 +1379,9 @@ longPressSeconds = longPressSeconds
             pieceRate = ""
         }
     },
-    initialDesignTarget = selectedDesignTarget
+    initialDesignTarget = selectedDesignTarget,
+    selectedBoxTargets = selectedBoxTargets,
+onBoxTargetsChange = { selectedBoxTargets = it },
 )
 }
     if (showSettingsPanel) {
@@ -1540,6 +1565,8 @@ longPressSeconds = longPressSeconds
                         }
                     },
                     initialDesignTarget = selectedDesignTarget,
+                    selectedBoxTargets = selectedBoxTargets,
+onBoxTargetsChange = { selectedBoxTargets = it },
 longPressSeconds = longPressSeconds,
 onSaveLongPressSeconds = { value ->
     longPressSeconds = value.coerceIn(0.5f, 5f)
@@ -4942,8 +4969,10 @@ private fun SettingsPage(
     onPieceRate: (String) -> Unit,
     onSaveRate: () -> Unit,
     initialDesignTarget: String = "",
-longPressSeconds: Float = 2f,
-onSaveLongPressSeconds: (Float) -> Unit = {}
+    selectedBoxTargets: Set<String> = emptySet(),
+    onBoxTargetsChange: (Set<String>) -> Unit = {},
+    longPressSeconds: Float = 2f,
+    onSaveLongPressSeconds: (Float) -> Unit = {}
 ) {
         var selectedDesignTarget by remember(initialDesignTarget) {
         mutableStateOf(initialDesignTarget.ifBlank { "home" })
