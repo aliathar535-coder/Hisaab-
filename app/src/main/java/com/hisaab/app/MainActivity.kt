@@ -119,7 +119,23 @@ private data class ScreenDesign(
     val textGradientEnabled: Boolean = false,
     val textDepth: Float = 0f,
     val windowOverlayAlpha: Float = 0.35f)
-    private data class PieceBoxLayout(
+    private data class TextDesign(
+    val styleId: Int = 0,
+    val fontFamily: String = "sans",
+    val fontSize: Float = 18f,
+    val fontWeight: Int = 700,
+    val letterSpacing: Float = 0f,
+    val lineHeight: Float = 1.1f,
+    val textColor: Long = 0xFFFFFFFFL,
+    val gradientEnabled: Boolean = false,
+    val gradientStartColor: Long = 0xFFFFD54FL,
+    val gradientEndColor: Long = 0xFF00D4FFL,
+    val gradientAngle: Float = 0f,
+    val glow: Float = 0f,
+    val depth: Float = 0f,
+    val italic: Boolean = false
+)
+   private data class PieceBoxLayout(
     val x: Float = 0f,
     val y: Float = 0f,
     val width: Float = 0f,
@@ -767,6 +783,17 @@ private fun HisaabApp() {
 var designs by remember {
     mutableStateOf(loadDesigns(prefs))
 }
+
+var textDesigns by remember {
+    mutableStateOf(loadTextDesigns(prefs))
+}
+
+val updateTextDesign: (String, TextDesign) -> Unit =
+    { target, design ->
+        val updated = textDesigns + (target to design)
+        textDesigns = updated
+        saveTextDesigns(prefs, updated)
+    }
 
 var pieceBoxLayouts by remember {
     mutableStateOf(loadPieceBoxLayouts(prefs))
@@ -1605,13 +1632,15 @@ onOpenTextStudio = {
     }
     }
 
- if (showTextStudio) {
+if (showTextStudio) {
     TextStudioWindow(
+        textDesigns = textDesigns,
+        onTextDesignChange = updateTextDesign,
         onClose = {
             showTextStudio = false
         }
     )
- }   
+}
     
 if (showClockStudio) {
         Dialog(
@@ -10140,9 +10169,84 @@ item.put("gradientAngle", style.gradientAngle)
     prefs.edit().putString(key, item.toString()).apply()
 }
 
+private fun loadTextDesigns(
+    prefs: android.content.SharedPreferences
+): Map<String, TextDesign> {
+    return try {
+        val json = JSONObject(
+            prefs.getString("text_designs", "{}") ?: "{}"
+        )
+        val result = mutableMapOf<String, TextDesign>()
+        val keys = json.keys()
+
+        while (keys.hasNext()) {
+            val key = keys.next()
+            val item = json.optJSONObject(key) ?: continue
+
+            result[key] = TextDesign(
+                styleId = item.optInt("styleId", 0),
+                fontFamily = item.optString("fontFamily", "sans"),
+                fontSize = item.optDouble("fontSize", 18.0).toFloat(),
+                fontWeight = item.optInt("fontWeight", 700),
+                letterSpacing = item.optDouble("letterSpacing", 0.0).toFloat(),
+                lineHeight = item.optDouble("lineHeight", 1.1).toFloat(),
+                textColor = item.optLong("textColor", 0xFFFFFFFFL),
+                gradientEnabled = item.optBoolean("gradientEnabled", false),
+                gradientStartColor = item.optLong(
+                    "gradientStartColor", 0xFFFFD54FL
+                ),
+                gradientEndColor = item.optLong(
+                    "gradientEndColor", 0xFF00D4FFL
+                ),
+                gradientAngle = item.optDouble("gradientAngle", 0.0).toFloat(),
+                glow = item.optDouble("glow", 0.0).toFloat(),
+                depth = item.optDouble("depth", 0.0).toFloat(),
+                italic = item.optBoolean("italic", false)
+            )
+        }
+
+        result
+    } catch (_: Exception) {
+        emptyMap()
+    }
+}
+
+private fun saveTextDesigns(
+    prefs: android.content.SharedPreferences,
+    designs: Map<String, TextDesign>
+) {
+    val json = JSONObject()
+
+    designs.forEach { (key, design) ->
+        val item = JSONObject()
+
+        item.put("styleId", design.styleId)
+        item.put("fontFamily", design.fontFamily)
+        item.put("fontSize", design.fontSize)
+        item.put("fontWeight", design.fontWeight)
+        item.put("letterSpacing", design.letterSpacing)
+        item.put("lineHeight", design.lineHeight)
+        item.put("textColor", design.textColor)
+        item.put("gradientEnabled", design.gradientEnabled)
+        item.put("gradientStartColor", design.gradientStartColor)
+        item.put("gradientEndColor", design.gradientEndColor)
+        item.put("gradientAngle", design.gradientAngle)
+        item.put("glow", design.glow)
+        item.put("depth", design.depth)
+        item.put("italic", design.italic)
+
+        json.put(key, item)
+    }
+
+    prefs.edit()
+        .putString("text_designs", json.toString())
+        .apply()
+}
 
 @Composable
 private fun TextStudioWindow(
+    textDesigns: Map<String, TextDesign>,
+    onTextDesignChange: (String, TextDesign) -> Unit,
     onClose: () -> Unit
 ) {
     var offsetX by remember { mutableFloatStateOf(0f) }
