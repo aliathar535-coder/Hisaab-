@@ -3578,7 +3578,7 @@ private fun PieceBoxFrame(
                 androidx.compose.ui.platform.LocalDensity provides
                     androidx.compose.ui.unit.Density(
                        density = density * layoutScale,
-                        fontScale = localDensity.fontScale * contentScale
+                        fontScale = localDensity.fontScale * (contentScale / layoutScale)
                     )
             ) {
                 content(cardModifier)
@@ -3702,7 +3702,7 @@ private fun PiecePage(
 ) {
         LazyColumn(
                 Modifier
-            .fillMaxSize()
+            .fillMaxSize(),
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
