@@ -6098,34 +6098,25 @@ colors = CardDefaults.cardColors(
 
                                 Button(
     onClick = {
-                val target = selectedDesignTarget
-                    .ifBlank { "home" }
-
-                val targetDesign =
-                    designs[target] ?: ScreenDesign()
+    if (selectedBoxTargets.isNotEmpty()) {
         onDesignChange(
-            target,
-            targetDesign.copy(
-                color1 = gradientWindowDesign.color1,
-                color2 = gradientWindowDesign.color2,
-                colors = gradientWindowDesign.colors,
-                colorPositions = gradientWindowDesign.colorPositions,
-                gradientType = gradientWindowDesign.gradientType,
-                gradientAngle = gradientWindowDesign.gradientAngle,
-                depth = gradientWindowDesign.depth,
-                glow = gradientWindowDesign.glow,
-                shading = gradientWindowDesign.shading,
-                gradientEnabled = true,
-                textGradientEnabled = true
+            "__all__",
+            gradientWindowDesign.copy(
+                gradientEnabled = true
             )
         )
+
+        gradientPanel = ""
+        showGradientWindow = false
+    }
+},
 
         gradientPanel = ""
         showGradientWindow = false
     },
     modifier = Modifier.fillMaxWidth()
 ) {
-    Text("✓ चुनी हुई जगह पर APPLY करें")
+    Text("✓ चुने हुए ${selectedBoxTargets.size} बॉक्स पर APPLY करें")
                                 }
                               }
                             else -> {
