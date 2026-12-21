@@ -854,9 +854,13 @@ val entryTotal = entrySelectedRate * entryQty
     Modifier
         .fillMaxSize()
         .then(
-            if (page == 0) {
+                        if (page == 0) {
                 Modifier.designBackground(
                     designs["home"] ?: ScreenDesign()
+                )
+            } else if (page == 2) {
+                Modifier.designBackground(
+                    designs["pieces"] ?: ScreenDesign()
                 )
             } else {
                 Modifier.background(
@@ -3257,19 +3261,11 @@ private fun Modifier.hisaabLongPress(
     target: String,
     onLongPress: (String) -> Unit
 ): Modifier = pointerInput(seconds, target, onLongPress) {
-    awaitEachGesture {
-        val down = awaitFirstDown(
-            requireUnconsumed = target == "home"
-        )
-
-        down.consume()
-
-        val longPress = awaitLongPressOrCancellation(down.id)
-
-        if (longPress != null) {
+    detectTapGestures(
+        onLongPress = {
             onLongPress(target)
         }
-    }
+    )
 }
 @Composable
 private fun HomePage(
@@ -3478,9 +3474,8 @@ private fun PiecePage(
     onDesignTargetLongPress: (String) -> Unit
 ) {
         LazyColumn(
-        Modifier
+                Modifier
             .fillMaxSize()
-            .designBackground(design)
             .hisaabLongPress(
                 longPressSeconds,
                 "pieces",
