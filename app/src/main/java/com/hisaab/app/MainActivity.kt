@@ -276,75 +276,66 @@ private val designScreens = listOf(
 private fun defaultDesignFor(screen: String): ScreenDesign {
     val colors = when (screen) {
         "home" -> listOf(
-            0xFF163B5CL, 0xFF245B78L, 0xFF347C8EL
+            0xFF102B55L, 0xFF174A78L, 0xFF087E8BL
         )
-        "history" -> listOf(
-            0xFF342B62L, 0xFF51427FL, 0xFF765B9CL
-        )
-        "settings" -> listOf(
-            0xFFEDE5F9L, 0xFFDCD0F0L, 0xFFCFC1E9L
-        )
-        "pieces" -> listOf(
-            0xFFE8F5FBL, 0xFFD7EDF6L, 0xFFC7E5F0L
-        )
-        "income_card", "income_action_button" -> listOf(
-            0xFFDDF5E9L, 0xFFBDEBD2L, 0xFFA5DFC1L
-        )
-        "expense_card", "expense_action_button" -> listOf(
-            0xFFFFF0E4L, 0xFFFFDEC8L, 0xFFFFD0B0L
-        )
-        "balance_card" -> listOf(
-            0xFFDDF5F4L, 0xFFC2EAE8L, 0xFFA8DEDBL
-        )
-        "pieces_title" -> listOf(
-            0xFFDDF0FBL, 0xFFC8E5F5L
-        )
-        "pieces_entry_card", "pieces_rate_card" -> listOf(
-            0xFFE9F6FBL, 0xFFD7EDF5L
-        )
-        "pieces_saved_title" -> listOf(
-            0xFFF0E8FBL, 0xFFE2D5F5L
-        )
-        "history_piece_card", "history_entry_card" -> listOf(
-            0xFFE9E7F8L, 0xFFDCD9F1L
-        )
+
+        "history", "history_piece_card", "history_entry_card",
         "history_title" -> listOf(
-            0xFFE5E0F8L, 0xFFD4C9F0L
+            0xFF35205FL, 0xFF56358AL, 0xFF8052A0L
         )
+
+        "settings", "settings_header", "settings_menu",
+        "settings_design_menu", "settings_gradient_menu",
+        "settings_rates_menu" -> listOf(
+            0xFF39205FL, 0xFF633A91L, 0xFF9256A8L
+        )
+
+        "pieces", "pieces_title" -> listOf(
+            0xFF064B62L, 0xFF087E8BL, 0xFF16A6A0L
+        )
+
+        "pieces_entry_card", "pieces_rate_card" -> listOf(
+            0xFF075B70L, 0xFF087F91L, 0xFF20A6A0L
+        )
+
+        "pieces_saved_title" -> listOf(
+            0xFF254A78L, 0xFF386DB0L, 0xFF548FD0L
+        )
+
+        "income_card", "income_action_button" -> listOf(
+            0xFF075B42L, 0xFF0B8B5B L, 0xFF21B47AL
+        )
+
+        "expense_card", "expense_action_button" -> listOf(
+            0xFF7A2B25L, 0xFFC34A36L, 0xFFE87842L
+        )
+
+        "balance_card" -> listOf(
+            0xFF07566BL, 0xFF078B9BL, 0xFF20B8B0L
+        )
+
         "main_buttons" -> listOf(
-            0xFF244B70L, 0xFF34769AL
+            0xFF183B68L, 0xFF245F91L, 0xFF3689B0L
         )
+
         "entry_dialog" -> listOf(
-            0xFFE8F4F9L, 0xFFD8EAF3L
+            0xFF183B58L, 0xFF245E78L, 0xFF328B91L
         )
+
         else -> listOf(
-            0xFFE8F2F8L, 0xFFD7E8F2L
+            0xFF24466BL, 0xFF386E91L, 0xFF438FA0L
         )
     }
 
-    val darkBackground = screen == "home" ||
-        screen == "history" ||
-        screen == "main_buttons" ||
-        screen == "income_action_button" ||
-        screen == "expense_action_button"
-
-    val textColor = if (darkBackground) {
-        0xFFFFFFFFL
-    } else {
-        0xFF173B55L
-    }
-
-    val secondaryColor = if (darkBackground) {
-        0xFFE0ECF5L
-    } else {
-        0xFF526D80L
-    }
+    val textColor = 0xFFFFFFFFL
+    val secondaryColor = 0xFFE3F2F8L
 
     val accentColor = when {
-        screen.contains("income") -> 0xFF087C50L
-        screen.contains("expense") -> 0xFFC45128L
-        screen.contains("history") -> 0xFF7052A0L
-        else -> 0xFF167C91L
+        screen.contains("income") -> 0xFF70F0B0L
+        screen.contains("expense") -> 0xFFFFB18AL
+        screen.contains("history") -> 0xFFE0B8FFL
+        screen.contains("settings") -> 0xFFE8C8FFL
+        else -> 0xFF8CEBEBL
     }
 
     return ScreenDesign(
@@ -359,13 +350,14 @@ private fun defaultDesignFor(screen: String): ScreenDesign {
         subtitleTextColor = secondaryColor,
         bodyTextColor = textColor,
         iconColor = accentColor,
-        windowBackgroundColor = 0xFF173B55L,
+        windowBackgroundColor = 0xFF172C4AL,
         windowTextColor = 0xFFFFFFFFL,
-        windowSecondaryTextColor = 0xFFDCEAF4L,
-        optionCardColor = 0xFF294F6BL,
+        windowSecondaryTextColor = 0xFFE3F2F8L,
+        optionCardColor = 0xFF294F75L,
         optionTextColor = 0xFFFFFFFFL
     )
 }
+            
 
 private data class PieceRecord(
     val name: String,
@@ -9575,12 +9567,36 @@ private fun loadDesigns(
                     item.optLong("color2", defaultDesign.color2)
                 )
 
-            val oldDefaultPalette = listOf(
-                0xFF4D8CA6L,
-                0xFF334270L
-            )
+val oldDefaultPalette = listOf(
+    0xFF4D8CA6L,
+    0xFF334270L
+)
 
-            val isOldDefault = storedColors == oldDefaultPalette
+val previousDefaultPalette = when (screen) {
+    "home" -> listOf(0xFF163B5CL, 0xFF245B78L, 0xFF347C8EL)
+    "history" -> listOf(0xFF342B62L, 0xFF51427FL, 0xFF765B9CL)
+    "settings" -> listOf(0xFFEDE5F9L, 0xFFDCD0F0L, 0xFFCFC1E9L)
+    "pieces" -> listOf(0xFFE8F5FBL, 0xFFD7EDF6L, 0xFFC7E5F0L)
+    "income_card", "income_action_button" ->
+        listOf(0xFFDDF5E9L, 0xFFBDEBD2L, 0xFFA5DFC1L)
+    "expense_card", "expense_action_button" ->
+        listOf(0xFFFFF0E4L, 0xFFFFDEC8L, 0xFFFFD0B0L)
+    "balance_card" -> listOf(0xFFDDF5F4L, 0xFFC2EAE8L, 0xFFA8DEDBL)
+    "pieces_title" -> listOf(0xFFDDF0FBL, 0xFFC8E5F5L)
+    "pieces_entry_card", "pieces_rate_card" ->
+        listOf(0xFFE9F6FBL, 0xFFD7EDF5L)
+    "pieces_saved_title" -> listOf(0xFFF0E8FBL, 0xFFE2D5F5L)
+    "history_piece_card", "history_entry_card" ->
+        listOf(0xFFE9E7F8L, 0xFFDCD9F1L)
+    "history_title" -> listOf(0xFFE5E0F8L, 0xFFD4C9F0L)
+    "main_buttons" -> listOf(0xFF244B70L, 0xFF34769AL)
+    "entry_dialog" -> listOf(0xFFE8F4F9L, 0xFFD8EAF3L)
+    else -> listOf(0xFFE8F2F8L, 0xFFD7E8F2L)
+}
+
+val isOldDefault =
+    storedColors == oldDefaultPalette ||
+    storedColors == previousDefaultPalette
 
             val colorList = if (isOldDefault) {
                 defaultDesign.colors
