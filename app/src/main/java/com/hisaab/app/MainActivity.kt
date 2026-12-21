@@ -1401,6 +1401,9 @@ longPressSeconds = longPressSeconds
     initialDesignTarget = selectedDesignTarget,
     selectedBoxTargets = selectedBoxTargets,
 onBoxTargetsChange = { selectedBoxTargets = it },
+onOpenTextStudio = {
+    showTextStudio = true
+},
 )
 }
     if (showSettingsPanel) {
@@ -1592,8 +1595,11 @@ onSaveLongPressSeconds = { value ->
     prefs.edit()
         .putFloat("long_press_seconds", longPressSeconds)
         .apply()
+},
+onOpenTextStudio = {
+    showTextStudio = true
 }
-                )
+)
             }
         }
     }
