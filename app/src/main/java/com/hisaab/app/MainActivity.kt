@@ -3517,11 +3517,17 @@ private fun PieceBoxFrame(
         modifier = Modifier.fillMaxWidth()
     ) {
         val availableWidth = maxWidth.value
-        val currentWidth = if (layout.width > 0f) {
-            layout.width.coerceAtMost(availableWidth)
-        } else {
-            availableWidth
-        }
+
+        val defaultWidth = (availableWidth * 0.92f)
+            .coerceAtLeast(140f)
+
+        val currentWidth = (
+            if (layout.width > 0f) layout.width
+            else defaultWidth
+        ).coerceIn(
+            140f,
+            availableWidth.coerceAtLeast(140f)
+        )
 
         val frameModifier = Modifier
             .offset {
@@ -3530,13 +3536,7 @@ private fun PieceBoxFrame(
                     (layout.y * density).roundToInt()
                 )
             }
-            .then(
-                if (layout.width > 0f) {
-                    Modifier.width(currentWidth.dp)
-                } else {
-                    Modifier.fillMaxWidth()
-                }
-            )
+            .width(currentWidth.dp)
             .then(
                 if (layout.height > 0f) {
                     Modifier.height(layout.height.dp)
@@ -3546,6 +3546,7 @@ private fun PieceBoxFrame(
             )
 
         Box(frameModifier) {
+
             val cardModifier = if (layout.height > 0f) {
                 Modifier
                     .fillMaxSize()
@@ -3556,6 +3557,7 @@ private fun PieceBoxFrame(
 
             content(cardModifier)
 
+            // MOVE HANDLE
             Box(
                 modifier = Modifier
                     .align(Alignment.TopEnd)
@@ -3570,10 +3572,11 @@ private fun PieceBoxFrame(
                             change.consume()
 
                             val old = latestLayout
+
                             val width = if (old.width > 0f) {
                                 old.width
                             } else {
-                                availableWidth
+                                defaultWidth
                             }
 
                             val newX = (
@@ -3589,7 +3592,10 @@ private fun PieceBoxFrame(
 
                             latestChange(
                                 key,
-                                old.copy(x = newX, y = newY)
+                                old.copy(
+                                    x = newX,
+                                    y = newY
+                                )
                             )
                         }
                     },
@@ -3598,6 +3604,7 @@ private fun PieceBoxFrame(
                 Text("↕", color = Color.White)
             }
 
+            // RESIZE HANDLE
             Box(
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
@@ -3612,11 +3619,13 @@ private fun PieceBoxFrame(
                             change.consume()
 
                             val old = latestLayout
+
                             val oldWidth = if (old.width > 0f) {
                                 old.width
                             } else {
-                                availableWidth
+                                defaultWidth
                             }
+
                             val oldHeight = if (old.height > 0f) {
                                 old.height
                             } else {
@@ -3656,6 +3665,7 @@ private fun PieceBoxFrame(
         }
     }
 }
+
 @Composable
 private fun PiecePage(
     design: ScreenDesign,
@@ -3690,14 +3700,19 @@ private fun PiecePage(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item {
-                                    GlassCard(
-                modifier = Modifier.hisaabLongPress(
-                    longPressSeconds,
-                    "pieces_title",
-                    onDesignTargetLongPress
-                ),
-                design = titleDesign
-            ) {
+                                    PieceBoxFrame(
+    key = "pieces_title",
+    layout = boxLayouts["pieces_title"] ?: PieceBoxLayout(),
+    onLayoutChange = onBoxLayoutChange
+) { boxModifier ->
+    GlassCard(
+        modifier = boxModifier.hisaabLongPress(
+            longPressSeconds,
+            "pieces_title",
+            onDesignTargetLongPress
+        ),
+        design = titleDesign
+    ) {
                 Text(
     "पीस का हिसाब",
     color = if (titleDesign.gradientEnabled) Color.Unspecified else Color(titleDesign.titleTextColor),
@@ -3705,15 +3720,21 @@ private fun PiecePage(
     fontWeight = FontWeight.Bold
 )
             }
+            } // PIECE_TITLE_FRAME_END
 
-                        GlassCard(
-                modifier = Modifier.hisaabLongPress(
-                    longPressSeconds,
-                    "pieces_entry_card",
-                    onDesignTargetLongPress
-                ),
-                design = entryCardDesign
-            ) {
+                        PieceBoxFrame(
+    key = "pieces_entry_card",
+    layout = boxLayouts["pieces_entry_card"] ?: PieceBoxLayout(),
+    onLayoutChange = onBoxLayoutChange
+) { boxModifier ->
+    GlassCard(
+        modifier = boxModifier.hisaabLongPress(
+            longPressSeconds,
+            "pieces_entry_card",
+            onDesignTargetLongPress
+        ),
+        design = entryCardDesign
+    ) {
 
                 Text(
     "सेव किए हुए पीस का नाम चुनें",
@@ -3807,24 +3828,31 @@ textStyle = LocalTextStyle.current.copy(
 )
                 }
             }
+          } // PIECE_ENTRY_FRAME_END
         }
 
-                item {
-                        GlassCard(
-                modifier = Modifier.hisaabLongPress(
-                    longPressSeconds,
-                    "pieces_saved_title",
-                    onDesignTargetLongPress
-                ),
-                design = savedPiecesTitleDesign
-            ) {
-                Text(
-    "सेव किए हुए पीस",
-    color = if (savedPiecesTitleDesign.gradientEnabled) Color.Unspecified else Color(savedPiecesTitleDesign.titleTextColor),
-    fontWeight = FontWeight.Bold
-)
-            }
+item {
+    PieceBoxFrame(
+        key = "pieces_saved_title",
+        layout = boxLayouts["pieces_saved_title"] ?: PieceBoxLayout(),
+        onLayoutChange = onBoxLayoutChange
+    ) { boxModifier ->
+        GlassCard(
+            modifier = boxModifier.hisaabLongPress(
+                longPressSeconds,
+                "pieces_saved_title",
+                onDesignTargetLongPress
+            ),
+            design = savedPiecesTitleDesign
+        ) {
+            Text(
+                "सेव किए हुए पीस",
+                color = if (savedPiecesTitleDesign.gradientEnabled) Color.Unspecified else Color(savedPiecesTitleDesign.titleTextColor),
+                fontWeight = FontWeight.Bold
+            )
         }
+    }
+}
         items(rates) { rate ->
                         GlassCard(
                 modifier = Modifier.hisaabLongPress(
