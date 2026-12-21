@@ -10470,15 +10470,23 @@ private fun TextStudioWindow(
             styleRow.forEach { preset ->
                 Card(
                     modifier = Modifier
-                        .weight(1f)
-                        .clickable {
-    selectedStyleId = preset.id
-    fontSize = preset.design.fontSize
-    fontWeight = preset.design.fontWeight.toFloat()
-    letterSpacing = preset.design.letterSpacing
-    textColor = Color(preset.design.textColor)
-    glowEnabled = preset.design.glow > 0f
-},
+    .weight(1f)
+    .clickable {
+        selectedStyleId = preset.id
+        fontSize = preset.design.fontSize
+        fontWeight = preset.design.fontWeight.toFloat()
+        letterSpacing = preset.design.letterSpacing
+        textColor = Color(preset.design.textColor)
+        glowEnabled = preset.design.glow > 0f
+    }
+    .border(
+        2.dp,
+        if (selectedStyleId == preset.id)
+            Color(0xFF35CFFF)
+        else
+            Color.Transparent,
+        RoundedCornerShape(10.dp)
+    ),
                     colors = CardDefaults.cardColors(
                         containerColor = Color(0xFF203958)
                     ),
