@@ -273,6 +273,100 @@ private val designScreens = listOf(
     "gradient_window"
 )
 
+private fun defaultDesignFor(screen: String): ScreenDesign {
+    val colors = when (screen) {
+        "home" -> listOf(
+            0xFF163B5CL, 0xFF245B78L, 0xFF347C8EL
+        )
+        "history" -> listOf(
+            0xFF342B62L, 0xFF51427FL, 0xFF765B9CL
+        )
+        "settings" -> listOf(
+            0xFFEDE5F9L, 0xFFDCD0F0L, 0xFFCFC1E9L
+        )
+        "pieces" -> listOf(
+            0xFFE8F5FBL, 0xFFD7EDF6L, 0xFFC7E5F0L
+        )
+        "income_card", "income_action_button" -> listOf(
+            0xFFDDF5E9L, 0xFFBDEBD2L, 0xFFA5DFC1L
+        )
+        "expense_card", "expense_action_button" -> listOf(
+            0xFFFFF0E4L, 0xFFFFDEC8L, 0xFFFFD0B0L
+        )
+        "balance_card" -> listOf(
+            0xFFDDF5F4L, 0xFFC2EAE8L, 0xFFA8DEDBL
+        )
+        "pieces_title" -> listOf(
+            0xFFDDF0FBL, 0xFFC8E5F5L
+        )
+        "pieces_entry_card", "pieces_rate_card" -> listOf(
+            0xFFE9F6FBL, 0xFFD7EDF5L
+        )
+        "pieces_saved_title" -> listOf(
+            0xFFF0E8FBL, 0xFFE2D5F5L
+        )
+        "history_piece_card", "history_entry_card" -> listOf(
+            0xFFE9E7F8L, 0xFFDCD9F1L
+        )
+        "history_title" -> listOf(
+            0xFFE5E0F8L, 0xFFD4C9F0L
+        )
+        "main_buttons" -> listOf(
+            0xFF244B70L, 0xFF34769AL
+        )
+        "entry_dialog" -> listOf(
+            0xFFE8F4F9L, 0xFFD8EAF3L
+        )
+        else -> listOf(
+            0xFFE8F2F8L, 0xFFD7E8F2L
+        )
+    }
+
+    val darkBackground = screen == "home" ||
+        screen == "history" ||
+        screen == "main_buttons" ||
+        screen == "income_action_button" ||
+        screen == "expense_action_button"
+
+    val textColor = if (darkBackground) {
+        0xFFFFFFFFL
+    } else {
+        0xFF173B55L
+    }
+
+    val secondaryColor = if (darkBackground) {
+        0xFFE0ECF5L
+    } else {
+        0xFF526D80L
+    }
+
+    val accentColor = when {
+        screen.contains("income") -> 0xFF087C50L
+        screen.contains("expense") -> 0xFFC45128L
+        screen.contains("history") -> 0xFF7052A0L
+        else -> 0xFF167C91L
+    }
+
+    return ScreenDesign(
+        enabled = false,
+        gradientEnabled = true,
+        color1 = colors.first(),
+        color2 = colors.last(),
+        colors = colors,
+        gradientAngle = 45f,
+        gradientType = "linear",
+        titleTextColor = textColor,
+        subtitleTextColor = secondaryColor,
+        bodyTextColor = textColor,
+        iconColor = accentColor,
+        windowBackgroundColor = 0xFF173B55L,
+        windowTextColor = 0xFFFFFFFFL,
+        windowSecondaryTextColor = 0xFFDCEAF4L,
+        optionCardColor = 0xFF294F6BL,
+        optionTextColor = 0xFFFFFFFFL
+    )
+}
+
 private data class PieceRecord(
     val name: String,
     val rate: Double,
@@ -9463,22 +9557,36 @@ private fun loadDesigns(
     }
 
     return allDesignKeys.associateWith { screen ->
+        val defaultDesign = defaultDesignFor(screen)
         val item = json.optJSONObject(screen)
 
         if (item == null) {
-            ScreenDesign()
+            defaultDesign
         } else {
             val savedColors = item.optJSONArray("colors")
 
-            val colorList = savedColors?.let { array ->
+            val storedColors = savedColors?.let { array ->
                 (0 until array.length())
                     .map { array.optLong(it) }
                     .take(20)
             }?.takeIf { it.isNotEmpty() }
                 ?: listOf(
-                    item.optLong("color1", 0xFF4D8CA6L),
-                    item.optLong("color2", 0xFF334270L)
+                    item.optLong("color1", defaultDesign.color1),
+                    item.optLong("color2", defaultDesign.color2)
                 )
+
+            val oldDefaultPalette = listOf(
+                0xFF4D8CA6L,
+                0xFF334270L
+            )
+
+            val isOldDefault = storedColors == oldDefaultPalette
+
+            val colorList = if (isOldDefault) {
+                defaultDesign.colors
+            } else {
+                storedColors
+            }
 
             val savedPositions =
                 item.optJSONArray("colorPositions")?.let { array ->
@@ -9496,14 +9604,24 @@ private fun loadDesigns(
                 }
 
             ScreenDesign(
-                enabled = item.optBoolean("enabled", false),
-                                gradientEnabled = item.optBoolean(
-                    "gradientEnabled",
-                    colorList != listOf(0xFF4D8CA6L, 0xFF334270L) ||
-                        item.optString("gradientType", "linear") != "linear"
+                enabled = item.optBoolean(
+                    "enabled",
+                    defaultDesign.enabled
                 ),
-                color1 = item.optLong("color1", 0x664D8CA6L),
-                color2 = item.optLong("color2", 0x44334270L),
+                gradientEnabled = item.optBoolean(
+                    "gradientEnabled",
+                    defaultDesign.gradientEnabled
+                ) || isOldDefault,
+                color1 = if (isOldDefault) {
+                    defaultDesign.color1
+                } else {
+                    item.optLong("color1", defaultDesign.color1)
+                },
+                color2 = if (isOldDefault) {
+                    defaultDesign.color2
+                } else {
+                    item.optLong("color2", defaultDesign.color2)
+                },
                 colors = colorList,
                 transparency = item.optDouble(
                     "transparency", 0.65
@@ -9516,34 +9634,78 @@ private fun loadDesigns(
                     "gradientAngle", 45.0
                 ).toFloat(),
                 gradientType = item.optString(
-                    "gradientType", "linear"
+                    "gradientType",
+                    defaultDesign.gradientType
                 ),
                 shading = item.optDouble(
                     "shading", 0.35
                 ).toFloat(),
                 colorPositions = positions,
                 windowBackgroundColor = item.optLong(
-                    "windowBackgroundColor", 0xFF102B40L
-                ),
+                    "windowBackgroundColor",
+                    defaultDesign.windowBackgroundColor
+                ).let {
+                    if (it == 0xFF102B40L) {
+                        defaultDesign.windowBackgroundColor
+                    } else it
+                },
                 windowTextColor = item.optLong(
-                    "windowTextColor", 0xFFFFFFFFL
+                    "windowTextColor",
+                    defaultDesign.windowTextColor
                 ),
                 windowSecondaryTextColor = item.optLong(
-                    "windowSecondaryTextColor", 0xFFCFD8E8L
+                    "windowSecondaryTextColor",
+                    defaultDesign.windowSecondaryTextColor
                 ),
                 optionCardColor = item.optLong(
-                    "optionCardColor", 0xFF24445CL
+                    "optionCardColor",
+                    defaultDesign.optionCardColor
                 ),
                 optionTextColor = item.optLong(
-                    "optionTextColor", 0xFFFFFFFFL
+                    "optionTextColor",
+                    defaultDesign.optionTextColor
                 ),
-                titleTextColor = item.optLong("titleTextColor", 0xFF17324AL),
-subtitleTextColor = item.optLong("subtitleTextColor", 0xFF808080L),
-bodyTextColor = item.optLong("bodyTextColor", 0xFF17324AL),
-iconColor = item.optLong("iconColor", 0xFF176B61L),
-textGradientEnabled = item.optBoolean("textGradientEnabled", false),               
-textGlow = item.optDouble("textGlow", 0.0).toFloat(),
-textDepth = item.optDouble("textDepth", 0.0).toFloat(),
+                titleTextColor = item.optLong(
+                    "titleTextColor",
+                    defaultDesign.titleTextColor
+                ).let {
+                    if (it == 0xFF17324AL) {
+                        defaultDesign.titleTextColor
+                    } else it
+                },
+                subtitleTextColor = item.optLong(
+                    "subtitleTextColor",
+                    defaultDesign.subtitleTextColor
+                ).let {
+                    if (it == 0xFF808080L) {
+                        defaultDesign.subtitleTextColor
+                    } else it
+                },
+                bodyTextColor = item.optLong(
+                    "bodyTextColor",
+                    defaultDesign.bodyTextColor
+                ).let {
+                    if (it == 0xFF17324AL) {
+                        defaultDesign.bodyTextColor
+                    } else it
+                },
+                iconColor = item.optLong(
+                    "iconColor",
+                    defaultDesign.iconColor
+                ).let {
+                    if (it == 0xFF176B61L) {
+                        defaultDesign.iconColor
+                    } else it
+                },
+                textGradientEnabled = item.optBoolean(
+                    "textGradientEnabled", false
+                ),
+                textGlow = item.optDouble(
+                    "textGlow", 0.0
+                ).toFloat(),
+                textDepth = item.optDouble(
+                    "textDepth", 0.0
+                ).toFloat(),
                 windowOverlayAlpha = item.optDouble(
                     "windowOverlayAlpha", 0.35
                 ).toFloat()
@@ -9551,7 +9713,6 @@ textDepth = item.optDouble("textDepth", 0.0).toFloat(),
         }
     }
 }
-
 
 private fun saveDesigns(
     prefs: android.content.SharedPreferences,
