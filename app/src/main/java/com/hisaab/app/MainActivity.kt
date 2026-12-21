@@ -10331,6 +10331,7 @@ private fun TextStudioWindow(
     var letterSpacing by remember { mutableFloatStateOf(0f) }
     var textColor by remember { mutableStateOf(Color(0xFFFFD54F)) }
     var glowEnabled by remember { mutableStateOf(true) }
+    var selectedStyleId by remember {  mutableIntStateOf(1) }
 
     Dialog(
         onDismissRequest = onClose,
@@ -10453,23 +10454,57 @@ private fun TextStudioWindow(
                     verticalArrangement = Arrangement.spacedBy(9.dp)
                 ) {
                     if (activeTab == "text") {
-                        Text(
-                            "QUICK STYLE PRESETS",
-                            color = Color(0xFFFFD76A),
-                            fontWeight = FontWeight.Bold
-                        )
+    Text(
+        "200+ TEXT STYLE GALLERY",
+        color = Color(0xFFFFD76A),
+        fontWeight = FontWeight.Bold
+    )
 
+    createTextStyleCatalog().chunked(2).forEach { styleRow ->
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            styleRow.forEach { preset ->
+                Card(
+                    modifier = Modifier
+                        .weight(1f)
+                        .clickable {
+                            fontSize = preset.design.fontSize
+                            fontWeight = preset.design.fontWeight.toFloat()
+                            letterSpacing = preset.design.letterSpacing
+                            textColor = Color(preset.design.textColor)
+                            glowEnabled = preset.design.glow > 0f
+                        },
+                    colors = CardDefaults.cardColors(
+                        containerColor = Color(0xFF203958)
+                    ),
+                    shape = RoundedCornerShape(10.dp)
+                ) {
+                    Column(
+                        modifier = Modifier.padding(9.dp)
+                    ) {
                         Text(
-                            "Neon Glow  •  Gold Foil  •  Metallic 3D",
-                            color = Color.White,
-                            fontSize = 12.sp
+                            "#${preset.id}",
+                            color = Color(0xFF65E7FF),
+                            fontSize = 10.sp
                         )
                         Text(
-                            "Gradient Fade  •  Vintage  •  Glass",
-                            color = Color.White,
-                            fontSize = 12.sp
+                            preset.name,
+                            color = Color(preset.design.textColor),
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1
                         )
+                    }
+                }
+            }
 
+            if (styleRow.size == 1) {
+                Spacer(Modifier.weight(1f))
+            }
+        }
+    }
                         OutlinedButton(
                             onClick = {
                                 previewText = "पीस का हिसाब: ₹12,850"
