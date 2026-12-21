@@ -1242,7 +1242,7 @@ longPressSeconds = longPressSeconds
 3 -> SettingsPage(
     designs = designs,
     onDesignChange = updateScreenDesign,
-     headerDesign = designs["settings_header"] ?: ScreenDesign(),
+    headerDesign = designs["settings_header"] ?: ScreenDesign(),
     rateCardDesign = designs["settings_rate_card"] ?: ScreenDesign(),
     pieceName = pieceName,
     onPieceName = { pieceName = it },
@@ -1269,12 +1269,9 @@ longPressSeconds = longPressSeconds
             pieceName = ""
             pieceRate = ""
         }
-    }
-        },
+    },
     initialDesignTarget = selectedDesignTarget
 )
-)
-
 }
     if (showSettingsPanel) {
     Box(
