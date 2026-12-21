@@ -3261,11 +3261,48 @@ private fun Modifier.hisaabLongPress(
     target: String,
     onLongPress: (String) -> Unit
 ): Modifier = pointerInput(seconds, target, onLongPress) {
-    detectTapGestures(
-        onLongPress = {
+    awaitEachGesture {
+        val down = awaitFirstDown(requireUnconsumed = false)
+
+        val releasedBeforeTimeout = withTimeoutOrNull(
+            (seconds.coerceIn(0.5f, 5f) * 1000).toLong()
+        ) {
+            var released = false
+
+            while (!released) {
+                val event = awaitPointerEvent()
+                val change = event.changes.firstOrNull {
+                    it.id == down.id
+                }
+
+                if (change == null || !change.pressed) {
+                    released = true
+                }
+            }
+
+            true
+        } ?: false
+
+        if (!releasedBeforeTimeout) {
             onLongPress(target)
+
+            var pressed = true
+
+            while (pressed) {
+                val event = awaitPointerEvent()
+                val change = event.changes.firstOrNull {
+                    it.id == down.id
+                }
+
+                if (change == null) {
+                    pressed = false
+                } else {
+                    change.consume()
+                    pressed = change.pressed
+                }
+            }
         }
-    )
+    }
 }
 @Composable
 private fun HomePage(
