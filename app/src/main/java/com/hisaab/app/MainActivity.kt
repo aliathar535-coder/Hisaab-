@@ -3502,7 +3502,160 @@ modifier = Modifier.hisaabLongPress(
         }
     }
 }
+@Composable
+private fun PieceBoxFrame(
+    key: String,
+    layout: PieceBoxLayout,
+    onLayoutChange: (String, PieceBoxLayout) -> Unit,
+    content: @Composable (Modifier) -> Unit
+) {
+    val density = androidx.compose.ui.platform.LocalDensity.current.density
+    val latestLayout by rememberUpdatedState(layout)
+    val latestChange by rememberUpdatedState(onLayoutChange)
 
+    BoxWithConstraints(
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        val availableWidth = maxWidth.value
+        val currentWidth = if (layout.width > 0f) {
+            layout.width.coerceAtMost(availableWidth)
+        } else {
+            availableWidth
+        }
+
+        val frameModifier = Modifier
+            .offset {
+                IntOffset(
+                    (layout.x * density).roundToInt(),
+                    (layout.y * density).roundToInt()
+                )
+            }
+            .then(
+                if (layout.width > 0f) {
+                    Modifier.width(currentWidth.dp)
+                } else {
+                    Modifier.fillMaxWidth()
+                }
+            )
+            .then(
+                if (layout.height > 0f) {
+                    Modifier.height(layout.height.dp)
+                } else {
+                    Modifier.wrapContentHeight()
+                }
+            )
+
+        Box(frameModifier) {
+            val cardModifier = if (layout.height > 0f) {
+                Modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+            } else {
+                Modifier.fillMaxWidth()
+            }
+
+            content(cardModifier)
+
+            Box(
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(5.dp)
+                    .size(34.dp)
+                    .background(
+                        Color(0xDD17324A),
+                        RoundedCornerShape(8.dp)
+                    )
+                    .pointerInput(key) {
+                        detectDragGestures { change, amount ->
+                            change.consume()
+
+                            val old = latestLayout
+                            val width = if (old.width > 0f) {
+                                old.width
+                            } else {
+                                availableWidth
+                            }
+
+                            val newX = (
+                                old.x + amount.x / density
+                            ).coerceIn(
+                                0f,
+                                (availableWidth - width).coerceAtLeast(0f)
+                            )
+
+                            val newY = (
+                                old.y + amount.y / density
+                            ).coerceAtLeast(0f)
+
+                            latestChange(
+                                key,
+                                old.copy(x = newX, y = newY)
+                            )
+                        }
+                    },
+                contentAlignment = Alignment.Center
+            ) {
+                Text("↕", color = Color.White)
+            }
+
+            Box(
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .padding(5.dp)
+                    .size(34.dp)
+                    .background(
+                        Color(0xDD176B61),
+                        RoundedCornerShape(8.dp)
+                    )
+                    .pointerInput(key) {
+                        detectDragGestures { change, amount ->
+                            change.consume()
+
+                            val old = latestLayout
+                            val oldWidth = if (old.width > 0f) {
+                                old.width
+                            } else {
+                                availableWidth
+                            }
+                            val oldHeight = if (old.height > 0f) {
+                                old.height
+                            } else {
+                                180f
+                            }
+
+                            val newWidth = (
+                                oldWidth + amount.x / density
+                            ).coerceIn(
+                                140f,
+                                availableWidth.coerceAtLeast(140f)
+                            )
+
+                            val newHeight = (
+                                oldHeight + amount.y / density
+                            ).coerceAtLeast(90f)
+
+                            val newX = old.x.coerceIn(
+                                0f,
+                                (availableWidth - newWidth).coerceAtLeast(0f)
+                            )
+
+                            latestChange(
+                                key,
+                                old.copy(
+                                    x = newX,
+                                    width = newWidth,
+                                    height = newHeight
+                                )
+                            )
+                        }
+                    },
+                contentAlignment = Alignment.Center
+            ) {
+                Text("⤢", color = Color.White)
+            }
+        }
+    }
+}
 @Composable
 private fun PiecePage(
     design: ScreenDesign,
