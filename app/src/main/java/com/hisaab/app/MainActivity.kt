@@ -118,8 +118,12 @@ private data class ScreenDesign(
     val textGlow: Float = 0f,
     val textGradientEnabled: Boolean = false,
     val textDepth: Float = 0f,
-    val windowOverlayAlpha: Float = 0.35f
-)
+    val windowOverlayAlpha: Float = 0.35f)
+    private data class PieceBoxLayout(
+    val x: Float = 0f,
+    val y: Float = 0f,
+    val width: Float = 0f,
+    val height: Float = 0f)
     private data class HistoryCardStyle(
     val backgroundColor: Long = 0xFF263B59L,
     val textColor: Long = 0xFFFFFFFFL,
@@ -641,6 +645,10 @@ private fun HisaabApp() {
    
 var designs by remember {
     mutableStateOf(loadDesigns(prefs))
+}
+
+var pieceBoxLayouts by remember {
+    mutableStateOf(loadPieceBoxLayouts(prefs))
 }
 
 
@@ -9395,7 +9403,58 @@ item.put("textDepth", design.textDepth)
         .putString("screen_designs", json.toString())
         .apply()
 }
+private fun loadPieceBoxLayouts(
+    prefs: android.content.SharedPreferences
+): Map<String, PieceBoxLayout> {
+    return try {
+        val json = JSONObject(
+            prefs.getString("piece_box_layouts", "{}") ?: "{}"
+        )
 
+        listOf(
+            "pieces_title",
+            "pieces_entry_card",
+            "pieces_saved_title"
+        ).associateWith { key ->
+            val item = json.optJSONObject(key) ?: JSONObject()
+
+            PieceBoxLayout(
+                x = item.optDouble("x", 0.0).toFloat(),
+                y = item.optDouble("y", 0.0).toFloat(),
+                width = item.optDouble("width", 0.0).toFloat(),
+                height = item.optDouble("height", 0.0).toFloat()
+            )
+        }
+    } catch (_: Exception) {
+        mapOf(
+            "pieces_title" to PieceBoxLayout(),
+            "pieces_entry_card" to PieceBoxLayout(),
+            "pieces_saved_title" to PieceBoxLayout()
+        )
+    }
+}
+
+private fun savePieceBoxLayouts(
+    prefs: android.content.SharedPreferences,
+    layouts: Map<String, PieceBoxLayout>
+) {
+    val json = JSONObject()
+
+    layouts.forEach { (key, layout) ->
+        json.put(
+            key,
+            JSONObject()
+                .put("x", layout.x.toDouble())
+                .put("y", layout.y.toDouble())
+                .put("width", layout.width.toDouble())
+                .put("height", layout.height.toDouble())
+        )
+    }
+
+    prefs.edit()
+        .putString("piece_box_layouts", json.toString())
+        .apply()
+}
 private fun loadHistoryCardStyle(
     prefs: android.content.SharedPreferences,
     key: String
