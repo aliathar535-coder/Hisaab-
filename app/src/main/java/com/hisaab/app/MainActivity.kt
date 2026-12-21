@@ -3509,7 +3509,8 @@ private fun PieceBoxFrame(
     onLayoutChange: (String, PieceBoxLayout) -> Unit,
     content: @Composable (Modifier) -> Unit
 ) {
-    val density = androidx.compose.ui.platform.LocalDensity.current.density
+    val localDensity = androidx.compose.ui.platform.LocalDensity.current
+    val density = localDensity.density
     val latestLayout by rememberUpdatedState(layout)
     val latestChange by rememberUpdatedState(onLayoutChange)
 
@@ -3519,15 +3520,33 @@ private fun PieceBoxFrame(
         val availableWidth = maxWidth.value
 
         val defaultWidth = (availableWidth * 0.92f)
-            .coerceAtLeast(140f)
+            .coerceAtLeast(80f)
 
         val currentWidth = (
             if (layout.width > 0f) layout.width
             else defaultWidth
         ).coerceIn(
-            140f,
-            availableWidth.coerceAtLeast(140f)
+            80f,
+            availableWidth.coerceAtLeast(80f)
         )
+
+        val currentHeight = if (layout.height > 0f) {
+            layout.height.coerceAtLeast(55f)
+        } else {
+            180f
+        }
+
+        val widthScale = currentWidth / defaultWidth
+        val heightScale = if (layout.height > 0f) {
+            currentHeight / 180f
+        } else {
+            1f
+        }
+
+        val contentScale = minOf(
+            widthScale,
+            heightScale
+        ).coerceIn(0.35f, 1.5f)
 
         val frameModifier = Modifier
             .offset {
@@ -3539,7 +3558,7 @@ private fun PieceBoxFrame(
             .width(currentWidth.dp)
             .then(
                 if (layout.height > 0f) {
-                    Modifier.height(layout.height.dp)
+                    Modifier.height(currentHeight.dp)
                 } else {
                     Modifier.wrapContentHeight()
                 }
@@ -3555,18 +3574,21 @@ private fun PieceBoxFrame(
                 Modifier.fillMaxWidth()
             }
 
-            content(cardModifier)
+            CompositionLocalProvider(
+                androidx.compose.ui.platform.LocalDensity provides
+                    androidx.compose.ui.unit.Density(
+                        density = density * contentScale,
+                        fontScale = localDensity.fontScale * contentScale
+                    )
+            ) {
+                content(cardModifier)
+            }
 
-            // MOVE HANDLE
+            // छिपा हुआ MOVE CONTROL
             Box(
                 modifier = Modifier
                     .align(Alignment.TopEnd)
-                    .padding(5.dp)
                     .size(34.dp)
-                    .background(
-                        Color(0xDD17324A),
-                        RoundedCornerShape(8.dp)
-                    )
                     .pointerInput(key) {
                         detectDragGestures { change, amount ->
                             change.consume()
@@ -3598,22 +3620,14 @@ private fun PieceBoxFrame(
                                 )
                             )
                         }
-                    },
-                contentAlignment = Alignment.Center
-            ) {
-                Text("↕", color = Color.White)
-            }
+                    }
+            )
 
-            // RESIZE HANDLE
+            // छिपा हुआ RESIZE CONTROL
             Box(
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
-                    .padding(5.dp)
                     .size(34.dp)
-                    .background(
-                        Color(0xDD176B61),
-                        RoundedCornerShape(8.dp)
-                    )
                     .pointerInput(key) {
                         detectDragGestures { change, amount ->
                             change.consume()
@@ -3635,13 +3649,13 @@ private fun PieceBoxFrame(
                             val newWidth = (
                                 oldWidth + amount.x / density
                             ).coerceIn(
-                                140f,
-                                availableWidth.coerceAtLeast(140f)
+                                80f,
+                                availableWidth.coerceAtLeast(80f)
                             )
 
                             val newHeight = (
                                 oldHeight + amount.y / density
-                            ).coerceAtLeast(90f)
+                            ).coerceAtLeast(55f)
 
                             val newX = old.x.coerceIn(
                                 0f,
@@ -3657,11 +3671,8 @@ private fun PieceBoxFrame(
                                 )
                             )
                         }
-                    },
-                contentAlignment = Alignment.Center
-            ) {
-                Text("⤢", color = Color.White)
-            }
+                    }
+            )
         }
     }
 }
@@ -5808,12 +5819,13 @@ colors = CardDefaults.cardColors(
 
                                 Button(
     onClick = {
-        val target = initialDesignTarget.ifBlank {
-            "home"
-        }
+        val target = selectedScreen.ifBlank {
+    initialDesignTarget.ifBlank {
+        "home"
+    }
+}
 
-        val targetDesign = designs[target] ?: ScreenDesign()
-
+val targetDesign = designs[target] ?: ScreenDesign()
         onDesignChange(
             target,
             targetDesign.copy(
