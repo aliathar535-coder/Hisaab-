@@ -4864,6 +4864,9 @@ private fun SettingsPage(
 longPressSeconds: Float = 2f,
 onSaveLongPressSeconds: (Float) -> Unit = {}
 ) {
+        var selectedDesignTarget by remember(initialDesignTarget) {
+        mutableStateOf(initialDesignTarget.ifBlank { "home" })
+        }
     var openSection by remember(initialDesignTarget) {
         mutableStateOf(
             if (initialDesignTarget.isBlank()) "rates"
@@ -5138,10 +5141,11 @@ var draftLongPressSeconds by remember(longPressSeconds) {
                     if (openSection == "design") {
                         Spacer(Modifier.height(12.dp))
                         DesignStudio(
-    designs = designs,
-    onDesignChange = onDesignChange,
-    initialScreen = initialDesignTarget
-)
+                            designs = designs,
+                            onDesignChange = onDesignChange,
+                            initialScreen = selectedDesignTarget,
+                            onScreenSelected = { selectedDesignTarget = it }
+                        )
                     }
                 }
             }
@@ -5820,11 +5824,11 @@ colors = CardDefaults.cardColors(
 
                                 Button(
     onClick = {
-                val target = initialDesignTarget.ifBlank {
-            "home"
-                }
+                val target = selectedDesignTarget
+                    .ifBlank { "home" }
 
-val targetDesign = designs[target] ?: ScreenDesign()
+                val targetDesign =
+                    designs[target] ?: ScreenDesign()
         onDesignChange(
             target,
             targetDesign.copy(
@@ -6164,7 +6168,8 @@ val targetDesign = designs[target] ?: ScreenDesign()
 private fun DesignStudio(
     designs: Map<String, ScreenDesign>,
     onDesignChange: (String, ScreenDesign) -> Unit,
-    initialScreen: String = ""
+    initialScreen: String = "",
+    onScreenSelected: (String) -> Unit = {}
 ) {
     var selectedScreen by remember(initialScreen) {
         mutableStateOf(initialScreen.ifBlank { "home" })
@@ -7855,8 +7860,9 @@ Row(
                             }
                         )
                     },
-                    onClick = {
+                                        onClick = {
                         selectedScreen = screen
+                        onScreenSelected(screen)
                         menuExpanded = false
                     }
                 )
