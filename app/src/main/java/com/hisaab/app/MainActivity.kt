@@ -1270,11 +1270,10 @@ longPressSeconds = longPressSeconds
             pieceRate = ""
         }
     }
+        },
+    initialDesignTarget = selectedDesignTarget
 )
-
-
-
-
+)
 
 }
     if (showSettingsPanel) {
@@ -3542,11 +3541,15 @@ private fun PieceBoxFrame(
 
         // पहले बॉक्स छोटा होगा, सामग्री 72% तक सामान्य रहेगी।
         // इसके बाद बॉक्स और सामग्री साथ-साथ छोटी होंगी।
+                val layoutScale = minOf(
+            widthScale,
+            heightScale
+        ).coerceIn(0.12f, 1.5f)
+
         val contentScale = minOf(
             1f,
-            widthScale / 0.72f,
-            heightScale / 0.72f
-        ).coerceIn(0.12f, 1.5f)
+            layoutScale / 0.72f
+        ).coerceIn(0.12f, 1f)
 
         val frameModifier = Modifier
             .offset {
@@ -3577,7 +3580,7 @@ private fun PieceBoxFrame(
             CompositionLocalProvider(
                 androidx.compose.ui.platform.LocalDensity provides
                     androidx.compose.ui.unit.Density(
-                        density = density * contentScale,
+                       density = density * layoutScale,
                         fontScale = localDensity.fontScale * contentScale
                     )
             ) {
