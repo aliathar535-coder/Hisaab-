@@ -6562,7 +6562,6 @@ colors = CardDefaults.cardColors(
         }
     }
 }
-}
 
 @Composable
 private fun DesignStudio(
