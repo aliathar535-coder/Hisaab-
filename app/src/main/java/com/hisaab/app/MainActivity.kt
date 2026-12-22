@@ -45,6 +45,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -6252,6 +6253,7 @@ colors = CardDefaults.cardColors(
 ) {
     Text("✓ चुने हुए ${selectedBoxTargets.size} बॉक्स पर APPLY करें")
                                 }
+                                }
                             else -> {
                                 Text(
                                     "इस विकल्प का कंट्रोल अगले सुधार में जोड़ा जाएगा।",
@@ -6560,7 +6562,7 @@ colors = CardDefaults.cardColors(
         }
     }
 }
-
+}
 
 @Composable
 private fun DesignStudio(
