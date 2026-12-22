@@ -10742,7 +10742,6 @@ TextButton(onClick = onClose) {
     ),
     maxLines = 2
 )
-                        )
                     }
                 }
 Text(
