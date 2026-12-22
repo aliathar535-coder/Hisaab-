@@ -3559,11 +3559,13 @@ modifier = Modifier.hisaabLongPress(
 ),
                 design = balanceDesign
             ) {
-                Text(
-                    "कुल बैलेंस",
-                    color = if (balanceDesign.gradientEnabled) Color.Unspecified
-                    else Color(balanceDesign.bodyTextColor)
-                )
+                StudioText(
+    text = "कुल बैलेंस",
+    design = textDesigns["home_balance_label"],
+    defaultColor = if (balanceDesign.gradientEnabled)
+        Color.Unspecified
+    else Color(balanceDesign.bodyTextColor)
+)
                 StudioText(
     text = "₹ ${money(balance)}",
     design = textDesigns["home_balance_value"],
@@ -3594,11 +3596,13 @@ modifier = Modifier.hisaabLongPress(
     ),
                     design = incomeDesign
                 ) {
-                    Text(
-                        "कुल कमाई",
-                        color = if (incomeDesign.gradientEnabled) Color.Unspecified
-                        else Color(incomeDesign.bodyTextColor)
-                    )
+                    StudioText(
+    text = "कुल कमाई",
+    design = textDesigns["home_income_label"],
+    defaultColor = if (incomeDesign.gradientEnabled)
+        Color.Unspecified
+    else Color(incomeDesign.bodyTextColor)
+)
 StudioText(
     text = "₹${money(income)}",
     design = textDesigns["home_income_value"],
@@ -3619,11 +3623,13 @@ StudioText(
 ),
                     design = expenseDesign
                 ) {
-                    Text(
-                        "कुल खर्च",
-                        color = if (expenseDesign.gradientEnabled) Color.Unspecified
-                        else Color(expenseDesign.bodyTextColor)
-                    )
+                    StudioText(
+    text = "कुल खर्च",
+    design = textDesigns["home_expense_label"],
+    defaultColor = if (expenseDesign.gradientEnabled)
+        Color.Unspecified
+    else Color(expenseDesign.bodyTextColor)
+)
                     StudioText(
     text = "₹${money(expense)}",
     design = textDesigns["home_expense_value"],
@@ -10482,7 +10488,7 @@ letterSpacing = letterSpacing.sp,
                         )
                     }
                 }
-                Text(
+Text(
     "किस टेक्स्ट पर स्टाइल लगानी है?",
     color = Color(0xFFFFD76A),
     fontWeight = FontWeight.Bold,
@@ -10490,53 +10496,35 @@ letterSpacing = letterSpacing.sp,
 )
 
 Column {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceEvenly
-    ) {
-        TextButton(onClick = {
-            selectedTextTarget = "home_balance_value"
-            previewText = "Balance: ₹45,280"
-        }) {
-            Text(
-                if (selectedTextTarget == "home_balance_value")
-                    "✓ बैलेंस" else "बैलेंस"
-            )
-        }
+    val targets = listOf(
+        "home_balance_value" to "बैलेंस रकम",
+        "home_balance_label" to "बैलेंस नाम",
+        "home_income_value" to "कमाई रकम",
+        "home_income_label" to "कमाई नाम",
+        "home_expense_value" to "खर्च रकम",
+        "home_expense_label" to "खर्च नाम",
+        "home_title" to "मुख्य शीर्षक"
+    )
 
-        TextButton(onClick = {
-            selectedTextTarget = "home_income_value"
-            previewText = "कमाई: ₹25,000"
-        }) {
-            Text(
-                if (selectedTextTarget == "home_income_value")
-                    "✓ कमाई" else "कमाई"
-            )
-        }
-    }
-
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceEvenly
-    ) {
-        TextButton(onClick = {
-            selectedTextTarget = "home_expense_value"
-            previewText = "खर्च: ₹8,500"
-        }) {
-            Text(
-                if (selectedTextTarget == "home_expense_value")
-                    "✓ खर्च" else "खर्च"
-            )
-        }
-
-        TextButton(onClick = {
-            selectedTextTarget = "home_title"
-            previewText = "हाल की पीस एंट्री"
-        }) {
-            Text(
-                if (selectedTextTarget == "home_title")
-                    "✓ शीर्षक" else "शीर्षक"
-            )
+    targets.chunked(2).forEach { group ->
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceEvenly
+        ) {
+            group.forEach { target ->
+                TextButton(
+                    onClick = {
+                        selectedTextTarget = target.first
+                        previewText = target.second
+                    }
+                ) {
+                    Text(
+                        if (selectedTextTarget == target.first)
+                            "✓ ${target.second}"
+                        else target.second
+                    )
+                }
+            }
         }
     }
 }
