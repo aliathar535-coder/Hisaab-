@@ -10449,20 +10449,23 @@ val redoStack = remember {
                         modifier = Modifier.weight(1f)
                     )
 
-                    TextButton(
+TextButton(
     enabled = undoStack.isNotEmpty(),
     onClick = {
-        val current = textDesigns[selectedTextTarget]
-            ?: TextDesign()
-
-        redoStack.add(selectedTextTarget to current)
-
         val previous = undoStack.removeAt(
             undoStack.lastIndex
         )
 
+        val current = textDesigns[previous.first]
+            ?: TextDesign()
+
+        redoStack.add(previous.first to current)
+
         selectedTextTarget = previous.first
-        onTextDesignChange(previous.first, previous.second)
+        onTextDesignChange(
+            previous.first,
+            previous.second
+        )
     }
 ) {
     Text("↶", color = Color.White)
@@ -10471,17 +10474,20 @@ val redoStack = remember {
 TextButton(
     enabled = redoStack.isNotEmpty(),
     onClick = {
-        val current = textDesigns[selectedTextTarget]
-            ?: TextDesign()
-
-        undoStack.add(selectedTextTarget to current)
-
         val next = redoStack.removeAt(
             redoStack.lastIndex
         )
 
+        val current = textDesigns[next.first]
+            ?: TextDesign()
+
+        undoStack.add(next.first to current)
+
         selectedTextTarget = next.first
-        onTextDesignChange(next.first, next.second)
+        onTextDesignChange(
+            next.first,
+            next.second
+        )
     }
 ) {
     Text("↷", color = Color.White)
