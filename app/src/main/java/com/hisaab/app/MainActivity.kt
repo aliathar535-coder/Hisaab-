@@ -10469,6 +10469,9 @@ private fun TextStudioWindow(
     var selectedTextTarget by remember {
     mutableStateOf("home_balance_value")
     }
+        var selectedTemplateDesign by remember {
+        mutableStateOf<TextDesign?>(null)
+        }
     val undoStack = remember {
     androidx.compose.runtime.mutableStateListOf<
         Pair<String, TextDesign>
@@ -10705,8 +10708,10 @@ Column {
                     onClick = {
                         val name = templateName.trim()
                         if (name.isNotEmpty()) {
-                            val design = (
-                                selectedPreviewDesign ?: TextDesign()
+                                val design = (
+                                selectedTemplateDesign
+                                    ?: selectedPreviewDesign
+                                    ?: TextDesign()
                             ).copy(
                                 fontSize = fontSize,
                                 fontWeight = fontWeight.toInt(),
@@ -10736,7 +10741,7 @@ Column {
                     ) {
                         TextButton(
                             onClick = {
-                                selectedTextTarget = selectedTextTarget
+                                selectedTemplateDesign = design
                                 fontSize = design.fontSize
                                 fontWeight = design.fontWeight.toFloat()
                                 letterSpacing = design.letterSpacing
@@ -10815,6 +10820,7 @@ Column {
     .weight(1f)
     .clickable {
         selectedStyleId = preset.id
+        selectedTemplateDesign = null
         fontSize = preset.design.fontSize
         fontWeight = preset.design.fontWeight.toFloat()
         letterSpacing = preset.design.letterSpacing
@@ -10987,8 +10993,10 @@ Column {
 
                     Button(
     onClick = {
-        val appliedDesign = (
-            selectedPreviewDesign ?: TextDesign()
+                val appliedDesign = (
+            selectedTemplateDesign
+                ?: selectedPreviewDesign
+                ?: TextDesign()
         ).copy(
             fontSize = fontSize,
             fontWeight = fontWeight.toInt(),
