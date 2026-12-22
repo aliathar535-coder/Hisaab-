@@ -10288,7 +10288,89 @@ private fun saveTextDesigns(
         .putString("text_designs", json.toString())
         .apply()
 }
-private data class TextStylePreset(
+private fun loadTextStudioTemplates(
+    prefs: android.content.SharedPreferences
+): Map<String, TextDesign> {
+    return try {
+        val json = JSONObject(
+            prefs.getString(
+                "text_studio_templates",
+                "{}"
+            ) ?: "{}"
+        )
+
+        val result = mutableMapOf<String, TextDesign>()
+        val keys = json.keys()
+
+        while (keys.hasNext()) {
+            val name = keys.next()
+            val item = json.optJSONObject(name) ?: continue
+
+            result[name] = TextDesign(
+                styleId = item.optInt("styleId", 0),
+                fontFamily = item.optString("fontFamily", "sans"),
+                fontSize = item.optDouble("fontSize", 18.0).toFloat(),
+                fontWeight = item.optInt("fontWeight", 700),
+                letterSpacing = item.optDouble("letterSpacing", 0.0).toFloat(),
+                lineHeight = item.optDouble("lineHeight", 1.1).toFloat(),
+                textColor = item.optLong("textColor", 0xFFFFFFFFL),
+                gradientEnabled = item.optBoolean("gradientEnabled", false),
+                gradientStartColor = item.optLong(
+                    "gradientStartColor",
+                    0xFFFFD54FL
+                ),
+                gradientEndColor = item.optLong(
+                    "gradientEndColor",
+                    0xFF00D4FFL
+                ),
+                gradientAngle = item.optDouble(
+                    "gradientAngle",
+                    0.0
+                ).toFloat(),
+                glow = item.optDouble("glow", 0.0).toFloat(),
+                depth = item.optDouble("depth", 0.0).toFloat(),
+                italic = item.optBoolean("italic", false)
+            )
+        }
+
+        result
+    } catch (_: Exception) {
+        emptyMap()
+    }
+}
+
+private fun saveTextStudioTemplates(
+    prefs: android.content.SharedPreferences,
+    templates: Map<String, TextDesign>
+) {
+    val json = JSONObject()
+
+    templates.forEach { (name, design) ->
+        val item = JSONObject()
+
+        item.put("styleId", design.styleId)
+        item.put("fontFamily", design.fontFamily)
+        item.put("fontSize", design.fontSize)
+        item.put("fontWeight", design.fontWeight)
+        item.put("letterSpacing", design.letterSpacing)
+        item.put("lineHeight", design.lineHeight)
+        item.put("textColor", design.textColor)
+        item.put("gradientEnabled", design.gradientEnabled)
+        item.put("gradientStartColor", design.gradientStartColor)
+        item.put("gradientEndColor", design.gradientEndColor)
+        item.put("gradientAngle", design.gradientAngle)
+        item.put("glow", design.glow)
+        item.put("depth", design.depth)
+        item.put("italic", design.italic)
+
+        json.put(name, item)
+    }
+
+    prefs.edit()
+        .putString("text_studio_templates", json.toString())
+        .apply()
+}
+    private data class TextStylePreset(
     val id: Int,
     val name: String,
     val design: TextDesign
@@ -10398,6 +10480,27 @@ val redoStack = remember {
         Pair<String, TextDesign>
     >()
 }
+
+    val templateContext = LocalContext.current
+
+    val templatePrefs = remember {
+        templateContext.getSharedPreferences(
+            "hisaab_local",
+            0
+        )
+    }
+
+    var templateName by remember {
+        mutableStateOf("")
+    }
+
+    val savedTemplates = remember {
+        mutableStateMapOf<String, TextDesign>().apply {
+            putAll(
+                loadTextStudioTemplates(templatePrefs)
+            )
+        }
+    }
     
     Dialog(
         onDismissRequest = onClose,
@@ -10584,6 +10687,88 @@ Column {
     }
 }
 
+                Text(
+                    "SAVED TEMPLATES",
+                    color = Color(0xFFFFD76A),
+                    fontWeight = FontWeight.Bold
+                )
+
+                OutlinedTextField(
+                    value = templateName,
+                    onValueChange = { templateName = it },
+                    label = { Text("Template का नाम") },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                Button(
+                    onClick = {
+                        val name = templateName.trim()
+                        if (name.isNotEmpty()) {
+                            val design = (
+                                selectedPreviewDesign ?: TextDesign()
+                            ).copy(
+                                fontSize = fontSize,
+                                fontWeight = fontWeight.toInt(),
+                                letterSpacing = letterSpacing,
+                                textColor = textColor.value.toLong(),
+                                glow = if (glowEnabled) 0.8f else 0f
+                            )
+
+                            savedTemplates[name] = design
+                            saveTextStudioTemplates(
+                                templatePrefs,
+                                savedTemplates.toMap()
+                            )
+                            templateName = ""
+                        }
+                    },
+                    enabled = templateName.isNotBlank(),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text("＋ SAVE TEMPLATE")
+                }
+
+                savedTemplates.toMap().forEach { (name, design) ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        TextButton(
+                            onClick = {
+                                selectedTextTarget = selectedTextTarget
+                                fontSize = design.fontSize
+                                fontWeight = design.fontWeight.toFloat()
+                                letterSpacing = design.letterSpacing
+                                textColor = Color(design.textColor)
+                                glowEnabled = design.glow > 0f
+                                selectedStyleId =
+                                    design.styleId.coerceIn(1, 240)
+                            },
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Text(
+                                "↳ $name",
+                                color = Color.White
+                            )
+                        }
+
+                        TextButton(
+                            onClick = {
+                                savedTemplates.remove(name)
+                                saveTextStudioTemplates(
+                                    templatePrefs,
+                                    savedTemplates.toMap()
+                                )
+                            }
+                        ) {
+                            Text(
+                                "DELETE",
+                                color = Color(0xFFFF647C)
+                            )
+                        }
+                    }
+                }
                 Spacer(Modifier.height(10.dp))
 
                 Row(
