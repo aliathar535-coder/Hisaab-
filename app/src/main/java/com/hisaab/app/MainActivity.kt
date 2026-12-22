@@ -10497,6 +10497,9 @@ val redoStack = remember {
         mutableStateOf("")
     }
 
+    var renameTemplateName by remember {
+    mutableStateOf("")
+    }
     val savedTemplates = remember {
         mutableStateMapOf<String, TextDesign>().apply {
             putAll(
@@ -10733,7 +10736,49 @@ Column {
                 ) {
                     Text("＋ SAVE TEMPLATE")
                 }
+OutlinedTextField(
+    value = renameTemplateName,
+    onValueChange = {
+        renameTemplateName = it
+    },
+    label = {
+        Text("चुने हुए Template का नया नाम")
+    },
+    singleLine = true,
+    modifier = Modifier.fillMaxWidth()
+)
 
+Button(
+    onClick = {
+        val newName = renameTemplateName.trim()
+        val oldName = savedTemplates.keys.firstOrNull {
+            savedTemplates[it] == selectedTemplateDesign
+        }
+
+        if (
+            newName.isNotEmpty() &&
+            oldName != null &&
+            newName != oldName &&
+            !savedTemplates.containsKey(newName)
+        ) {
+            val design = savedTemplates.remove(oldName)
+
+            if (design != null) {
+                savedTemplates[newName] = design
+                saveTextStudioTemplates(
+                    templatePrefs,
+                    savedTemplates.toMap()
+                )
+                renameTemplateName = newName
+            }
+        }
+    },
+    enabled = renameTemplateName.isNotBlank(),
+    modifier = Modifier.fillMaxWidth()
+) {
+    Text("✎ RENAME TEMPLATE")
+}
+                
                 savedTemplates.toMap().forEach { (name, design) ->
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -10741,7 +10786,8 @@ Column {
                     ) {
                         TextButton(
                             onClick = {
-                                selectedTemplateDesign = design
+                                selectedTemplateDesign = design.
+                                renameTemplateName = name
                                 fontSize = design.fontSize
                                 fontWeight = design.fontWeight.toFloat()
                                 letterSpacing = design.letterSpacing
