@@ -1276,6 +1276,7 @@ Box(
             expense = expense,
             balance = balance,
             records = records,
+            textDesigns = textDesigns,
             onIncome = {
                 isIncome = true
                 title = ""
@@ -3489,6 +3490,35 @@ private fun Modifier.hisaabLongPress(
     }
 }
 @Composable
+private fun StudioText(
+    text: String,
+    design: TextDesign?,
+    defaultColor: Color,
+    defaultSize: Float = 16f,
+    defaultWeight: FontWeight = FontWeight.Normal
+) {
+    Text(
+        text = text,
+        color = design?.let {
+            Color(it.textColor)
+        } ?: defaultColor,
+        fontSize = design?.fontSize?.sp ?: defaultSize.sp,
+        fontWeight = design?.let {
+            FontWeight(it.fontWeight.coerceIn(100, 900))
+        } ?: defaultWeight,
+        fontFamily = when (design?.fontFamily) {
+            "serif" -> FontFamily.Serif
+            "monospace" -> FontFamily.Monospace
+            "cursive" -> FontFamily.Cursive
+            else -> FontFamily.SansSerif
+        },
+        fontStyle = if (design?.italic == true)
+            FontStyle.Italic
+        else FontStyle.Normal,
+        letterSpacing = design?.letterSpacing?.sp ?: 0.sp
+    )
+}
+@Composable
 private fun HomePage(
     design: ScreenDesign,
     balanceDesign: ScreenDesign,
@@ -3503,6 +3533,7 @@ private fun HomePage(
     expense: Double,
     balance: Double,
     records: List<PieceRecord>,
+    textDesigns: Map<String, TextDesign>,
     onIncome: () -> Unit,
 onExpense: () -> Unit,
 onDesignTargetLongPress: (String) -> Unit,
@@ -3533,13 +3564,15 @@ modifier = Modifier.hisaabLongPress(
                     color = if (balanceDesign.gradientEnabled) Color.Unspecified
                     else Color(balanceDesign.bodyTextColor)
                 )
-                Text(
-                    "₹ ${money(balance)}",
-                    color = if (balanceDesign.gradientEnabled) Color.Unspecified
-                    else Color(balanceDesign.titleTextColor),
-                    fontSize = 32.sp,
-                    fontWeight = FontWeight.Bold
-                )
+                StudioText(
+    text = "₹ ${money(balance)}",
+    design = textDesigns["home_balance_value"],
+    defaultColor = if (balanceDesign.gradientEnabled)
+        Color.Unspecified
+    else Color(balanceDesign.titleTextColor),
+    defaultSize = 32f,
+    defaultWeight = FontWeight.Bold
+)
                 Text(
                     if (balance >= 0) "आपका बचा हुआ पैसा"
                     else "खर्च कमाई से अधिक है",
@@ -10656,12 +10689,25 @@ letterSpacing = letterSpacing.sp,
                         Text("Reset", color = Color(0xFFFF8295))
                     }
 
-                    Text(
-                        "APPLY TO SELECTED",
-                        color = Color(0xFF69F0AE),
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 11.sp
-                    )
+                    Button(
+    onClick = {
+        val appliedDesign = (
+            selectedPreviewDesign ?: TextDesign()
+        ).copy(
+            fontSize = fontSize,
+            fontWeight = fontWeight.toInt(),
+            letterSpacing = letterSpacing,
+            textColor = textColor.value.toLong(),
+            glow = if (glowEnabled) 0.8f else 0f
+        )
+        onTextDesignChange(
+            "home_balance_value",
+            appliedDesign
+        )
+    }
+) {
+    Text("APPLY TO SELECTED")
+                    }
                 }
 
                 Box(
