@@ -10387,6 +10387,17 @@ private fun TextStudioWindow(
     var selectedTextTarget by remember {
     mutableStateOf("home_balance_value")
     }
+    val undoStack = remember {
+    androidx.compose.runtime.mutableStateListOf<
+        Pair<String, TextDesign>
+    >()
+}
+
+val redoStack = remember {
+    androidx.compose.runtime.mutableStateListOf<
+        Pair<String, TextDesign>
+    >()
+}
     
     Dialog(
         onDismissRequest = onClose,
@@ -10438,9 +10449,47 @@ private fun TextStudioWindow(
                         modifier = Modifier.weight(1f)
                     )
 
-                    TextButton(onClick = onClose) {
-                        Text("✕", color = Color(0xFFFF647C))
-                    }
+                    TextButton(
+    enabled = undoStack.isNotEmpty(),
+    onClick = {
+        val current = textDesigns[selectedTextTarget]
+            ?: TextDesign()
+
+        redoStack.add(selectedTextTarget to current)
+
+        val previous = undoStack.removeAt(
+            undoStack.lastIndex
+        )
+
+        selectedTextTarget = previous.first
+        onTextDesignChange(previous.first, previous.second)
+    }
+) {
+    Text("↶", color = Color.White)
+}
+
+TextButton(
+    enabled = redoStack.isNotEmpty(),
+    onClick = {
+        val current = textDesigns[selectedTextTarget]
+            ?: TextDesign()
+
+        undoStack.add(selectedTextTarget to current)
+
+        val next = redoStack.removeAt(
+            redoStack.lastIndex
+        )
+
+        selectedTextTarget = next.first
+        onTextDesignChange(next.first, next.second)
+    }
+) {
+    Text("↷", color = Color.White)
+}
+
+TextButton(onClick = onClose) {
+    Text("✕", color = Color(0xFFFF647C))
+}
                 }
 
                 Text(
@@ -10756,6 +10805,13 @@ Column {
             textColor = textColor.value.toLong(),
             glow = if (glowEnabled) 0.8f else 0f
         )
+
+        undoStack.add(
+            selectedTextTarget to
+                (textDesigns[selectedTextTarget] ?: TextDesign())
+        )
+        redoStack.clear()
+
         onTextDesignChange(
             selectedTextTarget,
             appliedDesign
@@ -10764,7 +10820,7 @@ Column {
 ) {
     Text("APPLY TO SELECTED")
                     }
-                }
+                    }
 
                 Box(
                     modifier = Modifier.fillMaxWidth(),
