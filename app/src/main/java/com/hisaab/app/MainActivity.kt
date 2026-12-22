@@ -3599,13 +3599,15 @@ modifier = Modifier.hisaabLongPress(
                         color = if (incomeDesign.gradientEnabled) Color.Unspecified
                         else Color(incomeDesign.bodyTextColor)
                     )
-                    Text(
-                        "₹${money(income)}",
-                        color = if (incomeDesign.gradientEnabled) Color.Unspecified
-                        else Color(incomeDesign.titleTextColor),
-                        fontWeight = FontWeight.Bold
-                    )
-                }
+StudioText(
+    text = "₹${money(income)}",
+    design = textDesigns["home_income_value"],
+    defaultColor = if (incomeDesign.gradientEnabled)
+        Color.Unspecified
+    else Color(incomeDesign.titleTextColor),
+    defaultWeight = FontWeight.Bold
+ )
+ }
 
                 GlassCard(
                     modifier = Modifier
@@ -3622,12 +3624,14 @@ modifier = Modifier.hisaabLongPress(
                         color = if (expenseDesign.gradientEnabled) Color.Unspecified
                         else Color(expenseDesign.bodyTextColor)
                     )
-                    Text(
-                        "₹${money(expense)}",
-                        color = if (expenseDesign.gradientEnabled) Color.Unspecified
-                        else Color(expenseDesign.titleTextColor),
-                        fontWeight = FontWeight.Bold
-                    )
+                    StudioText(
+    text = "₹${money(expense)}",
+    design = textDesigns["home_expense_value"],
+    defaultColor = if (expenseDesign.gradientEnabled)
+        Color.Unspecified
+    else Color(expenseDesign.titleTextColor),
+    defaultWeight = FontWeight.Bold
+)
                 }
             }
         }
@@ -3673,12 +3677,15 @@ modifier = Modifier.hisaabLongPress(
 
                 item {
             GlassCard(design = homeTitleDesign) {
-                Text(
-                    "हाल की पीस एंट्री",
-                    color = if (homeTitleDesign.gradientEnabled) Color.Unspecified else Color(homeTitleDesign.titleTextColor),
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.Bold
-                )
+                StudioText(
+    text = "हाल की पीस एंट्री",
+    design = textDesigns["home_title"],
+    defaultColor = if (homeTitleDesign.gradientEnabled)
+        Color.Unspecified
+    else Color(homeTitleDesign.titleTextColor),
+    defaultSize = 18f,
+    defaultWeight = FontWeight.Bold
+)
             }
                 }
 
@@ -10371,6 +10378,9 @@ private fun TextStudioWindow(
     textStyleCatalog.firstOrNull {
         it.id == selectedStyleId
     }?.design
+    var selectedTextTarget by remember {
+    mutableStateOf("home_balance_value")
+    }
     
     Dialog(
         onDismissRequest = onClose,
@@ -10472,6 +10482,64 @@ letterSpacing = letterSpacing.sp,
                         )
                     }
                 }
+                Text(
+    "किस टेक्स्ट पर स्टाइल लगानी है?",
+    color = Color(0xFFFFD76A),
+    fontWeight = FontWeight.Bold,
+    fontSize = 13.sp
+)
+
+Column {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceEvenly
+    ) {
+        TextButton(onClick = {
+            selectedTextTarget = "home_balance_value"
+            previewText = "Balance: ₹45,280"
+        }) {
+            Text(
+                if (selectedTextTarget == "home_balance_value")
+                    "✓ बैलेंस" else "बैलेंस"
+            )
+        }
+
+        TextButton(onClick = {
+            selectedTextTarget = "home_income_value"
+            previewText = "कमाई: ₹25,000"
+        }) {
+            Text(
+                if (selectedTextTarget == "home_income_value")
+                    "✓ कमाई" else "कमाई"
+            )
+        }
+    }
+
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceEvenly
+    ) {
+        TextButton(onClick = {
+            selectedTextTarget = "home_expense_value"
+            previewText = "खर्च: ₹8,500"
+        }) {
+            Text(
+                if (selectedTextTarget == "home_expense_value")
+                    "✓ खर्च" else "खर्च"
+            )
+        }
+
+        TextButton(onClick = {
+            selectedTextTarget = "home_title"
+            previewText = "हाल की पीस एंट्री"
+        }) {
+            Text(
+                if (selectedTextTarget == "home_title")
+                    "✓ शीर्षक" else "शीर्षक"
+            )
+        }
+    }
+}
 
                 Spacer(Modifier.height(10.dp))
 
@@ -10701,7 +10769,7 @@ letterSpacing = letterSpacing.sp,
             glow = if (glowEnabled) 0.8f else 0f
         )
         onTextDesignChange(
-            "home_balance_value",
+            selectedTextTarget,
             appliedDesign
         )
     }
