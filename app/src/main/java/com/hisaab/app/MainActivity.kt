@@ -10334,6 +10334,10 @@ private fun TextStudioWindow(
     var selectedStyleId by remember {  mutableIntStateOf(1) }
     val textStyleCatalog = remember {
     createTextStyleCatalog()}
+    val selectedPreviewDesign =
+    textStyleCatalog.firstOrNull {
+        it.id == selectedStyleId
+    }?.design
     
     Dialog(
         onDismissRequest = onClose,
@@ -10416,12 +10420,21 @@ private fun TextStudioWindow(
                             previewText,
                             color = textColor,
                             fontSize = fontSize.sp,
-                            fontWeight = if (fontWeight >= 600f) {
-                                FontWeight.Bold
-                            } else {
-                                FontWeight.Normal
-                            },
-                            letterSpacing = letterSpacing.sp,
+                            fontWeight = FontWeight(
+    fontWeight.toInt().coerceIn(100, 900)
+),
+fontFamily = when (selectedPreviewDesign?.fontFamily) {
+    "serif" -> FontFamily.Serif
+    "monospace" -> FontFamily.Monospace
+    "cursive" -> FontFamily.Cursive
+    else -> FontFamily.SansSerif
+},
+fontStyle = if (selectedPreviewDesign?.italic == true) {
+    FontStyle.Italic
+} else {
+    FontStyle.Normal
+},
+letterSpacing = letterSpacing.sp,
                             maxLines = 2
                         )
                     }
