@@ -3498,11 +3498,56 @@ private fun StudioText(
     defaultSize: Float = 16f,
     defaultWeight: FontWeight = FontWeight.Normal
 ) {
+    val gradientBrush = if (design?.gradientEnabled == true) {
+        val angle = Math.toRadians(
+            design.gradientAngle.toDouble()
+        )
+        val dx = cos(angle).toFloat() * 500f
+        val dy = sin(angle).toFloat() * 500f
+
+        Brush.linearGradient(
+            colors = listOf(
+                Color(design.gradientStartColor),
+                Color(design.gradientEndColor)
+            ),
+            start = Offset(-dx, -dy),
+            end = Offset(dx, dy)
+        )
+    } else {
+        null
+    }
+
+    val textShadow = if (
+        design != null &&
+        (design.glow > 0f || design.depth > 0f)
+    ) {
+        androidx.compose.ui.graphics.Shadow(
+            color = if (design.glow > 0f) {
+                Color(design.textColor)
+            } else {
+                Color.Black
+            },
+            offset = Offset(
+                design.depth,
+                design.depth
+            ),
+            blurRadius = (
+                design.glow * 12f +
+                    design.depth * 0.5f
+            )
+        )
+    } else {
+        null
+    }
+
     Text(
         text = text,
-        color = design?.let {
-            Color(it.textColor)
-        } ?: defaultColor,
+        color = if (design?.gradientEnabled == true) {
+            Color.Unspecified
+        } else {
+            design?.let { Color(it.textColor) }
+                ?: defaultColor
+        },
         fontSize = design?.fontSize?.sp ?: defaultSize.sp,
         fontWeight = design?.let {
             FontWeight(it.fontWeight.coerceIn(100, 900))
@@ -3513,10 +3558,19 @@ private fun StudioText(
             "cursive" -> FontFamily.Cursive
             else -> FontFamily.SansSerif
         },
-        fontStyle = if (design?.italic == true)
+        fontStyle = if (design?.italic == true) {
             FontStyle.Italic
-        else FontStyle.Normal,
-        letterSpacing = design?.letterSpacing?.sp ?: 0.sp
+        } else {
+            FontStyle.Normal
+        },
+        letterSpacing = design?.letterSpacing?.sp ?: 0.sp,
+        style = androidx.compose.ui.text.TextStyle(
+            brush = gradientBrush,
+            lineHeight = design?.lineHeight?.let {
+                (design.fontSize * it).sp
+            } ?: androidx.compose.ui.unit.TextUnit.Unspecified,
+            shadow = textShadow
+        )
     )
 }
 @Composable
@@ -10454,13 +10508,18 @@ private fun TextStudioWindow(
     var activeTab by remember { mutableStateOf("text") }
     var previewText by remember {
         mutableStateOf("Balance: ₹45,280")
-    }
-    var fontSize by remember { mutableFloatStateOf(28f) }
-    var fontWeight by remember { mutableFloatStateOf(700f) }
-    var letterSpacing by remember { mutableFloatStateOf(0f) }
-    var textColor by remember { mutableStateOf(Color(0xFFFFD54F)) }
-    var glowEnabled by remember { mutableStateOf(true) }
-    var selectedStyleId by remember {  mutableIntStateOf(1) }
+    } 
+var fontSize by remember { mutableFloatStateOf(28f) }
+var fontWeight by remember { mutableFloatStateOf(700f) }
+var letterSpacing by remember { mutableFloatStateOf(0f) }
+var lineHeight by remember { mutableFloatStateOf(1.1f) }
+var fontFamily by remember { mutableStateOf("sans") }
+var textColor by remember { mutableStateOf(Color(0xFFFFD54F)) }
+var gradientEnabled by remember { mutableStateOf(false) }
+var gradientAngle by remember { mutableFloatStateOf(0f) }
+var depth by remember { mutableFloatStateOf(0f) }
+var glowEnabled by remember { mutableStateOf(true) }
+var selectedStyleId by remember { mutableIntStateOf(1) }
     val textStyleCatalog = remember {
     createTextStyleCatalog()}
     val selectedPreviewDesign =
@@ -10789,17 +10848,23 @@ Button(
                     ) {
                         TextButton(
                             onClick = {
-                                selectedTemplateDesign = design
-                                selectedTemplateName = name
-                                renameTemplateName = name
-                                fontSize = design.fontSize
-                                fontWeight = design.fontWeight.toFloat()
-                                letterSpacing = design.letterSpacing
-                                textColor = Color(design.textColor)
-                                glowEnabled = design.glow > 0f
-                                selectedStyleId =
-                                    design.styleId.coerceIn(1, 240)
-                            },
+    selectedTemplateDesign = design
+    selectedTemplateName = name
+    renameTemplateName = name
+
+    fontFamily = design.fontFamily
+    fontSize = design.fontSize
+    fontWeight = design.fontWeight.toFloat()
+    letterSpacing = design.letterSpacing
+    lineHeight = design.lineHeight
+    textColor = Color(design.textColor)
+    gradientEnabled = design.gradientEnabled
+    gradientAngle = design.gradientAngle
+    glowEnabled = design.glow > 0f
+    depth = design.depth
+
+    selectedStyleId = design.styleId.coerceIn(1, 240)
+},
                             modifier = Modifier.weight(1f)
                         ) {
                             Text(
@@ -10869,13 +10934,19 @@ Button(
                     modifier = Modifier
     .weight(1f)
     .clickable {
-        selectedStyleId = preset.id
-        selectedTemplateDesign = null
-        fontSize = preset.design.fontSize
-        fontWeight = preset.design.fontWeight.toFloat()
-        letterSpacing = preset.design.letterSpacing
-        textColor = Color(preset.design.textColor)
-        glowEnabled = preset.design.glow > 0f
+    selectedStyleId = preset.id
+    selectedTemplateDesign = null
+
+    fontFamily = preset.design.fontFamily
+    fontSize = preset.design.fontSize
+    fontWeight = preset.design.fontWeight.toFloat()
+    letterSpacing = preset.design.letterSpacing
+    lineHeight = preset.design.lineHeight
+    textColor = Color(preset.design.textColor)
+    gradientEnabled = preset.design.gradientEnabled
+    gradientAngle = preset.design.gradientAngle
+    glowEnabled = preset.design.glow > 0f
+    depth = preset.design.depth
     }
     .border(
         2.dp,
@@ -10914,91 +10985,144 @@ Button(
             }
         }
     }
-                        OutlinedButton(
-                            onClick = {
-                                previewText = "पीस का हिसाब: ₹12,850"
-                            },
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Text("Preview Text बदलें")
-                        }
-
                         Text(
-                            "TEXT SIZE: ${fontSize.toInt()}",
-                            color = Color.White
-                        )
-                        Slider(
-                            value = fontSize,
-                            onValueChange = { fontSize = it },
-                            valueRange = 12f..60f
-                        )
+    "FONT FAMILY",
+    color = Color(0xFFFFD76A),
+    fontWeight = FontWeight.Bold
+)
 
-                        Text(
-                            "WEIGHT: ${fontWeight.toInt()}",
-                            color = Color.White
-                        )
-                        Slider(
-                            value = fontWeight,
-                            onValueChange = { fontWeight = it },
-                            valueRange = 100f..900f
-                        )
+Row(
+    modifier = Modifier.horizontalScroll(
+        rememberScrollState()
+    ),
+    horizontalArrangement = Arrangement.spacedBy(6.dp)
+) {
+    listOf(
+        "sans" to "Sans",
+        "serif" to "Serif",
+        "monospace" to "Digital",
+        "cursive" to "Cursive"
+    ).forEach { item ->
+        FilterChip(
+            selected = fontFamily == item.first,
+            onClick = { fontFamily = item.first },
+            label = { Text(item.second) }
+        )
+    }
+}
 
-                        Text(
-                            "LETTER SPACING",
-                            color = Color.White
-                        )
-                        Slider(
-                            value = letterSpacing,
-                            onValueChange = { letterSpacing = it },
-                            valueRange = -2f..8f
-                        )
+Text(
+    "TEXT SIZE: ${fontSize.toInt()}",
+    color = Color.White
+)
+Slider(
+    value = fontSize,
+    onValueChange = { fontSize = it },
+    valueRange = 12f..60f
+)
 
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Text(
-                                "Text Glow",
-                                color = Color.White,
-                                modifier = Modifier.weight(1f)
-                            )
-                            Switch(
-                                checked = glowEnabled,
-                                onCheckedChange = {
-                                    glowEnabled = it
-                                }
-                            )
-                        }
+Text(
+    "WEIGHT: ${fontWeight.toInt()}",
+    color = Color.White
+)
+Slider(
+    value = fontWeight,
+    onValueChange = { fontWeight = it },
+    valueRange = 100f..900f
+)
 
-                        Row(
-                            horizontalArrangement =
-                                Arrangement.spacedBy(8.dp)
-                        ) {
-                            listOf(
-                                Color.White,
-                                Color(0xFFFFD54F),
-                                Color(0xFF00E5FF),
-                                Color(0xFFFF4081),
-                                Color(0xFF69F0AE),
-                                Color(0xFFB388FF)
-                            ).forEach { color ->
-                                Box(
-                                    modifier = Modifier
-                                        .size(30.dp)
-                                        .background(
-                                            color,
-                                            CircleShape
-                                        )
-                                        .border(
-                                            1.dp,
-                                            Color.White,
-                                            CircleShape
-                                        )
-                                        .clickable {
-                                            textColor = color
-                                        }
-                                )
-                            }
-                        }
+Text(
+    "LETTER SPACING: ${"%.1f".format(letterSpacing)}",
+    color = Color.White
+)
+Slider(
+    value = letterSpacing,
+    onValueChange = { letterSpacing = it },
+    valueRange = -2f..8f
+)
+
+Text(
+    "LINE HEIGHT: ${"%.2f".format(lineHeight)}",
+    color = Color.White
+)
+Slider(
+    value = lineHeight,
+    onValueChange = { lineHeight = it },
+    valueRange = 0.8f..2f
+)
+
+Row(
+    verticalAlignment = Alignment.CenterVertically
+) {
+    Text(
+        "Gradient Text",
+        color = Color.White,
+        modifier = Modifier.weight(1f)
+    )
+    Switch(
+        checked = gradientEnabled,
+        onCheckedChange = { gradientEnabled = it }
+    )
+}
+
+if (gradientEnabled) {
+    Text(
+        "GRADIENT ANGLE: ${gradientAngle.toInt()}°",
+        color = Color.White
+    )
+    Slider(
+        value = gradientAngle,
+        onValueChange = { gradientAngle = it },
+        valueRange = 0f..360f
+    )
+}
+
+Text(
+    "3D DEPTH: ${depth.toInt()}",
+    color = Color.White
+)
+Slider(
+    value = depth,
+    onValueChange = { depth = it },
+    valueRange = 0f..20f
+)
+
+Row(
+    verticalAlignment = Alignment.CenterVertically
+) {
+    Text(
+        "Text Glow",
+        color = Color.White,
+        modifier = Modifier.weight(1f)
+    )
+    Switch(
+        checked = glowEnabled,
+        onCheckedChange = { glowEnabled = it }
+    )
+}
+
+Row(
+    horizontalArrangement = Arrangement.spacedBy(8.dp)
+) {
+    listOf(
+        Color.White,
+        Color(0xFFFFD54F),
+        Color(0xFF00E5FF),
+        Color(0xFFFF4081),
+        Color(0xFF69F0AE),
+        Color(0xFFB388FF)
+    ).forEach { color ->
+        Box(
+            modifier = Modifier
+                .size(30.dp)
+                .background(color, CircleShape)
+                .border(1.dp, Color.White, CircleShape)
+                .clickable {
+                    textColor = color
+                }
+        )
+    }
+}
                     } else {
                         Text(
                             "BOX SETTING",
@@ -11028,32 +11152,60 @@ Button(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    TextButton(
-                        onClick = {
-                            fontSize = 28f
-                            fontWeight = 700f
-                            letterSpacing = 0f
-                            textColor = Color(0xFFFFD54F)
-                            glowEnabled = true
-                            previewText = "Balance: ₹45,280"
-                        }
-                    ) {
-                        Text("Reset", color = Color(0xFFFF8295))
-                    }
-
-                    Button(
+TextButton(
     onClick = {
-                val appliedDesign = (
+        fontFamily = "sans"
+        fontSize = 28f
+        fontWeight = 700f
+        letterSpacing = 0f
+        lineHeight = 1.1f
+        textColor = Color(0xFFFFD54F)
+        gradientEnabled = false
+        gradientAngle = 0f
+        glowEnabled = false
+        depth = 0f
+        previewText = "Balance: ₹45,280"
+        selectedTemplateDesign = null
+        selectedStyleId = 1
+    }
+) {
+    Text("Reset", color = Color(0xFFFF8295))
+}
+Button(
+    onClick = {
+        val appliedDesign = (
             selectedTemplateDesign
                 ?: selectedPreviewDesign
                 ?: TextDesign()
         ).copy(
+            fontFamily = fontFamily,
             fontSize = fontSize,
             fontWeight = fontWeight.toInt(),
             letterSpacing = letterSpacing,
+            lineHeight = lineHeight,
             textColor = textColor.value.toLong(),
-            glow = if (glowEnabled) 0.8f else 0f
+            gradientEnabled = gradientEnabled,
+            gradientStartColor = textColor.value.toLong(),
+            gradientEndColor = 0xFF00E5FFL,
+            gradientAngle = gradientAngle,
+            glow = if (glowEnabled) 0.8f else 0f,
+            depth = depth
         )
+
+        undoStack.add(
+            selectedTextTarget to
+                (textDesigns[selectedTextTarget] ?: TextDesign())
+        )
+        redoStack.clear()
+
+        onTextDesignChange(
+            selectedTextTarget,
+            appliedDesign
+        )
+    }
+) {
+    Text("APPLY TO SELECTED")
+}
 
         undoStack.add(
             selectedTextTarget to
