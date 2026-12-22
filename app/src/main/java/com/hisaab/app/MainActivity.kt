@@ -10500,6 +10500,9 @@ val redoStack = remember {
     var renameTemplateName by remember {
     mutableStateOf("")
     }
+    var selectedTemplateName by remember {
+    mutableStateOf("")
+    }
     val savedTemplates = remember {
         mutableStateMapOf<String, TextDesign>().apply {
             putAll(
@@ -10751,9 +10754,7 @@ OutlinedTextField(
 Button(
     onClick = {
         val newName = renameTemplateName.trim()
-        val oldName = savedTemplates.keys.firstOrNull {
-            savedTemplates[it] == selectedTemplateDesign
-        }
+        val oldName = selectedTemplateName
 
         if (
             newName.isNotEmpty() &&
@@ -10773,7 +10774,8 @@ Button(
             }
         }
     },
-    enabled = renameTemplateName.isNotBlank(),
+    enabled = selectedTemplateName.isNotBlank() &&
+    renameTemplateName.isNotBlank(),
     modifier = Modifier.fillMaxWidth()
 ) {
     Text("✎ RENAME TEMPLATE")
@@ -10786,7 +10788,8 @@ Button(
                     ) {
                         TextButton(
                             onClick = {
-                                selectedTemplateDesign = design.
+                                selectedTemplateDesign = design
+                                selectedTemplateName = name
                                 renameTemplateName = name
                                 fontSize = design.fontSize
                                 fontWeight = design.fontWeight.toFloat()
