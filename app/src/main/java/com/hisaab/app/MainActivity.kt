@@ -10575,6 +10575,7 @@ var gradientAngle by remember { mutableFloatStateOf(0f) }
 var depth by remember { mutableFloatStateOf(0f) }
 var glowEnabled by remember { mutableStateOf(true) }
 var selectedStyleId by remember { mutableIntStateOf(1) }
+var textEffect by remember { mutableStateOf("none") }
     val textStyleCatalog = remember {
     createTextStyleCatalog()}
     val selectedPreviewDesign =
@@ -10603,7 +10604,8 @@ var selectedStyleId by remember { mutableIntStateOf(1) }
         gradientEndColor = 0xFF00E5FFL,
         gradientAngle = gradientAngle,
         glow = if (glowEnabled) 0.8f else 0f,
-        depth = depth
+        depth = depth,
+        textEffect = textEffect
     )
     val undoStack = remember {
     androidx.compose.runtime.mutableStateListOf<
@@ -10867,7 +10869,8 @@ Column {
     gradientEndColor = 0xFF00E5FFL,
     gradientAngle = gradientAngle,
     glow = if (glowEnabled) 0.8f else 0f,
-    depth = depth
+    depth = depth,
+    textEffect = textEffect
 )
 
                             savedTemplates[name] = design
@@ -10946,6 +10949,7 @@ Button(
     gradientAngle = design.gradientAngle
     glowEnabled = design.glow > 0f
     depth = design.depth
+    textEffect = design.textEffect                            
 
     selectedStyleId = design.styleId.coerceIn(1, 240)
 },
@@ -11067,6 +11071,7 @@ if (activeTab == "text") {
                         gradientAngle = preset.design.gradientAngle
                         glowEnabled = preset.design.glow > 0f
                         depth = preset.design.depth
+                        textEffect = preset.design.textEffect
                     },
                     colors = CardDefaults.cardColors(
                         containerColor = Color(0xFF203958)
@@ -11315,6 +11320,7 @@ TextButton(
         gradientAngle = 0f
         glowEnabled = false
         depth = 0f
+        textEffect = "none"
         previewText = "Balance: ₹45,280"
         selectedTemplateDesign = null
         selectedStyleId = 1
