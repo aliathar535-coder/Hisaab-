@@ -11256,7 +11256,38 @@ Row(
         onCheckedChange = { glowEnabled = it }
     )
 }
+Text(
+    "TEXT EFFECT",
+    color = Color(0xFFFFD76A),
+    fontWeight = FontWeight.Bold
+)
 
+val textEffects = listOf(
+    "none" to "None",
+    "neon" to "Neon",
+    "soft-glow" to "Soft Glow",
+    "emboss" to "Emboss",
+    "hard-shadow" to "Hard Shadow"
+)
+
+Row(
+    modifier = Modifier
+        .fillMaxWidth()
+        .horizontalScroll(rememberScrollState()),
+    horizontalArrangement = Arrangement.spacedBy(6.dp)
+) {
+    textEffects.forEach { effect ->
+        FilterChip(
+            selected = textEffect == effect.first,
+            onClick = {
+                textEffect = effect.first
+            },
+            label = {
+                Text(effect.second)
+            }
+        )
+    }
+}
 Row(
     horizontalArrangement = Arrangement.spacedBy(8.dp)
 ) {
