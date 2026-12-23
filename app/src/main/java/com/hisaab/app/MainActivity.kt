@@ -10728,56 +10728,15 @@ TextButton(onClick = onClose) {
                             .padding(18.dp),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text(
-    previewText,
-    color = if (gradientEnabled) {
-        Color.Unspecified
-    } else {
-        textColor
-    },
-    fontSize = fontSize.sp,
-    fontWeight = FontWeight(
-        fontWeight.toInt().coerceIn(100, 900)
-    ),
-    fontFamily = when (fontFamily) {
-        "serif" -> FontFamily.Serif
-        "monospace" -> FontFamily.Monospace
-        "cursive" -> FontFamily.Cursive
-        else -> FontFamily.SansSerif
-    },
-    letterSpacing = letterSpacing.sp,
-    style = androidx.compose.ui.text.TextStyle(
-        brush = if (gradientEnabled) {
-            val angle = Math.toRadians(
-                gradientAngle.toDouble()
-            )
-            val dx = cos(angle).toFloat() * 500f
-            val dy = sin(angle).toFloat() * 500f
-
-            Brush.linearGradient(
-                colors = listOf(
-                    textColor,
-                    Color(0xFF00E5FF)
-                ),
-                start = Offset(-dx, -dy),
-                end = Offset(dx, dy)
-            )
-        } else {
-            null
-        },
-        lineHeight = (fontSize * lineHeight).sp,
-        shadow = if (glowEnabled || depth > 0f) {
-            androidx.compose.ui.graphics.Shadow(
-                color = textColor,
-                offset = Offset(depth, depth),
-                blurRadius = if (glowEnabled) 10f else depth
-            )
-        } else {
-            null
-        }
-    ),
-    maxLines = 2
-)
+                                                StudioText(
+                            text = previewText,
+                            design = currentTextDesign,
+                            defaultColor = textColor,
+                            defaultSize = fontSize,
+                            defaultWeight = FontWeight(
+                                fontWeight.toInt().coerceIn(100, 900)
+                            )
+                        )
                     }
                 }
 Text(
@@ -11312,24 +11271,7 @@ TextButton(
 }
 Button(
     onClick = {
-        val appliedDesign = (
-            selectedTemplateDesign
-                ?: selectedPreviewDesign
-                ?: TextDesign()
-        ).copy(
-            fontFamily = fontFamily,
-            fontSize = fontSize,
-            fontWeight = fontWeight.toInt(),
-            letterSpacing = letterSpacing,
-            lineHeight = lineHeight,
-            textColor = textColor.value.toLong(),
-            gradientEnabled = gradientEnabled,
-            gradientStartColor = textColor.value.toLong(),
-            gradientEndColor = 0xFF00E5FFL,
-            gradientAngle = gradientAngle,
-            glow = if (glowEnabled) 0.8f else 0f,
-            depth = depth
-        )
+                val appliedDesign = currentTextDesign
 
         undoStack.add(
             selectedTextTarget to
