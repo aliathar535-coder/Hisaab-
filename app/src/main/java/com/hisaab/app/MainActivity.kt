@@ -50,6 +50,8 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import kotlinx.coroutines.Dispatchers
@@ -10552,6 +10554,22 @@ val redoStack = remember {
             0
         )
     }
+    
+    val favoriteStyleIds = remember(templatePrefs) {
+        mutableStateListOf<Int>().apply {
+            addAll(
+                templatePrefs.getStringSet(
+                    "text_style_favorites",
+                    emptySet<String>()
+                )?.mapNotNull { it.toIntOrNull() } ?: emptyList()
+            )
+        }
+    }
+
+    var showFavoritesOnly by remember {
+        mutableStateOf(false)
+    }
+    
 
     var templateName by remember {
         mutableStateOf("")
@@ -10953,65 +10971,130 @@ Button(
                         .verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(9.dp)
                 ) {
-                    if (activeTab == "text") {
+                    
+if (activeTab == "text") {
     Text(
-        "200+ TEXT STYLE GALLERY",
+        "TEXT STYLE GALLERY",
         color = Color(0xFFFFD76A),
         fontWeight = FontWeight.Bold
     )
 
-    textStyleCatalog.chunked(2).forEach { styleRow ->
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        FilterChip(
+            selected = !showFavoritesOnly,
+            onClick = { showFavoritesOnly = false },
+            label = { Text("All Styles") }
+        )
+
+        FilterChip(
+            selected = showFavoritesOnly,
+            onClick = { showFavoritesOnly = true },
+            label = { Text("❤️ Favourites") }
+        )
+    }
+
+    val visibleTextStyles = if (showFavoritesOnly) {
+        textStyleCatalog.filter { it.id in favoriteStyleIds }
+    } else {
+        textStyleCatalog
+    }
+
+    if (visibleTextStyles.isEmpty()) {
+        Text(
+            "अभी कोई Favourite नहीं है। पसंदीदा स्टाइल के ❤️ पर टैप करें।",
+            color = Color.White,
+            fontSize = 12.sp
+        )
+    }
+
+    visibleTextStyles.chunked(2).forEach { styleRow ->
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             styleRow.forEach { preset ->
                 Card(
-                    modifier = Modifier
-    .weight(1f)
-    .clickable {
-    selectedStyleId = preset.id
-    selectedTemplateDesign = null
-
-    fontFamily = preset.design.fontFamily
-    fontSize = preset.design.fontSize
-    fontWeight = preset.design.fontWeight.toFloat()
-    letterSpacing = preset.design.letterSpacing
-    lineHeight = preset.design.lineHeight
-    textColor = Color(preset.design.textColor)
-    gradientEnabled = preset.design.gradientEnabled
-    gradientAngle = preset.design.gradientAngle
-    glowEnabled = preset.design.glow > 0f
-    depth = preset.design.depth
-    }
-    .border(
-        2.dp,
-        if (selectedStyleId == preset.id)
-            Color(0xFF35CFFF)
-        else
-            Color.Transparent,
-        RoundedCornerShape(10.dp)
-    ),
+                    modifier = Modifier.weight(1f).border(
+                        2.dp,
+                        if (selectedStyleId == preset.id)
+                            Color(0xFF35CFFF)
+                        else
+                            Color.Transparent,
+                        RoundedCornerShape(10.dp)
+                    ).clickable {
+                        selectedStyleId = preset.id
+                        selectedTemplateDesign = null
+                        fontFamily = preset.design.fontFamily
+                        fontSize = preset.design.fontSize
+                        fontWeight = preset.design.fontWeight.toFloat()
+                        letterSpacing = preset.design.letterSpacing
+                        lineHeight = preset.design.lineHeight
+                        textColor = Color(preset.design.textColor)
+                        gradientEnabled = preset.design.gradientEnabled
+                        gradientAngle = preset.design.gradientAngle
+                        glowEnabled = preset.design.glow > 0f
+                        depth = preset.design.depth
+                    },
                     colors = CardDefaults.cardColors(
                         containerColor = Color(0xFF203958)
                     ),
                     shape = RoundedCornerShape(10.dp)
                 ) {
-                    Column(
-                        modifier = Modifier.padding(9.dp)
+                    Row(
+                        modifier = Modifier.fillMaxWidth()
+                            .padding(8.dp),
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text(
-                            "#${preset.id}",
-                            color = Color(0xFF65E7FF),
-                            fontSize = 10.sp
-                        )
-                        Text(
-                            preset.name,
-                            color = Color(preset.design.textColor),
-                            fontSize = 13.sp,
-                            fontWeight = FontWeight.Bold,
-                            maxLines = 1
-                        )
+                        Column(
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Text(
+                                "#${preset.id}",
+                                color = Color(0xFF65E7FF),
+                                fontSize = 10.sp
+                            )
+                            Text(
+                                preset.name,
+                                color = Color(preset.design.textColor),
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.Bold,
+                                maxLines = 1
+                            )
+                        }
+
+                        IconButton(
+                            onClick = {
+                                if (preset.id in favoriteStyleIds) {
+                                    favoriteStyleIds.remove(preset.id)
+                                } else {
+                                    favoriteStyleIds.add(preset.id)
+                                }
+
+                                templatePrefs.edit()
+                                    .putStringSet(
+                                        "text_style_favorites",
+                                        favoriteStyleIds.map {
+                                            it.toString()
+                                        }.toSet()
+                                    )
+                                    .apply()
+                            }
+                        ) {
+                            Icon(
+                                imageVector = if (
+                                    preset.id in favoriteStyleIds
+                                ) Icons.Filled.Favorite
+                                else Icons.Filled.FavoriteBorder,
+                                contentDescription = "Favourite",
+                                tint = if (
+                                    preset.id in favoriteStyleIds
+                                ) Color(0xFFFF4F83)
+                                else Color.White
+                            )
+                        }
                     }
                 }
             }
@@ -11021,6 +11104,8 @@ Button(
             }
         }
     }
+}
+
                         Text(
     "FONT FAMILY",
     color = Color(0xFFFFD76A),
