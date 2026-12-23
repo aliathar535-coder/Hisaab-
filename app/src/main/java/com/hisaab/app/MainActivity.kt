@@ -136,7 +136,8 @@ private data class ScreenDesign(
     val gradientAngle: Float = 0f,
     val glow: Float = 0f,
     val depth: Float = 0f,
-    val italic: Boolean = false
+    val italic: Boolean = false,
+    val textEffect: String = "none"
 )
    private data class PieceBoxLayout(
     val x: Float = 0f,
@@ -3519,28 +3520,63 @@ private fun StudioText(
         null
     }
 
-    val textShadow = if (
-        design != null &&
-        (design.glow > 0f || design.depth > 0f)
-    ) {
-        androidx.compose.ui.graphics.Shadow(
-            color = if (design.glow > 0f) {
-                Color(design.textColor)
-            } else {
-                Color.Black
-            },
-            offset = Offset(
-                design.depth,
-                design.depth
-            ),
-            blurRadius = (
-                design.glow * 12f +
-                    design.depth * 0.5f
-            )
-        )
-    } else {
-        null
-    }
+        val textShadow = design?.let { current ->
+        when (current.textEffect) {
+            "neon" -> {
+                androidx.compose.ui.graphics.Shadow(
+                    color = Color(0xFF00E5FF),
+                    offset = Offset.Zero,
+                    blurRadius = 18f
+                )
+            }
+
+            "soft-glow" -> {
+                androidx.compose.ui.graphics.Shadow(
+                    color = Color(current.textColor),
+                    offset = Offset.Zero,
+                    blurRadius = 14f
+                )
+            }
+
+            "emboss" -> {
+                androidx.compose.ui.graphics.Shadow(
+                    color = Color.Black,
+                    offset = Offset(2f, 2f),
+                    blurRadius = 1f
+                )
+            }
+
+            "hard-shadow" -> {
+                androidx.compose.ui.graphics.Shadow(
+                    color = Color.Black,
+                    offset = Offset(4f, 4f),
+                    blurRadius = 0f
+                )
+            }
+
+            else -> {
+                if (current.glow > 0f || current.depth > 0f) {
+                    androidx.compose.ui.graphics.Shadow(
+                        color = if (current.glow > 0f) {
+                            Color(current.textColor)
+                        } else {
+                            Color.Black
+                        },
+                        offset = Offset(
+                            current.depth,
+                            current.depth
+                        ),
+                        blurRadius = (
+                            current.glow * 12f +
+                                current.depth * 0.5f
+                        )
+                    )
+                } else {
+                    null
+                }
+            }
+        }
+        }
 
     Text(
         text = text,
@@ -10304,7 +10340,11 @@ private fun loadTextDesigns(
                 gradientAngle = item.optDouble("gradientAngle", 0.0).toFloat(),
                 glow = item.optDouble("glow", 0.0).toFloat(),
                 depth = item.optDouble("depth", 0.0).toFloat(),
-                italic = item.optBoolean("italic", false)
+                italic = item.optBoolean("italic", false),
+                                textEffect = item.optString(
+                    "textEffect",
+                    "none"
+                )
             )
         }
 
@@ -10337,6 +10377,7 @@ private fun saveTextDesigns(
         item.put("glow", design.glow)
         item.put("depth", design.depth)
         item.put("italic", design.italic)
+        item.put("textEffect", design.textEffect)
 
         json.put(key, item)
     }
@@ -10386,7 +10427,11 @@ private fun loadTextStudioTemplates(
                 ).toFloat(),
                 glow = item.optDouble("glow", 0.0).toFloat(),
                 depth = item.optDouble("depth", 0.0).toFloat(),
-                italic = item.optBoolean("italic", false)
+                italic = item.optBoolean("italic", false),
+                                textEffect = item.optString(
+                    "textEffect",
+                    "none"
+                )
             )
         }
 
@@ -10419,6 +10464,7 @@ private fun saveTextStudioTemplates(
         item.put("glow", design.glow)
         item.put("depth", design.depth)
         item.put("italic", design.italic)
+        item.put("textEffect", design.textEffect)
 
         json.put(name, item)
     }
@@ -10482,7 +10528,14 @@ private fun createTextStyleCatalog(): List<TextStylePreset> {
             gradientAngle = ((index * 37) % 360).toFloat(),
             glow = (index % 6) * 0.18f,
             depth = (index % 8) * 2.5f,
-            italic = index % 3 == 0
+            italic = index % 3 == 0,
+            textEffect = listOf(
+                "neon",
+                "soft-glow",
+                "emboss",
+                "hard-shadow",
+                "none"
+            )[index % 5]
         )
 
         TextStylePreset(
