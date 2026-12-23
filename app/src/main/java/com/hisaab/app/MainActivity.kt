@@ -10534,6 +10534,24 @@ var selectedStyleId by remember { mutableIntStateOf(1) }
         var selectedTemplateDesign by remember {
         mutableStateOf<TextDesign?>(null)
         }
+            val currentTextDesign = (
+        selectedTemplateDesign
+            ?: selectedPreviewDesign
+            ?: TextDesign()
+    ).copy(
+        fontFamily = fontFamily,
+        fontSize = fontSize,
+        fontWeight = fontWeight.toInt(),
+        letterSpacing = letterSpacing,
+        lineHeight = lineHeight,
+        textColor = textColor.value.toLong(),
+        gradientEnabled = gradientEnabled,
+        gradientStartColor = textColor.value.toLong(),
+        gradientEndColor = 0xFF00E5FFL,
+        gradientAngle = gradientAngle,
+        glow = if (glowEnabled) 0.8f else 0f,
+        depth = depth
+    )
     val undoStack = remember {
     androidx.compose.runtime.mutableStateListOf<
         Pair<String, TextDesign>
