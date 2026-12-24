@@ -10562,7 +10562,7 @@ private fun TextStudioWindow(
 
     var activeTab by remember { mutableStateOf("text") }
     var previewText by remember {
-        mutableStateOf("Balance: ₹45,280")
+                mutableStateOf("athar")
     } 
 var fontSize by remember { mutableFloatStateOf(28f) }
 var fontWeight by remember { mutableFloatStateOf(700f) }
@@ -10784,7 +10784,7 @@ TextButton(onClick = onClose) {
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(18.dp),
+                            .padding(10.dp),
                         contentAlignment = Alignment.Center
                     ) {
                                                 StudioText(
@@ -10803,7 +10803,7 @@ Column(
         .weight(1f)
         .fillMaxWidth()
         .verticalScroll(rememberScrollState()),
-    verticalArrangement = Arrangement.spacedBy(9.dp)
+    verticalArrangement = Arrangement.spacedBy(6.dp)
 ) {
     if (activeTab == "text") {
         Row(
@@ -10843,7 +10843,8 @@ Column(
                 }
             }
         }
-    }                
+    }   
+    if (showStyleGallery) {
 Text(
     "किस टेक्स्ट पर स्टाइल लगानी है?",
     color = Color(0xFFFFD76A),
@@ -11028,25 +11029,9 @@ Button(
                     }
                 }
                 Spacer(Modifier.height(10.dp))
+}
 
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    Button(
-                        onClick = { activeTab = "text" },
-                        modifier = Modifier.weight(1f)
-                    ) {
-                        Text("T  TEXT")
-                    }
-
-                    OutlinedButton(
-                        onClick = { activeTab = "box" },
-                        modifier = Modifier.weight(1f)
-                    ) {
-                        Text("▦  BOX")
-                    }
-                }
+                
 if (activeTab == "text") {
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -11430,6 +11415,7 @@ Row(
                     }
                 }
             }
+        
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -11448,7 +11434,7 @@ TextButton(
         glowEnabled = false
         depth = 0f
         textEffect = "none"
-        previewText = "Balance: ₹45,280"
+        previewText = "athar"
         selectedTemplateDesign = null
         selectedStyleId = 1
     }
@@ -11475,8 +11461,7 @@ Button(
 }
 
 }
-}
-
+                
                 Box(
                     modifier = Modifier.fillMaxWidth(),
                     contentAlignment = Alignment.BottomEnd
