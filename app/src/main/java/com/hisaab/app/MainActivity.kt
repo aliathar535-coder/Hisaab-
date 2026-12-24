@@ -10577,6 +10577,9 @@ var glowEnabled by remember { mutableStateOf(true) }
 var selectedStyleId by remember { mutableIntStateOf(1) }
 var textEffect by remember { mutableStateOf("none") }
 var showStyleGallery by remember { mutableStateOf(false) }
+var showTextControls by remember {
+    mutableStateOf(false)
+}
     val textStyleCatalog = remember {
     createTextStyleCatalog()}
     val selectedPreviewDesign =
@@ -10998,7 +11001,45 @@ Button(
                         Text("▦  BOX")
                     }
                 }
+if (activeTab == "text") {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Button(
+            onClick = {
+                showStyleGallery = !showStyleGallery
+                if (!showStyleGallery) {
+                    showTextControls = false
+                }
+            },
+            modifier = Modifier.weight(1f)
+        ) {
+            Text(
+                if (showStyleGallery)
+                    "✓ TEXT DESIGNS"
+                else
+                    "✦ TEXT DESIGNS खोलें"
+            )
+        }
 
+        if (showStyleGallery) {
+            OutlinedButton(
+                onClick = {
+                    showTextControls = !showTextControls
+                },
+                modifier = Modifier.weight(1f)
+            ) {
+                Text(
+                    if (showTextControls)
+                        "SETTINGS बंद करें"
+                    else
+                        "TEXT SETTINGS"
+                )
+            }
+        }
+    }
+}
                 Column(
                     modifier = Modifier
                         .weight(1f)
@@ -11142,7 +11183,7 @@ if (activeTab == "text") {
         }
     }
 
-
+if (showTextControls) {
                         Text(
     "FONT FAMILY",
     color = Color(0xFFFFD76A),
@@ -11312,7 +11353,7 @@ Row(
         )
     }
 }
-                    }
+                }
 } else {
     Text(
         "Text Designs खोलने के लिए ऊपर बटन दबाएँ।",
