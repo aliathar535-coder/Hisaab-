@@ -10576,6 +10576,7 @@ var depth by remember { mutableFloatStateOf(0f) }
 var glowEnabled by remember { mutableStateOf(true) }
 var selectedStyleId by remember { mutableIntStateOf(1) }
 var textEffect by remember { mutableStateOf("none") }
+var showStyleGallery by remember { mutableStateOf(false) }
     val textStyleCatalog = remember {
     createTextStyleCatalog()}
     val selectedPreviewDesign =
@@ -11007,8 +11008,9 @@ Button(
                 ) {
                     
 if (activeTab == "text") {
-    Text(
-        "TEXT STYLE GALLERY",
+    if (showStyleGallery) {
+        Text(
+            "TEXT STYLE GALLERY",
         color = Color(0xFFFFD76A),
         fontWeight = FontWeight.Bold
     )
@@ -11310,9 +11312,16 @@ Row(
         )
     }
 }
-                    } else {
-                        Text(
-                            "BOX SETTING",
+                    }
+} else {
+    Text(
+        "Text Designs खोलने के लिए ऊपर बटन दबाएँ।",
+        color = Color(0xFF65E7FF)
+    )
+}
+} else {
+    Text(
+        "BOX SETTING",
                             color = Color(0xFFFFD76A),
                             fontWeight = FontWeight.Bold
                         )
