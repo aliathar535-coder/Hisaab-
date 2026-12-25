@@ -11392,18 +11392,27 @@ if (activeTab == "text") {
                             .padding(8.dp),
                         verticalArrangement = Arrangement.spacedBy(5.dp)
                     ) {
+                        val cardPreviewDesign =
+                            if (selectedStyleId == preset.id) {
+                                currentTextDesign
+                            } else {
+                                preset.design
+                            }
+
                         StudioText(
-    text = previewText.ifBlank { "बैलेंस रकम" },
-    design = preset.design.copy(
-        fontSize = preset.design.fontSize,
-        fontWeight = preset.design.fontWeight
-    ),
-    defaultColor = Color(preset.design.textColor),
-    defaultSize = preset.design.fontSize,
-    defaultWeight = FontWeight(
-        preset.design.fontWeight.coerceIn(100, 900)
-    )
-)
+                            text = previewText.ifBlank {
+                                "बैलेंस रकम"
+                            },
+                            design = cardPreviewDesign,
+                            defaultColor = Color(
+                                cardPreviewDesign.textColor
+                            ),
+                            defaultSize = cardPreviewDesign.fontSize,
+                            defaultWeight = FontWeight(
+                                cardPreviewDesign.fontWeight
+                                    .coerceIn(100, 900)
+                            )
+                        )
 
                         Row(
                             modifier = Modifier.fillMaxWidth(),
