@@ -10788,7 +10788,7 @@ TextButton(onClick = onClose) {
                         contentAlignment = Alignment.Center
                     ) {
                                                 StudioText(
-                            text = previewText,
+                            text = previewText.ifBlank { "athar" },
                             design = currentTextDesign,
                             defaultColor = textColor,
                             defaultSize = fontSize,
@@ -10844,7 +10844,7 @@ Column(
             }
         }
     }   
-    if (showStyleGallery) {
+    if (showStyleGallery && showTextControls) {
 Text(
     "किस टेक्स्ट पर स्टाइल लगानी है?",
     color = Color(0xFFFFD76A),
@@ -11032,52 +11032,8 @@ Button(
 }
 
                 
-if (activeTab == "text") {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        Button(
-            onClick = {
-                showStyleGallery = !showStyleGallery
-                if (!showStyleGallery) {
-                    showTextControls = false
-                }
-            },
-            modifier = Modifier.weight(1f)
-        ) {
-            Text(
-                if (showStyleGallery)
-                    "✓ TEXT DESIGNS"
-                else
-                    "✦ TEXT DESIGNS खोलें"
-            )
-        }
 
-        if (showStyleGallery) {
-            OutlinedButton(
-                onClick = {
-                    showTextControls = !showTextControls
-                },
-                modifier = Modifier.weight(1f)
-            ) {
-                Text(
-                    if (showTextControls)
-                        "SETTINGS बंद करें"
-                    else
-                        "TEXT SETTINGS"
-                )
-            }
-        }
-    }
-}
-                Column(
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxWidth()
-                        .verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(9.dp)
-                ) {
+                
                     
 if (activeTab == "text") {
     if (showStyleGallery) {
@@ -11414,7 +11370,6 @@ Row(
                         )
                     }
                 }
-            }
         
                 Row(
                     modifier = Modifier.fillMaxWidth(),
