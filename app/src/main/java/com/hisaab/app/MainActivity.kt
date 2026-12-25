@@ -10790,6 +10790,8 @@ private fun TextStudioWindow(
     var offsetY by remember { mutableFloatStateOf(0f) }
     var windowWidth by remember { mutableFloatStateOf(350f) }
     var windowHeight by remember { mutableFloatStateOf(650f) }
+    val windowDensity =
+    androidx.compose.ui.platform.LocalDensity.current.density
 
     var activeTab by remember { mutableStateOf("text") }
     var previewText by remember {
@@ -10919,17 +10921,16 @@ val redoStack = remember {
         )
     ) {
         Box(
-            modifier = Modifier.fillMaxSize(),
-            contentAlignment = Alignment.Center
-        ) {
-            Column(
-                modifier = Modifier
-                    .offset {
-                        IntOffset(
-                            offsetX.roundToInt(),
-                            offsetY.roundToInt()
-                        )
-                    }
+BoxWithConstraints(
+    modifier = Modifier.fillMaxSize(),
+    contentAlignment = Alignment.TopStart
+) {
+    Column(
+        modifier = Modifier
+            .offset(
+                x = maxWidth / 2f - 175.dp + offsetX.dp,
+                y = maxHeight / 2f - 325.dp + offsetY.dp
+            )
                     .width(windowWidth.dp)
                     .height(windowHeight.dp)
                     .background(
@@ -10946,12 +10947,12 @@ val redoStack = remember {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .pointerInput(Unit) {
-                            detectDragGestures { _, drag ->
-                                offsetX += drag.x
-                                offsetY += drag.y
-                            }
-                        },
+                        .pointerInput(windowDensity) {
+    detectDragGestures { _, drag ->
+        offsetX += drag.x / windowDensity
+        offsetY += drag.y / windowDensity
+    }
+},
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
@@ -11715,9 +11716,6 @@ Button(
                 
 
             
-val resizeDensity =
-    androidx.compose.ui.platform.LocalDensity.current.density
-
 Box(
     modifier = Modifier
         .size(56.dp)
@@ -11725,19 +11723,16 @@ Box(
             Color(0x3335CFFF),
             RoundedCornerShape(14.dp)
         )
-        .pointerInput(resizeDensity) {
+        .pointerInput(windowDensity) {
             detectDragGestures { change, drag ->
                 change.consume()
 
-                val smoothX = drag.x / resizeDensity
-                val smoothY = drag.y / resizeDensity
-
                 windowWidth = (
-                    windowWidth + smoothX
+                    windowWidth + drag.x / windowDensity
                 ).coerceIn(280f, 390f)
 
                 windowHeight = (
-                    windowHeight + smoothY
+                    windowHeight + drag.y / windowDensity
                 ).coerceIn(420f, 780f)
             }
         },
