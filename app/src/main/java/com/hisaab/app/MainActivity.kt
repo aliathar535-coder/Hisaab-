@@ -11712,29 +11712,45 @@ Button(
 }
 
                 
-                Box(
-                    modifier = Modifier.fillMaxWidth(),
-                    contentAlignment = Alignment.BottomEnd
-                ) {
-                    Text(
-                        "◢",
-                        color = Color(0xFF55E7FF),
-                        fontSize = 27.sp,
-                        modifier = Modifier.pointerInput(Unit) {
-                            detectDragGestures { _, drag ->
-                                windowWidth = (
-                                    windowWidth + drag.x
-                                ).coerceIn(280f, 390f)
 
-                                windowHeight = (
-                                    windowHeight + drag.y
-                                ).coerceIn(420f, 780f)
-                            }
-                        }
-                    )
-                }
+            
+val resizeDensity =
+    androidx.compose.ui.platform.LocalDensity.current.density
+
+Box(
+    modifier = Modifier
+        .size(56.dp)
+        .background(
+            Color(0x3335CFFF),
+            RoundedCornerShape(14.dp)
+        )
+        .pointerInput(resizeDensity) {
+            detectDragGestures { change, drag ->
+                change.consume()
+
+                val smoothX = drag.x / resizeDensity
+                val smoothY = drag.y / resizeDensity
+
+                windowWidth = (
+                    windowWidth + smoothX
+                ).coerceIn(280f, 390f)
+
+                windowHeight = (
+                    windowHeight + smoothY
+                ).coerceIn(420f, 780f)
             }
-        }
-    }
+        },
+    contentAlignment = Alignment.Center
+) {
+    Text(
+        "◢",
+        color = Color(0xFF55E7FF),
+        fontSize = 30.sp,
+        fontWeight = FontWeight.Bold
+    )
+}
+}
+}
+}
 }
 
