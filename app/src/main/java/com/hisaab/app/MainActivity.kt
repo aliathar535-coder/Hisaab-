@@ -10793,8 +10793,8 @@ private fun TextStudioWindow(
 
     var activeTab by remember { mutableStateOf("text") }
     var previewText by remember {
-                mutableStateOf("athar")
-    } 
+    mutableStateOf("बैलेंस रकम")
+}
 var fontSize by remember { mutableFloatStateOf(28f) }
 var fontWeight by remember { mutableFloatStateOf(700f) }
 var letterSpacing by remember { mutableFloatStateOf(0f) }
@@ -10848,8 +10848,6 @@ var showTextControls by remember {
         lineHeight = lineHeight,
         textColor = textColor.value.toLong(),
         gradientEnabled = gradientEnabled,
-        gradientStartColor = textColor.value.toLong(),
-        gradientEndColor = 0xFF00E5FFL,
         gradientAngle = gradientAngle,
         glow = if (glowEnabled) 0.8f else 0f,
         depth = depth,
@@ -11036,7 +11034,7 @@ TextButton(onClick = onClose) {
                         contentAlignment = Alignment.Center
                     ) {
                                                 StudioText(
-                            text = previewText.ifBlank { "athar" },
+                            text = previewText.ifBlank { "बैलेंस रकम" },
                             design = currentTextDesign,
                             defaultColor = textColor,
                             defaultSize = fontSize,
@@ -11394,14 +11392,17 @@ if (activeTab == "text") {
                         verticalArrangement = Arrangement.spacedBy(5.dp)
                     ) {
                         StudioText(
-                            text = "Athar",
-                            design = preset.design,
-                            defaultColor = Color(preset.design.textColor),
-                            defaultSize = 20f,
-                            defaultWeight = FontWeight(
-                                preset.design.fontWeight.coerceIn(100, 900)
-                            )
-                        )
+    text = previewText.ifBlank { "बैलेंस रकम" },
+    design = preset.design.copy(
+        fontSize = preset.design.fontSize,
+        fontWeight = preset.design.fontWeight
+    ),
+    defaultColor = Color(preset.design.textColor),
+    defaultSize = preset.design.fontSize,
+    defaultWeight = FontWeight(
+        preset.design.fontWeight.coerceIn(100, 900)
+    )
+)
 
                         Row(
                             modifier = Modifier.fillMaxWidth(),
@@ -11685,7 +11686,7 @@ TextButton(
         glowEnabled = false
         depth = 0f
         textEffect = "none"
-        previewText = "athar"
+        previewText = "बैलेंस रकम"
         selectedTemplateDesign = null
         selectedStyleId = 1
     }
