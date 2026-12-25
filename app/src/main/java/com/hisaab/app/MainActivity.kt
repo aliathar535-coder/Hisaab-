@@ -10812,11 +10812,24 @@ var showTextControls by remember {
     mutableStateOf(false)
 }
     val textStyleCatalog = remember {
-    createTextStyleCatalog()}
+        createTextStyleCatalog()
+    }
+
+    val colourEffectCatalog = remember {
+        createColourEffectCatalog()
+    }
+
+    val allTextStyles = remember(
+        textStyleCatalog,
+        colourEffectCatalog
+    ) {
+        textStyleCatalog + colourEffectCatalog
+    }
+
     val selectedPreviewDesign =
-    textStyleCatalog.firstOrNull {
-        it.id == selectedStyleId
-    }?.design
+        allTextStyles.firstOrNull {
+            it.id == selectedStyleId
+        }?.design
     var selectedTextTarget by remember {
     mutableStateOf("home_balance_value")
     }
@@ -10876,6 +10889,10 @@ val redoStack = remember {
 
     var showFavoritesOnly by remember {
         mutableStateOf(false)
+    }
+
+    var galleryCategory by remember {
+        mutableStateOf("text")
     }
     
 
@@ -11274,6 +11291,29 @@ if (activeTab == "text") {
         fontWeight = FontWeight.Bold
     )
 
+        Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        FilterChip(
+            selected = galleryCategory == "text",
+            onClick = {
+                galleryCategory = "text"
+                showFavoritesOnly = false
+            },
+            label = { Text("Text Styles") }
+        )
+
+        FilterChip(
+            selected = galleryCategory == "colour",
+            onClick = {
+                galleryCategory = "colour"
+                showFavoritesOnly = false
+            },
+            label = { Text("Colour Effects") }
+        )
+    }
+
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -11290,11 +11330,16 @@ if (activeTab == "text") {
             label = { Text("❤️ Favourites") }
         )
     }
-
-    val visibleTextStyles = if (showFavoritesOnly) {
-        textStyleCatalog.filter { it.id in favoriteStyleIds }
+    val categoryStyles = if (galleryCategory == "colour") {
+        colourEffectCatalog
     } else {
         textStyleCatalog
+    }
+
+    val visibleTextStyles = if (showFavoritesOnly) {
+        categoryStyles.filter { it.id in favoriteStyleIds }
+    } else {
+        categoryStyles
     }
 
     if (visibleTextStyles.isEmpty()) {
@@ -11312,84 +11357,103 @@ if (activeTab == "text") {
         ) {
             styleRow.forEach { preset ->
                 Card(
-                    modifier = Modifier.weight(1f).border(
-                        2.dp,
-                        if (selectedStyleId == preset.id)
-                            Color(0xFF35CFFF)
-                        else
-                            Color.Transparent,
-                        RoundedCornerShape(10.dp)
-                    ).clickable {
-                        selectedStyleId = preset.id
-                        selectedTemplateDesign = null
-                        fontFamily = preset.design.fontFamily
-                        fontSize = preset.design.fontSize
-                        fontWeight = preset.design.fontWeight.toFloat()
-                        letterSpacing = preset.design.letterSpacing
-                        lineHeight = preset.design.lineHeight
-                        textColor = Color(preset.design.textColor)
-                        gradientEnabled = preset.design.gradientEnabled
-                        gradientAngle = preset.design.gradientAngle
-                        glowEnabled = preset.design.glow > 0f
-                        depth = preset.design.depth
-                        textEffect = preset.design.textEffect
-                    },
+                    modifier = Modifier
+                        .weight(1f)
+                        .border(
+                            2.dp,
+                            if (selectedStyleId == preset.id)
+                                Color(0xFF35CFFF)
+                            else
+                                Color.Transparent,
+                            RoundedCornerShape(10.dp)
+                        )
+                        .clickable {
+                            selectedStyleId = preset.id
+                            selectedTemplateDesign = null
+                            fontFamily = preset.design.fontFamily
+                            fontSize = preset.design.fontSize
+                            fontWeight = preset.design.fontWeight.toFloat()
+                            letterSpacing = preset.design.letterSpacing
+                            lineHeight = preset.design.lineHeight
+                            textColor = Color(preset.design.textColor)
+                            gradientEnabled = preset.design.gradientEnabled
+                            gradientAngle = preset.design.gradientAngle
+                            glowEnabled = preset.design.glow > 0f
+                            depth = preset.design.depth
+                            textEffect = preset.design.textEffect
+                        },
                     colors = CardDefaults.cardColors(
                         containerColor = Color(0xFF203958)
                     ),
                     shape = RoundedCornerShape(10.dp)
                 ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth()
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
                             .padding(8.dp),
-                        verticalAlignment = Alignment.CenterVertically
+                        verticalArrangement = Arrangement.spacedBy(5.dp)
                     ) {
-                        Column(
-                            modifier = Modifier.weight(1f)
+                        StudioText(
+                            text = "Athar",
+                            design = preset.design,
+                            defaultColor = Color(preset.design.textColor),
+                            defaultSize = 20f,
+                            defaultWeight = FontWeight(
+                                preset.design.fontWeight.coerceIn(100, 900)
+                            )
+                        )
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Text(
-                                "#${preset.id}",
-                                color = Color(0xFF65E7FF),
-                                fontSize = 10.sp
-                            )
-                            Text(
-                                preset.name,
-                                color = Color(preset.design.textColor),
-                                fontSize = 13.sp,
-                                fontWeight = FontWeight.Bold,
-                                maxLines = 1
-                            )
-                        }
-
-                        IconButton(
-                            onClick = {
-                                if (preset.id in favoriteStyleIds) {
-                                    favoriteStyleIds.remove(preset.id)
-                                } else {
-                                    favoriteStyleIds.add(preset.id)
-                                }
-
-                                templatePrefs.edit()
-                                    .putStringSet(
-                                        "text_style_favorites",
-                                        favoriteStyleIds.map {
-                                            it.toString()
-                                        }.toSet()
-                                    )
-                                    .apply()
+                            Column(
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Text(
+                                    "#${preset.id}",
+                                    color = Color(0xFF65E7FF),
+                                    fontSize = 10.sp
+                                )
+                                Text(
+                                    preset.name,
+                                    color = Color.White,
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    maxLines = 1
+                                )
                             }
-                        ) {
-                            Icon(
-                                imageVector = if (
-                                    preset.id in favoriteStyleIds
-                                ) Icons.Filled.Favorite
-                                else Icons.Filled.FavoriteBorder,
-                                contentDescription = "Favourite",
-                                tint = if (
-                                    preset.id in favoriteStyleIds
-                                ) Color(0xFFFF4F83)
-                                else Color.White
-                            )
+
+                            IconButton(
+                                onClick = {
+                                    if (preset.id in favoriteStyleIds) {
+                                        favoriteStyleIds.remove(preset.id)
+                                    } else {
+                                        favoriteStyleIds.add(preset.id)
+                                    }
+
+                                    templatePrefs.edit()
+                                        .putStringSet(
+                                            "text_style_favorites",
+                                            favoriteStyleIds.map {
+                                                it.toString()
+                                            }.toSet()
+                                        )
+                                        .apply()
+                                }
+                            ) {
+                                Icon(
+                                    imageVector = if (
+                                        preset.id in favoriteStyleIds
+                                    ) Icons.Filled.Favorite
+                                    else Icons.Filled.FavoriteBorder,
+                                    contentDescription = "Favourite",
+                                    tint = if (
+                                        preset.id in favoriteStyleIds
+                                    ) Color(0xFFFF4F83)
+                                    else Color.White
+                                )
+                            }
                         }
                     }
                 }
@@ -11400,6 +11464,7 @@ if (activeTab == "text") {
             }
         }
     }
+                                
 
 if (showTextControls) {
                         Text(
