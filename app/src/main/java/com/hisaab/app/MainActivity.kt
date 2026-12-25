@@ -10920,7 +10920,7 @@ val redoStack = remember {
             usePlatformDefaultWidth = false
         )
     ) {
-        Box(
+
 BoxWithConstraints(
     modifier = Modifier.fillMaxSize(),
     contentAlignment = Alignment.TopStart
