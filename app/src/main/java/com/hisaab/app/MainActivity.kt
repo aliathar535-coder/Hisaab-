@@ -11370,7 +11370,7 @@ Row(
                         )
                     }
                 }
-        
+            }
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -11415,7 +11415,6 @@ Button(
     Text("APPLY TO SELECTED")
 }
 
-}
                 
                 Box(
                     modifier = Modifier.fillMaxWidth(),
