@@ -137,7 +137,8 @@ private data class ScreenDesign(
     val glow: Float = 0f,
     val depth: Float = 0f,
     val italic: Boolean = false,
-    val textEffect: String = "none"
+    val textEffect: String = "none",
+    val unicodeStyleId: Int = 0
 )
    private data class PieceBoxLayout(
     val x: Float = 0f,
@@ -3678,7 +3679,10 @@ private fun StudioText(
     }
 
     Text(
-        text = text,
+        text = transformFancyUnicodeText(
+    text,
+    design?.unicodeStyleId ?: 0
+),
         color = if (design?.gradientEnabled == true) {
             Color.Unspecified
         } else {
@@ -10780,6 +10784,198 @@ private fun createColourEffectCatalog(): List<TextStylePreset> {
         }
     }
 }
+private fun mapUnicodeLetters(
+    value: String,
+    upperStart: Int,
+    lowerStart: Int
+): String = buildString {
+    value.forEach { ch ->
+        val mapped = when (ch) {
+            in 'A'..'Z' -> upperStart + (ch - 'A')
+            in 'a'..'z' -> lowerStart + (ch - 'a')
+            else -> -1
+        }
+
+        if (mapped >= 0) {
+            append(String(Character.toChars(mapped)))
+        } else {
+            append(ch)
+        }
+    }
+}
+
+private fun transformFancyUnicodeText(
+    value: String,
+    styleId: Int
+): String {
+    val index = styleId - 391
+    if (index !in 0..149) return value
+
+    val group = if (index < 78) {
+        index / 13
+    } else {
+        6 + (index - 78) / 12
+    }
+
+    val variant = if (group < 6) {
+        index % 13
+    } else {
+        (index - 78) % 12
+    }
+
+    val decorations = listOf(
+        listOf("『", "』", "【", "】", "《", "》", "「", "」",
+            "〔", "〕", "〘", "〙", "✧"),
+        listOf("✦", "✧", "★", "☆", "✪", "✫", "✬",
+            "✭", "✮", "✯", "✰", "❖", "◆"),
+        listOf("༺", "༻", "꧁", "꧂", "♛", "♜", "♕",
+            "♔", "⚜", "❦", "❧", "۞", "✠"),
+        listOf("ⓐ", "ⓑ", "ⓒ", "ⓓ", "ⓔ", "ⓕ", "ⓖ",
+            "ⓗ", "ⓘ", "ⓙ", "ⓚ", "ⓛ", "ⓜ"),
+        listOf("˖", "˚", "⁺", "₊", "ᵕ", "ᵔ", "ᵒ",
+            "ᵎ", "ᵕ", "˙", "ᵕ", "ᵔ"),
+        listOf("♡", "♥", "ღ", "ෆ", "❥", "დ", "💗",
+            "💖", "💕", "💞", "💘", "💝"),
+        listOf("✿", "❀", "❁", "❃", "❋", "✾",
+            "✽", "❊", "❉", "⚘", "ꕤ", "𖧷"),
+        listOf("〰", "̷", "̸", "̶", "̴", "̵",
+            "̳", "̲", "̿", "͜", "͡", "̾"),
+        listOf("↶", "↺", "⤺", "⤻", "⇜", "⇝",
+            "⤴", "⤵", "↻", "⟲", "⟳", "⇋"),
+        listOf("✦", "✧", "❖", "◆", "◇", "◈",
+            "◉", "◎", "◌", "◍", "◐", "◑"),
+        listOf("♫", "♪", "♬", "♩", "♭", "♮",
+            "♯", "𝄞", "𝄢", "♧", "♢", "♤"),
+        listOf("༄", "࿐", "༆", "༺", "༻", "۝",
+            "۞", "※", "⁂", "⁕", "⁑", "✺")
+    )
+
+    return when (group) {
+        0 -> mapUnicodeLetters(value, 0x1D49C, 0x1D4B6)
+
+        1 -> mapUnicodeLetters(value, 0x1D400, 0x1D41A)
+
+        2 -> mapUnicodeLetters(value, 0x1D504, 0x1D51E)
+
+        3 -> mapUnicodeLetters(value, 0x24B6, 0x24D0)
+
+        4 -> {
+            val small = "ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡxʏᴢ"
+            val map = ('a'..'z').zip(small).toMap()
+            value.map { map[it.lowercaseChar()] ?: it }.joinToString("")
+        }
+
+        5, 6, 10, 11 -> {
+            val symbol = decorations[group][variant]
+            "$symbol $value $symbol"
+        }
+
+        7 -> buildString {
+            value.forEachIndexed { i, ch ->
+                append(ch)
+                repeat(1 + variant % 3) {
+                    append(
+                        listOf(
+                            "\u0301", "\u0307", "\u0336",
+                            "\u0338", "\u0346", "\u035C"
+                        )[(i + variant + it) % 6]
+                    )
+                }
+            }
+        }
+
+        8 -> {
+            val mirror = mapOf(
+                'a' to 'ɐ', 'b' to 'q', 'c' to 'ɔ',
+                'd' to 'p', 'e' to 'ǝ', 'f' to 'ɟ',
+                'g' to 'ƃ', 'h' to 'ɥ', 'i' to 'ᴉ',
+                'j' to 'ɾ', 'k' to 'ʞ', 'l' to 'l',
+                'm' to 'ɯ', 'n' to 'u', 'o' to 'o',
+                'p' to 'd', 'q' to 'b', 'r' to 'ɹ',
+                's' to 's', 't' to 'ʇ', 'u' to 'n',
+                'v' to 'ʌ', 'w' to 'ʍ', 'x' to 'x',
+                'y' to 'ʎ', 'z' to 'z'
+            )
+            value.lowercase().reversed()
+                .map { mirror[it] ?: it }
+                .joinToString("")
+        }
+
+        9 -> value.map { ch ->
+            when (ch) {
+                in '!'..'~' ->
+                    (ch.code + 0xFEE0).toChar()
+                ' ' -> '　'
+                else -> ch
+            }
+        }.joinToString("")
+
+        else -> value
+    }
+}
+
+private fun createFancyUnicodeCatalog(): List<TextStylePreset> {
+    val groups = listOf(
+        "Cursive / Signature",
+        "Bold / Strong",
+        "Gothic / Old English",
+        "Bubble / Circle",
+        "Small / Superscript",
+        "Cute / Love",
+        "Flower / Nature",
+        "Glitch / Zalgo",
+        "Mirror / Upside Down",
+        "Vintage / Decorative",
+        "Music / Symbols",
+        "Unique / Mixed"
+    )
+
+    val names = listOf(
+        "Royal", "Velvet", "Elegant", "Classic",
+        "Dream", "Luxury", "Premium", "Crystal",
+        "Shadow", "Magic", "Signature", "Special",
+        "Deluxe"
+    )
+
+    val result = mutableListOf<TextStylePreset>()
+    var id = 391
+
+    groups.forEachIndexed { groupIndex, groupName ->
+        val count = if (groupIndex < 6) 13 else 12
+
+        repeat(count) { variant ->
+            val currentId = id++
+
+            result.add(
+                TextStylePreset(
+                    id = currentId,
+                    name = "$groupName - ${names[variant]}",
+                    design = TextDesign(
+                        styleId = currentId,
+                        fontFamily = when (groupIndex) {
+                            0, 2 -> "serif"
+                            4 -> "monospace"
+                            else -> "sans"
+                        },
+                        fontSize = 23f + (variant % 4) * 2f,
+                        fontWeight = if (groupIndex == 1) 900 else 700,
+                        letterSpacing = (variant % 4) * 0.2f,
+                        textColor = when (groupIndex % 4) {
+                            0 -> 0xFFFFD76AL
+                            1 -> 0xFF80DEEA
+                            2 -> 0xFFE1BEE7L
+                            else -> 0xFFFF80ABL
+                        },
+                        unicodeStyleId = currentId,
+                        italic = groupIndex == 0
+                    )
+                )
+            )
+        }
+    }
+
+    return result
+}
 @Composable
 private fun TextStudioWindow(
     textDesigns: Map<String, TextDesign>,
@@ -10821,12 +11017,19 @@ var showTextControls by remember {
         createColourEffectCatalog()
     }
 
-    val allTextStyles = remember(
-        textStyleCatalog,
-        colourEffectCatalog
-    ) {
-        textStyleCatalog + colourEffectCatalog
-    }
+val fancyUnicodeCatalog = remember {
+    createFancyUnicodeCatalog()
+}
+
+val allTextStyles = remember(
+    textStyleCatalog,
+    colourEffectCatalog,
+    fancyUnicodeCatalog
+) {
+    textStyleCatalog +
+        colourEffectCatalog +
+        fancyUnicodeCatalog
+}
 
     val selectedPreviewDesign =
         allTextStyles.firstOrNull {
@@ -11249,7 +11452,7 @@ Button(
     depth = design.depth
     textEffect = design.textEffect                            
 
-    selectedStyleId = design.styleId.coerceIn(1, 240)
+    selectedStyleId = design.styleId.coerceIn(1, 540)
 },
                             modifier = Modifier.weight(1f)
                         ) {
@@ -11291,7 +11494,9 @@ if (activeTab == "text") {
     )
 
         Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+    .fillMaxWidth()
+    .horizontalScroll(rememberScrollState()),
         horizontalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         FilterChip(
@@ -11310,6 +11515,14 @@ if (activeTab == "text") {
                 showFavoritesOnly = false
             },
             label = { Text("Colour Effects") }
+            FilterChip(
+    selected = galleryCategory == "unicode",
+    onClick = {
+        galleryCategory = "unicode"
+        showFavoritesOnly = false
+    },
+    label = { Text("Fancy Unicode") }
+)
         )
     }
 
@@ -11328,11 +11541,10 @@ if (activeTab == "text") {
             onClick = { showFavoritesOnly = true },
             label = { Text("❤️ Favourites") }
         )
-    }
-    val categoryStyles = if (galleryCategory == "colour") {
-        colourEffectCatalog
-    } else {
-        textStyleCatalog
+    }val categoryStyles = when (galleryCategory) {
+    "colour" -> colourEffectCatalog
+    "unicode" -> fancyUnicodeCatalog
+    else -> textStyleCatalog
     }
 
     val visibleTextStyles = if (showFavoritesOnly) {
