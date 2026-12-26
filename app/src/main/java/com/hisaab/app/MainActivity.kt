@@ -12216,7 +12216,7 @@ listOf(
     "hind" to "Hind Hindi",
     "yatra_one" to "Yatra Hindi"
 )
-                        ).forEach { item ->
+                         .forEach { item ->
                             FilterChip(
                                 selected = fontFamily == item.first,
                                 onClick = { fontFamily = item.first },
