@@ -5839,7 +5839,7 @@ var draftLongPressSeconds by remember(longPressSeconds) {
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    "200+ Unique Styles और Text Effects",
+                    "6 असली Fonts और Live Preview",
                     color = Color(0xFFD6E9FF),
                     fontSize = 12.sp
                 )
@@ -11076,58 +11076,8 @@ private fun createFancyUnicodeCatalog(): List<TextStylePreset> {
         "Cute / Love",
         "Flower / Nature",
         "Glitch / Zalgo",
-        "Mirror / Upside Down",
-        "Vintage / Decorative",
-        "Music / Symbols",
-        "Unique / Mixed"
-    )
 
-    val names = listOf(
-        "Royal", "Velvet", "Elegant", "Classic",
-        "Dream", "Luxury", "Premium", "Crystal",
-        "Shadow", "Magic", "Signature", "Special",
-        "Deluxe"
-    )
 
-    val result = mutableListOf<TextStylePreset>()
-    var id = 391
-
-    groups.forEachIndexed { groupIndex, groupName ->
-        val count = if (groupIndex < 6) 13 else 12
-
-        repeat(count) { variant ->
-            val currentId = id++
-
-            result.add(
-                TextStylePreset(
-                    id = currentId,
-                    name = "$groupName - ${names[variant]}",
-                    design = TextDesign(
-                        styleId = currentId,
-                        fontFamily = when (groupIndex) {
-                            0, 2 -> "serif"
-                            4 -> "monospace"
-                            else -> "sans"
-                        },
-                        fontSize = 23f + (variant % 4) * 2f,
-                        fontWeight = if (groupIndex == 1) 900 else 700,
-                        letterSpacing = (variant % 4) * 0.2f,
-                        textColor = when (groupIndex % 4) {
-                            0 -> 0xFFFFD76AL
-                            1 -> 0xFF80DEEA
-                            2 -> 0xFFE1BEE7L
-                            else -> 0xFFFF80ABL
-                        },
-                        unicodeStyleId = currentId,
-                        italic = groupIndex == 0
-                    )
-                )
-            )
-        }
-    }
-
-    return result
-}
 @Composable
 private fun TextStudioWindow(
     textDesigns: Map<String, TextDesign>,
@@ -11164,31 +11114,7 @@ var showTextControls by remember {
     mutableStateOf(false)
 }
     val textStyleCatalog = remember {
-        createTextStyleCatalog()
-    }
-
-    val colourEffectCatalog = remember {
-        createColourEffectCatalog()
-    }
-
-val fancyUnicodeCatalog = remember {
-    createFancyUnicodeCatalog()
-}
-
-val allTextStyles = remember(
-    textStyleCatalog,
-    colourEffectCatalog,
-    fancyUnicodeCatalog
-) {
-    textStyleCatalog +
-        colourEffectCatalog +
-        fancyUnicodeCatalog
-}
-
-    val selectedPreviewDesign =
-        allTextStyles.firstOrNull {
-            it.id == selectedStyleId
-        }?.design
+    val selectedPreviewDesign: TextDesign? = null
     var selectedTextTarget by remember {
     mutableStateOf("home_balance_value")
     }
@@ -11246,12 +11172,7 @@ val redoStack = remember {
         }
     }
 
-    var showFavoritesOnly by remember {
-        mutableStateOf(false)
-    }
-
-    var galleryCategory by remember {
-        mutableStateOf("text")
+text")
     }
     var showTextColourPicker by remember {
     mutableStateOf(false)
@@ -11259,10 +11180,7 @@ val redoStack = remember {
 var textColourPickerTarget by remember {
     mutableStateOf("start")
 }
-        var fancyUnicodePage by remember {
-        mutableIntStateOf(0)
-        }
-    
+
     var templateName by remember {
         mutableStateOf("")
     }
@@ -11380,11 +11298,11 @@ TextButton(onClick = onClose) {
                 }
 
                 Text(
-                    "200+ UNIQUE TEXT STYLES",
-                    color = Color(0xFFFFD76A),
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Bold
-                )
+    "6 REAL FONTS • LIVE PREVIEW",
+    color = Color(0xFFFFD76A),
+    fontSize = 11.sp,
+    fontWeight = FontWeight.Bold
+)
 
                 Spacer(Modifier.height(10.dp))
 
@@ -11652,279 +11570,104 @@ Button(
                     
 if (activeTab == "text") {
     if (showStyleGallery) {
+
         Text(
-            "TEXT STYLE GALLERY",
-        color = Color(0xFFFFD76A),
-        fontWeight = FontWeight.Bold
-    )
-
-        Row(
-        modifier = Modifier
-    .fillMaxWidth()
-    .horizontalScroll(rememberScrollState()),
-        horizontalArrangement = Arrangement.spacedBy(6.dp)
-    ) {
-        FilterChip(
-            selected = galleryCategory == "text",
-            onClick = {
-                galleryCategory = "text"
-                fancyUnicodePage = 0
-                showFavoritesOnly = false
-            },
-            label = { Text("Text Styles") }
+            "REAL FONTS • 6",
+            color = Color(0xFFFFD76A),
+            fontWeight = FontWeight.Bold,
+            fontSize = 13.sp
         )
 
-        FilterChip(
-            selected = galleryCategory == "colour",
-            onClick = {
-                galleryCategory = "colour"
-                fancyUnicodePage = 0
-                showFavoritesOnly = false
-            },
-            label = { Text("Colour Effects") }
+        val realFonts = listOf(
+            Triple("caveat", "Caveat Hand", "Aa Bb Cc 123"),
+            Triple("dancing_script", "Dancing Script", "Aa Bb Cc 123"),
+            Triple("pacifico", "Pacifico", "Aa Bb Cc 123"),
+            Triple("kalam", "Kalam Hindi", "हिसाब १२३"),
+            Triple("hind", "Hind Hindi", "हिसाब १२३"),
+            Triple("yatra_one", "Yatra Hindi", "हिसाब १२३")
         )
 
-        FilterChip(
-            selected = galleryCategory == "unicode",
-            onClick = {
-                galleryCategory = "unicode"
-                fancyUnicodePage = 0
-                showFavoritesOnly = false
-            },
-            label = { Text("Fancy Unicode") }
-        )
-    }
+        realFonts.chunked(2).forEach { fontRow ->
 
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        FilterChip(
-            selected = !showFavoritesOnly,
-            onClick = {
-                showFavoritesOnly = false
-                fancyUnicodePage = 0
-            },
-            label = { Text("All Styles") }
-        )
-
-        FilterChip(
-            selected = showFavoritesOnly,
-            onClick = {
-                showFavoritesOnly = true
-                fancyUnicodePage = 0
-            },
-            label = { Text("❤️ Favourites") }
-        )
-    }
-    }
-
-    val categoryStyles = when (galleryCategory) {
-        "colour" -> colourEffectCatalog
-        "unicode" -> fancyUnicodeCatalog
-        else -> textStyleCatalog
-    }
-
-    val visibleTextStyles = if (showFavoritesOnly) {
-        categoryStyles.filter { it.id in favoriteStyleIds }
-    } else {
-        categoryStyles
-    }
-
-    val unicodePageSize = 12
-
-    val unicodePageCount = (
-        (visibleTextStyles.size + unicodePageSize - 1) /
-            unicodePageSize
-    ).coerceAtLeast(1)
-
-    val safeUnicodePage = fancyUnicodePage.coerceIn(
-        0,
-        unicodePageCount - 1
-    )
-
-    val pageTextStyles = if (galleryCategory == "unicode") {
-        visibleTextStyles
-            .drop(safeUnicodePage * unicodePageSize)
-            .take(unicodePageSize)
-    } else {
-        visibleTextStyles
-    }
-
-    if (
-        galleryCategory == "unicode" &&
-        visibleTextStyles.isNotEmpty()
-    ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            TextButton(
-                enabled = safeUnicodePage > 0,
-                onClick = {
-                    fancyUnicodePage =
-                        (safeUnicodePage - 1).coerceAtLeast(0)
-                }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Text("◀ PREVIOUS")
-            }
+                fontRow.forEach { font ->
 
-            Text(
-                "${safeUnicodePage + 1} / $unicodePageCount",
-                color = Color(0xFFFFD76A),
-                fontWeight = FontWeight.Bold
-            )
+                    val fontPreviewDesign = currentTextDesign.copy(
+                        fontFamily = font.first,
+                        gradientEnabled = false,
+                        glow = 0f,
+                        depth = 0f,
+                        textEffect = "none"
+                    )
 
-            TextButton(
-                enabled = safeUnicodePage < unicodePageCount - 1,
-                onClick = {
-                    fancyUnicodePage =
-                        (safeUnicodePage + 1).coerceAtMost(
-                            unicodePageCount - 1
-                        )
-                }
-            ) {
-                Text("NEXT ▶")
-            }
-        }
-    }    
-    if (visibleTextStyles.isEmpty()) {
-        Text(
-            "अभी कोई Favourite नहीं है। पसंदीदा स्टाइल के ❤️ पर टैप करें।",
-            color = Color.White,
-            fontSize = 12.sp
-        )
-    }
-
-pageTextStyles.chunked(2).forEach { styleRow ->
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            styleRow.forEach { preset ->
-                Card(
-                    modifier = Modifier
-                        .weight(1f)
-                        .border(
-                            2.dp,
-                            if (selectedStyleId == preset.id)
-                                Color(0xFF35CFFF)
-                            else
-                                Color.Transparent,
-                            RoundedCornerShape(10.dp)
-                        )
-                        .clickable {
-                            selectedStyleId = preset.id
-                            selectedTemplateDesign = null
-                            fontFamily = preset.design.fontFamily
-                            fontSize = preset.design.fontSize
-                            fontWeight = preset.design.fontWeight.toFloat()
-                            letterSpacing = preset.design.letterSpacing
-                            lineHeight = preset.design.lineHeight
-                            textColor = Color(preset.design.textColor)
-                            gradientEnabled = preset.design.gradientEnabled
-                            gradientEndColor = Color(preset.design.gradientEndColor)
-                            gradientAngle = preset.design.gradientAngle
-                            glowEnabled = preset.design.glow > 0f
-                            depth = preset.design.depth
-                            textEffect = preset.design.textEffect
-                        },
-                    colors = CardDefaults.cardColors(
-                        containerColor = Color(0xFF203958)
-                    ),
-                    shape = RoundedCornerShape(10.dp)
-                ) {
-                    Column(
+                    Card(
                         modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(5.dp)
-                    ) {
-                        val cardPreviewDesign =
-                            if (selectedStyleId == preset.id) {
-                                currentTextDesign
-                            } else {
-                                preset.design
-                            }
-
-                        StudioText(
-                            text = previewText.ifBlank {
-                                "बैलेंस रकम"
-                            },
-                            design = cardPreviewDesign,
-                            defaultColor = Color(
-                                cardPreviewDesign.textColor
-                            ),
-                            defaultSize = cardPreviewDesign.fontSize,
-                            defaultWeight = FontWeight(
-                                cardPreviewDesign.fontWeight
-                                    .coerceIn(100, 900)
+                            .weight(1f)
+                            .border(
+                                2.dp,
+                                if (fontFamily == font.first)
+                                    Color(0xFF35CFFF)
+                                else
+                                    Color.Transparent,
+                                RoundedCornerShape(10.dp)
                             )
-                        )
-
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically
+                            .clickable {
+                                fontFamily = font.first
+                                selectedTemplateDesign = null
+                            },
+                        colors = CardDefaults.cardColors(
+                            containerColor = Color(0xFF203958)
+                        ),
+                        shape = RoundedCornerShape(10.dp)
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(9.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(5.dp)
                         ) {
-                            Column(
-                                modifier = Modifier.weight(1f)
-                            ) {
-                                Text(
-                                    "#${preset.id}",
-                                    color = Color(0xFF65E7FF),
-                                    fontSize = 10.sp
-                                )
-                                Text(
-                                    preset.name,
-                                    color = Color.White,
-                                    fontSize = 12.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    maxLines = 1
-                                )
-                            }
 
-                            IconButton(
-                                onClick = {
-                                    if (preset.id in favoriteStyleIds) {
-                                        favoriteStyleIds.remove(preset.id)
-                                    } else {
-                                        favoriteStyleIds.add(preset.id)
-                                    }
+                            StudioText(
+                                text = font.third,
+                                design = fontPreviewDesign,
+                                defaultColor = Color(0xFFFFD76A),
+                                defaultSize = 23f,
+                                defaultWeight = FontWeight.Bold
+                            )
 
-                                    templatePrefs.edit()
-                                        .putStringSet(
-                                            "text_style_favorites",
-                                            favoriteStyleIds.map {
-                                                it.toString()
-                                            }.toSet()
-                                        )
-                                        .apply()
-                                }
-                            ) {
-                                Icon(
-                                    imageVector = if (
-                                        preset.id in favoriteStyleIds
-                                    ) Icons.Filled.Favorite
-                                    else Icons.Filled.FavoriteBorder,
-                                    contentDescription = "Favourite",
-                                    tint = if (
-                                        preset.id in favoriteStyleIds
-                                    ) Color(0xFFFF4F83)
-                                    else Color.White
-                                )
-                            }
+                            Text(
+                                font.second,
+                                color = Color.White,
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Bold,
+                                maxLines = 1
+                            )
+
+                            Text(
+                                if (fontFamily == font.first)
+                                    "✓ SELECTED"
+                                else
+                                    "TAP TO USE",
+                                color = Color(0xFF65E7FF),
+                                fontSize = 9.sp,
+                                fontWeight = FontWeight.Bold
+                            )
                         }
                     }
                 }
-            }
 
-            if (styleRow.size == 1) {
-                Spacer(Modifier.weight(1f))
+                if (fontRow.size == 1) {
+                    Spacer(Modifier.weight(1f))
+                }
             }
         }
+    }
 }
-                                
+
 
 if (showTextControls) {
     val settingTiles = listOf(
