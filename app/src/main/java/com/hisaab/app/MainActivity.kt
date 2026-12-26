@@ -10452,6 +10452,7 @@ private fun loadTextDesigns(
                     "unicodeStyleId",
                     0
                 )
+            )
         }
 
         result
@@ -10484,6 +10485,7 @@ private fun saveTextDesigns(
         item.put("depth", design.depth)
         item.put("italic", design.italic)
         item.put("textEffect", design.textEffect)
+        item.put("unicodeStyleId", design.unicodeStyleId)
 
         json.put(key, item)
     }
@@ -10534,9 +10536,13 @@ private fun loadTextStudioTemplates(
                 glow = item.optDouble("glow", 0.0).toFloat(),
                 depth = item.optDouble("depth", 0.0).toFloat(),
                 italic = item.optBoolean("italic", false),
-                                textEffect = item.optString(
+                textEffect = item.optString(
                     "textEffect",
                     "none"
+                ),
+                unicodeStyleId = item.optInt(
+                    "unicodeStyleId",
+                    0
                 )
             )
         }
