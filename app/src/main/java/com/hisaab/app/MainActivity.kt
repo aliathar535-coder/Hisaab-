@@ -3578,7 +3578,10 @@ private fun StudioText(
         val dy = sin(angle).toFloat() * 500f
 
         Brush.linearGradient(
-            colors = effectPalette,
+            colors = listOf(
+    Color(design.gradientStartColor),
+    Color(design.gradientEndColor)
+),
             start = Offset(-dx, -dy),
             end = Offset(dx, dy)
         )
