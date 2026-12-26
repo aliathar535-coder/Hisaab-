@@ -10444,11 +10444,14 @@ private fun loadTextDesigns(
                 glow = item.optDouble("glow", 0.0).toFloat(),
                 depth = item.optDouble("depth", 0.0).toFloat(),
                 italic = item.optBoolean("italic", false),
-                                textEffect = item.optString(
+                textEffect = item.optString(
                     "textEffect",
                     "none"
+                ),
+                unicodeStyleId = item.optInt(
+                    "unicodeStyleId",
+                    0
                 )
-            )
         }
 
         result
@@ -10568,6 +10571,7 @@ private fun saveTextStudioTemplates(
         item.put("depth", design.depth)
         item.put("italic", design.italic)
         item.put("textEffect", design.textEffect)
+        item.put("unicodeStyleId", design.unicodeStyleId)
 
         json.put(name, item)
     }
@@ -11508,21 +11512,22 @@ if (activeTab == "text") {
             label = { Text("Text Styles") }
         )
 
-        FilterChip(
+                FilterChip(
             selected = galleryCategory == "colour",
             onClick = {
                 galleryCategory = "colour"
                 showFavoritesOnly = false
             },
             label = { Text("Colour Effects") }
-            FilterChip(
-    selected = galleryCategory == "unicode",
-    onClick = {
-        galleryCategory = "unicode"
-        showFavoritesOnly = false
-    },
-    label = { Text("Fancy Unicode") }
-)
+        )
+
+        FilterChip(
+            selected = galleryCategory == "unicode",
+            onClick = {
+                galleryCategory = "unicode"
+                showFavoritesOnly = false
+            },
+            label = { Text("Fancy Unicode") }
         )
     }
 
@@ -11541,10 +11546,12 @@ if (activeTab == "text") {
             onClick = { showFavoritesOnly = true },
             label = { Text("❤️ Favourites") }
         )
-    }val categoryStyles = when (galleryCategory) {
-    "colour" -> colourEffectCatalog
-    "unicode" -> fancyUnicodeCatalog
-    else -> textStyleCatalog
+    }
+
+    val categoryStyles = when (galleryCategory) {
+        "colour" -> colourEffectCatalog
+        "unicode" -> fancyUnicodeCatalog
+        else -> textStyleCatalog
     }
 
     val visibleTextStyles = if (showFavoritesOnly) {
