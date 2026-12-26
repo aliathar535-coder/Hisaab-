@@ -10871,7 +10871,9 @@ private fun transformFancyUnicodeText(
 
         4 -> {
             val small = "ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡxʏᴢ"
-            val map = ('a'..'z').zip(small).toMap()
+            val map = ('a'..'z').mapIndexed { index, ch ->
+                ch to small[index]
+            }.toMap()
             value.map { map[it.lowercaseChar()] ?: it }.joinToString("")
         }
 
