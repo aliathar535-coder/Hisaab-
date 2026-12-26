@@ -11116,6 +11116,12 @@ val redoStack = remember {
     var galleryCategory by remember {
         mutableStateOf("text")
     }
+    var showTextColourPicker by remember {
+    mutableStateOf(false)
+}
+var textColourPickerTarget by remember {
+    mutableStateOf("start")
+}
         var fancyUnicodePage by remember {
         mutableIntStateOf(0)
         }
@@ -11909,6 +11915,15 @@ if (showTextControls) {
                                         .clickable { textColor = swatch }
                                 )
                             }
+                            OutlinedButton(
+    onClick = {
+        textColourPickerTarget = "start"
+        showTextColourPicker = true
+    },
+    modifier = Modifier.fillMaxWidth()
+) {
+    Text("✦ OPEN FUTURE COLOUR LAB")
+                            }
                         }
 
                         Text(
@@ -12000,6 +12015,15 @@ if (showTextControls) {
                             }
                         }
 
+OutlinedButton(
+    onClick = {
+        textColourPickerTarget = "start"
+        showTextColourPicker = true
+    },
+    modifier = Modifier.fillMaxWidth()
+) {
+    Text("🌈 ADVANCED START COLOUR PICKER")
+}
                         Text("END COLOUR", color = Color(0xFF8FDFFF), fontSize = 10.sp)
 
                         Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
@@ -12018,7 +12042,15 @@ if (showTextControls) {
                                 )
                             }
                         }
-
+OutlinedButton(
+    onClick = {
+        textColourPickerTarget = "end"
+        showTextColourPicker = true
+    },
+    modifier = Modifier.fillMaxWidth()
+) {
+    Text("🎨 ADVANCED END COLOUR PICKER")
+}
                         Text(
                             "ANGLE  ${gradientAngle.toInt()}°",
                             color = Color.White,
@@ -12124,6 +12156,24 @@ if (showTextControls) {
                         )
                     }
                 }
+                        if (showTextColourPicker) {
+            AdvancedTextColourDialog(
+                initialColor = if (
+                    textColourPickerTarget == "end"
+                ) gradientEndColor else textColor,
+                onDismiss = {
+                    showTextColourPicker = false
+                },
+                onApply = { selectedColor ->
+                    if (textColourPickerTarget == "end") {
+                        gradientEndColor = selectedColor
+                    } else {
+                        textColor = selectedColor
+                    }
+                    showTextColourPicker = false
+                }
+            )
+                        }
             }
         }
     }
@@ -12242,3 +12292,255 @@ Box(
 }
 }
 
+
+@Composable
+private fun AdvancedTextColourDialog(
+    initialColor: Color,
+    onDismiss: () -> Unit,
+    onApply: (Color) -> Unit
+) {
+    val hsv = remember(initialColor) {
+        FloatArray(3).also {
+            android.graphics.Color.colorToHSV(
+                initialColor.toArgb(),
+                it
+            )
+        }
+    }
+
+    var hue by remember(initialColor) {
+        mutableFloatStateOf(hsv[0])
+    }
+    var saturation by remember(initialColor) {
+        mutableFloatStateOf(hsv[1])
+    }
+    var brightness by remember(initialColor) {
+        mutableFloatStateOf(hsv[2])
+    }
+    var opacity by remember(initialColor) {
+        mutableFloatStateOf(initialColor.alpha)
+    }
+
+    val liveColor = Color(
+        android.graphics.Color.HSVToColor(
+            (opacity * 255).toInt(),
+            floatArrayOf(hue, saturation, brightness)
+        )
+    )
+
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(
+            usePlatformDefaultWidth = false
+        )
+    ) {
+        Surface(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(14.dp),
+            shape = RoundedCornerShape(24.dp),
+            color = Color(0xFF101C2C)
+        ) {
+            Column(
+                modifier = Modifier
+                    .padding(17.dp)
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column {
+                        Text(
+                            "FUTURE COLOUR LAB",
+                            color = Color.White,
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            "Advanced HSV Colour Engine",
+                            color = Color(0xFF8FDFFF),
+                            fontSize = 11.sp
+                        )
+                    }
+
+                    TextButton(onClick = onDismiss) {
+                        Text("✕", color = Color.White)
+                    }
+                }
+
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(55.dp)
+                        .background(
+                            liveColor,
+                            RoundedCornerShape(13.dp)
+                        ),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        "LIVE COLOUR PREVIEW",
+                        color = Color.White,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+
+                Text(
+                    "COLOUR WHEEL",
+                    color = Color.White,
+                    fontWeight = FontWeight.Bold
+                )
+
+                Box(
+                    modifier = Modifier.fillMaxWidth(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Canvas(
+                        modifier = Modifier
+                            .size(225.dp)
+                            .pointerInput(Unit) {
+                                detectTapGestures { point ->
+                                    val cx = size.width / 2f
+                                    val cy = size.height / 2f
+                                    val dx = point.x - cx
+                                    val dy = point.y - cy
+                                    val radius = size.width / 2f
+
+                                    hue = (
+                                        kotlin.math.atan2(dy, dx) *
+                                            180f /
+                                            kotlin.math.PI.toFloat() +
+                                            360f
+                                    ) % 360f
+
+                                    saturation = (
+                                        kotlin.math.sqrt(
+                                            dx * dx + dy * dy
+                                        ) / radius
+                                    ).coerceIn(0f, 1f)
+                                }
+                            }
+                    ) {
+                        val center = Offset(
+                            size.width / 2f,
+                            size.height / 2f
+                        )
+                        val radius = size.minDimension / 2f
+
+                        drawCircle(
+                            brush = Brush.sweepGradient(
+                                colors = listOf(
+                                    Color.Red,
+                                    Color.Yellow,
+                                    Color.Green,
+                                    Color.Cyan,
+                                    Color.Blue,
+                                    Color.Magenta,
+                                    Color.Red
+                                ),
+                                center = center
+                            ),
+                            radius = radius,
+                            center = center
+                        )
+
+                        drawCircle(
+                            brush = Brush.radialGradient(
+                                colors = listOf(
+                                    Color.White,
+                                    Color.Transparent
+                                ),
+                                center = center,
+                                radius = radius
+                            ),
+                            radius = radius,
+                            center = center
+                        )
+
+                        drawCircle(
+                            color = Color.White,
+                            radius = 6.dp.toPx(),
+                            center = Offset(
+                                center.x +
+                                    kotlin.math.cos(
+                                        hue * kotlin.math.PI.toFloat() / 180f
+                                    ) * saturation * radius,
+                                center.y +
+                                    kotlin.math.sin(
+                                        hue * kotlin.math.PI.toFloat() / 180f
+                                    ) * saturation * radius
+                            ),
+                            style = Stroke(width = 3.dp.toPx())
+                        )
+                    }
+                }
+
+                Divider(color = Color(0xFF34485D))
+
+                Text(
+                    "HUE • ${hue.toInt()}°",
+                    color = Color.White
+                )
+                Slider(
+                    value = hue,
+                    onValueChange = { hue = it },
+                    valueRange = 0f..360f
+                )
+
+                Text(
+                    "SATURATION • ${(saturation * 100).toInt()}%",
+                    color = Color.White
+                )
+                Slider(
+                    value = saturation,
+                    onValueChange = { saturation = it },
+                    valueRange = 0f..1f
+                )
+
+                Text(
+                    "BRIGHTNESS • ${(brightness * 100).toInt()}%",
+                    color = Color.White
+                )
+                Slider(
+                    value = brightness,
+                    onValueChange = { brightness = it },
+                    valueRange = 0f..1f
+                )
+
+                Text(
+                    "OPACITY • ${(opacity * 100).toInt()}%",
+                    color = Color.White
+                )
+                Slider(
+                    value = opacity,
+                    onValueChange = { opacity = it },
+                    valueRange = 0f..1f
+                )
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    OutlinedButton(
+                        onClick = onDismiss,
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Text("CANCEL")
+                    }
+
+                    Button(
+                        onClick = {
+                            onApply(liveColor)
+                        },
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Text("✓ APPLY COLOUR")
+                    }
+                }
+            }
+        }
+    }
+}
