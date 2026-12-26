@@ -67,6 +67,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.font.FontStyle
@@ -11915,15 +11916,16 @@ if (showTextControls) {
                                         .clickable { textColor = swatch }
                                 )
                             }
-                            OutlinedButton(
-    onClick = {
-        textColourPickerTarget = "start"
-        showTextColourPicker = true
-    },
-    modifier = Modifier.fillMaxWidth()
-) {
-    Text("✦ OPEN FUTURE COLOUR LAB")
-                            }
+                        }
+
+                        OutlinedButton(
+                            onClick = {
+                                textColourPickerTarget = "start"
+                                showTextColourPicker = true
+                            },
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text("✦ OPEN FUTURE COLOUR LAB")
                         }
 
                         Text(
