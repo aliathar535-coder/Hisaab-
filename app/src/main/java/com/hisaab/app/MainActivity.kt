@@ -3503,18 +3503,60 @@ private fun StudioText(
     defaultSize: Float = 16f,
     defaultWeight: FontWeight = FontWeight.Normal
 ) {
-        val effectPalette = when (design?.textEffect) {
+    val effect = design?.textEffect ?: "none"
+
+    val effectPalette = when (effect) {
+        "bubble" -> listOf(
+            Color(0xFFFFB3D1), Color(0xFFFF5FA2),
+            Color(0xFFFFFFFF), Color(0xFFCE72D8),
+            Color(0xFF8E3B9C)
+        )
         "extrude" -> listOf(
             Color(0xFFFFF3B0), Color(0xFFFFC857),
             Color(0xFFB87333), Color(0xFF713F12)
         )
+        "metallic", "gold" -> listOf(
+            Color(0xFFFFF9C4), Color(0xFFFFD54F),
+            Color(0xFFFFFFFF), Color(0xFFB8860B),
+            Color(0xFFFFE082)
+        )
+        "rose-gold" -> listOf(
+            Color(0xFFFFE0D6), Color(0xFFE8A08B),
+            Color(0xFFFFFFFF), Color(0xFFAD6559)
+        )
+        "silver", "steel", "chrome" -> listOf(
+            Color(0xFFFFFFFF), Color(0xFFCFD8DC),
+            Color(0xFF607D8B), Color(0xFFFFFFFF),
+            Color(0xFF90A4AE)
+        )
+        "copper" -> listOf(
+            Color(0xFFFFCC80), Color(0xFFBF7040),
+            Color(0xFFFFE0B2), Color(0xFF713F25)
+        )
+        "glass" -> listOf(
+            Color(0xFFE0F7FA), Color(0xFF80DEEA),
+            Color(0xFFFFFFFF), Color(0xFF4DD0E1),
+            Color(0xFFB2EBF2)
+        )
+        "liquid" -> listOf(
+            Color(0xFFB2EBF2), Color(0xFF00BCD4),
+            Color(0xFFFFFFFF), Color(0xFF00838F)
+        )
+        "ice" -> listOf(
+            Color(0xFFFFFFFF), Color(0xFFB3E5FC),
+            Color(0xFF4FC3F7), Color(0xFFE1F5FE)
+        )
         "neon" -> listOf(
             Color(0xFFFF00E5), Color(0xFF00E5FF),
-            Color(0xFFB2FF59), Color(0xFFFFFFFF)
+            Color(0xFFFFFFFF), Color(0xFFB2FF59)
         )
-        "metallic" -> listOf(
-            Color(0xFFFFF8D6), Color(0xFFD6A84B),
-            Color(0xFFFFFFFF), Color(0xFF8A641E)
+        "laser" -> listOf(
+            Color(0xFF80D8FF), Color(0xFF2979FF),
+            Color(0xFFFFFFFF), Color(0xFF00E5FF)
+        )
+        "plasma" -> listOf(
+            Color(0xFFE040FB), Color(0xFF7C4DFF),
+            Color(0xFF00E5FF), Color(0xFFFFFFFF)
         )
         "fire" -> listOf(
             Color(0xFFFFFF8D), Color(0xFFFF9800),
@@ -3525,43 +3567,52 @@ private fun StudioText(
             Color(0xFFFFFF00), Color(0xFF00E676),
             Color(0xFF2979FF), Color(0xFFD500F9)
         )
-        "glass" -> listOf(
-            Color(0xFFE0F7FA), Color(0xFF80DEEA),
-            Color(0xFFFFFFFF), Color(0xFF80CBC4)
+        "holographic" -> listOf(
+            Color(0xFFF8BBD0), Color(0xFFB39DDB),
+            Color(0xFF80DEEA), Color(0xFFFFF59D),
+            Color(0xFFFFFFFF)
         )
-        "steel" -> listOf(
-            Color(0xFFFFFFFF), Color(0xFFB0BEC5),
-            Color(0xFF607D8B), Color(0xFF263238)
+        "digital", "pixel", "matrix" -> listOf(
+            Color(0xFFB9F6CA), Color(0xFF00E676),
+            Color(0xFF00BFA5), Color(0xFF004D40)
         )
-        "gradient-shadow" -> listOf(
-            Color(0xFFFF80AB), Color(0xFF7C4DFF),
-            Color(0xFF00B8D4), Color(0xFFFFD54F)
+        "graffiti" -> listOf(
+            Color(0xFFFF4081), Color(0xFFFFD740),
+            Color(0xFF40C4FF), Color(0xFFB388FF)
         )
-        "bubble" -> listOf(
-            Color(0xFFFF80AB), Color(0xFFF8BBD0),
-            Color(0xFFFFFFFF), Color(0xFFCE93D8)
+        "ink", "chalk" -> listOf(
+            Color(0xFFFFFFFF), Color(0xFFE0E0E0),
+            Color(0xFFB0BEC5), Color(0xFF78909C)
         )
-        "tropical" -> listOf(
-            Color(0xFF00C853), Color(0xFFFFFF00),
-            Color(0xFF00B0FF), Color(0xFFFF7043)
+        "paper" -> listOf(
+            Color(0xFFFFF3E0), Color(0xFFFFCC80),
+            Color(0xFFBCAAA4), Color(0xFF8D6E63)
         )
-        "ice" -> listOf(
-            Color(0xFFFFFFFF), Color(0xFFB3E5FC),
-            Color(0xFF4FC3F7), Color(0xFFE1F5FE)
+        "wood" -> listOf(
+            Color(0xFFFFD180), Color(0xFFB7793E),
+            Color(0xFF8D5524), Color(0xFF4E342E)
+        )
+        "marble" -> listOf(
+            Color(0xFFFFFFFF), Color(0xFFECEFF1),
+            Color(0xFF90A4AE), Color(0xFFFFFFFF)
+        )
+        "royal" -> listOf(
+            Color(0xFFFFF1B8), Color(0xFFD4AF37),
+            Color(0xFFFFE082), Color(0xFF8E6B16)
         )
         "retro" -> listOf(
             Color(0xFFFFD54F), Color(0xFFFF7043),
             Color(0xFFAB47BC), Color(0xFF4527A0)
         )
-        "chrome" -> listOf(
-            Color(0xFFFFFFFF), Color(0xFFCFD8DC),
-            Color(0xFF78909C), Color(0xFFFFFFFF)
+        "comic" -> listOf(
+            Color(0xFFFFFF00), Color(0xFFFF4081),
+            Color(0xFF40C4FF), Color(0xFFFFFFFF)
         )
-        "holographic" -> listOf(
-            Color(0xFFF8BBD0), Color(0xFFB39DDB),
-            Color(0xFF80DEEA), Color(0xFFFFF59D)
+        "tropical" -> listOf(
+            Color(0xFF00C853), Color(0xFFFFFF00),
+            Color(0xFF00B0FF), Color(0xFFFF7043)
         )
-        "special-glow" -> listOf(
+        "hologram" -> listOf(
             Color(0xFFFFFFFF), Color(0xFFB388FF),
             Color(0xFF40C4FF), Color(0xFFFF80AB)
         )
@@ -3580,7 +3631,8 @@ private fun StudioText(
 
         Brush.linearGradient(
             colors = listOf(
-    Color(design.gradientStartColor),
+    Color(design.gradientStartColor)
+) + effectPalette.drop(1).dropLast(1) + listOf(
     Color(design.gradientEndColor)
 ),
             start = Offset(-dx, -dy),
@@ -3591,57 +3643,62 @@ private fun StudioText(
     }
 
     val textShadow = design?.let { current ->
-        when (current.textEffect) {
-            "neon", "special-glow" ->
+        when (effect) {
+            "neon", "laser", "plasma", "special-glow" ->
                 androidx.compose.ui.graphics.Shadow(
                     color = effectPalette.first(),
                     offset = Offset.Zero,
-                    blurRadius = 16f + current.glow * 5f
+                    blurRadius = 18f + current.glow * 8f
                 )
 
-            "extrude", "bubble" ->
+            "bubble" ->
                 androidx.compose.ui.graphics.Shadow(
-                    color = Color(0xFF24152F),
+                    color = Color(0xFF8E3B9C),
                     offset = Offset(
                         current.depth.coerceAtLeast(4f),
                         current.depth.coerceAtLeast(4f)
                     ),
+                    blurRadius = 2f
+                )
+
+            "extrude" ->
+                androidx.compose.ui.graphics.Shadow(
+                    color = Color(0xFF3E2723),
+                    offset = Offset(
+                        current.depth.coerceAtLeast(5f),
+                        current.depth.coerceAtLeast(5f)
+                    ),
                     blurRadius = 1f
                 )
 
-            "metallic", "steel", "chrome" ->
+            "metallic", "gold", "silver", "steel",
+            "chrome", "rose-gold", "copper" ->
                 androidx.compose.ui.graphics.Shadow(
                     color = Color(0xFF263238),
                     offset = Offset(2f, 3f),
                     blurRadius = 2f
                 )
 
+            "glass", "liquid", "ice", "holographic" ->
+                androidx.compose.ui.graphics.Shadow(
+                    color = effectPalette.last(),
+                    offset = Offset(0f, 2f),
+                    blurRadius = 9f
+                )
+
             "fire" ->
                 androidx.compose.ui.graphics.Shadow(
                     color = Color(0xFFFF3D00),
                     offset = Offset(0f, 3f),
-                    blurRadius = 12f
+                    blurRadius = 14f
                 )
 
-            "glass", "ice", "holographic" ->
-                androidx.compose.ui.graphics.Shadow(
-                    color = effectPalette.last(),
-                    offset = Offset(0f, 2f),
-                    blurRadius = 8f
-                )
-
-            "rainbow", "tropical", "gradient-shadow", "retro" ->
+            "rainbow", "tropical", "retro", "comic",
+            "graffiti" ->
                 androidx.compose.ui.graphics.Shadow(
                     color = effectPalette.last(),
                     offset = Offset(3f, 4f),
                     blurRadius = 6f
-                )
-
-            "soft-glow" ->
-                androidx.compose.ui.graphics.Shadow(
-                    color = Color(current.textColor),
-                    offset = Offset.Zero,
-                    blurRadius = 14f
                 )
 
             "emboss" ->
@@ -3656,6 +3713,13 @@ private fun StudioText(
                     color = Color.Black,
                     offset = Offset(4f, 4f),
                     blurRadius = 0f
+                )
+
+            "soft-glow" ->
+                androidx.compose.ui.graphics.Shadow(
+                    color = Color(current.textColor),
+                    offset = Offset.Zero,
+                    blurRadius = 14f
                 )
 
             else -> {
@@ -3684,14 +3748,13 @@ private fun StudioText(
 
     Text(
         text = transformFancyUnicodeText(
-    text,
-    design?.unicodeStyleId ?: 0
-),
+            text,
+            design?.unicodeStyleId ?: 0
+        ),
         color = if (design?.gradientEnabled == true) {
             Color.Unspecified
         } else {
-            design?.let { Color(it.textColor) }
-                ?: defaultColor
+            design?.let { Color(it.textColor) } ?: defaultColor
         },
         fontSize = design?.fontSize?.sp ?: defaultSize.sp,
         fontWeight = design?.let {
@@ -10597,72 +10660,117 @@ private fun saveTextStudioTemplates(
 )
 
 private fun createTextStyleCatalog(): List<TextStylePreset> {
-    val families = listOf(
-        "sans", "serif", "monospace", "cursive"
+    val styles = listOf(
+        Triple("Bubble 3D", "bubble", "sans"),
+        Triple("Puffy Balloon", "bubble", "sans"),
+        Triple("Gummy Jelly", "bubble", "sans"),
+        Triple("Cartoon Pop", "comic", "sans"),
+        Triple("Soft Marshmallow", "bubble", "sans"),
+        Triple("Deep Extruded 3D", "extrude", "sans"),
+        Triple("Block Shadow 3D", "extrude", "sans"),
+        Triple("Royal Gold Foil", "gold", "serif"),
+        Triple("Liquid Gold", "gold", "serif"),
+        Triple("Rose Gold", "rose-gold", "serif"),
+        Triple("Mirror Chrome", "chrome", "sans"),
+        Triple("Liquid Chrome", "chrome", "sans"),
+        Triple("Polished Silver", "silver", "sans"),
+        Triple("Platinum Shine", "steel", "sans"),
+        Triple("Brushed Steel", "steel", "sans"),
+        Triple("Copper Luxury", "copper", "serif"),
+        Triple("Bronze Medal", "copper", "serif"),
+        Triple("Liquid Glass", "glass", "sans"),
+        Triple("Frosted Glass", "glass", "sans"),
+        Triple("Crystal Shine", "ice", "serif"),
+        Triple("Aqua Water", "liquid", "sans"),
+        Triple("Frozen Ice", "ice", "sans"),
+        Triple("Neon Tube", "neon", "sans"),
+        Triple("Electric Neon", "neon", "sans"),
+        Triple("Cyber Glow", "neon", "monospace"),
+        Triple("Laser Beam", "laser", "monospace"),
+        Triple("Plasma Energy", "plasma", "sans"),
+        Triple("Fire Flame", "fire", "sans"),
+        Triple("Lava Flow", "fire", "sans"),
+        Triple("Rainbow Spectrum", "rainbow", "sans"),
+        Triple("Holographic Prism", "holographic", "sans"),
+        Triple("Aurora Light", "holographic", "serif"),
+        Triple("Digital Clock", "digital", "monospace"),
+        Triple("Pixel Arcade", "pixel", "monospace"),
+        Triple("Matrix Code", "matrix", "monospace"),
+        Triple("Sci-Fi Tech", "digital", "monospace"),
+        Triple("Cyberpunk Grid", "plasma", "monospace"),
+        Triple("Graffiti Spray", "graffiti", "sans"),
+        Triple("Street Brush", "ink", "cursive"),
+        Triple("Watercolor Art", "paper", "serif"),
+        Triple("Chalk Board", "chalk", "sans"),
+        Triple("Pencil Sketch", "chalk", "serif"),
+        Triple("Royal Serif", "royal", "serif"),
+        Triple("Vintage Poster", "retro", "serif"),
+        Triple("Comic Burst", "comic", "sans"),
+        Triple("Carved Wood", "wood", "serif"),
+        Triple("White Marble", "marble", "serif"),
+        Triple("Leather Stamp", "wood", "serif"),
+        Triple("Paper Cut", "paper", "sans"),
+        Triple("Signature Style", "soft-glow", "cursive"),
+        Triple("Elegant Editorial", "royal", "serif")
     )
 
-    val weights = listOf(
-        300, 400, 500, 600, 700, 800, 900
+    val colourPairs = listOf(
+        0xFFFF80ABL to 0xFFCE72D8L,
+        0xFFFFD54FL to 0xFFB87333L,
+        0xFFFFE0B2L to 0xFF8E24AAL,
+        0xFF00E5FFL to 0xFF7C4DFFL,
+        0xFFFFFFFFL to 0xFF78909CL,
+        0xFFFF4081L to 0xFF7C4DFFL,
+        0xFF69F0AEL to 0xFF00BFA5L,
+        0xFFFFAB40L to 0xFFFF7043L,
+        0xFFB388FFL to 0xFF40C4FFL,
+        0xFF80D8FFL to 0xFF2979FFL
     )
 
-    val colors = listOf(
-        0xFFFFD54FL, 0xFF00E5FFL, 0xFFFF4081L,
-        0xFF69F0AEL, 0xFFB388FFL, 0xFFFFFFFFL,
-        0xFFFF8A65L, 0xFF80D8FFL, 0xFFFFAB40L,
-        0xFFEA80FCL
-    )
+    return styles.mapIndexed { index, item ->
+        val (name, effect, family) = item
+        val pair = colourPairs[index % colourPairs.size]
 
-    val names = listOf(
-        "Bubble 3D",
-        "Liquid Glass",
-        "Graffiti",
-        "Chrome Edge",
-        "Neon Pulse",
-        "Gold Foil",
-        "Silver Metal",
-        "Retro Pixel",
-        "Royal Serif",
-        "Digital Matrix"
-    )
+        val glow = when (effect) {
+            "neon", "laser", "plasma", "fire" -> 1.5f
+            "glass", "ice", "holographic" -> 0.8f
+            else -> 0.25f
+        }
 
-    return (0 until 240).map { index ->
-        val family = families[index % families.size]
-        val weight = weights[index % weights.size]
-        val startColor = colors[index % colors.size]
-        val endColor = colors[(index * 3 + 2) % colors.size]
-
-        val design = TextDesign(
-            styleId = index + 1,
-            fontFamily = family,
-            fontSize = 16f + (index % 11) * 1.7f,
-            fontWeight = weight,
-            letterSpacing = -0.5f + (index % 13) * 0.35f,
-            lineHeight = 1f + (index % 7) * 0.12f,
-            textColor = startColor,
-            gradientEnabled = index % 2 == 0,
-            gradientStartColor = startColor,
-            gradientEndColor = endColor,
-            gradientAngle = ((index * 37) % 360).toFloat(),
-            glow = (index % 6) * 0.18f,
-            depth = (index % 8) * 2.5f,
-            italic = index % 3 == 0,
-            textEffect = listOf(
-                "neon",
-                "soft-glow",
-                "emboss",
-                "hard-shadow",
-                "none"
-            )[index % 5]
-        )
+        val depth = when (effect) {
+            "bubble", "extrude", "wood" -> 8f
+            "chrome", "steel", "gold", "copper" -> 4f
+            else -> 1f
+        }
 
         TextStylePreset(
             id = index + 1,
-            name = if (index < names.size) {
-                names[index]
-            } else {
-                "Style ${index + 1}"
-            },
-            design = design
+            name = name,
+            design = TextDesign(
+                styleId = index + 1,
+                fontFamily = family,
+                fontSize = 25f,
+                fontWeight = when (effect) {
+                    "royal" -> 700
+                    "glass", "ice" -> 600
+                    else -> 800
+                },
+                letterSpacing = when (family) {
+                    "monospace" -> 1f
+                    "serif" -> 0.25f
+                    else -> 0f
+                },
+                lineHeight = 1.12f,
+                textColor = pair.first,
+                gradientEnabled = true,
+                gradientStartColor = pair.first,
+                gradientEndColor = pair.second,
+                gradientAngle = ((index * 37) % 360).toFloat(),
+                glow = glow,
+                depth = depth,
+                italic = effect == "graffiti",
+                textEffect = effect
+            )
         )
     }
 }
