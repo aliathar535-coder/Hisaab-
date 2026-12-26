@@ -141,6 +141,37 @@ private data class ScreenDesign(
     val textEffect: String = "none",
     val unicodeStyleId: Int = 0
 )
+    private fun studioFontFamily(name: String): FontFamily {
+    return when (name) {
+        "caveat" -> FontFamily(
+            androidx.compose.ui.text.font.Font(R.font.caveat)
+        )
+
+        "dancing_script", "cursive" -> FontFamily(
+            androidx.compose.ui.text.font.Font(R.font.dancing_script)
+        )
+
+        "pacifico" -> FontFamily(
+            androidx.compose.ui.text.font.Font(R.font.pacifico)
+        )
+
+        "kalam" -> FontFamily(
+            androidx.compose.ui.text.font.Font(R.font.kalam)
+        )
+
+        "hind" -> FontFamily(
+            androidx.compose.ui.text.font.Font(R.font.hind)
+        )
+
+        "yatra_one" -> FontFamily(
+            androidx.compose.ui.text.font.Font(R.font.yatra_one)
+        )
+
+        "serif" -> FontFamily.Serif
+        "monospace" -> FontFamily.Monospace
+        else -> FontFamily.SansSerif
+    }
+    }
    private data class PieceBoxLayout(
     val x: Float = 0f,
     val y: Float = 0f,
@@ -3760,12 +3791,9 @@ private fun StudioText(
         fontWeight = design?.let {
             FontWeight(it.fontWeight.coerceIn(100, 900))
         } ?: defaultWeight,
-        fontFamily = when (design?.fontFamily) {
-            "serif" -> FontFamily.Serif
-            "monospace" -> FontFamily.Monospace
-            "cursive" -> FontFamily.Cursive
-            else -> FontFamily.SansSerif
-        },
+        fontFamily = studioFontFamily(
+        design?.fontFamily ?: "sans"
+        ),
         fontStyle = if (design?.italic == true) {
             FontStyle.Italic
         } else {
@@ -12176,11 +12204,18 @@ OutlinedButton(
                     "font" -> {
                         Text("FONT FAMILY", color = Color(0xFF72DDF5), fontWeight = FontWeight.Bold)
 
-                        listOf(
-                            "sans" to "Modern",
-                            "serif" to "Elegant",
-                            "monospace" to "Digital",
-                            "cursive" to "Cursive"
+listOf(
+    "sans" to "Modern",
+    "serif" to "Elegant",
+    "monospace" to "Digital",
+    "cursive" to "Dancing Script",
+    "caveat" to "Caveat Hand",
+    "dancing_script" to "Dancing Script",
+    "pacifico" to "Pacifico",
+    "kalam" to "Kalam Hindi",
+    "hind" to "Hind Hindi",
+    "yatra_one" to "Yatra Hindi"
+)
                         ).forEach { item ->
                             FilterChip(
                                 selected = fontFamily == item.first,
