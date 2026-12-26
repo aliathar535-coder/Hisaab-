@@ -10813,17 +10813,6 @@ val symbol = decorations[group][variant % decorations[group].size]
     }
 }
 
-private fun createFancyUnicodeCatalog(): List<TextStylePreset> {
-    val groups = listOf(
-        "Cursive / Signature",
-        "Bold / Strong",
-        "Gothic / Old English",
-        "Bubble / Circle",
-        "Small / Superscript",
-        "Cute / Love",
-        "Flower / Nature",
-        "Glitch / Zalgo",
-
 
 @Composable
 private fun TextStudioWindow(
@@ -10835,40 +10824,64 @@ private fun TextStudioWindow(
     var offsetY by remember { mutableFloatStateOf(0f) }
     var windowWidth by remember { mutableFloatStateOf(350f) }
     var windowHeight by remember { mutableFloatStateOf(650f) }
+
     val windowDensity =
-    androidx.compose.ui.platform.LocalDensity.current.density
+        androidx.compose.ui.platform.LocalDensity.current.density
 
     var activeTab by remember { mutableStateOf("text") }
     var previewText by remember {
-    mutableStateOf("बैलेंस रकम")
-}
-var fontSize by remember { mutableFloatStateOf(28f) }
-var fontWeight by remember { mutableFloatStateOf(700f) }
-var letterSpacing by remember { mutableFloatStateOf(0f) }
-var lineHeight by remember { mutableFloatStateOf(1.1f) }
-var fontFamily by remember { mutableStateOf("sans") }
-var textColor by remember { mutableStateOf(Color(0xFFFFD54F)) }
-var gradientEndColor by remember { mutableStateOf(Color(0xFF00D4FF)) }
-var selectedSettingsPanel by remember { mutableStateOf("colour") }
-var gradientEnabled by remember { mutableStateOf(false) }
-var gradientAngle by remember { mutableFloatStateOf(0f) }
-var depth by remember { mutableFloatStateOf(0f) }
-var glowEnabled by remember { mutableStateOf(true) }
-var selectedStyleId by remember { mutableIntStateOf(1) }
-var textEffect by remember { mutableStateOf("none") }
-var showStyleGallery by remember { mutableStateOf(false) }
-var showTextControls by remember {
-    mutableStateOf(false)
-}
-    val textStyleCatalog = remember {
-    val selectedPreviewDesign: TextDesign? = null
-    var selectedTextTarget by remember {
-    mutableStateOf("home_balance_value")
+        mutableStateOf("बैलेंस रकम")
     }
-        var selectedTemplateDesign by remember {
+
+    var fontSize by remember { mutableFloatStateOf(28f) }
+    var fontWeight by remember { mutableFloatStateOf(700f) }
+    var letterSpacing by remember { mutableFloatStateOf(0f) }
+    var lineHeight by remember { mutableFloatStateOf(1.1f) }
+    var fontFamily by remember { mutableStateOf("sans") }
+
+    var textColor by remember {
+        mutableStateOf(Color(0xFFFFD54F))
+    }
+    var gradientEndColor by remember {
+        mutableStateOf(Color(0xFF00D4FF))
+    }
+
+    var selectedSettingsPanel by remember {
+        mutableStateOf("colour")
+    }
+
+    var gradientEnabled by remember { mutableStateOf(false) }
+    var gradientAngle by remember { mutableFloatStateOf(0f) }
+    var depth by remember { mutableFloatStateOf(0f) }
+    var glowEnabled by remember { mutableStateOf(true) }
+
+    var selectedStyleId by remember {
+        mutableIntStateOf(1)
+    }
+
+    var textEffect by remember {
+        mutableStateOf("none")
+    }
+
+    var showStyleGallery by remember {
+        mutableStateOf(false)
+    }
+
+    var showTextControls by remember {
+        mutableStateOf(false)
+    }
+
+    val selectedPreviewDesign: TextDesign? = null
+
+    var selectedTextTarget by remember {
+        mutableStateOf("home_balance_value")
+    }
+
+    var selectedTemplateDesign by remember {
         mutableStateOf<TextDesign?>(null)
-        }
-            val currentTextDesign = (
+    }
+
+    val currentTextDesign = (
         selectedTemplateDesign
             ?: selectedPreviewDesign
             ?: TextDesign()
@@ -10887,17 +10900,18 @@ var showTextControls by remember {
         depth = depth,
         textEffect = textEffect
     )
-    val undoStack = remember {
-    androidx.compose.runtime.mutableStateListOf<
-        Pair<String, TextDesign>
-    >()
-}
 
-val redoStack = remember {
-    androidx.compose.runtime.mutableStateListOf<
-        Pair<String, TextDesign>
-    >()
-}
+    val undoStack = remember {
+        androidx.compose.runtime.mutableStateListOf<
+            Pair<String, TextDesign>
+        >()
+    }
+
+    val redoStack = remember {
+        androidx.compose.runtime.mutableStateListOf<
+            Pair<String, TextDesign>
+        >()
+    }
 
     val templateContext = LocalContext.current
 
@@ -10907,26 +10921,16 @@ val redoStack = remember {
             0
         )
     }
-    
-    val favoriteStyleIds = remember(templatePrefs) {
-        mutableStateListOf<Int>().apply {
-            addAll(
-                templatePrefs.getStringSet(
-                    "text_style_favorites",
-                    emptySet<String>()
-                )?.mapNotNull { it.toIntOrNull() } ?: emptyList()
-            )
-        }
+
+    var showTextColourPicker by remember {
+        mutableStateOf(false)
     }
 
-text")
+    var textColourPickerTarget by remember {
+        mutableStateOf("start")
     }
-    var showTextColourPicker by remember {
-    mutableStateOf(false)
-}
-var textColourPickerTarget by remember {
-    mutableStateOf("start")
-}
+    
+
 
     var templateName by remember {
         mutableStateOf("")
