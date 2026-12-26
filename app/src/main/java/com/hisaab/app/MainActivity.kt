@@ -11011,6 +11011,8 @@ var letterSpacing by remember { mutableFloatStateOf(0f) }
 var lineHeight by remember { mutableFloatStateOf(1.1f) }
 var fontFamily by remember { mutableStateOf("sans") }
 var textColor by remember { mutableStateOf(Color(0xFFFFD54F)) }
+var gradientEndColor by remember { mutableStateOf(Color(0xFF00D4FF)) }
+var selectedSettingsPanel by remember { mutableStateOf("colour") }
 var gradientEnabled by remember { mutableStateOf(false) }
 var gradientAngle by remember { mutableFloatStateOf(0f) }
 var depth by remember { mutableFloatStateOf(0f) }
@@ -11065,6 +11067,8 @@ val allTextStyles = remember(
         lineHeight = lineHeight,
         textColor = textColor.value.toLong(),
         gradientEnabled = gradientEnabled,
+        gradientStartColor = textColor.value.toLong(),
+        gradientEndColor = gradientEndColor.value.toLong(),
         gradientAngle = gradientAngle,
         glow = if (glowEnabled) 0.8f else 0f,
         depth = depth,
@@ -11775,182 +11779,357 @@ pageTextStyles.chunked(2).forEach { styleRow ->
                                 
 
 if (showTextControls) {
-                        Text(
-    "FONT FAMILY",
-    color = Color(0xFFFFD76A),
-    fontWeight = FontWeight.Bold
-)
+    val settingTiles = listOf(
+        Triple("colour", "●", Color(0xFFFF4F87)),
+        Triple("gradient", "◈", Color(0xFF9B83FF)),
+        Triple("font", "Aa", Color(0xFF39C6E8)),
+        Triple("size", "↕", Color(0xFF43C98B)),
+        Triple("effects", "✦", Color(0xFFFFA640)),
+        Triple("depth", "◇", Color(0xFFB18CFF))
+    )
 
-Row(
-    modifier = Modifier.horizontalScroll(
-        rememberScrollState()
-    ),
-    horizontalArrangement = Arrangement.spacedBy(6.dp)
-) {
-    listOf(
-        "sans" to "Sans",
-        "serif" to "Serif",
-        "monospace" to "Digital",
-        "cursive" to "Cursive"
-    ).forEach { item ->
-        FilterChip(
-            selected = fontFamily == item.first,
-            onClick = { fontFamily = item.first },
-            label = { Text(item.second) }
+    Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
+        Text(
+            "DESIGN CONTROLS",
+            color = Color(0xFFB9C9E8),
+            fontSize = 10.sp,
+            fontWeight = FontWeight.Bold
         )
-    }
-}
 
-Text(
-    "TEXT SIZE: ${fontSize.toInt()}",
-    color = Color.White
-)
-Slider(
-    value = fontSize,
-    onValueChange = { fontSize = it },
-    valueRange = 12f..60f
-)
+        settingTiles.chunked(3).forEach { tileRow ->
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                tileRow.forEach { tile ->
+                    val selected = selectedSettingsPanel == tile.first
 
-Text(
-    "WEIGHT: ${fontWeight.toInt()}",
-    color = Color.White
-)
-Slider(
-    value = fontWeight,
-    onValueChange = { fontWeight = it },
-    valueRange = 100f..900f
-)
-
-Text(
-    "LETTER SPACING: ${"%.1f".format(letterSpacing)}",
-    color = Color.White
-)
-Slider(
-    value = letterSpacing,
-    onValueChange = { letterSpacing = it },
-    valueRange = -2f..8f
-)
-
-Text(
-    "LINE HEIGHT: ${"%.2f".format(lineHeight)}",
-    color = Color.White
-)
-Slider(
-    value = lineHeight,
-    onValueChange = { lineHeight = it },
-    valueRange = 0.8f..2f
-)
-
-Row(
-    verticalAlignment = Alignment.CenterVertically
-) {
-    Text(
-        "Gradient Text",
-        color = Color.White,
-        modifier = Modifier.weight(1f)
-    )
-    Switch(
-        checked = gradientEnabled,
-        onCheckedChange = { gradientEnabled = it }
-    )
-}
-
-if (gradientEnabled) {
-    Text(
-        "GRADIENT ANGLE: ${gradientAngle.toInt()}°",
-        color = Color.White
-    )
-    Slider(
-        value = gradientAngle,
-        onValueChange = { gradientAngle = it },
-        valueRange = 0f..360f
-    )
-}
-
-Text(
-    "3D DEPTH: ${depth.toInt()}",
-    color = Color.White
-)
-Slider(
-    value = depth,
-    onValueChange = { depth = it },
-    valueRange = 0f..20f
-)
-
-Row(
-    verticalAlignment = Alignment.CenterVertically
-) {
-    Text(
-        "Text Glow",
-        color = Color.White,
-        modifier = Modifier.weight(1f)
-    )
-    Switch(
-        checked = glowEnabled,
-        onCheckedChange = { glowEnabled = it }
-    )
-}
-Text(
-    "TEXT EFFECT",
-    color = Color(0xFFFFD76A),
-    fontWeight = FontWeight.Bold
-)
-
-val textEffects = listOf(
-    "none" to "None",
-    "neon" to "Neon",
-    "soft-glow" to "Soft Glow",
-    "emboss" to "Emboss",
-    "hard-shadow" to "Hard Shadow"
-)
-
-Row(
-    modifier = Modifier
-        .fillMaxWidth()
-        .horizontalScroll(rememberScrollState()),
-    horizontalArrangement = Arrangement.spacedBy(6.dp)
-) {
-    textEffects.forEach { effect ->
-        FilterChip(
-            selected = textEffect == effect.first,
-            onClick = {
-                textEffect = effect.first
-            },
-            label = {
-                Text(effect.second)
-            }
-        )
-    }
-}
-Row(
-    horizontalArrangement = Arrangement.spacedBy(8.dp)
-) {
-    listOf(
-        Color.White,
-        Color(0xFFFFD54F),
-        Color(0xFF00E5FF),
-        Color(0xFFFF4081),
-        Color(0xFF69F0AE),
-        Color(0xFFB388FF)
-    ).forEach { color ->
-        Box(
-            modifier = Modifier
-                .size(30.dp)
-                .background(color, CircleShape)
-                .border(1.dp, Color.White, CircleShape)
-                .clickable {
-                    textColor = color
+                    Card(
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(64.dp)
+                            .clickable {
+                                selectedSettingsPanel = tile.first
+                            }
+                            .border(
+                                if (selected) 1.5.dp else 0.7.dp,
+                                if (selected) tile.third else Color(0xFF425477),
+                                RoundedCornerShape(13.dp)
+                            ),
+                        colors = CardDefaults.cardColors(
+                            containerColor = if (selected)
+                                tile.third.copy(alpha = 0.20f)
+                            else Color(0xFF1A2B49)
+                        ),
+                        shape = RoundedCornerShape(13.dp)
+                    ) {
+                        Column(
+                            modifier = Modifier.fillMaxSize().padding(6.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Center
+                        ) {
+                            Text(
+                                tile.second,
+                                color = tile.third,
+                                fontSize = 21.sp,
+                                fontWeight = FontWeight.ExtraBold
+                            )
+                            Text(
+                                when (tile.first) {
+                                    "colour" -> "Colour"
+                                    "gradient" -> "Gradient"
+                                    "font" -> "Font"
+                                    "size" -> "Size"
+                                    "effects" -> "Effects"
+                                    else -> "3D Depth"
+                                },
+                                color = Color.White,
+                                fontSize = 11.sp,
+                                fontWeight = if (selected)
+                                    FontWeight.Bold else FontWeight.Medium
+                            )
+                        }
+                    }
                 }
-        )
-    }
-}
 
+                repeat(3 - tileRow.size) {
+                    Spacer(Modifier.weight(1f))
+                }
+            }
+        }
+
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            colors = CardDefaults.cardColors(
+                containerColor = Color(0xFF172641)
+            ),
+            shape = RoundedCornerShape(14.dp)
+        ) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(11.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                when (selectedSettingsPanel) {
+
+                    "colour" -> {
+                        Text(
+                            "TEXT COLOUR",
+                            color = Color(0xFFFF8EB5),
+                            fontWeight = FontWeight.Bold
+                        )
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            listOf(
+                                Color.White,
+                                Color(0xFFFFD54F),
+                                Color(0xFF00E5FF),
+                                Color(0xFFFF4081),
+                                Color(0xFF69F0AE),
+                                Color(0xFFB388FF),
+                                Color(0xFFFF8A50),
+                                Color(0xFF90CAF9)
+                            ).forEach { swatch ->
+                                Box(
+                                    modifier = Modifier
+                                        .size(26.dp)
+                                        .background(swatch, CircleShape)
+                                        .border(
+                                            if (textColor == swatch) 2.dp else 1.dp,
+                                            Color.White,
+                                            CircleShape
+                                        )
+                                        .clickable { textColor = swatch }
+                                )
+                            }
+                        }
+
+                        Text(
+                            "CUSTOM RGB COLOUR",
+                            color = Color(0xFFB9C9E8),
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+
+                        Text(
+                            "RED  ${(textColor.red * 255).toInt()}",
+                            color = Color(0xFFFF9A9A),
+                            fontSize = 11.sp
+                        )
+                        Slider(
+                            value = textColor.red,
+                            onValueChange = {
+                                textColor = Color(
+                                    it, textColor.green, textColor.blue, 1f
+                                )
+                            }
+                        )
+
+                        Text(
+                            "GREEN  ${(textColor.green * 255).toInt()}",
+                            color = Color(0xFF8DE5B1),
+                            fontSize = 11.sp
+                        )
+                        Slider(
+                            value = textColor.green,
+                            onValueChange = {
+                                textColor = Color(
+                                    textColor.red, it, textColor.blue, 1f
+                                )
+                            }
+                        )
+
+                        Text(
+                            "BLUE  ${(textColor.blue * 255).toInt()}",
+                            color = Color(0xFF91CFFF),
+                            fontSize = 11.sp
+                        )
+                        Slider(
+                            value = textColor.blue,
+                            onValueChange = {
+                                textColor = Color(
+                                    textColor.red, textColor.green, it, 1f
+                                )
+                            }
+                        )
+
+                        Box(
+                            Modifier
+                                .fillMaxWidth()
+                                .height(8.dp)
+                                .background(textColor, RoundedCornerShape(8.dp))
+                        )
+                    }
+
+                    "gradient" -> {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                "GRADIENT TEXT",
+                                color = Color.White,
+                                modifier = Modifier.weight(1f)
+                            )
+                            Switch(
+                                checked = gradientEnabled,
+                                onCheckedChange = { gradientEnabled = it }
+                            )
+                        }
+
+                        Text("START COLOUR", color = Color(0xFFFF8EB5), fontSize = 10.sp)
+
+                        Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+                            listOf(
+                                Color(0xFFFFD54F),
+                                Color(0xFFFF4081),
+                                Color(0xFF00E5FF),
+                                Color(0xFF69F0AE),
+                                Color(0xFFB388FF)
+                            ).forEach { swatch ->
+                                Box(
+                                    Modifier.size(26.dp)
+                                        .background(swatch, CircleShape)
+                                        .border(1.dp, Color.White, CircleShape)
+                                        .clickable { textColor = swatch }
+                                )
+                            }
+                        }
+
+                        Text("END COLOUR", color = Color(0xFF8FDFFF), fontSize = 10.sp)
+
+                        Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+                            listOf(
+                                Color(0xFF00D4FF),
+                                Color(0xFF7C4DFF),
+                                Color(0xFFFF7043),
+                                Color(0xFF00C853),
+                                Color.White
+                            ).forEach { swatch ->
+                                Box(
+                                    Modifier.size(26.dp)
+                                        .background(swatch, CircleShape)
+                                        .border(1.dp, Color.White, CircleShape)
+                                        .clickable { gradientEndColor = swatch }
+                                )
+                            }
+                        }
+
+                        Text(
+                            "ANGLE  ${gradientAngle.toInt()}°",
+                            color = Color.White,
+                            fontSize = 11.sp
+                        )
+                        Slider(
+                            value = gradientAngle,
+                            onValueChange = { gradientAngle = it },
+                            valueRange = 0f..360f
+                        )
+                    }
+
+                    "font" -> {
+                        Text("FONT FAMILY", color = Color(0xFF72DDF5), fontWeight = FontWeight.Bold)
+
+                        listOf(
+                            "sans" to "Modern",
+                            "serif" to "Elegant",
+                            "monospace" to "Digital",
+                            "cursive" to "Cursive"
+                        ).forEach { item ->
+                            FilterChip(
+                                selected = fontFamily == item.first,
+                                onClick = { fontFamily = item.first },
+                                label = { Text(item.second) }
+                            )
+                        }
+                    }
+
+                    "size" -> {
+                        Text("TEXT SIZE: ${fontSize.toInt()} SP", color = Color.White)
+                        Slider(
+                            value = fontSize,
+                            onValueChange = { fontSize = it },
+                            valueRange = 12f..60f
+                        )
+
+                        Text("WEIGHT: ${fontWeight.toInt()}", color = Color.White)
+                        Slider(
+                            value = fontWeight,
+                            onValueChange = { fontWeight = it },
+                            valueRange = 100f..900f
+                        )
+
+                        Text("LETTER SPACING: ${letterSpacing.toInt()}", color = Color.White)
+                        Slider(
+                            value = letterSpacing,
+                            onValueChange = { letterSpacing = it },
+                            valueRange = -2f..8f
+                        )
+
+                        Text("LINE HEIGHT: ${lineHeight}", color = Color.White)
+                        Slider(
+                            value = lineHeight,
+                            onValueChange = { lineHeight = it },
+                            valueRange = 0.8f..2f
+                        )
+                    }
+
+                    "effects" -> {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                "TEXT GLOW",
+                                color = Color.White,
+                                modifier = Modifier.weight(1f)
+                            )
+                            Switch(
+                                checked = glowEnabled,
+                                onCheckedChange = { glowEnabled = it }
+                            )
+                        }
+
+                        listOf(
+                            "none" to "Clean",
+                            "neon" to "Neon",
+                            "soft-glow" to "Soft Glow",
+                            "emboss" to "Emboss",
+                            "hard-shadow" to "Shadow"
+                        ).forEach { effect ->
+                            FilterChip(
+                                selected = textEffect == effect.first,
+                                onClick = { textEffect = effect.first },
+                                label = { Text(effect.second) }
+                            )
+                        }
+                    }
+
+                    "depth" -> {
+                        Text(
+                            "3D DEPTH: ${depth.toInt()}",
+                            color = Color(0xFFC7A7FF),
+                            fontWeight = FontWeight.Bold
+                        )
+                        Slider(
+                            value = depth,
+                            onValueChange = { depth = it },
+                            valueRange = 0f..20f
+                        )
+                        Text(
+                            "Depth बढ़ाने पर टेक्स्ट का shadow उभरेगा।",
+                            color = Color(0xFFB9C9E8),
+                            fontSize = 11.sp
+                        )
+                    }
+                }
+            }
+        }
+    }
 } else {
     Text(
         "Text Designs खोलने के लिए ऊपर बटन दबाएँ।",
         color = Color(0xFF65E7FF)
     )
 }
+   
+        
 } else {
     Text(
         "BOX SETTING",
@@ -11988,6 +12167,8 @@ TextButton(
         letterSpacing = 0f
         lineHeight = 1.1f
         textColor = Color(0xFFFFD54F)
+        gradientEndColor = Color(0xFF00D4FF)
+        selectedSettingsPanel = "colour"
         gradientEnabled = false
         gradientAngle = 0f
         glowEnabled = false
