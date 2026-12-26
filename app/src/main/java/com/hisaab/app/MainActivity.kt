@@ -11109,8 +11109,10 @@ val redoStack = remember {
     var galleryCategory by remember {
         mutableStateOf("text")
     }
+        var fancyUnicodePage by remember {
+        mutableIntStateOf(0)
+        }
     
-
     var templateName by remember {
         mutableStateOf("")
     }
@@ -11515,15 +11517,17 @@ if (activeTab == "text") {
             selected = galleryCategory == "text",
             onClick = {
                 galleryCategory = "text"
+                fancyUnicodePage = 0
                 showFavoritesOnly = false
             },
             label = { Text("Text Styles") }
         )
 
-                FilterChip(
+        FilterChip(
             selected = galleryCategory == "colour",
             onClick = {
                 galleryCategory = "colour"
+                fancyUnicodePage = 0
                 showFavoritesOnly = false
             },
             label = { Text("Colour Effects") }
@@ -11533,6 +11537,7 @@ if (activeTab == "text") {
             selected = galleryCategory == "unicode",
             onClick = {
                 galleryCategory = "unicode"
+                fancyUnicodePage = 0
                 showFavoritesOnly = false
             },
             label = { Text("Fancy Unicode") }
@@ -11545,15 +11550,22 @@ if (activeTab == "text") {
     ) {
         FilterChip(
             selected = !showFavoritesOnly,
-            onClick = { showFavoritesOnly = false },
+            onClick = {
+                showFavoritesOnly = false
+                fancyUnicodePage = 0
+            },
             label = { Text("All Styles") }
         )
 
         FilterChip(
             selected = showFavoritesOnly,
-            onClick = { showFavoritesOnly = true },
+            onClick = {
+                showFavoritesOnly = true
+                fancyUnicodePage = 0
+            },
             label = { Text("❤️ Favourites") }
         )
+    }
     }
 
     val categoryStyles = when (galleryCategory) {
@@ -11568,6 +11580,64 @@ if (activeTab == "text") {
         categoryStyles
     }
 
+    val unicodePageSize = 12
+
+    val unicodePageCount = (
+        (visibleTextStyles.size + unicodePageSize - 1) /
+            unicodePageSize
+    ).coerceAtLeast(1)
+
+    val safeUnicodePage = fancyUnicodePage.coerceIn(
+        0,
+        unicodePageCount - 1
+    )
+
+    val pageTextStyles = if (galleryCategory == "unicode") {
+        visibleTextStyles
+            .drop(safeUnicodePage * unicodePageSize)
+            .take(unicodePageSize)
+    } else {
+        visibleTextStyles
+    }
+
+    if (
+        galleryCategory == "unicode" &&
+        visibleTextStyles.isNotEmpty()
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            TextButton(
+                enabled = safeUnicodePage > 0,
+                onClick = {
+                    fancyUnicodePage =
+                        (safeUnicodePage - 1).coerceAtLeast(0)
+                }
+            ) {
+                Text("◀ PREVIOUS")
+            }
+
+            Text(
+                "${safeUnicodePage + 1} / $unicodePageCount",
+                color = Color(0xFFFFD76A),
+                fontWeight = FontWeight.Bold
+            )
+
+            TextButton(
+                enabled = safeUnicodePage < unicodePageCount - 1,
+                onClick = {
+                    fancyUnicodePage =
+                        (safeUnicodePage + 1).coerceAtMost(
+                            unicodePageCount - 1
+                        )
+                }
+            ) {
+                Text("NEXT ▶")
+            }
+        }
+    }    
     if (visibleTextStyles.isEmpty()) {
         Text(
             "अभी कोई Favourite नहीं है। पसंदीदा स्टाइल के ❤️ पर टैप करें।",
@@ -11576,7 +11646,7 @@ if (activeTab == "text") {
         )
     }
 
-    visibleTextStyles.chunked(2).forEach { styleRow ->
+pageTextStyles.chunked(2).forEach { styleRow ->
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -11701,7 +11771,7 @@ if (activeTab == "text") {
                 Spacer(Modifier.weight(1f))
             }
         }
-    }
+}
                                 
 
 if (showTextControls) {
