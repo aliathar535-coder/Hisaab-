@@ -11464,6 +11464,7 @@ Button(
     letterSpacing = design.letterSpacing
     lineHeight = design.lineHeight
     textColor = Color(design.textColor)
+    gradientEndColor = Color(design.gradientEndColor)
     gradientEnabled = design.gradientEnabled
     gradientAngle = design.gradientAngle
     glowEnabled = design.glow > 0f
@@ -11677,6 +11678,7 @@ pageTextStyles.chunked(2).forEach { styleRow ->
                             lineHeight = preset.design.lineHeight
                             textColor = Color(preset.design.textColor)
                             gradientEnabled = preset.design.gradientEnabled
+                            gradientEndColor = Color(preset.design.gradientEndColor)
                             gradientAngle = preset.design.gradientAngle
                             glowEnabled = preset.design.glow > 0f
                             depth = preset.design.depth
