@@ -10878,7 +10878,7 @@ private fun transformFancyUnicodeText(
         }
 
         5, 6, 10, 11 -> {
-            val symbol = decorations[group][variant]
+val symbol = decorations[group][variant % decorations[group].size]
             "$symbol $value $symbol"
         }
 
