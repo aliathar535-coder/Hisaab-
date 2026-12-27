@@ -11805,33 +11805,143 @@ listOf(
                         )
                     }
 
-                    "effects" -> {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(
-                                "TEXT GLOW",
-                                color = Color.White,
-                                modifier = Modifier.weight(1f)
-                            )
-                            Switch(
-                                checked = glowEnabled,
-                                onCheckedChange = { glowEnabled = it }
-                            )
-                        }
 
-                        listOf(
-                            "none" to "Clean",
-                            "neon" to "Neon",
-                            "soft-glow" to "Soft Glow",
-                            "emboss" to "Emboss",
-                            "hard-shadow" to "Shadow"
-                        ).forEach { effect ->
-                            FilterChip(
-                                selected = textEffect == effect.first,
-                                onClick = { textEffect = effect.first },
-                                label = { Text(effect.second) }
-                            )
-                        }
+"effects" -> {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(
+            "TEXT GLOW",
+            color = Color.White,
+            modifier = Modifier.weight(1f)
+        )
+        Switch(
+            checked = glowEnabled,
+            onCheckedChange = { glowEnabled = it }
+        )
+    }
+
+    val effectOptions = listOf(
+        "none" to "Clean",
+        "bubble" to "Bubble 3D",
+        "extrude" to "Extrude 3D",
+        "metallic" to "Metallic",
+        "gold" to "Gold Foil",
+        "rose-gold" to "Rose Gold",
+        "silver" to "Silver",
+        "steel" to "Steel",
+        "chrome" to "Chrome",
+        "copper" to "Copper",
+        "glass" to "Glass",
+        "liquid" to "Liquid Glass",
+        "ice" to "Ice Crystal",
+        "neon" to "Neon Glow",
+        "laser" to "Laser",
+        "plasma" to "Plasma",
+        "fire" to "Fire",
+        "rainbow" to "Rainbow",
+        "holographic" to "Holographic",
+        "digital" to "Digital",
+        "pixel" to "Pixel",
+        "matrix" to "Matrix",
+        "graffiti" to "Graffiti",
+        "ink" to "Ink",
+        "chalk" to "Chalk",
+        "paper" to "Paper",
+        "wood" to "Wood",
+        "marble" to "Marble",
+        "royal" to "Royal Gold",
+        "retro" to "Retro",
+        "comic" to "Comic",
+        "tropical" to "Tropical",
+        "hologram" to "Hologram",
+        "soft-glow" to "Soft Glow",
+        "emboss" to "Emboss",
+        "hard-shadow" to "Hard Shadow"
+    )
+
+    effectOptions.chunked(2).forEach { effectRow ->
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            effectRow.forEach { effect ->
+                val selected = textEffect == effect.first
+
+                val effectPreviewDesign = currentTextDesign.copy(
+                    textEffect = effect.first,
+                    gradientEnabled = effect.first != "none",
+                    fontSize = 17f,
+                    fontWeight = 800
+                )
+
+                Card(
+                    modifier = Modifier
+                        .weight(1f)
+                        .border(
+                            if (selected) 2.dp else 0.7.dp,
+                            if (selected) Color(0xFF35DFFF)
+                            else Color(0xFF425477),
+                            RoundedCornerShape(12.dp)
+                        )
+                        .clickable {
+                            textEffect = effect.first
+                            gradientEnabled = effect.first != "none"
+                            selectedTemplateDesign = null
+                        },
+                    colors = CardDefaults.cardColors(
+                        containerColor = if (selected)
+                            Color(0xFF25466B)
+                        else
+                            Color(0xFF192C49)
+                    ),
+                    shape = RoundedCornerShape(12.dp)
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(7.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        StudioText(
+                            text = "हिसाब १२३",
+                            design = effectPreviewDesign,
+                            defaultColor = Color(0xFFFFD76A),
+                            defaultSize = 17f,
+                            defaultWeight = FontWeight.Bold
+                        )
+
+                        StudioText(
+                            text = "HISAAB 123",
+                            design = effectPreviewDesign,
+                            defaultColor = Color(0xFFFFD76A),
+                            defaultSize = 15f,
+                            defaultWeight = FontWeight.Bold
+                        )
+
+                        Text(
+                            effect.second,
+                            color = Color.White,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+
+                        Text(
+                            if (selected) "✓ SELECTED" else "TAP TO USE",
+                            color = Color(0xFF65E7FF),
+                            fontSize = 9.sp,
+                            fontWeight = FontWeight.Bold
+                        )
                     }
+                }
+            }
+
+            if (effectRow.size == 1) {
+                Spacer(Modifier.weight(1f))
+            }
+        }
+    }
+}
+
 
                     "depth" -> {
                         Text(
