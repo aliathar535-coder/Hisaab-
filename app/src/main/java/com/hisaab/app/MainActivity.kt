@@ -10833,73 +10833,100 @@ private fun TextStudioWindow(
         mutableStateOf("बैलेंस रकम")
     }
 
-    var fontSize by remember { mutableFloatStateOf(28f) }
-    var fontWeight by remember { mutableFloatStateOf(700f) }
-    var letterSpacing by remember { mutableFloatStateOf(0f) }
-    var lineHeight by remember { mutableFloatStateOf(1.1f) }
-    var fontFamily by remember { mutableStateOf("sans") }
-
-    var textColor by remember {
-        mutableStateOf(Color(0xFFFFD54F))
-    }
-    var gradientEndColor by remember {
-        mutableStateOf(Color(0xFF00D4FF))
-    }
-
-    var selectedSettingsPanel by remember {
-        mutableStateOf("colour")
-    }
-
-    var gradientEnabled by remember { mutableStateOf(false) }
-    var gradientAngle by remember { mutableFloatStateOf(0f) }
-    var depth by remember { mutableFloatStateOf(0f) }
-    var glowEnabled by remember { mutableStateOf(true) }
-
-    var selectedStyleId by remember {
-        mutableIntStateOf(1)
-    }
-
-    var textEffect by remember {
-        mutableStateOf("none")
-    }
-
-    var showStyleGallery by remember {
-        mutableStateOf(false)
-    }
-
-    var showTextControls by remember {
-        mutableStateOf(false)
-    }
-
-    val selectedPreviewDesign: TextDesign? = null
-
     var selectedTextTarget by remember {
-        mutableStateOf("home_balance_value")
-    }
+    mutableStateOf("home_balance_value")
+}
 
-    var selectedTemplateDesign by remember {
-        mutableStateOf<TextDesign?>(null)
-    }
+val selectedPreviewDesign =
+    textDesigns[selectedTextTarget] ?: TextDesign()
 
-    val currentTextDesign = (
-        selectedTemplateDesign
-            ?: selectedPreviewDesign
-            ?: TextDesign()
-    ).copy(
-        fontFamily = fontFamily,
-        fontSize = fontSize,
-        fontWeight = fontWeight.toInt(),
-        letterSpacing = letterSpacing,
-        lineHeight = lineHeight,
-        textColor = textColor.value.toLong(),
-        gradientEnabled = gradientEnabled,
-        gradientStartColor = textColor.value.toLong(),
-        gradientEndColor = gradientEndColor.value.toLong(),
-        gradientAngle = gradientAngle,
-        glow = if (glowEnabled) 0.8f else 0f,
-        depth = depth,
-        textEffect = textEffect
+var fontSize by remember(selectedTextTarget) {
+    mutableFloatStateOf(selectedPreviewDesign.fontSize)
+}
+
+var fontWeight by remember(selectedTextTarget) {
+    mutableFloatStateOf(selectedPreviewDesign.fontWeight.toFloat())
+}
+
+var letterSpacing by remember(selectedTextTarget) {
+    mutableFloatStateOf(selectedPreviewDesign.letterSpacing)
+}
+
+var lineHeight by remember(selectedTextTarget) {
+    mutableFloatStateOf(selectedPreviewDesign.lineHeight)
+}
+
+var fontFamily by remember(selectedTextTarget) {
+    mutableStateOf(selectedPreviewDesign.fontFamily)
+}
+
+var textColor by remember(selectedTextTarget) {
+    mutableStateOf(Color(selectedPreviewDesign.textColor))
+}
+
+var gradientEndColor by remember(selectedTextTarget) {
+    mutableStateOf(Color(selectedPreviewDesign.gradientEndColor))
+}
+
+var selectedSettingsPanel by remember {
+    mutableStateOf("colour")
+}
+
+var gradientEnabled by remember(selectedTextTarget) {
+    mutableStateOf(selectedPreviewDesign.gradientEnabled)
+}
+
+var gradientAngle by remember(selectedTextTarget) {
+    mutableFloatStateOf(selectedPreviewDesign.gradientAngle)
+}
+
+var depth by remember(selectedTextTarget) {
+    mutableFloatStateOf(selectedPreviewDesign.depth)
+}
+
+var glowEnabled by remember(selectedTextTarget) {
+    mutableStateOf(selectedPreviewDesign.glow > 0f)
+}
+
+var selectedStyleId by remember(selectedTextTarget) {
+    mutableIntStateOf(
+        selectedPreviewDesign.styleId.coerceIn(1, 540)
     )
+}
+
+var textEffect by remember(selectedTextTarget) {
+    mutableStateOf(selectedPreviewDesign.textEffect)
+}
+
+var showStyleGallery by remember {
+    mutableStateOf(false)
+}
+
+var showTextControls by remember {
+    mutableStateOf(false)
+}
+
+var selectedTemplateDesign by remember(selectedTextTarget) {
+    mutableStateOf<TextDesign?>(null)
+}
+
+val currentTextDesign = (
+    selectedTemplateDesign ?: selectedPreviewDesign
+).copy(
+    fontFamily = fontFamily,
+    fontSize = fontSize,
+    fontWeight = fontWeight.toInt(),
+    letterSpacing = letterSpacing,
+    lineHeight = lineHeight,
+    textColor = textColor.value.toLong(),
+    gradientEnabled = gradientEnabled,
+    gradientStartColor = textColor.value.toLong(),
+    gradientEndColor = gradientEndColor.value.toLong(),
+    gradientAngle = gradientAngle,
+    glow = if (glowEnabled) 0.8f else 0f,
+    depth = depth,
+    textEffect = textEffect
+)
 
     val undoStack = remember {
         androidx.compose.runtime.mutableStateListOf<
@@ -10961,25 +10988,34 @@ BoxWithConstraints(
     modifier = Modifier.fillMaxSize(),
     contentAlignment = Alignment.TopStart
 ) {
+    val studioWidth = minOf(
+        windowWidth.dp,
+        maxWidth - 16.dp
+    )
+    val studioHeight = minOf(
+        windowHeight.dp,
+        maxHeight - 16.dp
+    )
+
     Column(
         modifier = Modifier
             .offset(
-                x = maxWidth / 2f - 175.dp + offsetX.dp,
-                y = maxHeight / 2f - 325.dp + offsetY.dp
+                x = (maxWidth - studioWidth) / 2f + offsetX.dp,
+                y = (maxHeight - studioHeight) / 2f + offsetY.dp
             )
-                    .width(windowWidth.dp)
-                    .height(windowHeight.dp)
-                    .background(
-                        Color(0xFF101A38),
-                        RoundedCornerShape(22.dp)
-                    )
-                    .border(
-                        2.dp,
-                        Color(0xFF35CFFF),
-                        RoundedCornerShape(22.dp)
-                    )
-                    .padding(10.dp)
-            ) {
+            .width(studioWidth)
+            .height(studioHeight)
+            .background(
+                Color(0xFF101A38),
+                RoundedCornerShape(22.dp)
+            )
+            .border(
+                2.dp,
+                Color(0xFF35CFFF),
+                RoundedCornerShape(22.dp)
+            )
+            .padding(10.dp)
+    ) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
