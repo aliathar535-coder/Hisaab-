@@ -11822,30 +11822,7 @@ listOf(
 }
    
         
-} else {
-    Text(
-        "BOX SETTING",
-                            color = Color(0xFFFFD76A),
-                            fontWeight = FontWeight.Bold
-                        )
 
-                        Text(
-                            "Frosted Glass • Neon Border",
-                            color = Color.White
-                        )
-                        Text(
-                            "Metallic • 3D Embossed",
-                            color = Color.White
-                        )
-
-                        Text(
-                            "यहाँ केवल बॉक्स का Background बदलेगा।",
-                            color = Color(0xFFB9DFFF),
-                            fontSize = 12.sp
-                        )
-                    }
-                }
-            }
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
