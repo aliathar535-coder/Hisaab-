@@ -11414,9 +11414,10 @@ if (activeTab == "text") {
                                 RoundedCornerShape(10.dp)
                             )
                             .clickable {
-                                fontFamily = font.first
-                                selectedTemplateDesign = null
-                            },
+    fontFamily = font.first
+    previewText = font.third
+    selectedTemplateDesign = null
+},
                         colors = CardDefaults.cardColors(
                             containerColor = Color(0xFF203958)
                         ),
@@ -11757,9 +11758,18 @@ listOf(
     FilterChip(
         selected = fontFamily == item.first,
         onClick = {
-            fontFamily = item.first
-            selectedTemplateDesign = null
-        },
+    fontFamily = item.first
+    previewText = if (
+        item.first == "caveat" ||
+        item.first == "dancing_script" ||
+        item.first == "pacifico"
+    ) {
+        "Aa Bb Cc 123"
+    } else {
+        "हिसाब १२३"
+    }
+    selectedTemplateDesign = null
+},
         label = { Text(item.second) }
     )
 }
