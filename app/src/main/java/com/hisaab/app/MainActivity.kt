@@ -3808,7 +3808,6 @@ private fun StudioText(
         shadow = textShadow
     )
 )
-    )
 }
 @Composable
 private fun HomePage(
@@ -3854,24 +3853,19 @@ modifier = Modifier.hisaabLongPress(
                 StudioText(
     text = "कुल बैलेंस",
     design = textDesigns["home_balance_label"],
-    defaultColor = if (balanceDesign.gradientEnabled)
-        Color.Unspecified
-    else Color(balanceDesign.bodyTextColor)
+    defaultColor = Color(balanceDesign.bodyTextColor)
 )
                 StudioText(
     text = "₹ ${money(balance)}",
     design = textDesigns["home_balance_value"],
-    defaultColor = if (balanceDesign.gradientEnabled)
-        Color.Unspecified
-    else Color(balanceDesign.titleTextColor),
+    defaultColor = Color(balanceDesign.titleTextColor),
     defaultSize = 32f,
     defaultWeight = FontWeight.Bold
 )
                 Text(
                     if (balance >= 0) "आपका बचा हुआ पैसा"
                     else "खर्च कमाई से अधिक है",
-                    color = if (balanceDesign.gradientEnabled) Color.Unspecified
-                    else Color(balanceDesign.subtitleTextColor)
+                    color = Color(balanceDesign.subtitleTextColor)
                 )
             }
         }
@@ -3891,16 +3885,12 @@ modifier = Modifier.hisaabLongPress(
                     StudioText(
     text = "कुल कमाई",
     design = textDesigns["home_income_label"],
-    defaultColor = if (incomeDesign.gradientEnabled)
-        Color.Unspecified
-    else Color(incomeDesign.bodyTextColor)
+    defaultColor = Color(incomeDesign.bodyTextColor)
 )
 StudioText(
     text = "₹${money(income)}",
     design = textDesigns["home_income_value"],
-    defaultColor = if (incomeDesign.gradientEnabled)
-        Color.Unspecified
-    else Color(incomeDesign.titleTextColor),
+    defaultColor = Color(incomeDesign.titleTextColor),
     defaultWeight = FontWeight.Bold
  )
  }
@@ -3918,16 +3908,12 @@ StudioText(
                     StudioText(
     text = "कुल खर्च",
     design = textDesigns["home_expense_label"],
-    defaultColor = if (expenseDesign.gradientEnabled)
-        Color.Unspecified
-    else Color(expenseDesign.bodyTextColor)
+    defaultColor = Color(expenseDesign.bodyTextColor)
 )
                     StudioText(
     text = "₹${money(expense)}",
     design = textDesigns["home_expense_value"],
-    defaultColor = if (expenseDesign.gradientEnabled)
-        Color.Unspecified
-    else Color(expenseDesign.titleTextColor),
+    defaultColor = Color(expenseDesign.titleTextColor),
     defaultWeight = FontWeight.Bold
 )
                 }
@@ -3973,15 +3959,17 @@ StudioText(
     }
 }
 
-                StudioText(
-    text = "हाल की पीस एंट्री",
-    design = textDesigns["home_title"],
-    defaultColor = Color(homeTitleDesign.titleTextColor),
-    defaultSize = 18f,
-    defaultWeight = FontWeight.Bold
-)
-            }
-                }
+item {
+    GlassCard(design = homeTitleDesign) {
+        StudioText(
+            text = "हाल की पीस एंट्री",
+            design = textDesigns["home_title"],
+            defaultColor = Color(homeTitleDesign.titleTextColor),
+            defaultSize = 18f,
+            defaultWeight = FontWeight.Bold
+        )
+    }
+}
 
                 items(records.takeLast(5).reversed()) { record ->
             GlassCard(design = recentCardDesign) {
