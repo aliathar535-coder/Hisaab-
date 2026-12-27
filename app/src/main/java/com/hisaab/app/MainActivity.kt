@@ -3778,35 +3778,36 @@ private fun StudioText(
     }
 
     Text(
-        text = transformFancyUnicodeText(
-            text,
-            design?.unicodeStyleId ?: 0
-        ),
-        color = if (design?.gradientEnabled == true) {
-            Color.Unspecified
-        } else {
-            design?.let { Color(it.textColor) } ?: defaultColor
-        },
-        fontSize = design?.fontSize?.sp ?: defaultSize.sp,
-        fontWeight = design?.let {
-            FontWeight(it.fontWeight.coerceIn(100, 900))
-        } ?: defaultWeight,
-        fontFamily = studioFontFamily(
+    text = transformFancyUnicodeText(
+        text,
+        design?.unicodeStyleId ?: 0
+    ),
+    color = if (gradientBrush != null) {
+        Color.Unspecified
+    } else {
+        design?.let { Color(it.textColor) } ?: defaultColor
+    },
+    fontSize = design?.fontSize?.sp ?: defaultSize.sp,
+    fontWeight = design?.let {
+        FontWeight(it.fontWeight.coerceIn(100, 900))
+    } ?: defaultWeight,
+    fontFamily = studioFontFamily(
         design?.fontFamily ?: "sans"
-        ),
-        fontStyle = if (design?.italic == true) {
-            FontStyle.Italic
-        } else {
-            FontStyle.Normal
-        },
-        letterSpacing = design?.letterSpacing?.sp ?: 0.sp,
-        style = androidx.compose.ui.text.TextStyle(
-            brush = gradientBrush,
-            lineHeight = design?.lineHeight?.let {
-                (design.fontSize * it).sp
-            } ?: androidx.compose.ui.unit.TextUnit.Unspecified,
-            shadow = textShadow
-        )
+    ),
+    fontStyle = if (design?.italic == true) {
+        FontStyle.Italic
+    } else {
+        FontStyle.Normal
+    },
+    letterSpacing = design?.letterSpacing?.sp ?: 0.sp,
+    style = androidx.compose.ui.text.TextStyle(
+        brush = gradientBrush,
+        lineHeight = design?.lineHeight?.let {
+            (design.fontSize * it).sp
+        } ?: androidx.compose.ui.unit.TextUnit.Unspecified,
+        shadow = textShadow
+    )
+)
     )
 }
 @Composable
@@ -3972,14 +3973,10 @@ StudioText(
     }
 }
 
-                item {
-            GlassCard(design = homeTitleDesign) {
                 StudioText(
     text = "हाल की पीस एंट्री",
     design = textDesigns["home_title"],
-    defaultColor = if (homeTitleDesign.gradientEnabled)
-        Color.Unspecified
-    else Color(homeTitleDesign.titleTextColor),
+    defaultColor = Color(homeTitleDesign.titleTextColor),
     defaultSize = 18f,
     defaultWeight = FontWeight.Bold
 )
