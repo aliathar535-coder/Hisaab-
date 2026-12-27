@@ -3673,24 +3673,25 @@ val visibleGradientEnd = design?.let {
 }?.takeIf {
     it.alpha > 0.05f
 } ?: visibleTextColor
-    val gradientBrush = if (design?.gradientEnabled == true) {
-        val angle = Math.toRadians(
-            design.gradientAngle.toDouble()
-        )
-        val dx = cos(angle).toFloat() * 500f
-        val dy = sin(angle).toFloat() * 500f
+val gradientBrush = if (design?.gradientEnabled == true) {
+    val angle = Math.toRadians(
+        design.gradientAngle.toDouble()
+    )
+    val dx = cos(angle).toFloat() * 500f
+    val dy = sin(angle).toFloat() * 500f
 
-colors = listOf(
-    visibleGradientStart
-) + effectPalette.drop(1).dropLast(1) + listOf(
-    visibleGradientEnd
-),
-            start = Offset(-dx, -dy),
-            end = Offset(dx, dy)
-        )
-    } else {
-        null
-    }
+    Brush.linearGradient(
+        colors = listOf(
+            visibleGradientStart
+        ) + effectPalette.drop(1).dropLast(1) + listOf(
+            visibleGradientEnd
+        ),
+        start = Offset(-dx, -dy),
+        end = Offset(dx, dy)
+    )
+} else {
+    null
+}
 
     val textShadow = design?.let { current ->
         when (effect) {
