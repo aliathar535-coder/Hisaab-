@@ -3526,6 +3526,378 @@ private fun Modifier.hisaabLongPress(
         }
     }
 }
+
+
+private val studioTextureEffects = setOf(
+    "gold",
+    "rose-gold",
+    "silver",
+    "steel",
+    "chrome",
+    "copper",
+    "marble",
+    "wood",
+    "carbon-fiber",
+    "leather",
+    "denim",
+    "concrete",
+    "paper",
+    "paper-texture"
+)
+
+private fun createStudioTexture(
+    effect: String
+): androidx.compose.ui.graphics.ImageBitmap {
+
+    val side = 256
+
+    val bitmap = Bitmap.createBitmap(
+        side,
+        side,
+        Bitmap.Config.ARGB_8888
+    )
+
+    val canvas = android.graphics.Canvas(bitmap)
+
+    val paint = android.graphics.Paint(
+        android.graphics.Paint.ANTI_ALIAS_FLAG
+    )
+
+    val random = kotlin.random.Random(effect.hashCode())
+
+    fun rgb(r: Int, g: Int, b: Int): Int {
+        return android.graphics.Color.rgb(r, g, b)
+    }
+
+    fun argb(a: Int, r: Int, g: Int, b: Int): Int {
+        return android.graphics.Color.argb(a, r, g, b)
+    }
+
+    when {
+        effect in setOf(
+            "gold", "rose-gold", "silver",
+            "steel", "chrome", "copper"
+        ) -> {
+
+            val shades = when (effect) {
+                "gold" -> intArrayOf(
+                    rgb(255, 248, 210),
+                    rgb(190, 140, 25),
+                    rgb(255, 239, 155),
+                    rgb(115, 75, 10),
+                    rgb(255, 255, 255),
+                    rgb(210, 165, 45)
+                )
+
+                "rose-gold" -> intArrayOf(
+                    rgb(255, 235, 225),
+                    rgb(190, 105, 95),
+                    rgb(255, 245, 235),
+                    rgb(135, 65, 65)
+                )
+
+                "silver", "chrome" -> intArrayOf(
+                    rgb(255, 255, 255),
+                    rgb(125, 145, 155),
+                    rgb(245, 250, 255),
+                    rgb(65, 80, 90),
+                    rgb(255, 255, 255)
+                )
+
+                "copper" -> intArrayOf(
+                    rgb(255, 210, 160),
+                    rgb(165, 85, 40),
+                    rgb(255, 225, 185),
+                    rgb(95, 45, 25)
+                )
+
+                else -> intArrayOf(
+                    rgb(225, 235, 240),
+                    rgb(95, 115, 125),
+                    rgb(255, 255, 255),
+                    rgb(75, 90, 100)
+                )
+            }
+
+            paint.shader = android.graphics.LinearGradient(
+                0f,
+                0f,
+                side.toFloat(),
+                0f,
+                shades,
+                null,
+                android.graphics.Shader.TileMode.MIRROR
+            )
+
+            canvas.drawRect(
+                0f, 0f,
+                side.toFloat(), side.toFloat(),
+                paint
+            )
+
+            paint.shader = null
+            paint.style = android.graphics.Paint.Style.STROKE
+
+            repeat(180) {
+                val y = random.nextFloat() * side
+                paint.color = argb(
+                    random.nextInt(12, 65),
+                    255, 255, 255
+                )
+                paint.strokeWidth = random.nextFloat() * 1.4f + 0.2f
+                canvas.drawLine(
+                    0f, y,
+                    side.toFloat(), y,
+                    paint
+                )
+            }
+
+            if (effect == "gold") {
+                paint.style = android.graphics.Paint.Style.FILL
+
+                repeat(220) {
+                    paint.color = argb(
+                        random.nextInt(70, 220),
+                        255, 235, 150
+                    )
+
+                    val x = random.nextFloat() * side
+                    val y = random.nextFloat() * side
+                    val radius = random.nextFloat() * 1.7f + 0.3f
+
+                    canvas.drawCircle(x, y, radius, paint)
+                }
+            }
+        }
+
+        effect == "marble" -> {
+
+            canvas.drawColor(rgb(242, 242, 237))
+
+            paint.style = android.graphics.Paint.Style.STROKE
+
+            repeat(11) { vein ->
+                val path = android.graphics.Path()
+                val phase = random.nextFloat() * 6.28f
+                val amplitude = random.nextFloat() * 13f + 5f
+                val center = random.nextFloat() * side
+
+                for (y in 0..side step 3) {
+                    val wave = kotlin.math.sin(
+                        y / side.toFloat() *
+                            Math.PI * 4.0 + phase
+                    ).toFloat()
+
+                    val x = center + wave * amplitude
+
+                    if (y == 0) {
+                        path.moveTo(x, y.toFloat())
+                    } else {
+                        path.lineTo(x, y.toFloat())
+                    }
+                }
+
+                paint.color = if (vein % 3 == 0) {
+                    argb(115, 95, 105, 115)
+                } else {
+                    argb(65, 155, 160, 165)
+                }
+
+                paint.strokeWidth = if (vein % 3 == 0) 2.2f else 1f
+
+                canvas.drawPath(path, paint)
+            }
+        }
+
+        effect == "wood" -> {
+
+            paint.shader = android.graphics.LinearGradient(
+                0f, 0f,
+                0f, side.toFloat(),
+                intArrayOf(
+                    rgb(145, 88, 42),
+                    rgb(100, 55, 25),
+                    rgb(175, 110, 55),
+                    rgb(85, 45, 22)
+                ),
+                null,
+                android.graphics.Shader.TileMode.MIRROR
+            )
+
+            canvas.drawRect(
+                0f, 0f,
+                side.toFloat(), side.toFloat(),
+                paint
+            )
+
+            paint.shader = null
+            paint.style = android.graphics.Paint.Style.STROKE
+
+            repeat(42) { line ->
+                val path = android.graphics.Path()
+                val baseY = line * 6f + 3f
+                val phase = line * 0.65f
+
+                for (x in 0..side step 4) {
+                    val wave = kotlin.math.sin(
+                        x / side.toFloat() *
+                            Math.PI * 4.0 + phase
+                    ).toFloat()
+
+                    val y = baseY + wave * 3.5f
+
+                    if (x == 0) {
+                        path.moveTo(x.toFloat(), y)
+                    } else {
+                        path.lineTo(x.toFloat(), y)
+                    }
+                }
+
+                paint.color = argb(
+                    random.nextInt(35, 105),
+                    45, 22, 10
+                )
+                paint.strokeWidth = random.nextFloat() * 1.5f + 0.5f
+
+                canvas.drawPath(path, paint)
+            }
+        }
+
+        effect == "carbon-fiber" -> {
+
+            canvas.drawColor(rgb(22, 26, 32))
+
+            paint.style = android.graphics.Paint.Style.FILL
+
+            for (y in 0 until side step 16) {
+                for (x in 0 until side step 16) {
+                    val alternate = ((x / 16) + (y / 16)) % 2 == 0
+
+                    paint.color = if (alternate) {
+                        rgb(55, 62, 70)
+                    } else {
+                        rgb(20, 24, 30)
+                    }
+
+                    canvas.drawRect(
+                        x.toFloat(),
+                        y.toFloat(),
+                        x + 16f,
+                        y + 16f,
+                        paint
+                    )
+
+                    paint.color = argb(100, 125, 135, 145)
+                    canvas.drawLine(
+                        x.toFloat(),
+                        y.toFloat(),
+                        x + 16f,
+                        y + 16f,
+                        paint
+                    )
+                }
+            }
+        }
+
+        effect == "leather" -> {
+
+            canvas.drawColor(rgb(75, 38, 25))
+
+            paint.style = android.graphics.Paint.Style.FILL
+
+            repeat(1800) {
+                paint.color = if (random.nextBoolean()) {
+                    argb(55, 20, 10, 5)
+                } else {
+                    argb(55, 220, 155, 100)
+                }
+
+                val x = random.nextFloat() * side
+                val y = random.nextFloat() * side
+                val radius = random.nextFloat() * 1.3f + 0.3f
+
+                canvas.drawCircle(x, y, radius, paint)
+            }
+        }
+
+        effect == "denim" -> {
+
+            canvas.drawColor(rgb(35, 75, 125))
+
+            paint.style = android.graphics.Paint.Style.STROKE
+            paint.strokeWidth = 1f
+
+            for (i in 0..side step 5) {
+                paint.color = argb(90, 165, 195, 225)
+                canvas.drawLine(
+                    i.toFloat(), 0f,
+                    i.toFloat(), side.toFloat(),
+                    paint
+                )
+
+                paint.color = argb(75, 10, 35, 75)
+                canvas.drawLine(
+                    0f, i.toFloat(),
+                    side.toFloat(), i.toFloat(),
+                    paint
+                )
+            }
+        }
+
+        effect == "concrete" -> {
+
+            canvas.drawColor(rgb(125, 130, 132))
+
+            paint.style = android.graphics.Paint.Style.FILL
+
+            repeat(2600) {
+                val shade = random.nextInt(75, 190)
+
+                paint.color = argb(
+                    random.nextInt(35, 130),
+                    shade, shade, shade
+                )
+
+                val x = random.nextFloat() * side
+                val y = random.nextFloat() * side
+                val radius = random.nextFloat() * 1.8f + 0.3f
+
+                canvas.drawCircle(x, y, radius, paint)
+            }
+        }
+
+        else -> {
+
+            canvas.drawColor(rgb(239, 225, 190))
+
+            paint.style = android.graphics.Paint.Style.STROKE
+
+            repeat(700) {
+                val x = random.nextFloat() * side
+                val y = random.nextFloat() * side
+
+                paint.color = argb(
+                    random.nextInt(30, 100),
+                    120, 95, 65
+                )
+
+                paint.strokeWidth = random.nextFloat() * 1.2f + 0.2f
+
+                canvas.drawLine(
+                    x,
+                    y,
+                    x + random.nextFloat() * 8f + 2f,
+                    y + random.nextFloat() * 1.5f,
+                    paint
+                )
+            }
+        }
+    }
+
+    return bitmap.asImageBitmap()
+}
+
+
 @Composable
 private fun StudioText(
     text: String,
@@ -3535,6 +3907,25 @@ private fun StudioText(
     defaultWeight: FontWeight = FontWeight.Normal
 ) {
     val effect = design?.textEffect ?: "none"
+        val textureBrush = if (effect in studioTextureEffects) {
+        remember(effect) {
+            val textureImage = createStudioTexture(effect)
+
+            object : androidx.compose.ui.graphics.ShaderBrush() {
+                override fun createShader(
+                    size: androidx.compose.ui.geometry.Size
+                ): androidx.compose.ui.graphics.Shader {
+                    return androidx.compose.ui.graphics.ImageShader(
+                        textureImage,
+                        androidx.compose.ui.graphics.TileMode.Repeated,
+                        androidx.compose.ui.graphics.TileMode.Repeated
+                    )
+                }
+            }
+        }
+    } else {
+        null
+        }
 
     val effectPalette = when (effect) {
         "bubble" -> listOf(
@@ -3802,11 +4193,13 @@ val gradientBrush = if (design?.gradientEnabled == true) {
         text,
         design?.unicodeStyleId ?: 0
     ),
-    color = if (gradientBrush != null) {
-    Color.Unspecified
-} else {
-    visibleTextColor
-},
+        color = if (
+        gradientBrush != null || textureBrush != null
+    ) {
+        Color.Unspecified
+    } else {
+        visibleTextColor
+    },
     fontSize = (design?.fontSize ?: defaultSize)
     .coerceIn(8f, 120f).sp,
     fontWeight = design?.let {
@@ -3822,7 +4215,7 @@ val gradientBrush = if (design?.gradientEnabled == true) {
     },
     letterSpacing = design?.letterSpacing?.sp ?: 0.sp,
     style = androidx.compose.ui.text.TextStyle(
-        brush = gradientBrush,
+    brush = textureBrush ?: gradientBrush,
         lineHeight = design?.lineHeight?.let {
             (design.fontSize * it).sp
         } ?: androidx.compose.ui.unit.TextUnit.Unspecified,
@@ -11951,7 +12344,12 @@ listOf(
         "hologram" to "Hologram",
         "soft-glow" to "Soft Glow",
         "emboss" to "Emboss",
-        "hard-shadow" to "Hard Shadow"
+        "hard-shadow" to "Hard Shadow",
+        "carbon-fiber" to "Carbon Fiber",
+        "leather" to "Leather Texture",
+        "denim" to "Denim Fabric",
+        "concrete" to "Concrete Texture",
+        "paper-texture" to "Paper Texture"
     )
 
     effectOptions.chunked(2).forEach { effectRow ->
