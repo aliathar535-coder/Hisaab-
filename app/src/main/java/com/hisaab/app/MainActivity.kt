@@ -11200,7 +11200,7 @@ Column {
     textColor = textColor.value.toLong(),
     gradientEnabled = gradientEnabled,
     gradientStartColor = textColor.value.toLong(),
-    gradientEndColor = 0xFF00E5FFL,
+    gradientEndColor = gradientEndColor.value.toLong(),
     gradientAngle = gradientAngle,
     glow = if (glowEnabled) 0.8f else 0f,
     depth = depth,
@@ -11699,24 +11699,22 @@ OutlinedButton(
                         Text("FONT FAMILY", color = Color(0xFF72DDF5), fontWeight = FontWeight.Bold)
 
 listOf(
-    "sans" to "Modern",
-    "serif" to "Elegant",
-    "monospace" to "Digital",
-    "cursive" to "Dancing Script",
     "caveat" to "Caveat Hand",
     "dancing_script" to "Dancing Script",
     "pacifico" to "Pacifico",
     "kalam" to "Kalam Hindi",
     "hind" to "Hind Hindi",
     "yatra_one" to "Yatra Hindi"
-)
-                         .forEach { item ->
-                            FilterChip(
-                                selected = fontFamily == item.first,
-                                onClick = { fontFamily = item.first },
-                                label = { Text(item.second) }
-                            )
-                        }
+).forEach { item ->
+    FilterChip(
+        selected = fontFamily == item.first,
+        onClick = {
+            fontFamily = item.first
+            selectedTemplateDesign = null
+        },
+        label = { Text(item.second) }
+    )
+}
                     }
 
                     "size" -> {
@@ -11855,7 +11853,7 @@ listOf(
                 ) {
 TextButton(
     onClick = {
-        fontFamily = "sans"
+        fontFamily = "caveat"
         fontSize = 28f
         fontWeight = 700f
         letterSpacing = 0f
