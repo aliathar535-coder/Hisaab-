@@ -3652,7 +3652,27 @@ private fun StudioText(
             design?.let { Color(it.gradientEndColor) } ?: defaultColor
         )
     }
+val visibleFallback = defaultColor.takeIf {
+    it.alpha > 0.05f
+} ?: Color.White
 
+val visibleTextColor = design?.let {
+    Color(it.textColor)
+}?.takeIf {
+    it.alpha > 0.05f
+} ?: visibleFallback
+
+val visibleGradientStart = design?.let {
+    Color(it.gradientStartColor)
+}?.takeIf {
+    it.alpha > 0.05f
+} ?: visibleTextColor
+
+val visibleGradientEnd = design?.let {
+    Color(it.gradientEndColor)
+}?.takeIf {
+    it.alpha > 0.05f
+} ?: visibleTextColor
     val gradientBrush = if (design?.gradientEnabled == true) {
         val angle = Math.toRadians(
             design.gradientAngle.toDouble()
@@ -3660,11 +3680,10 @@ private fun StudioText(
         val dx = cos(angle).toFloat() * 500f
         val dy = sin(angle).toFloat() * 500f
 
-        Brush.linearGradient(
-            colors = listOf(
-    Color(design.gradientStartColor)
+colors = listOf(
+    visibleGradientStart
 ) + effectPalette.drop(1).dropLast(1) + listOf(
-    Color(design.gradientEndColor)
+    visibleGradientEnd
 ),
             start = Offset(-dx, -dy),
             end = Offset(dx, dy)
@@ -3783,11 +3802,12 @@ private fun StudioText(
         design?.unicodeStyleId ?: 0
     ),
     color = if (gradientBrush != null) {
-        Color.Unspecified
-    } else {
-        design?.let { Color(it.textColor) } ?: defaultColor
-    },
-    fontSize = design?.fontSize?.sp ?: defaultSize.sp,
+    Color.Unspecified
+} else {
+    visibleTextColor
+},
+    fontSize = (design?.fontSize ?: defaultSize)
+    .coerceIn(8f, 120f).sp,
     fontWeight = design?.let {
         FontWeight(it.fontWeight.coerceIn(100, 900))
     } ?: defaultWeight,
@@ -10898,11 +10918,17 @@ var selectedTemplateDesign by remember(selectedTextTarget) {
 val currentTextDesign = (
     selectedTemplateDesign ?: selectedPreviewDesign
 ).copy(
+    styleId = selectedStyleId,
+    unicodeStyleId = if (selectedStyleId in 391..540) {
+        selectedStyleId
+    } else {
+        selectedPreviewDesign.unicodeStyleId
+    },
     fontFamily = fontFamily,
-    fontSize = fontSize,
-    fontWeight = fontWeight.toInt(),
+    fontSize = fontSize.coerceIn(12f, 60f),
+    fontWeight = fontWeight.toInt().coerceIn(100, 900),
     letterSpacing = letterSpacing,
-    lineHeight = lineHeight,
+    lineHeight = lineHeight.coerceIn(0.8f, 2f),
     textColor = textColor.value.toLong(),
     gradientEnabled = gradientEnabled,
     gradientStartColor = textColor.value.toLong(),
