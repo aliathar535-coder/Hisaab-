@@ -11597,6 +11597,102 @@ if (showTextControls) {
                             }
                         }
 
+                        Text(
+                            "100 PREMIUM COLOUR PALETTES",
+                            color = Color(0xFFFFD76A),
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 13.sp
+                        )
+
+                        val colourPalettes = (0 until 100).map { index ->
+                            val startHue = (index * 137.508f) % 360f
+                            val endHue = (
+                                startHue + 35f + (index % 7) * 17f
+                            ) % 360f
+
+                            val start = Color.hsv(
+                                startHue, 0.82f, 1f
+                            )
+                            val end = Color.hsv(
+                                endHue, 0.78f, 0.95f
+                            )
+
+                            Triple(index + 1, start, end)
+                        }
+
+                        colourPalettes.chunked(2).forEach { paletteRow ->
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                paletteRow.forEach { palette ->
+                                    val paletteDesign = currentTextDesign.copy(
+                                        textColor = palette.second.value.toLong(),
+                                        gradientStartColor = palette.second.value.toLong(),
+                                        gradientEndColor = palette.third.value.toLong(),
+                                        gradientEnabled = true,
+                                        textEffect = "none"
+                                    )
+
+                                    Card(
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .border(
+                                                if (
+                                                    textColor == palette.second &&
+                                                    gradientEndColor == palette.third
+                                                ) 2.dp else 0.7.dp,
+                                                if (
+                                                    textColor == palette.second &&
+                                                    gradientEndColor == palette.third
+                                                ) Color(0xFF35DFFF)
+                                                else Color(0xFF425477),
+                                                RoundedCornerShape(10.dp)
+                                            )
+                                            .clickable {
+                                                textColor = palette.second
+                                                gradientEndColor = palette.third
+                                                gradientEnabled = true
+                                                textEffect = "none"
+                                                selectedTemplateDesign = null
+                                            },
+                                        colors = CardDefaults.cardColors(
+                                            containerColor = Color(0xFF192C49)
+                                        ),
+                                        shape = RoundedCornerShape(10.dp)
+                                    ) {
+                                        Column(
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .padding(7.dp),
+                                            horizontalAlignment = Alignment.CenterHorizontally
+                                        ) {
+                                            StudioText(
+                                                text = "Aa हिसाब",
+                                                design = paletteDesign,
+                                                defaultColor = Color.White,
+                                                defaultSize = 17f,
+                                                defaultWeight = FontWeight.Bold
+                                            )
+
+                                            Text(
+                                                "PALETTE ${
+                                                    palette.first.toString().padStart(2, '0')
+                                                }",
+                                                color = Color.White,
+                                                fontSize = 9.sp,
+                                                fontWeight = FontWeight.Bold
+                                            )
+                                        }
+                                    }
+                                }
+
+                                if (paletteRow.size == 1) {
+                                    Spacer(Modifier.weight(1f))
+                                }
+                            }
+                        }
+
                         OutlinedButton(
                             onClick = {
                                 textColourPickerTarget = "start"
