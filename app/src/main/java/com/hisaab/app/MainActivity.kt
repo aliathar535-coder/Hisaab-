@@ -3529,7 +3529,8 @@ private fun Modifier.hisaabLongPress(
 
 
 private val studioTextureEffects = setOf(
-    "gold",
+     "gold",
+    "metallic",
     "rose-gold",
     "silver",
     "steel",
