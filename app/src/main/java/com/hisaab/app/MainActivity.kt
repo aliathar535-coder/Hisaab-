@@ -5217,7 +5217,7 @@ val historyPhoto by produceState<androidx.compose.ui.graphics.ImageBitmap?>(
             }
         }
 
-        item {}
+        item {
             Spacer(Modifier.height(24.dp))
             Text(
                 "— हिस्ट्री समाप्त —",
