@@ -1333,7 +1333,7 @@ Box(
             expense = expense,
             balance = balance,
             records = records,
-            textDesigns = textDesigns,
+            textDesign = appGlobalTextDesign,
             onIncome = {
                 isIncome = true
                 title = ""
@@ -1404,10 +1404,10 @@ longPressSeconds = longPressSeconds
                     },
                                         longPressSeconds = longPressSeconds,
                     onDesignTargetLongPress = { target ->
-                        selectedDesignTarget = target
-                        showSettingsPanel = true
-                    }
-                )
+    selectedDesignTarget = target
+    showSettingsPanel = true
+},
+textDesign = appGlobalTextDesign
 1 -> HistoryPage(
     design = designs["history"] ?: ScreenDesign(),
     pieceCardStyle = pieceHistoryStyle,
@@ -1443,11 +1443,12 @@ longPressSeconds = longPressSeconds
         saveEntries(prefs, entries)
     },
     onClearAll = {
-        records = emptyList()
-        entries = emptyList()
-        savePieces(prefs, records)
-        saveEntries(prefs, entries)
-    }
+    records = emptyList()
+    entries = emptyList()
+    savePieces(prefs, records)
+    saveEntries(prefs, entries)
+},
+textDesign = appGlobalTextDesign
 )
 
 
@@ -1489,6 +1490,7 @@ onBoxTargetsChange = { selectedBoxTargets = it },
 onOpenTextStudio = {
     showTextStudio = true
 },
+textDesign = mainSettingsTextDesign
 )
 }
     if (showSettingsPanel) {
@@ -1683,7 +1685,8 @@ onSaveLongPressSeconds = { value ->
 },
 onOpenTextStudio = {
     showTextStudio = true
-}
+},
+textDesign = mainSettingsTextDesign
 )
             }
         }
@@ -4406,12 +4409,12 @@ modifier = Modifier.hisaabLongPress(
             ) {
                 StudioText(
     text = "कुल बैलेंस",
-    design = textDesigns["home_balance_label"],
+    design = textDesign,
     defaultColor = Color(balanceDesign.bodyTextColor)
 )
                 StudioText(
     text = "₹ ${money(balance)}",
-    design = textDesigns["home_balance_value"],
+    design = textDesign,
     defaultColor = Color(balanceDesign.titleTextColor),
     defaultSize = 32f,
     defaultWeight = FontWeight.Bold
@@ -4438,12 +4441,12 @@ modifier = Modifier.hisaabLongPress(
                 ) {
                     StudioText(
     text = "कुल कमाई",
-    design = textDesigns["home_income_label"],
+    design = textDesign,
     defaultColor = Color(incomeDesign.bodyTextColor)
 )
 StudioText(
     text = "₹${money(income)}",
-    design = textDesigns["home_income_value"],
+    design = textDesign,
     defaultColor = Color(incomeDesign.titleTextColor),
     defaultWeight = FontWeight.Bold
  )
@@ -4461,12 +4464,12 @@ StudioText(
                 ) {
                     StudioText(
     text = "कुल खर्च",
-    design = textDesigns["home_expense_label"],
+    design = textDesign,
     defaultColor = Color(expenseDesign.bodyTextColor)
 )
                     StudioText(
     text = "₹${money(expense)}",
-    design = textDesigns["home_expense_value"],
+    design = textDesign,
     defaultColor = Color(expenseDesign.titleTextColor),
     defaultWeight = FontWeight.Bold
 )
@@ -4517,7 +4520,7 @@ item {
     GlassCard(design = homeTitleDesign) {
         StudioText(
             text = "हाल की पीस एंट्री",
-            design = textDesigns["home_title"],
+            design = textDesign,
             defaultColor = Color(homeTitleDesign.titleTextColor),
             defaultSize = 18f,
             defaultWeight = FontWeight.Bold
