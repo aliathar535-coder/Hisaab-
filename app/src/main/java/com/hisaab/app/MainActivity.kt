@@ -48,6 +48,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material3.Text as MaterialText
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Favorite
@@ -826,6 +827,23 @@ var textDesigns by remember {
 }
 
 val updateTextDesign: (String, TextDesign) -> Unit =
+    val appGlobalTextDesign =
+    textDesigns["app_global"]
+        ?: listOf(
+            "home_balance_value",
+            "home_balance_label",
+            "home_income_value",
+            "home_income_label",
+            "home_expense_value",
+            "home_expense_label",
+            "home_title"
+        ).mapNotNull {
+            textDesigns[it]
+        }.firstOrNull()
+
+val mainSettingsTextDesign =
+    textDesigns["main_settings"]
+    
     { target, design ->
         val updated = textDesigns + (target to design)
         textDesigns = updated
@@ -4239,13 +4257,15 @@ private fun HomePage(
     expense: Double,
     balance: Double,
     records: List<PieceRecord>,
-    textDesigns: Map<String, TextDesign>,
+    textDesign: TextDesign?,
     onIncome: () -> Unit,
 onExpense: () -> Unit,
 onDesignTargetLongPress: (String) -> Unit,
 longPressSeconds: Float
 ) {
-LazyColumn(
+
+AppTextScope(textDesign) {
+    LazyColumn(
     modifier = Modifier
         .fillMaxSize()
         .hisaabLongPress(
@@ -4409,6 +4429,7 @@ item {
             }
         }
     }
+}
 }
 
 @Composable
@@ -4611,8 +4632,11 @@ private fun PiecePage(
     onDesignTargetLongPress: (String) -> Unit,
     boxLayouts: Map<String, PieceBoxLayout>,
     onBoxLayoutChange: (String, PieceBoxLayout) -> Unit
+    textDesign: TextDesign?
 ) {
-        LazyColumn(
+    
+AppTextScope(textDesign) {
+    LazyColumn(
                 Modifier
             .fillMaxSize(),
         contentPadding = PaddingValues(16.dp),
@@ -4808,7 +4832,7 @@ Text(
         }
     }
 }
-
+}
 
 
 @Composable
@@ -4826,6 +4850,7 @@ private fun HistoryPage(
     onDeleteRecord: (Int) -> Unit,
     onDeleteEntry: (Int) -> Unit,
     onClearAll: () -> Unit
+    textDesign: TextDesign?
 ) {
     var deleteRecordIndex by remember { mutableStateOf<Int?>(null) }
     var deleteEntryIndex by remember { mutableStateOf<Int?>(null) }
@@ -4873,6 +4898,7 @@ val piecePrimaryText =
         zoomPhotoPath = null
     }
 val historyListState = rememberLazyListState()
+AppTextScope(textDesign) {
     LazyColumn(
        state = historyListState,
         modifier = Modifier
@@ -5068,7 +5094,7 @@ val historyPhoto by produceState<androidx.compose.ui.graphics.ImageBitmap?>(
             }
         }
 
-        item {
+        item {}
             Spacer(Modifier.height(24.dp))
             Text(
                 "— हिस्ट्री समाप्त —",
@@ -5078,6 +5104,7 @@ val historyPhoto by produceState<androidx.compose.ui.graphics.ImageBitmap?>(
             )
         }
     }
+}
 
     if (zoomPhotoPath != null) {
         val zoomBitmap = remember(zoomPhotoPath) {
@@ -5773,6 +5800,7 @@ private fun SettingsPage(
     longPressSeconds: Float = 2f,
     onSaveLongPressSeconds: (Float) -> Unit = {},
     onOpenTextStudio: () -> Unit = {}
+    textDesign: TextDesign? = null
 ) {
         var selectedDesignTarget by remember(initialDesignTarget) {
         mutableStateOf(initialDesignTarget.ifBlank { "home" })
@@ -5842,6 +5870,8 @@ var draftLongPressSeconds by remember(longPressSeconds) {
       val settingsRatesMenuColor = Color((designs["settings_rates_menu"] ?: ScreenDesign()).colors.firstOrNull() ?: 0xFFE5F5F1L)
     val settingsDesignMenuColor = Color((designs["settings_design_menu"] ?: ScreenDesign()).colors.firstOrNull() ?: 0xFFF0EAFEL)
     val settingsGradientMenuColor = Color((designs["settings_gradient_menu"] ?: ScreenDesign()).colors.firstOrNull() ?: 0xFFE8EEFFL)
+  
+AppTextScope(textDesign) {
     LazyColumn(
         Modifier
     .fillMaxSize()
@@ -6290,7 +6320,7 @@ var draftLongPressSeconds by remember(longPressSeconds) {
                 }
             }
         }
-        
+    }
     }
     
     if (showGradientWindow) {
@@ -11233,12 +11263,28 @@ private fun TextStudioWindow(
         mutableStateOf("बैलेंस रकम")
     }
 
-    var selectedTextTarget by remember {
-    mutableStateOf("home_balance_value")
+    
+var selectedTextTarget by remember {
+    mutableStateOf("app_global")
 }
 
 val selectedPreviewDesign =
-    textDesigns[selectedTextTarget] ?: TextDesign()
+    textDesigns[selectedTextTarget]
+        ?: if (selectedTextTarget == "app_global") {
+            listOf(
+                "home_balance_value",
+                "home_balance_label",
+                "home_income_value",
+                "home_income_label",
+                "home_expense_value",
+                "home_expense_label",
+                "home_title"
+            ).mapNotNull {
+                textDesigns[it]
+            }.firstOrNull() ?: TextDesign()
+        } else {
+            TextDesign()
+        }
 
 var fontSize by remember(selectedTextTarget) {
     mutableFloatStateOf(selectedPreviewDesign.fontSize)
@@ -11578,15 +11624,12 @@ Text(
 )
 
 Column {
-    val targets = listOf(
-        "home_balance_value" to "बैलेंस रकम",
-        "home_balance_label" to "बैलेंस नाम",
-        "home_income_value" to "कमाई रकम",
-        "home_income_label" to "कमाई नाम",
-        "home_expense_value" to "खर्च रकम",
-        "home_expense_label" to "खर्च नाम",
-        "home_title" to "मुख्य शीर्षक"
-    )
+    
+val targets = listOf(
+    "app_global" to "पूरा ऐप",
+    "main_settings" to "मुख्य Settings"
+)
+
 
     targets.chunked(2).forEach { group ->
         Row(
@@ -12513,9 +12556,10 @@ TextButton(
 ) {
     Text("Reset", color = Color(0xFFFF8295))
 }
+
 Button(
     onClick = {
-                val appliedDesign = currentTextDesign
+        val appliedDesign = currentTextDesign
 
         undoStack.add(
             selectedTextTarget to
@@ -12529,8 +12573,14 @@ Button(
         )
     }
 ) {
-    Text("APPLY TO SELECTED")
+    Text(
+        if (selectedTextTarget == "app_global")
+            "APPLY TO WHOLE APP"
+        else
+            "APPLY TO MAIN SETTINGS"
+    )
 }
+
 
                 
 
