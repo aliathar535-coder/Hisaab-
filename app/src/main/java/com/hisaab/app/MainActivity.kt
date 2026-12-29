@@ -12787,9 +12787,11 @@ private fun AdvancedTextColourDialog(
         )
     ) {
         Surface(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(14.dp),
+            
+modifier = Modifier
+    .fillMaxWidth()
+    .navigationBarsPadding()
+    .padding(14.dp),
             shape = RoundedCornerShape(24.dp),
             color = Color(0xFF101C2C)
         ) {
