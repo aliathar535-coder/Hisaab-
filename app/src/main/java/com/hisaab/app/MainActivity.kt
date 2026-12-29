@@ -826,8 +826,15 @@ var textDesigns by remember {
     mutableStateOf(loadTextDesigns(prefs))
 }
 
+
 val updateTextDesign: (String, TextDesign) -> Unit =
-    val appGlobalTextDesign =
+    { target, design ->
+        val updated = textDesigns + (target to design)
+        textDesigns = updated
+        saveTextDesigns(prefs, updated)
+    }
+
+val appGlobalTextDesign =
     textDesigns["app_global"]
         ?: listOf(
             "home_balance_value",
@@ -843,12 +850,7 @@ val updateTextDesign: (String, TextDesign) -> Unit =
 
 val mainSettingsTextDesign =
     textDesigns["main_settings"]
-    
-    { target, design ->
-        val updated = textDesigns + (target to design)
-        textDesigns = updated
-        saveTextDesigns(prefs, updated)
-    }
+
 
 var pieceBoxLayouts by remember {
     mutableStateOf(loadPieceBoxLayouts(prefs))
@@ -3918,13 +3920,119 @@ private fun createStudioTexture(
 
 
 @Composable
+private fun AppTextScope(
+    design: TextDesign?,
+    content: @Composable () -> Unit
+) {
+    CompositionLocalProvider(
+        LocalAppTextDesign provides design,
+        content = content
+    )
+}
+
+private val LocalAppTextDesign =
+    staticCompositionLocalOf<TextDesign?> { null }
+
+@Composable
+private fun Text(
+    text: String,
+    modifier: Modifier = Modifier,
+    color: Color = Color.Unspecified,
+    fontSize: androidx.compose.ui.unit.TextUnit =
+        androidx.compose.ui.unit.TextUnit.Unspecified,
+    fontStyle: FontStyle? = null,
+    fontWeight: FontWeight? = null,
+    fontFamily: FontFamily? = null,
+    letterSpacing: androidx.compose.ui.unit.TextUnit =
+        androidx.compose.ui.unit.TextUnit.Unspecified,
+    textDecoration: androidx.compose.ui.text.style.TextDecoration? = null,
+    textAlign: androidx.compose.ui.text.style.TextAlign? = null,
+    lineHeight: androidx.compose.ui.unit.TextUnit =
+        androidx.compose.ui.unit.TextUnit.Unspecified,
+    overflow: androidx.compose.ui.text.style.TextOverflow =
+        androidx.compose.ui.text.style.TextOverflow.Clip,
+    softWrap: Boolean = true,
+    maxLines: Int = Int.MAX_VALUE,
+    minLines: Int = 1,
+    onTextLayout: (androidx.compose.ui.text.TextLayoutResult) -> Unit = {},
+    style: androidx.compose.ui.text.TextStyle = LocalTextStyle.current
+) {
+    val design = LocalAppTextDesign.current
+
+    if (design == null) {
+        MaterialText(
+            text = text,
+            modifier = modifier,
+            color = color,
+            fontSize = fontSize,
+            fontStyle = fontStyle,
+            fontWeight = fontWeight,
+            fontFamily = fontFamily,
+            letterSpacing = letterSpacing,
+            textDecoration = textDecoration,
+            textAlign = textAlign,
+            lineHeight = lineHeight,
+            overflow = overflow,
+            softWrap = softWrap,
+            maxLines = maxLines,
+            minLines = minLines,
+            onTextLayout = onTextLayout,
+            style = style
+        )
+    } else {
+        StudioText(
+            text = text,
+            design = design,
+            defaultColor = if (color != Color.Unspecified) {
+                color
+            } else if (style.color != Color.Unspecified) {
+                style.color
+            } else {
+                Color.White
+            },
+            defaultSize = when {
+                fontSize != androidx.compose.ui.unit.TextUnit.Unspecified ->
+                    fontSize.value
+                style.fontSize != androidx.compose.ui.unit.TextUnit.Unspecified ->
+                    style.fontSize.value
+                else -> 16f
+            },
+            defaultWeight = fontWeight
+                ?: style.fontWeight
+                ?: FontWeight.Normal,
+            modifier = modifier,
+            textAlign = textAlign,
+            textDecoration = textDecoration,
+            maxLines = maxLines,
+            minLines = minLines,
+            softWrap = softWrap,
+            overflow = overflow,
+            onTextLayout = onTextLayout,
+            baseStyle = style
+        )
+    }
+}
+
+
+@Composable
 private fun StudioText(
     text: String,
     design: TextDesign?,
     defaultColor: Color,
     defaultSize: Float = 16f,
-    defaultWeight: FontWeight = FontWeight.Normal
+    defaultWeight: FontWeight = FontWeight.Normal,
+    modifier: Modifier = Modifier,
+    textAlign: androidx.compose.ui.text.style.TextAlign? = null,
+    textDecoration: androidx.compose.ui.text.style.TextDecoration? = null,
+    maxLines: Int = Int.MAX_VALUE,
+    minLines: Int = 1,
+    softWrap: Boolean = true,
+    overflow: androidx.compose.ui.text.style.TextOverflow =
+        androidx.compose.ui.text.style.TextOverflow.Clip,
+    onTextLayout: (androidx.compose.ui.text.TextLayoutResult) -> Unit = {},
+    baseStyle: androidx.compose.ui.text.TextStyle = LocalTextStyle.current
 ) {
+
     val effect = design?.textEffect ?: "none"
         val textureBrush = if (effect in studioTextureEffects) {
         remember(effect) {
@@ -4207,12 +4315,14 @@ val gradientBrush = if (design?.gradientEnabled == true) {
         }
     }
 
-    Text(
+    
+MaterialText(
     text = transformFancyUnicodeText(
         text,
         design?.unicodeStyleId ?: 0
     ),
-        color = if (
+    modifier = modifier,
+    color = if (
         gradientBrush != null || textureBrush != null
     ) {
         Color.Unspecified
@@ -4220,7 +4330,7 @@ val gradientBrush = if (design?.gradientEnabled == true) {
         visibleTextColor
     },
     fontSize = (design?.fontSize ?: defaultSize)
-    .coerceIn(8f, 120f).sp,
+        .coerceIn(8f, 120f).sp,
     fontWeight = design?.let {
         FontWeight(it.fontWeight.coerceIn(100, 900))
     } ?: defaultWeight,
@@ -4233,12 +4343,21 @@ val gradientBrush = if (design?.gradientEnabled == true) {
         FontStyle.Normal
     },
     letterSpacing = design?.letterSpacing?.sp ?: 0.sp,
-    style = androidx.compose.ui.text.TextStyle(
-    brush = textureBrush ?: gradientBrush,
-        lineHeight = design?.lineHeight?.let {
-            (design.fontSize * it).sp
-        } ?: androidx.compose.ui.unit.TextUnit.Unspecified,
-        shadow = textShadow
+    textAlign = textAlign,
+    textDecoration = textDecoration,
+    maxLines = maxLines,
+    minLines = minLines,
+    softWrap = softWrap,
+    overflow = overflow,
+    onTextLayout = onTextLayout,
+    style = baseStyle.merge(
+        androidx.compose.ui.text.TextStyle(
+            brush = textureBrush ?: gradientBrush,
+            lineHeight = design?.lineHeight?.let {
+                (design.fontSize * it).sp
+            } ?: androidx.compose.ui.unit.TextUnit.Unspecified,
+            shadow = textShadow
+        )
     )
 )
 }
@@ -4631,7 +4750,7 @@ private fun PiecePage(
         longPressSeconds: Float,
     onDesignTargetLongPress: (String) -> Unit,
     boxLayouts: Map<String, PieceBoxLayout>,
-    onBoxLayoutChange: (String, PieceBoxLayout) -> Unit
+    onBoxLayoutChange: (String, PieceBoxLayout) -> Unit,
     textDesign: TextDesign?
 ) {
     
@@ -4849,7 +4968,7 @@ private fun HistoryPage(
     onEntryStyleChange: (HistoryCardStyle) -> Unit,
     onDeleteRecord: (Int) -> Unit,
     onDeleteEntry: (Int) -> Unit,
-    onClearAll: () -> Unit
+    onClearAll: () -> Unit,
     textDesign: TextDesign?
 ) {
     var deleteRecordIndex by remember { mutableStateOf<Int?>(null) }
@@ -5799,7 +5918,7 @@ private fun SettingsPage(
     onBoxTargetsChange: (Set<String>) -> Unit = {},
     longPressSeconds: Float = 2f,
     onSaveLongPressSeconds: (Float) -> Unit = {},
-    onOpenTextStudio: () -> Unit = {}
+    onOpenTextStudio: () -> Unit = {},
     textDesign: TextDesign? = null
 ) {
         var selectedDesignTarget by remember(initialDesignTarget) {
