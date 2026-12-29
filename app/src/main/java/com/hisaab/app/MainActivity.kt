@@ -12848,10 +12848,113 @@ verticalArrangement = Arrangement.spacedBy(6.dp)
                         fontWeight = FontWeight.Bold
                     )
                 }
+                
+private fun AdvancedTextColourDialog(
+    initialColor: Color,
+    onDismiss: () -> Unit,
+    onApply: (Color) -> Unit
+) {
+    val hsv = remember(initialColor) {
+        FloatArray(3).also {
+            android.graphics.Color.colorToHSV(
+                initialColor.toArgb(),
+                it
+            )
+        }
+    }
+
+    var hue by remember(initialColor) {
+        mutableFloatStateOf(hsv[0])
+    }
+    var saturation by remember(initialColor) {
+        mutableFloatStateOf(hsv[1])
+    }
+    var brightness by remember(initialColor) {
+        mutableFloatStateOf(hsv[2])
+    }
+    var opacity by remember(initialColor) {
+        mutableFloatStateOf(initialColor.alpha)
+    }
+
+    val liveColor = Color(
+        android.graphics.Color.HSVToColor(
+            (opacity * 255).toInt(),
+            floatArrayOf(hue, saturation, brightness)
+        )
+    )
+
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(
+            usePlatformDefaultWidth = false
+        )
+    ) {
+        Surface(
+            modifier = Modifier
+                .fillMaxWidth(0.92f)
+                .widthIn(max = 360.dp)
+                .navigationBarsPadding()
+                .padding(
+                    start = 10.dp,
+                    end = 10.dp,
+                    top = 10.dp,
+                    bottom = 38.dp
+                ),
+            shape = RoundedCornerShape(22.dp),
+            color = Color(0xFF101C2C)
+        ) {
+            Column(
+                modifier = Modifier
+                    .padding(12.dp)
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(5.dp)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column {
+                        Text(
+                            "FUTURE COLOUR LAB",
+                            color = Color.White,
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            "Advanced HSV Colour Engine",
+                            color = Color(0xFF8FDFFF),
+                            fontSize = 10.sp
+                        )
+                    }
+
+                    TextButton(onClick = onDismiss) {
+                        Text("✕", color = Color.White)
+                    }
+                }
+
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(34.dp)
+                        .background(
+                            liveColor,
+                            RoundedCornerShape(10.dp)
+                        ),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        "LIVE COLOUR PREVIEW",
+                        color = Color.White,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
 
                 Text(
                     "COLOUR WHEEL",
                     color = Color.White,
+                    fontSize = 12.sp,
                     fontWeight = FontWeight.Bold
                 )
 
@@ -12861,7 +12964,7 @@ verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     Canvas(
                         modifier = Modifier
-                            .size(165.dp)
+                            .size(155.dp)
                             .pointerInput(Unit) {
                                 detectTapGestures { point ->
                                     val cx = size.width / 2f
@@ -12923,7 +13026,7 @@ verticalArrangement = Arrangement.spacedBy(6.dp)
 
                         drawCircle(
                             color = Color.White,
-                            radius = 6.dp.toPx(),
+                            radius = 5.dp.toPx(),
                             center = Offset(
                                 center.x +
                                     kotlin.math.cos(
@@ -12934,7 +13037,7 @@ verticalArrangement = Arrangement.spacedBy(6.dp)
                                         hue * kotlin.math.PI.toFloat() / 180f
                                     ) * saturation * radius
                             ),
-                            style = Stroke(width = 3.dp.toPx())
+                            style = Stroke(width = 2.dp.toPx())
                         )
                     }
                 }
@@ -12943,42 +13046,58 @@ verticalArrangement = Arrangement.spacedBy(6.dp)
 
                 Text(
                     "HUE • ${hue.toInt()}°",
-                    color = Color.White
+                    color = Color.White,
+                    fontSize = 11.sp
                 )
                 Slider(
                     value = hue,
                     onValueChange = { hue = it },
-                    valueRange = 0f..360f
+                    valueRange = 0f..360f,
+                    modifier = Modifier.graphicsLayer {
+                        scaleY = 0.65f
+                    }
                 )
 
                 Text(
                     "SATURATION • ${(saturation * 100).toInt()}%",
-                    color = Color.White
+                    color = Color.White,
+                    fontSize = 11.sp
                 )
                 Slider(
                     value = saturation,
                     onValueChange = { saturation = it },
-                    valueRange = 0f..1f
+                    valueRange = 0f..1f,
+                    modifier = Modifier.graphicsLayer {
+                        scaleY = 0.65f
+                    }
                 )
 
                 Text(
                     "BRIGHTNESS • ${(brightness * 100).toInt()}%",
-                    color = Color.White
+                    color = Color.White,
+                    fontSize = 11.sp
                 )
                 Slider(
                     value = brightness,
                     onValueChange = { brightness = it },
-                    valueRange = 0f..1f
+                    valueRange = 0f..1f,
+                    modifier = Modifier.graphicsLayer {
+                        scaleY = 0.65f
+                    }
                 )
 
                 Text(
                     "OPACITY • ${(opacity * 100).toInt()}%",
-                    color = Color.White
+                    color = Color.White,
+                    fontSize = 11.sp
                 )
                 Slider(
                     value = opacity,
                     onValueChange = { opacity = it },
-                    valueRange = 0f..1f
+                    valueRange = 0f..1f,
+                    modifier = Modifier.graphicsLayer {
+                        scaleY = 0.65f
+                    }
                 )
 
                 Row(
@@ -12987,7 +13106,9 @@ verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     OutlinedButton(
                         onClick = onDismiss,
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(42.dp)
                     ) {
                         Text("CANCEL")
                     }
@@ -12996,7 +13117,9 @@ verticalArrangement = Arrangement.spacedBy(6.dp)
                         onClick = {
                             onApply(liveColor)
                         },
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(42.dp)
                     ) {
                         Text("✓ APPLY COLOUR")
                     }
