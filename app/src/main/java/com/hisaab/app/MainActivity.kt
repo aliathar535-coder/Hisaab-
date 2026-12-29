@@ -1408,6 +1408,7 @@ longPressSeconds = longPressSeconds
     showSettingsPanel = true
 },
 textDesign = appGlobalTextDesign
+                    )
 1 -> HistoryPage(
     design = designs["history"] ?: ScreenDesign(),
     pieceCardStyle = pieceHistoryStyle,
