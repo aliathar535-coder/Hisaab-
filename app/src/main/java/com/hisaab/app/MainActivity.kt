@@ -12788,18 +12788,25 @@ private fun AdvancedTextColourDialog(
     ) {
         Surface(
             
+
+
 modifier = Modifier
-    .fillMaxWidth()
+    .fillMaxWidth(0.92f)
+    .widthIn(max = 360.dp)
     .navigationBarsPadding()
-    .padding(14.dp),
+    .padding(8.dp),
+
+
             shape = RoundedCornerShape(24.dp),
             color = Color(0xFF101C2C)
         ) {
             Column(
                 modifier = Modifier
-                    .padding(17.dp)
-                    .verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
+                    
+.padding(12.dp)
+.verticalScroll(rememberScrollState()),
+verticalArrangement = Arrangement.spacedBy(6.dp)
+
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -12828,7 +12835,7 @@ modifier = Modifier
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(55.dp)
+                        .height(38.dp)
                         .background(
                             liveColor,
                             RoundedCornerShape(13.dp)
@@ -12854,7 +12861,7 @@ modifier = Modifier
                 ) {
                     Canvas(
                         modifier = Modifier
-                            .size(225.dp)
+                            .size(165.dp)
                             .pointerInput(Unit) {
                                 detectTapGestures { point ->
                                     val cx = size.width / 2f
