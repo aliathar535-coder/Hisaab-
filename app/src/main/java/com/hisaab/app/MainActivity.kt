@@ -6476,7 +6476,6 @@ AppTextScope(textDesign) {
         ) {
                      Surface(
                      modifier = Modifier
-                                    modifier = Modifier
                     .onSizeChanged {
                         gradientWindowSize = it
                     }
@@ -6485,7 +6484,6 @@ AppTextScope(textDesign) {
                     .widthIn(max = 320.dp)
                     .navigationBarsPadding()
                     .heightIn(max = gradientScreenHeight * 0.42f)
-                    .drawWithCache {
                     .drawWithCache {
                         val center = Offset(
                             size.width / 2f,
@@ -7237,7 +7235,6 @@ colors = CardDefaults.cardColors(
                                             .coerceIn(-maxY, maxY)
                                     )
                                 }
-                            },
                             },
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
