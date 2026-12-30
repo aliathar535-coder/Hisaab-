@@ -7615,8 +7615,9 @@ if (showGradientColorPicker) {
                 .fillMaxWidth(0.90f)
                 .widthIn(max = 340.dp)
                 .heightIn(
-    max = (configuration.screenHeightDp - 72)
-        .coerceAtLeast(300).dp)
+    max = (configuration.screenHeightDp - 48)
+        .coerceAtLeast(220).dp
+)
                 .padding(6.dp),
             shape = RoundedCornerShape(22.dp),
             color = Color(0xFF101C2C)
