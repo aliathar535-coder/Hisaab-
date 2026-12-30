@@ -7313,11 +7313,15 @@ colors = CardDefaults.cardColors(
 
                     Divider(color = Color(0xFF34485D))
 
+                    
                     Text(
                         "HUE • ${gradientColorHue.toInt()}°",
                         color = Color.White
                     )
                     Slider(
+                        modifier = Modifier.graphicsLayer {
+                            scaleY = 0.70f
+                        },
                         value = gradientColorHue,
                         onValueChange = {
                             gradientColorHue = it
@@ -7330,6 +7334,9 @@ colors = CardDefaults.cardColors(
                         color = Color.White
                     )
                     Slider(
+                        modifier = Modifier.graphicsLayer {
+                            scaleY = 0.70f
+                        },
                         value = gradientColorSaturation,
                         onValueChange = {
                             gradientColorSaturation = it
@@ -7342,6 +7349,9 @@ colors = CardDefaults.cardColors(
                         color = Color.White
                     )
                     Slider(
+                        modifier = Modifier.graphicsLayer {
+                            scaleY = 0.70f
+                        },
                         value = gradientColorBrightness,
                         onValueChange = {
                             gradientColorBrightness = it
@@ -7354,12 +7364,16 @@ colors = CardDefaults.cardColors(
                         color = Color.White
                     )
                     Slider(
+                        modifier = Modifier.graphicsLayer {
+                            scaleY = 0.70f
+                        },
                         value = gradientColorAlpha,
                         onValueChange = {
                             gradientColorAlpha = it
                         },
                         valueRange = 0f..1f
                     )
+
 
                     Row(
                         modifier = Modifier.fillMaxWidth(),
