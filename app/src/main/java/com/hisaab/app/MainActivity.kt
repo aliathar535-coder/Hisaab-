@@ -9054,8 +9054,7 @@ Canvas(
             detectTapGestures { point ->
                 val dx = point.x - size.width / 2f
                 val dy = point.y - size.height / 2f
-                val radius = size.minDimension / 2f
-
+                val radius = minOf(size.width, size.height) / 2f
                 hue = (
                     Math.toDegrees(
                         kotlin.math.atan2(dy.toDouble(), dx.toDouble())
@@ -9073,7 +9072,7 @@ Canvas(
 
                 val dx = change.position.x - size.width / 2f
                 val dy = change.position.y - size.height / 2f
-                val radius = size.minDimension / 2f
+                val radius = minOf(size.width, size.height) / 2f
 
                 hue = (
                     Math.toDegrees(
@@ -13152,7 +13151,7 @@ private fun AdvancedTextColourDialog(
 
         val dx = change.position.x - size.width / 2f
         val dy = change.position.y - size.height / 2f
-        val radius = size.minDimension / 2f
+        val radius = minOf(size.width, size.height) / 2f
 
         hue = (
             kotlin.math.atan2(dy, dx) *
