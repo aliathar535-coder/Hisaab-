@@ -70,6 +70,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.input.KeyboardType
@@ -6499,11 +6500,11 @@ AppTextScope(textDesign) {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(16.dp)
+                        .padding(9.dp)
                         .verticalScroll(
                             androidx.compose.foundation.rememberScrollState()
                         ),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                    verticalArrangement = Arrangement.spacedBy(5.dp)
                 ) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -6554,7 +6555,7 @@ AppTextScope(textDesign) {
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Row(
-                                    modifier = Modifier.padding(14.dp),
+                                    modifier = Modifier.padding(8.dp),
                                     horizontalArrangement =
                                         Arrangement.SpaceBetween,
                                     verticalAlignment =
@@ -6883,7 +6884,7 @@ AppTextScope(textDesign) {
                                 Box(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .height(120.dp)
+                                        .height(52.dp)
                                         .drawWithCache {
                                             val center = Offset(
                                                 size.width / 2f,
@@ -7111,6 +7112,10 @@ colors = CardDefaults.cardColors(
     }
     
     if (showGradientColorPicker) {
+      val colourLabScreenHeight = LocalConfiguration.current.screenHeightDp.dp
+        var colourLabOffset by remember {
+            mutableStateOf(IntOffset.Zero)
+        }
         Dialog(
             onDismissRequest = {
                 showGradientColorPicker = false
@@ -7120,21 +7125,37 @@ colors = CardDefaults.cardColors(
             )
         ) {
             Surface(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(14.dp),
+                     modifier = Modifier
+                    .offset { colourLabOffset }
+                    .fillMaxWidth(0.90f)
+                    .widthIn(max = 340.dp)
+                    .navigationBarsPadding()
+                    .heightIn(max = colourLabScreenHeight * 0.42f)
+                    .padding(6.dp),
                 shape = RoundedCornerShape(24.dp),
                 color = Color(0xFF101C2C)
             ) {
                 Column(
                     modifier = Modifier
-                        .padding(18.dp)
+                        .padding(9.dp)
                         .verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                    verticalArrangement = Arrangement.spacedBy(5.dp)
                 ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
+                       Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .pointerInput(Unit) {
+                                detectDragGestures { change, dragAmount ->
+                                    change.consume()
+                                    colourLabOffset = IntOffset(
+                                        colourLabOffset.x + dragAmount.x.roundToInt(),
+                                        colourLabOffset.y + dragAmount.y.roundToInt()
+                                    )
+                                }
+                            },
                         horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Column {
@@ -7199,7 +7220,7 @@ colors = CardDefaults.cardColors(
                     ) {
                         Canvas(
                             modifier = Modifier
-                                .size(230.dp)
+                                .size(125.dp)
                                 .pointerInput(Unit) {
                                     detectTapGestures { point ->
                                         val centerX = size.width / 2f
