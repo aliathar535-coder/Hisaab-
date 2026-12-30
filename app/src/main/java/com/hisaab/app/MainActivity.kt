@@ -912,6 +912,104 @@ val updateScreenDesign: (String, ScreenDesign) -> Unit =
         designs = updated
         saveDesigns(prefs, updated)
     }
+
+val resetAllAppColors: () -> Unit = {
+    val updatedDesigns = designs.mapValues { (screen, current) ->
+        val defaults = defaultDesignFor(screen)
+
+        current.copy(
+            enabled = defaults.enabled,
+            gradientEnabled = defaults.gradientEnabled,
+            color1 = defaults.color1,
+            color2 = defaults.color2,
+            colors = defaults.colors,
+            transparency = defaults.transparency,
+            glow = defaults.glow,
+            gradientAngle = defaults.gradientAngle,
+            gradientType = defaults.gradientType,
+            shading = defaults.shading,
+            colorPositions = defaults.colorPositions,
+            windowBackgroundColor = defaults.windowBackgroundColor,
+            windowTextColor = defaults.windowTextColor,
+            windowSecondaryTextColor = defaults.windowSecondaryTextColor,
+            optionCardColor = defaults.optionCardColor,
+            optionTextColor = defaults.optionTextColor,
+            titleTextColor = defaults.titleTextColor,
+            subtitleTextColor = defaults.subtitleTextColor,
+            bodyTextColor = defaults.bodyTextColor,
+            iconColor = defaults.iconColor,
+            textGradientEnabled = defaults.textGradientEnabled,
+            textGlow = defaults.textGlow,
+            windowOverlayAlpha = defaults.windowOverlayAlpha
+        )
+    }
+
+    designs = updatedDesigns
+    saveDesigns(prefs, updatedDesigns)
+
+    val updatedTextDesigns = textDesigns.mapValues { (_, current) ->
+        current.copy(
+            textColor = TextDesign().textColor,
+            gradientEnabled = false,
+            gradientStartColor = TextDesign().gradientStartColor,
+            gradientEndColor = TextDesign().gradientEndColor,
+            gradientAngle = TextDesign().gradientAngle,
+            glow = TextDesign().glow
+        )
+    }
+
+    textDesigns = updatedTextDesigns
+    saveTextDesigns(prefs, updatedTextDesigns)
+
+    val defaultClock = ClockDateConfig()
+
+    clockConfig = clockConfig.copy(
+        clockColor = defaultClock.clockColor,
+        hourHandColor = defaultClock.hourHandColor,
+        minuteHandColor = defaultClock.minuteHandColor,
+        secondHandColor = defaultClock.secondHandColor,
+        dateColor = defaultClock.dateColor,
+        customTextColor = defaultClock.customTextColor,
+        dayColor = defaultClock.dayColor,
+        yearColor = defaultClock.yearColor,
+        settingsTextColor = defaultClock.settingsTextColor,
+        textGradientEnabled = false,
+        textGradientColors = defaultClock.textGradientColors,
+        textGradientAngle = defaultClock.textGradientAngle
+    )
+
+    pieceHistoryStyle = pieceHistoryStyle.copy(
+        backgroundColor = HistoryCardStyle().backgroundColor,
+        textColor = HistoryCardStyle().textColor,
+        secondaryTextColor = HistoryCardStyle().secondaryTextColor,
+        accentColor = HistoryCardStyle().accentColor,
+        borderColor = HistoryCardStyle().borderColor,
+        gradientColors = HistoryCardStyle().gradientColors,
+        gradientAngle = HistoryCardStyle().gradientAngle
+    )
+
+    entryHistoryStyle = entryHistoryStyle.copy(
+        backgroundColor = HistoryCardStyle().backgroundColor,
+        textColor = HistoryCardStyle().textColor,
+        secondaryTextColor = HistoryCardStyle().secondaryTextColor,
+        accentColor = HistoryCardStyle().accentColor,
+        borderColor = HistoryCardStyle().borderColor,
+        gradientColors = HistoryCardStyle().gradientColors,
+        gradientAngle = HistoryCardStyle().gradientAngle
+    )
+
+    saveHistoryCardStyle(
+        prefs,
+        "piece_history_style",
+        pieceHistoryStyle
+    )
+
+    saveHistoryCardStyle(
+        prefs,
+        "entry_history_style",
+        entryHistoryStyle
+    )
+}
     
     var page by remember { mutableStateOf(0) }
 
@@ -1527,8 +1625,8 @@ onBoxTargetsChange = { selectedBoxTargets = it },
 onOpenTextStudio = {
     showTextStudio = true
 },
-textDesign = mainSettingsTextDesign
-)
+textDesign = mainSettingsTextDesign,
+onResetAppColors = resetAllAppColors
 }
     if (showSettingsPanel) {
     Box(
@@ -6666,9 +6764,6 @@ var gradientWindowSize by remember {
 var gradientWindowOffset by remember {
     mutableStateOf(IntOffset.Zero)
 }
-        var gradientWindowSize by remember {
-            mutableStateOf(IntSize.Zero)
-        }
         
         Dialog(
             onDismissRequest = {
@@ -6746,21 +6841,21 @@ var gradientWindowOffset by remember {
                                         Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                                                        .pointerInput(
-                                gradientScreenWidthPx,
-                                gradientScreenHeightPx,
+                            .pointerInput(
+                                gradientAvailableWidthPx,
+                                gradientAvailableHeightPx,
                                 gradientWindowSize
                             ) {
                                 detectDragGestures { change, dragAmount ->
                                     change.consume()
 
                                     val maxX = (
-                                        gradientScreenWidthPx -
+                                        gradientAvailableWidthPx -
                                             gradientWindowSize.width
                                     ).div(2).coerceAtLeast(0)
 
                                     val maxY = (
-                                        gradientScreenHeightPx -
+                                        gradientAvailableHeightPx -
                                             gradientWindowSize.height
                                     ).div(2).coerceAtLeast(0)
 
