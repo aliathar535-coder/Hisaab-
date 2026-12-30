@@ -66,6 +66,7 @@ import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -1637,21 +1638,22 @@ onResetAppColors = resetAllAppColors
             else -> Alignment.BottomEnd
         }
     ) {
-                            Column(
-            modifier = Modifier
-                .fillMaxWidth(settingsPanelWidth)
-                .fillMaxHeight(settingsPanelHeight)
-                .offset {
-                    IntOffset(
-                        settingsPanelOffsetX.roundToInt(),
-                        settingsPanelOffsetY.roundToInt()
-                    )
-                }
-                .designBackground(
-    designs["settings_menu"] ?: ScreenDesign()
-)
-.padding(8.dp)
-        ) {
+Column(
+    modifier = Modifier
+        .fillMaxWidth(settingsPanelWidth)
+        .fillMaxHeight(settingsPanelHeight)
+        .offset {
+            IntOffset(
+                settingsPanelOffsetX.roundToInt(),
+                settingsPanelOffsetY.roundToInt()
+            )
+        }
+        .clip(RoundedCornerShape(24.dp))
+        .designBackground(
+            designs["settings_menu"] ?: ScreenDesign()
+        )
+        .padding(8.dp)
+) {
             
             Row(
     modifier = Modifier.fillMaxWidth().height(30.dp),
