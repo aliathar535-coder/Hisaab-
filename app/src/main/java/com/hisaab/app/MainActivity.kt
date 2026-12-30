@@ -6496,7 +6496,10 @@ if (expandedBoxGroup.isEmpty()) {
             }
         }
     }
-}
+}              
+         }
+     }
+ }
 
         item {
     GlassCard(
