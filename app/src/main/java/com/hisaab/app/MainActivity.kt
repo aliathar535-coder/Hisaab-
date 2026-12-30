@@ -7560,23 +7560,26 @@ if (showGradientColorPicker) {
         configuration.screenHeightDp.dp.roundToPx()
     }
     val safeMarginPx = with(density) { 32.dp.roundToPx() }
-        val compactScale = (configuration.screenHeightDp / 800f)
-        .coerceIn(0.78f, 1f)
+val compactScale = (configuration.screenHeightDp / 800f)
+    .coerceIn(0.62f, 1f)
 
-    val wheelSize = (112f * compactScale)
-        .coerceAtLeast(88f).dp
+val wheelSize = (112f * compactScale)
+    .coerceAtLeast(72f).dp
 
-    val previewHeight = (70f * compactScale)
-        .coerceAtLeast(56f).dp
+val previewHeight = (70f * compactScale)
+    .coerceAtLeast(44f).dp
 
-    val sliderHeight = (32f * compactScale)
-        .coerceAtLeast(30f).dp
+val sliderHeight = (32f * compactScale)
+    .coerceAtLeast(26f).dp
 
-    val buttonHeight = (42f * compactScale)
-        .coerceAtLeast(38f).dp
+val buttonHeight = (42f * compactScale)
+    .coerceAtLeast(34f).dp
 
-    val contentPadding = (10f * compactScale)
-        .coerceAtLeast(7f).dp
+val contentPadding = (10f * compactScale)
+    .coerceAtLeast(5f).dp
+
+val compactGap = (5f * compactScale)
+    .coerceAtLeast(2f).dp
 
     var pickerSize by remember {
         mutableStateOf(IntSize.Zero)
@@ -7624,7 +7627,7 @@ if (showGradientColorPicker) {
         ) {
             Column(
                 modifier = Modifier.padding(contentPadding),
-                verticalArrangement = Arrangement.spacedBy(5.dp)
+                verticalArrangement = Arrangement.spacedBy(compactGap)
             ) {
                 Row(
                     modifier = Modifier
