@@ -5894,19 +5894,85 @@ presetColors.chunked(6).forEach { colorRow ->
     }
 }
 
-                Text("रंग की टोन")
-                Slider(
-                    value = pickerHue,
-                    onValueChange = { pickerHue = it },
-                    valueRange = 0f..360f
-                )
+Canvas(
+    modifier = Modifier
+        .fillMaxWidth()
+        .height(150.dp)
+        .pointerInput(Unit) {
+            fun updateColor(point: Offset) {
+                val dx = point.x - size.width / 2f
+                val dy = point.y - size.height / 2f
+                val radius = minOf(size.width, size.height) / 2f
 
-                Text("रंग की गहराई")
-                Slider(
-                    value = pickerSaturation,
-                    onValueChange = { pickerSaturation = it },
-                    valueRange = 0f..1f
-                )
+                pickerHue = (
+                    kotlin.math.atan2(dy, dx) *
+                        180f / kotlin.math.PI.toFloat() + 360f
+                ) % 360f
+
+                pickerSaturation = (
+                    kotlin.math.sqrt(dx * dx + dy * dy) / radius
+                ).coerceIn(0f, 1f)
+            }
+
+            detectTapGestures { updateColor(it) }
+        }
+        .pointerInput(Unit) {
+            detectDragGestures { change, _ ->
+                change.consume()
+                val dx = change.position.x - size.width / 2f
+                val dy = change.position.y - size.height / 2f
+                val radius = minOf(size.width, size.height) / 2f
+
+                pickerHue = (
+                    kotlin.math.atan2(dy, dx) *
+                        180f / kotlin.math.PI.toFloat() + 360f
+                ) % 360f
+
+                pickerSaturation = (
+                    kotlin.math.sqrt(dx * dx + dy * dy) / radius
+                ).coerceIn(0f, 1f)
+            }
+        }
+) {
+    val center = Offset(size.width / 2f, size.height / 2f)
+    val radius = size.minDimension / 2f
+
+    drawCircle(
+        brush = Brush.sweepGradient(
+            listOf(
+                Color.Red, Color.Yellow, Color.Green,
+                Color.Cyan, Color.Blue, Color.Magenta, Color.Red
+            ),
+            center = center
+        ),
+        radius = radius,
+        center = center
+    )
+
+    drawCircle(
+        brush = Brush.radialGradient(
+            listOf(Color.White, Color.Transparent),
+            center = center,
+            radius = radius
+        ),
+        radius = radius,
+        center = center
+    )
+
+    drawCircle(
+        Color.Black,
+        radius = 5.dp.toPx(),
+        center = Offset(
+            center.x + kotlin.math.cos(
+                pickerHue * kotlin.math.PI.toFloat() / 180f
+            ) * pickerSaturation * radius,
+            center.y + kotlin.math.sin(
+                pickerHue * kotlin.math.PI.toFloat() / 180f
+            ) * pickerSaturation * radius
+        ),
+        style = Stroke(2.dp.toPx())
+    )
+}
 
                 Text("चमक")
                 Slider(
@@ -8896,11 +8962,6 @@ Row(
             floatArrayOf(hue, saturation, brightness)
         ).toLong() and 0xFFFFFFFFL
 
-    val pureColor = Color(
-        android.graphics.Color.HSVToColor(
-            floatArrayOf(hue, 1f, 1f)
-        )
-    )
 
     Popup(
         alignment = Alignment.TopStart,
@@ -8985,140 +9046,92 @@ Row(
 
                 Spacer(Modifier.height(8.dp))
 
-                // COLOR WHEEL
-                Box(
-                    modifier = Modifier.size(190.dp),
-                    contentAlignment = Alignment.Center
-                ) {
+// COLOUR WHEEL: HUE + SATURATION
+Canvas(
+    modifier = Modifier
+        .size(190.dp)
+        .pointerInput(Unit) {
+            detectTapGestures { point ->
+                val dx = point.x - size.width / 2f
+                val dy = point.y - size.height / 2f
+                val radius = size.minDimension / 2f
 
-                    Canvas(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .pointerInput(Unit) {
-                                detectTapGestures { point ->
+                hue = (
+                    Math.toDegrees(
+                        kotlin.math.atan2(dy.toDouble(), dx.toDouble())
+                    ).toFloat() + 360f
+                ) % 360f
 
-                                    val dx =
-                                        point.x - size.width / 2f
+                saturation = (
+                    kotlin.math.sqrt(dx * dx + dy * dy) / radius
+                ).coerceIn(0f, 1f)
+            }
+        }
+        .pointerInput(Unit) {
+            detectDragGestures { change, _ ->
+                change.consume()
 
-                                    val dy =
-                                        point.y - size.height / 2f
+                val dx = change.position.x - size.width / 2f
+                val dy = change.position.y - size.height / 2f
+                val radius = size.minDimension / 2f
 
-                                    hue = (
-                                        Math.toDegrees(
-                                            kotlin.math.atan2(
-                                                dy.toDouble(),
-                                                dx.toDouble()
-                                            )
-                                        ).toFloat() + 360f
-                                    ) % 360f
-                                }
-                            }
-                            .pointerInput(Unit) {
-                                detectDragGestures { change, _ ->
+                hue = (
+                    Math.toDegrees(
+                        kotlin.math.atan2(dy.toDouble(), dx.toDouble())
+                    ).toFloat() + 360f
+                ) % 360f
 
-                                    change.consume()
+                saturation = (
+                    kotlin.math.sqrt(dx * dx + dy * dy) / radius
+                ).coerceIn(0f, 1f)
+            }
+        }
+) {
+    val center = Offset(size.width / 2f, size.height / 2f)
+    val radius = size.minDimension / 2f
 
-                                    val dx =
-                                        change.position.x -
-                                            size.width / 2f
+    drawCircle(
+        brush = Brush.sweepGradient(
+            listOf(
+                Color.Red, Color.Yellow, Color.Green,
+                Color.Cyan, Color.Blue, Color.Magenta, Color.Red
+            ),
+            center = center
+        ),
+        radius = radius,
+        center = center
+    )
 
-                                    val dy =
-                                        change.position.y -
-                                            size.height / 2f
+    drawCircle(
+        brush = Brush.radialGradient(
+            listOf(Color.White, Color.Transparent),
+            center = center,
+            radius = radius
+        ),
+        radius = radius,
+        center = center
+    )
 
-                                    hue = (
-                                        Math.toDegrees(
-                                            kotlin.math.atan2(
-                                                dy.toDouble(),
-                                                dx.toDouble()
-                                            )
-                                        ).toFloat() + 360f
-                                    ) % 360f
-                                }
-                            }
-                    ) {
-                        drawCircle(
-                            brush = Brush.sweepGradient(
-                                listOf(
-                                    Color.Red,
-                                    Color.Yellow,
-                                    Color.Green,
-                                    Color.Cyan,
-                                    Color.Blue,
-                                    Color.Magenta,
-                                    Color.Red
-                                )
-                            ),
-                            style =
-                                androidx.compose.ui.graphics.drawscope.Stroke(
-                                    width = 28.dp.toPx()
-                                )
-                        )
-                    }
-
-                    // SATURATION AND BRIGHTNESS SQUARE
-                    Box(
-                        modifier = Modifier
-                            .size(112.dp)
-                            .background(
-                                Brush.horizontalGradient(
-                                    listOf(Color.White, pureColor)
-                                )
-                            )
-                            .background(
-                                Brush.verticalGradient(
-                                    listOf(
-                                        Color.Transparent,
-                                        Color.Black
-                                    )
-                                )
-                            )
-                            .pointerInput(hue) {
-                                detectTapGestures { point ->
-
-                                    saturation = (
-                                        point.x / size.width
-                                    ).coerceIn(0f, 1f)
-
-                                    brightness = (
-                                        1f - point.y / size.height
-                                    ).coerceIn(0f, 1f)
-                                }
-                            }
-                            .pointerInput(hue) {
-                                detectDragGestures { change, _ ->
-
-                                    change.consume()
-
-                                    saturation = (
-                                        change.position.x / size.width
-                                    ).coerceIn(0f, 1f)
-
-                                    brightness = (
-                                        1f -
-                                            change.position.y / size.height
-                                    ).coerceIn(0f, 1f)
-                                }
-                            }
-                    )
-                }
+    drawCircle(
+        Color.Black,
+        radius = 6.dp.toPx(),
+        center = Offset(
+            center.x + kotlin.math.cos(
+                hue * kotlin.math.PI.toFloat() / 180f
+            ) * saturation * radius,
+            center.y + kotlin.math.sin(
+                hue * kotlin.math.PI.toFloat() / 180f
+            ) * saturation * radius
+        ),
+        style = Stroke(2.dp.toPx())
+    )
+}
 
                 Spacer(Modifier.height(6.dp))
 
                 Text(
                     "रंग की चमक और गहराई",
                     color = Color.White
-                )
-
-                Text(
-                    "Hue: ${hue.toInt()}°",
-                    color = Color.LightGray
-                )
-
-                Slider(
-                    value = hue,
-                    onValueChange = { hue = it },
-                    valueRange = 0f..360f
                 )
 
                 Text(
@@ -9132,17 +9145,7 @@ Row(
                     valueRange = 0f..1f
                 )
 
-                Text(
-                    "गहराई: ${(saturation * 100).toInt()}%",
-                    color = Color.LightGray
-                )
-
-                Slider(
-                    value = saturation,
-                    onValueChange = { saturation = it },
-                    valueRange = 0f..1f
-                )
-
+                
                 // LIVE COLOR PREVIEW
                 Box(
                     modifier = Modifier
@@ -13143,6 +13146,24 @@ private fun AdvancedTextColourDialog(
                                     ).coerceIn(0f, 1f)
                                 }
                             }
+                            .pointerInput(Unit) {
+    detectDragGestures { change, _ ->
+        change.consume()
+
+        val dx = change.position.x - size.width / 2f
+        val dy = change.position.y - size.height / 2f
+        val radius = size.minDimension / 2f
+
+        hue = (
+            kotlin.math.atan2(dy, dx) *
+                180f / kotlin.math.PI.toFloat() + 360f
+        ) % 360f
+
+        saturation = (
+            kotlin.math.sqrt(dx * dx + dy * dy) / radius
+        ).coerceIn(0f, 1f)
+    }
+                            }
                     ) {
                         val center = Offset(
                             size.width / 2f,
@@ -13199,34 +13220,6 @@ private fun AdvancedTextColourDialog(
                 }
 
                 Divider(color = Color(0xFF34485D))
-
-                Text(
-                    "HUE • ${hue.toInt()}°",
-                    color = Color.White,
-                    fontSize = 11.sp
-                )
-                Slider(
-                    value = hue,
-                    onValueChange = { hue = it },
-                    valueRange = 0f..360f,
-                    modifier = Modifier.graphicsLayer {
-                        scaleY = 0.65f
-                    }
-                )
-
-                Text(
-                    "SATURATION • ${(saturation * 100).toInt()}%",
-                    color = Color.White,
-                    fontSize = 11.sp
-                )
-                Slider(
-                    value = saturation,
-                    onValueChange = { saturation = it },
-                    valueRange = 0f..1f,
-                    modifier = Modifier.graphicsLayer {
-                        scaleY = 0.65f
-                    }
-                )
 
                 Text(
                     "BRIGHTNESS • ${(brightness * 100).toInt()}%",
