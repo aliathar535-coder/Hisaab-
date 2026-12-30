@@ -1627,6 +1627,7 @@ onOpenTextStudio = {
 },
 textDesign = mainSettingsTextDesign,
 onResetAppColors = resetAllAppColors
+    )
 }
     if (showSettingsPanel) {
     Box(
