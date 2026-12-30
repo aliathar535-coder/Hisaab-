@@ -7560,6 +7560,23 @@ if (showGradientColorPicker) {
         configuration.screenHeightDp.dp.roundToPx()
     }
     val safeMarginPx = with(density) { 32.dp.roundToPx() }
+        val compactScale = (configuration.screenHeightDp / 800f)
+        .coerceIn(0.78f, 1f)
+
+    val wheelSize = (112f * compactScale)
+        .coerceAtLeast(88f).dp
+
+    val previewHeight = (70f * compactScale)
+        .coerceAtLeast(56f).dp
+
+    val sliderHeight = (32f * compactScale)
+        .coerceAtLeast(30f).dp
+
+    val buttonHeight = (42f * compactScale)
+        .coerceAtLeast(38f).dp
+
+    val contentPadding = (10f * compactScale)
+        .coerceAtLeast(7f).dp
 
     var pickerSize by remember {
         mutableStateOf(IntSize.Zero)
@@ -7597,13 +7614,15 @@ if (showGradientColorPicker) {
                 }
                 .fillMaxWidth(0.90f)
                 .widthIn(max = 340.dp)
-                .heightIn(max = configuration.screenHeightDp.dp * 0.62f)
+                .heightIn(
+    max = (configuration.screenHeightDp - 72)
+        .coerceAtLeast(300).dp)
                 .padding(6.dp),
             shape = RoundedCornerShape(22.dp),
             color = Color(0xFF101C2C)
         ) {
             Column(
-                modifier = Modifier.padding(10.dp),
+                modifier = Modifier.padding(contentPadding),
                 verticalArrangement = Arrangement.spacedBy(5.dp)
             ) {
                 Row(
@@ -7675,7 +7694,7 @@ if (showGradientColorPicker) {
                 ) {
                     Canvas(
                         modifier = Modifier
-                            .size(112.dp)
+                            .size(wheelSize)
                             .pointerInput(Unit) {
                                 detectTapGestures { point ->
                                     val dx = point.x - size.width / 2f
@@ -7767,7 +7786,7 @@ if (showGradientColorPicker) {
                     Box(
                         modifier = Modifier
                             .weight(1f)
-                            .height(70.dp)
+                            .height(previewHeight)
                             .background(
                                 livePickerColor,
                                 RoundedCornerShape(12.dp)
@@ -7801,7 +7820,7 @@ if (showGradientColorPicker) {
                             valueRange = 0f..1f,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(32.dp)
+                                .height(sliderHeight)
                                 .graphicsLayer { scaleY = 0.8f }
                         )
                     }
@@ -7820,7 +7839,7 @@ if (showGradientColorPicker) {
                             valueRange = 0f..1f,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(32.dp)
+                                .height(sliderHeight)
                                 .graphicsLayer { scaleY = 0.8f }
                         )
                     }
@@ -7836,7 +7855,7 @@ if (showGradientColorPicker) {
                         },
                         modifier = Modifier
                             .weight(1f)
-                            .height(42.dp)
+                            .height(buttonHeight)
                     ) {
                         Text("रद्द करें", maxLines = 1)
                     }
@@ -7897,7 +7916,7 @@ if (showGradientColorPicker) {
                         },
                         modifier = Modifier
                             .weight(1f)
-                            .height(42.dp)
+                            .height(buttonHeight)
                     ) {
                         Text("✓ APPLY", maxLines = 1)
                     }
