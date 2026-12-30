@@ -7614,7 +7614,7 @@ if (showGradientColorPicker) {
                                 detectTapGestures { point ->
                                     val dx = point.x - size.width / 2f
                                     val dy = point.y - size.height / 2f
-                                    val radius = size.minDimension / 2f
+                                    val radius = minOf(size.width, size.height) / 2f
 
                                     gradientColorHue = (
                                         kotlin.math.atan2(dy, dx) *
@@ -7634,7 +7634,7 @@ if (showGradientColorPicker) {
 
                                     val dx = change.position.x - size.width / 2f
                                     val dy = change.position.y - size.height / 2f
-                                    val radius = size.minDimension / 2f
+                                    val radius = minOf(size.width, size.height) / 2f
 
                                     gradientColorHue = (
                                         kotlin.math.atan2(dy, dx) *
