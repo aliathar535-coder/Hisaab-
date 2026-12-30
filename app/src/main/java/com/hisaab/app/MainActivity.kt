@@ -28,6 +28,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.unit.IntSize
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -71,6 +73,7 @@ import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.input.KeyboardType
@@ -6448,7 +6451,17 @@ AppTextScope(textDesign) {
     }
     
     if (showGradientWindow) {
-      val gradientScreenHeight = LocalConfiguration.current.screenHeightDp.dp
+              val gradientConfiguration = LocalConfiguration.current
+        val gradientScreenHeight = gradientConfiguration.screenHeightDp.dp
+        val gradientScreenWidthPx = with(LocalDensity.current) {
+            gradientConfiguration.screenWidthDp.dp.roundToPx()
+        }
+        val gradientScreenHeightPx = with(LocalDensity.current) {
+            gradientConfiguration.screenHeightDp.dp.roundToPx()
+        }
+        var gradientWindowSize by remember {
+            mutableStateOf(IntSize.Zero)
+        }
         var gradientWindowOffset by remember {
             mutableStateOf(IntOffset.Zero)
         }
@@ -6463,11 +6476,16 @@ AppTextScope(textDesign) {
         ) {
                      Surface(
                      modifier = Modifier
+                                    modifier = Modifier
+                    .onSizeChanged {
+                        gradientWindowSize = it
+                    }
                     .offset { gradientWindowOffset }
                     .fillMaxWidth(0.88f)
                     .widthIn(max = 320.dp)
                     .navigationBarsPadding()
                     .heightIn(max = gradientScreenHeight * 0.42f)
+                    .drawWithCache {
                     .drawWithCache {
                         val center = Offset(
                             size.width / 2f,
@@ -6515,12 +6533,31 @@ AppTextScope(textDesign) {
                                         Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .pointerInput(Unit) {
+                                                        .pointerInput(
+                                gradientScreenWidthPx,
+                                gradientScreenHeightPx,
+                                gradientWindowSize
+                            ) {
                                 detectDragGestures { change, dragAmount ->
                                     change.consume()
+
+                                    val maxX = (
+                                        gradientScreenWidthPx -
+                                            gradientWindowSize.width
+                                    ).div(2).coerceAtLeast(0)
+
+                                    val maxY = (
+                                        gradientScreenHeightPx -
+                                            gradientWindowSize.height
+                                    ).div(2).coerceAtLeast(0)
+
                                     gradientWindowOffset = IntOffset(
-                                        gradientWindowOffset.x + dragAmount.x.roundToInt(),
-                                        gradientWindowOffset.y + dragAmount.y.roundToInt()
+                                        (gradientWindowOffset.x +
+                                            dragAmount.x.roundToInt())
+                                            .coerceIn(-maxX, maxX),
+                                        (gradientWindowOffset.y +
+                                            dragAmount.y.roundToInt())
+                                            .coerceIn(-maxY, maxY)
                                     )
                                 }
                             },
@@ -7128,7 +7165,17 @@ colors = CardDefaults.cardColors(
     }
     
     if (showGradientColorPicker) {
-      val colourLabScreenHeight = LocalConfiguration.current.screenHeightDp.dp
+        val colourLabConfiguration = LocalConfiguration.current
+        val colourLabScreenHeight = colourLabConfiguration.screenHeightDp.dp
+        val colourLabScreenWidthPx = with(LocalDensity.current) {
+            colourLabConfiguration.screenWidthDp.dp.roundToPx()
+        }
+        val colourLabScreenHeightPx = with(LocalDensity.current) {
+            colourLabConfiguration.screenHeightDp.dp.roundToPx()
+        }
+        var colourLabSize by remember {
+            mutableStateOf(IntSize.Zero)
+        }
         var colourLabOffset by remember {
             mutableStateOf(IntOffset.Zero)
         }
@@ -7142,6 +7189,9 @@ colors = CardDefaults.cardColors(
         ) {
             Surface(
                      modifier = Modifier
+                    .onSizeChanged {
+                        colourLabSize = it
+                    }
                     .offset { colourLabOffset }
                     .fillMaxWidth(0.90f)
                     .widthIn(max = 340.dp)
@@ -7160,14 +7210,34 @@ colors = CardDefaults.cardColors(
                                            Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .pointerInput(Unit) {
+                              .pointerInput(
+                                colourLabScreenWidthPx,
+                                colourLabScreenHeightPx,
+                                colourLabSize
+                            ) {
                                 detectDragGestures { change, dragAmount ->
                                     change.consume()
+
+                                    val maxX = (
+                                        colourLabScreenWidthPx -
+                                            colourLabSize.width
+                                    ).div(2).coerceAtLeast(0)
+
+                                    val maxY = (
+                                        colourLabScreenHeightPx -
+                                            colourLabSize.height
+                                    ).div(2).coerceAtLeast(0)
+
                                     colourLabOffset = IntOffset(
-                                        colourLabOffset.x + dragAmount.x.roundToInt(),
-                                        colourLabOffset.y + dragAmount.y.roundToInt()
+                                        (colourLabOffset.x +
+                                            dragAmount.x.roundToInt())
+                                            .coerceIn(-maxX, maxX),
+                                        (colourLabOffset.y +
+                                            dragAmount.y.roundToInt())
+                                            .coerceIn(-maxY, maxY)
                                     )
                                 }
+                            },
                             },
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
