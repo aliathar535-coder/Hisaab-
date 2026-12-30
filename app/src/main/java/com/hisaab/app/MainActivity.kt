@@ -5960,7 +5960,8 @@ private fun SettingsPage(
     longPressSeconds: Float = 2f,
     onSaveLongPressSeconds: (Float) -> Unit = {},
     onOpenTextStudio: () -> Unit = {},
-    textDesign: TextDesign? = null
+textDesign: TextDesign? = null,
+onResetAppColors: () -> Unit = {}
 ) {
         var selectedDesignTarget by remember(initialDesignTarget) {
         mutableStateOf(initialDesignTarget.ifBlank { "home" })
@@ -5990,7 +5991,9 @@ BackHandler(
 var showLongPressPanel by remember {
     mutableStateOf(false)
 }
-
+var showColorResetConfirm by remember {
+    mutableStateOf(false)
+}
 var draftLongPressSeconds by remember(longPressSeconds) {
     mutableFloatStateOf(longPressSeconds)
 }
@@ -6070,6 +6073,73 @@ AppTextScope(textDesign) {
                     color = if (headerDesign.gradientEnabled) Color.Unspecified else Color(headerDesign.subtitleTextColor)
                 )
             }
+        }
+        item {
+    GlassCard(
+        modifier = Modifier.fillMaxWidth(),
+        design = designs["settings_gradient_menu"] ?: ScreenDesign()
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Text(
+                "🎨 पूरे ऐप के रंग Reset",
+                color = Color.White,
+                fontWeight = FontWeight.Bold
+            )
+
+            Text(
+                "सभी पेज, बॉक्स, टेक्स्ट, घड़ी और History के रंग डिफ़ॉल्ट करें।",
+                color = Color.White
+            )
+
+            Button(
+                onClick = {
+                    showColorResetConfirm = true
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("पूरे ऐप के रंग Reset करें")
+            }
+        }
+    }
+
+    if (showColorResetConfirm) {
+        AlertDialog(
+            onDismissRequest = {
+                showColorResetConfirm = false
+            },
+            title = {
+                Text("सभी रंग Reset करें?")
+            },
+            text = {
+                Text(
+                    "सभी custom रंग और gradients डिफ़ॉल्ट होंगे। " +
+                        "आपका हिसाब, रेट, History, फोटो, फ़ॉन्ट और आकार सुरक्षित रहेंगे।"
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        onResetAppColors()
+                        showColorResetConfirm = false
+                    }
+                ) {
+                    Text("हाँ, Reset करें")
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = {
+                        showColorResetConfirm = false
+                    }
+                ) {
+                    Text("रद्द करें")
+                }
+            }
+        )
+    }
         }
     item {
     GlassCard(
@@ -6590,20 +6660,16 @@ if (expandedBoxGroup.isEmpty()) {
     }
     
     if (showGradientWindow) {
-              val gradientConfiguration = LocalConfiguration.current
-        val gradientScreenHeight = gradientConfiguration.screenHeightDp.dp
-        val gradientScreenWidthPx = with(LocalDensity.current) {
-            gradientConfiguration.screenWidthDp.dp.roundToPx()
-        }
-        val gradientScreenHeightPx = with(LocalDensity.current) {
-            gradientConfiguration.screenHeightDp.dp.roundToPx()
-        }
+var gradientWindowSize by remember {
+    mutableStateOf(IntSize.Zero)
+}
+var gradientWindowOffset by remember {
+    mutableStateOf(IntOffset.Zero)
+}
         var gradientWindowSize by remember {
             mutableStateOf(IntSize.Zero)
         }
-        var gradientWindowOffset by remember {
-            mutableStateOf(IntOffset.Zero)
-        }
+        
         Dialog(
             onDismissRequest = {
                 showGradientWindow = false
@@ -6613,6 +6679,16 @@ if (expandedBoxGroup.isEmpty()) {
                 usePlatformDefaultWidth = false
             )
         ) {
+            BoxWithConstraints(
+    modifier = Modifier.fillMaxSize(),
+    contentAlignment = Alignment.Center
+) {
+    val gradientAvailableWidthPx = with(LocalDensity.current) {
+        maxWidth.roundToPx()
+    }
+    val gradientAvailableHeightPx = with(LocalDensity.current) {
+        maxHeight.roundToPx()
+    }
                      Surface(
                      modifier = Modifier
                     .onSizeChanged {
@@ -6622,7 +6698,7 @@ if (expandedBoxGroup.isEmpty()) {
                     .fillMaxWidth(0.88f)
                     .widthIn(max = 320.dp)
                     .navigationBarsPadding()
-                    .heightIn(max = gradientScreenHeight * 0.42f)
+                    .heightIn(max = maxHeight * 0.42f)
                     .drawWithCache {
                         val center = Offset(
                             size.width / 2f,
