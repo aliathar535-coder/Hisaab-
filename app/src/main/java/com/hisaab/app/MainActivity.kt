@@ -1106,25 +1106,29 @@ BackHandler(
     Modifier
         .fillMaxSize()
         .then(
-                        if (page == 0) {
-                Modifier.designBackground(
-                    designs["home"] ?: ScreenDesign()
-                )
-            } else if (page == 2) {
-                Modifier.designBackground(
-                    designs["pieces"] ?: ScreenDesign()
-                )
-            } else {
-                Modifier.background(
-                    Brush.linearGradient(
-                        listOf(
-                            bg,
-                            Color(0xFF102D48),
-                            Color(0xFF201B43)
-                        )
-                    )
-                )
-            }
+if (page == 0) {
+    Modifier.designBackground(
+        designs["home"] ?: ScreenDesign()
+    )
+} else if (page == 1) {
+    Modifier.designBackground(
+        designs["history"] ?: ScreenDesign()
+    )
+} else if (page == 2) {
+    Modifier.designBackground(
+        designs["pieces"] ?: ScreenDesign()
+    )
+} else {
+    Modifier.background(
+        Brush.linearGradient(
+            listOf(
+                bg,
+                Color(0xFF102D48),
+                Color(0xFF201B43)
+            )
+        )
+    )
+}
         )
 ) {
             Row(
@@ -5059,7 +5063,6 @@ AppTextScope(textDesign) {
         
 modifier = Modifier
     .fillMaxSize()
-    .designBackground(design)
     .navigationBarsPadding(),
         contentPadding = PaddingValues(
             start = 16.dp,
