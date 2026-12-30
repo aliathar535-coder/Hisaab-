@@ -296,6 +296,14 @@ private val designPresets = designCategories.flatMapIndexed { categoryIndex, cat
 }
 
 private val boxDesignTargetGroups = listOf(
+
+private val boxDesignTargetGroups = listOf(
+    "पेज बैकग्राउंड" to listOf(
+        "home",
+        "pieces",
+        "history",
+        "settings"
+    ),
     "मुख्य स्क्रीन" to listOf(
         "balance_card",
         "income_card",
@@ -328,6 +336,7 @@ private val boxDesignTargetGroups = listOf(
         "entry_dialog"
     )
 )
+
 
 private val boxDesignTargets =
     boxDesignTargetGroups.flatMap { it.second }
@@ -1066,6 +1075,27 @@ val entryTotal = entrySelectedRate * entryQty
     
     val qty = quantity.toIntOrNull() ?: 0
     val pieceTotal = selectedRate * qty
+
+BackHandler(
+    enabled = showTextStudio ||
+        showClockStudio ||
+        showTextPresetDialog ||
+        dialog.isNotBlank() ||
+        showSettingsPanel ||
+        page != 0
+) {
+    when {
+        showTextStudio -> showTextStudio = false
+        showClockStudio -> showClockStudio = false
+        showTextPresetDialog -> showTextPresetDialog = false
+        dialog.isNotBlank() -> dialog = ""
+        showSettingsPanel -> {
+            showSettingsPanel = false
+            settingsPanelMinimized = false
+        }
+        page != 0 -> page = 0
+    }
+}
 
     MaterialTheme(
         colorScheme = darkColorScheme(
@@ -5028,9 +5058,11 @@ val historyListState = rememberLazyListState()
 AppTextScope(textDesign) {
     LazyColumn(
        state = historyListState,
-        modifier = Modifier
-            .fillMaxSize()
-            .navigationBarsPadding(),
+        
+modifier = Modifier
+    .fillMaxSize()
+    .designBackground(design)
+    .navigationBarsPadding(),
         contentPadding = PaddingValues(
             start = 16.dp,
             top = 16.dp,
@@ -5938,6 +5970,22 @@ private fun SettingsPage(
             else "design"
         )
     }
+    
+var expandedBoxGroup by remember {
+    mutableStateOf("")
+}
+
+BackHandler(
+    enabled = expandedBoxGroup.isNotEmpty() ||
+        openSection.isNotEmpty()
+) {
+    if (expandedBoxGroup.isNotEmpty()) {
+        expandedBoxGroup = ""
+    } else {
+        openSection = ""
+    }
+}
+
 var showLongPressPanel by remember {
     mutableStateOf(false)
 }
@@ -6211,116 +6259,242 @@ AppTextScope(textDesign) {
                         )
                     }
 
-                    if (openSection == "boxes") {
-                        Spacer(Modifier.height(12.dp))
 
-                        Text(
-                            "चुने गए बॉक्स: ${selectedBoxTargets.size}",
-                            color = Color(0xFFFFE08A),
-                            fontWeight = FontWeight.Bold
-                        )
+if (openSection == "boxes") {
+    Spacer(Modifier.height(10.dp))
 
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+    Text(
+        "चुने गए बॉक्स: ${selectedBoxTargets.size}",
+        color = Color(0xFFFFE08A),
+        fontWeight = FontWeight.Bold
+    )
+
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Button(
+            onClick = {
+                onBoxTargetsChange(boxDesignTargets.toSet())
+            },
+            modifier = Modifier.weight(1f)
+        ) {
+            Text("सभी चुनें")
+        }
+
+        OutlinedButton(
+            onClick = {
+                onBoxTargetsChange(emptySet())
+            },
+            modifier = Modifier.weight(1f)
+        ) {
+            Text("सब हटाएँ")
+        }
+    }
+
+    Spacer(Modifier.height(8.dp))
+
+    boxDesignTargetGroups.chunked(2).forEach { rowGroups ->
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            rowGroups.forEach { group ->
+                val selectedCount =
+                    group.second.count { it in selectedBoxTargets }
+
+                val allSelected =
+                    selectedCount == group.second.size
+
+                val groupIndex =
+                    boxDesignTargetGroups.indexOf(group)
+
+                val cardColors = listOf(
+                    Color(0xFF244D70),
+                    Color(0xFF285D4E),
+                    Color(0xFF68477C),
+                    Color(0xFF80552F),
+                    Color(0xFF365F78),
+                    Color(0xFF754653)
+                )
+
+                Card(
+                    modifier = Modifier
+                        .weight(1f)
+                        .clickable {
+                            expandedBoxGroup =
+                                if (expandedBoxGroup == group.first) ""
+                                else group.first
+                        },
+                    shape = RoundedCornerShape(14.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor =
+                            cardColors[groupIndex % cardColors.size]
+                    )
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(
+                            modifier = Modifier.weight(1f)
                         ) {
-                            Button(
-                                onClick = {
-                                    onBoxTargetsChange(
-                                        boxDesignTargets.toSet()
-                                    )
-                                },
-                                modifier = Modifier.weight(1f)
-                            ) {
-                                Text("सभी चुनें")
-                            }
-
-                            OutlinedButton(
-                                onClick = {
-                                    onBoxTargetsChange(emptySet())
-                                },
-                                modifier = Modifier.weight(1f)
-                            ) {
-                                Text("सब हटाएँ")
-                            }
-                        }
-
-                        boxDesignTargetGroups.forEach { group ->
                             Text(
                                 group.first,
-                                color = Color(0xFFFFD479),
+                                color = Color.White,
                                 fontWeight = FontWeight.Bold,
-                                modifier = Modifier.padding(
-                                    top = 10.dp,
-                                    bottom = 4.dp
-                                )
+                                fontSize = 12.sp
                             )
 
-                            group.second.forEach { target ->
-                                val targetName = when (target) {
-                                    "balance_card" -> "बैलेंस बॉक्स"
-                                    "income_card" -> "कमाई बॉक्स"
-                                    "expense_card" -> "खर्च बॉक्स"
-                                    "main_buttons" -> "कमाई जोड़ें / खर्च जोड़ें"
-                                    "income_action_button" -> "कमाई एंट्री बटन"
-                                    "expense_action_button" -> "खर्च एंट्री बटन"
-                                    "entry_dialog" -> "एंट्री विंडो"
-                                    "home_title" -> "मुख्य स्क्रीन का शीर्षक"
-                                    "home_recent_card" -> "हाल की हिस्ट्री बॉक्स"
-                                    "pieces_title" -> "पीस पेज का शीर्षक"
-                                    "pieces_entry_card" -> "पीस नाम चुनने वाला बॉक्स"
-                                    "pieces_rate_card" -> "पीस रेट बॉक्स"
-                                    "pieces_saved_title" -> "सेव पीस का शीर्षक"
-                                    "history_title" -> "हिस्ट्री का शीर्षक"
-                                    "history_piece_card" -> "पीस हिस्ट्री बॉक्स"
-                                    "history_entry_card" -> "एंट्री हिस्ट्री बॉक्स"
-                                    "settings_header" -> "सेटिंग का शीर्षक"
-                                    "settings_rate_card" -> "पीस नाम और रेट सेव करने का बॉक्स"
-                                    "settings_rates_menu" -> "पीस रेट सेटिंग बॉक्स"
-                                    "settings_design_menu" -> "डिजाइन स्टूडियो बॉक्स"
-                                    "settings_gradient_menu" -> "ग्रेडिएंट स्टूडियो बॉक्स"
-                                    else -> target
-                                }
+                            Text(
+                                "$selectedCount / ${group.second.size} चुने",
+                                color = Color(0xFFDDEAFF),
+                                fontSize = 10.sp
+                            )
 
-                                Row(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .clickable {
-                                            val updated =
-                                                if (target in selectedBoxTargets) {
-                                                    selectedBoxTargets - target
-                                                } else {
-                                                    selectedBoxTargets + target
-                                                }
-                                            onBoxTargetsChange(updated)
-                                        }
-                                        .padding(vertical = 3.dp),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Checkbox(
-                                        checked = target in selectedBoxTargets,
-                                        onCheckedChange = { checked ->
-                                            val updated =
-                                                if (checked) {
-                                                    selectedBoxTargets + target
-                                                } else {
-                                                    selectedBoxTargets - target
-                                                }
-                                            onBoxTargetsChange(updated)
-                                        }
-                                    )
-                                    Text(
-                                        targetName,
-                                        color = Color.White,
-                                        fontSize = 13.sp
-                                    )
-                                }
+                            Text(
+                                "लिस्ट खोलें ›",
+                                color = Color.White,
+                                fontSize = 10.sp
+                            )
+                        }
+
+                        Checkbox(
+                            checked = allSelected,
+                            onCheckedChange = { checked ->
+                                val updated =
+                                    if (checked) {
+                                        selectedBoxTargets + group.second
+                                    } else {
+                                        selectedBoxTargets - group.second.toSet()
+                                    }
+
+                                onBoxTargetsChange(updated)
                             }
+                        )
+                    }
+                }
+            }
+
+            if (rowGroups.size == 1) {
+                Spacer(Modifier.weight(1f))
+            }
+        }
+
+        Spacer(Modifier.height(7.dp))
+    }
+
+    if (expandedBoxGroup.isNotEmpty()) {
+        val activeGroup =
+            boxDesignTargetGroups.find {
+                it.first == expandedBoxGroup
+            }
+
+        activeGroup?.let { group ->
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(
+                    containerColor = Color(0xFF172B43)
+                ),
+                shape = RoundedCornerShape(14.dp)
+            ) {
+                Column(
+                    modifier = Modifier.padding(10.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        TextButton(
+                            onClick = {
+                                expandedBoxGroup = ""
+                            }
+                        ) {
+                            Text("← वापस")
+                        }
+
+                        Text(
+                            group.first,
+                            color = Color.White,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+
+                    group.second.forEach { target ->
+                        val targetName = when (target) {
+                            "home" -> "मुख्य पेज का बैकग्राउंड"
+                            "pieces" -> "पीस हिसाब पेज का बैकग्राउंड"
+                            "history" -> "हिस्ट्री पेज का बैकग्राउंड"
+                            "settings" -> "सेटिंग पेज का बैकग्राउंड"
+                            "balance_card" -> "बैलेंस बॉक्स"
+                            "income_card" -> "कमाई बॉक्स"
+                            "expense_card" -> "खर्च बॉक्स"
+                            "main_buttons" -> "कमाई जोड़ें / खर्च जोड़ें"
+                            "income_action_button" -> "कमाई एंट्री बटन"
+                            "expense_action_button" -> "खर्च एंट्री बटन"
+                            "entry_dialog" -> "एंट्री विंडो"
+                            "home_title" -> "मुख्य स्क्रीन का शीर्षक"
+                            "home_recent_card" -> "हाल की हिस्ट्री बॉक्स"
+                            "pieces_title" -> "पीस पेज का शीर्षक"
+                            "pieces_entry_card" -> "पीस नाम चुनने वाला बॉक्स"
+                            "pieces_rate_card" -> "पीस रेट बॉक्स"
+                            "pieces_saved_title" -> "सेव पीस का शीर्षक"
+                            "history_title" -> "हिस्ट्री का शीर्षक"
+                            "history_piece_card" -> "पीस हिस्ट्री बॉक्स"
+                            "history_entry_card" -> "एंट्री हिस्ट्री बॉक्स"
+                            "settings_header" -> "सेटिंग का शीर्षक"
+                            "settings_rate_card" -> "पीस नाम और रेट सेव करने का बॉक्स"
+                            "settings_rates_menu" -> "पीस रेट सेटिंग बॉक्स"
+                            "settings_design_menu" -> "डिजाइन स्टूडियो बॉक्स"
+                            "settings_gradient_menu" -> "ग्रेडिएंट स्टूडियो बॉक्स"
+                            else -> target
+                        }
+
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable {
+                                    val updated =
+                                        if (target in selectedBoxTargets) {
+                                            selectedBoxTargets - target
+                                        } else {
+                                            selectedBoxTargets + target
+                                        }
+
+                                    onBoxTargetsChange(updated)
+                                }
+                                .padding(vertical = 3.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Checkbox(
+                                checked = target in selectedBoxTargets,
+                                onCheckedChange = { checked ->
+                                    val updated =
+                                        if (checked) {
+                                            selectedBoxTargets + target
+                                        } else {
+                                            selectedBoxTargets - target
+                                        }
+
+                                    onBoxTargetsChange(updated)
+                                }
+                            )
+
+                            Text(
+                                targetName,
+                                color = Color.White,
+                                fontSize = 12.sp
+                            )
                         }
                     }
                 }
             }
         }
+    }
+}
+
         item {
     GlassCard(
         modifier = Modifier
