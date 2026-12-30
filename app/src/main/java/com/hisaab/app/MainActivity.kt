@@ -6176,50 +6176,6 @@ AppTextScope(textDesign) {
 
         item {
             GlassCard(
-    modifier = Modifier.fillMaxWidth().clickable {
-        openSection =
-            if (openSection == "design") "" else "design"
-    },
-    design = designs["settings_design_menu"] ?: ScreenDesign()
-) {
-
-                                Column(Modifier.padding(14.dp)) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .size(44.dp)
-                                .background(Color(0xFF493B78), RoundedCornerShape(14.dp)),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text("🎨", color = if ((designs["settings_design_menu"] ?: ScreenDesign()).gradientEnabled) Color.Unspecified else Color((designs["settings_design_menu"] ?: ScreenDesign()).iconColor), fontSize = 23.sp)
-                        }
-                        Column(Modifier.weight(1f)) {
-                            Text("MASTER DESIGN STUDIO", color = if ((designs["settings_design_menu"] ?: ScreenDesign()).gradientEnabled) Color.Unspecified else Color((designs["settings_design_menu"] ?: ScreenDesign()).titleTextColor), fontWeight = FontWeight.Bold)
-                            Text("रंग, आकार और स्टाइल", color = if ((designs["settings_design_menu"] ?: ScreenDesign()).gradientEnabled) Color.Unspecified else Color((designs["settings_design_menu"] ?: ScreenDesign()).subtitleTextColor), fontSize = 12.sp)
-                        }
-                
-    Text(if (openSection == "design") "−" else "›", fontSize = 25.sp, color = if ((designs["settings_design_menu"] ?: ScreenDesign()).gradientEnabled) Color.Unspecified else Color((designs["settings_design_menu"] ?: ScreenDesign()).iconColor))
-                
-                    }
-
-                    if (openSection == "design") {
-                        Spacer(Modifier.height(12.dp))
-                        DesignStudio(
-                            designs = designs,
-                            onDesignChange = onDesignChange,
-                            initialScreen = selectedDesignTarget,
-                            onScreenSelected = { selectedDesignTarget = it }
-                        )
-                    }
-                }
-            }
-        }
-
-        item {
-            GlassCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable {
