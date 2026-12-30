@@ -296,8 +296,6 @@ private val designPresets = designCategories.flatMapIndexed { categoryIndex, cat
 }
 
 private val boxDesignTargetGroups = listOf(
-
-private val boxDesignTargetGroups = listOf(
     "पेज बैकग्राउंड" to listOf(
         "home",
         "pieces",
