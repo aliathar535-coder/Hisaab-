@@ -6448,6 +6448,10 @@ AppTextScope(textDesign) {
     }
     
     if (showGradientWindow) {
+      val gradientScreenHeight = LocalConfiguration.current.screenHeightDp.dp
+        var gradientWindowOffset by remember {
+            mutableStateOf(IntOffset.Zero)
+        }
         Dialog(
             onDismissRequest = {
                 showGradientWindow = false
@@ -6457,11 +6461,13 @@ AppTextScope(textDesign) {
                 usePlatformDefaultWidth = false
             )
         ) {
-                        Surface(
-                
-                modifier = Modifier
-                    .width(320.dp)
-                    .heightIn(max = 520.dp)
+                     Surface(
+                     modifier = Modifier
+                    .offset { gradientWindowOffset }
+                    .fillMaxWidth(0.88f)
+                    .widthIn(max = 320.dp)
+                    .navigationBarsPadding()
+                    .heightIn(max = gradientScreenHeight * 0.42f)
                     .drawWithCache {
                         val center = Offset(
                             size.width / 2f,
@@ -6506,8 +6512,18 @@ AppTextScope(textDesign) {
                         ),
                     verticalArrangement = Arrangement.spacedBy(5.dp)
                 ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
+                                        Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .pointerInput(Unit) {
+                                detectDragGestures { change, dragAmount ->
+                                    change.consume()
+                                    gradientWindowOffset = IntOffset(
+                                        gradientWindowOffset.x + dragAmount.x.roundToInt(),
+                                        gradientWindowOffset.y + dragAmount.y.roundToInt()
+                                    )
+                                }
+                            },
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -7141,7 +7157,7 @@ colors = CardDefaults.cardColors(
                         .verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(5.dp)
                 ) {
-                       Row(
+                                           Row(
                         modifier = Modifier
                             .fillMaxWidth()
                             .pointerInput(Unit) {
@@ -7154,8 +7170,6 @@ colors = CardDefaults.cardColors(
                                 }
                             },
                         horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Column {
