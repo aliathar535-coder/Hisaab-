@@ -6225,9 +6225,13 @@ AppTextScope(textDesign) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable {
-                        openSection =
-                            if (openSection == "boxes") "" else "boxes"
-                    },
+    if (openSection == "boxes") {
+        openSection = ""
+        expandedBoxGroup = ""
+    } else {
+        openSection = "boxes"
+    }
+},
                 design = designs["settings_design_menu"] ?: ScreenDesign()
             ) {
                 Column(
@@ -6291,7 +6295,7 @@ if (openSection == "boxes") {
     }
 
     Spacer(Modifier.height(8.dp))
-
+if (expandedBoxGroup.isEmpty()) {
     boxDesignTargetGroups.chunked(2).forEach { rowGroups ->
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -6383,6 +6387,7 @@ if (openSection == "boxes") {
 
         Spacer(Modifier.height(7.dp))
     }
+}
 
     if (expandedBoxGroup.isNotEmpty()) {
         val activeGroup =
