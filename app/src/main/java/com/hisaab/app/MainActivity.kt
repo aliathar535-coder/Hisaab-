@@ -838,16 +838,22 @@ var textDesigns by remember {
     mutableStateOf(loadTextDesigns(prefs))
 }
 
+var previewTextDesigns by remember {
+    mutableStateOf(emptyMap<String, TextDesign>())
+}
+
+val visibleTextDesigns = textDesigns + previewTextDesigns
 
 val updateTextDesign: (String, TextDesign) -> Unit =
     { target, design ->
         val updated = textDesigns + (target to design)
         textDesigns = updated
+        previewTextDesigns = previewTextDesigns - target
         saveTextDesigns(prefs, updated)
     }
 
 val appGlobalTextDesign =
-    textDesigns["app_global"]
+    visibleTextDesigns["app_global"]
         ?: listOf(
             "home_balance_value",
             "home_balance_label",
@@ -857,12 +863,11 @@ val appGlobalTextDesign =
             "home_expense_label",
             "home_title"
         ).mapNotNull {
-            textDesigns[it]
+            visibleTextDesigns[it]
         }.firstOrNull()
 
 val mainSettingsTextDesign =
-    textDesigns["main_settings"]
-
+    visibleTextDesigns["main_settings"]
 
 var pieceBoxLayouts by remember {
     mutableStateOf(loadPieceBoxLayouts(prefs))
@@ -11615,6 +11620,7 @@ val symbol = decorations[group][variant % decorations[group].size]
 private fun TextStudioWindow(
     textDesigns: Map<String, TextDesign>,
     onTextDesignChange: (String, TextDesign) -> Unit,
+    onPreviewTextDesignChange: (String, TextDesign) -> Unit,
     onClose: () -> Unit
 ) {
     var offsetX by remember { mutableFloatStateOf(0f) }
@@ -11746,6 +11752,12 @@ val currentTextDesign = (
     depth = depth,
     textEffect = textEffect
 )
+LaunchedEffect(currentTextDesign, selectedTextTarget) {
+    onPreviewTextDesignChange(
+        selectedTextTarget,
+        currentTextDesign
+    )
+}
 
     val undoStack = remember {
         androidx.compose.runtime.mutableStateListOf<
