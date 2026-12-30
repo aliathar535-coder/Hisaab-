@@ -1839,7 +1839,12 @@ if (showTextStudio) {
     TextStudioWindow(
         textDesigns = textDesigns,
         onTextDesignChange = updateTextDesign,
+        onPreviewTextDesignChange = { target, design ->
+            previewTextDesigns =
+                previewTextDesigns + (target to design)
+        },
         onClose = {
+            previewTextDesigns = emptyMap()
             showTextStudio = false
         }
     )
