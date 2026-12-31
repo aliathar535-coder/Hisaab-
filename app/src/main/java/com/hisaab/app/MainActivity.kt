@@ -1137,7 +1137,7 @@ var dialog by remember { mutableStateOf("") }
 var entryPieceName by remember { mutableStateOf("") }
 var entryQuantity by remember { mutableStateOf("") }
 var entryRateMenuExpanded by remember { mutableStateOf(false) }
-
+var entryRateText by remember { mutableStateOf("") }
 var piecePhoto by remember { mutableStateOf<Bitmap?>(null) }
 var piecePhotoUri by remember { mutableStateOf<Uri?>(null) }
 
@@ -1170,7 +1170,7 @@ val cameraLauncher =
         rates.find { it.name == selectedPiece }?.rate ?: 0.0
     
 val entrySelectedRate =
-    rates.find { it.name == entryPieceName }?.rate ?: 0.0
+    entryRateText.toDoubleOrNull() ?: 0.0
 
 val entryQty = entryQuantity.toIntOrNull() ?: 0
 val entryTotal = entrySelectedRate * entryQty
@@ -2910,38 +2910,53 @@ if (dialog == "entry") {
         text = {
             Column {
                 if (isIncome) {
-                    Box {
-                        OutlinedButton(
-                            onClick = {
-                                entryRateMenuExpanded = true
-                            },
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Text(
-                                if (entryPieceName.isBlank())
-                                    "पीस का नाम चुनें"
-                                else entryPieceName
-                            )
-                        }
+                    Column {
+    OutlinedTextField(
+        value = entryPieceName,
+        onValueChange = { newName ->
+            entryPieceName = newName
+            entryRateText = rates
+                .find { it.name == newName.trim() }
+                ?.rate
+                ?.toString() ?: ""
+        },
+        label = { Text("पीस का नाम चुनें या नया लिखें") },
+        singleLine = true,
+        modifier = Modifier.fillMaxWidth()
+    )
 
-                        DropdownMenu(
-                            expanded = entryRateMenuExpanded,
-                            onDismissRequest = {
-                                entryRateMenuExpanded = false
-                            }
-                        ) {
-                            rates.forEach { rate ->
-                                DropdownMenuItem(
-                                    text = {
-                                        Text("${rate.name} — ₹${money(rate.rate)}")
-                                    },
-                                    onClick = {
-                                        entryPieceName = rate.name
-                                        entryRateMenuExpanded = false
-                                    }
-                                )
-                            }
-                        }
+    Spacer(Modifier.height(6.dp))
+
+    Box {
+        OutlinedButton(
+            onClick = {
+                entryRateMenuExpanded = true
+            },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text("सेव किए हुए पीस की सूची खोलें")
+        }
+
+        DropdownMenu(
+            expanded = entryRateMenuExpanded,
+            onDismissRequest = {
+                entryRateMenuExpanded = false
+            }
+        ) {
+            rates.forEach { rate ->
+                DropdownMenuItem(
+                    text = {
+                        Text("${rate.name} — ₹${money(rate.rate)}")
+                    },
+                    onClick = {
+                        entryPieceName = rate.name
+                        entryRateText = rate.rate.toString()
+                        entryRateMenuExpanded = false
+                    }
+                )
+            }
+        }
+    }
                     }
 
                     Spacer(Modifier.height(10.dp))
@@ -2957,18 +2972,34 @@ if (dialog == "entry") {
                         ),
                         modifier = Modifier.fillMaxWidth()
                     )
+                    OutlinedTextField(
+    value = entryRateText,
+    onValueChange = {
+        entryRateText = it.filter { c ->
+            c.isDigit() || c == '.'
+        }
+    },
+    label = { Text("रेट (वैकल्पिक)") },
+    keyboardOptions = KeyboardOptions(
+        keyboardType = KeyboardType.Decimal
+    ),
+    modifier = Modifier.fillMaxWidth()
+)
 
-                    Text(
-                        "रेट: ₹${money(entrySelectedRate)}",
-                        color = Color.White
-                    )
-
-                    Text(
-                        "कुल कमाई: ₹${money(entryTotal)}",
-                        color = mint,
-                        fontSize = 20.sp,
-                        fontWeight = FontWeight.Bold
-                    )
+                    if (entrySelectedRate > 0) {
+    Text(
+        "कुल कमाई: ₹${money(entryTotal)}",
+        color = mint,
+        fontSize = 20.sp,
+        fontWeight = FontWeight.Bold
+    )
+} else {
+    Text(
+        "रेट खाली है — बाद में History में जोड़ सकते हैं।",
+        color = Color(0xFFFFD180),
+        fontSize = 13.sp
+    )
+                    }
 
                     Spacer(Modifier.height(10.dp))
 
@@ -3032,13 +3063,12 @@ if (dialog == "entry") {
         confirmButton = {
             Button(
                 enabled = if (isIncome) {
-                    entryPieceName.isNotBlank() &&
-                    entryQty > 0 &&
-                    entrySelectedRate > 0
-                } else {
-                    title.isNotBlank() &&
-                    (amount.toDoubleOrNull() ?: 0.0) > 0
-                },
+    entryPieceName.isNotBlank() &&
+    entryQty > 0
+} else {
+    title.isNotBlank() &&
+    (amount.toDoubleOrNull() ?: 0.0) > 0
+},
                 onClick = {
                     if (isIncome) {
                         val savedPhoto = savePiecePhoto(
@@ -3047,14 +3077,17 @@ if (dialog == "entry") {
                             piecePhotoUri
                         )
 
-                        val newRecord = PieceRecord(
-                            name = entryPieceName,
-                            rate = entrySelectedRate,
-                            quantity = entryQty,
-                            total = entryTotal,
-                            time = now(),
-                            photoPath = savedPhoto
-                        )
+val hasRate = entrySelectedRate > 0
+
+val newRecord = PieceRecord(
+    name = entryPieceName.trim(),
+    rate = if (hasRate) entrySelectedRate else 0.0,
+    quantity = entryQty,
+    total = if (hasRate) entryTotal else 0.0,
+    time = now(),
+    photoPath = savedPhoto,
+    hasRate = hasRate
+)
 
                         records = records + newRecord
                         savePieces(prefs, records)
