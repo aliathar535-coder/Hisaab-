@@ -466,7 +466,8 @@ private data class PieceRecord(
     val quantity: Int,
     val total: Double,
     val time: String,
-    val photoPath: String = ""
+    val photoPath: String = "",
+    val hasRate: Boolean = true
 )
 private data class ClockDateConfig(
     val mode: String = "Digital",
