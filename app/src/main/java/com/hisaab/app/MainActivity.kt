@@ -1579,6 +1579,12 @@ textDesign = appGlobalTextDesign
         records = records.filterIndexed { i, _ -> i != index }
         savePieces(prefs, records)
     },
+    onUpdateRecord = { index, updatedRecord ->
+    records = records.mapIndexed { i, oldRecord ->
+        if (i == index) updatedRecord else oldRecord
+    }
+    savePieces(prefs, records)
+},
     onDeleteEntry = { index ->
         entries = entries.filterIndexed { i, _ -> i != index }
         saveEntries(prefs, entries)
@@ -5118,7 +5124,8 @@ private fun HistoryPage(
     onPieceStyleChange: (HistoryCardStyle) -> Unit,
     onEntryStyleChange: (HistoryCardStyle) -> Unit,
     onDeleteRecord: (Int) -> Unit,
-    onDeleteEntry: (Int) -> Unit,
+onUpdateRecord: (Int, PieceRecord) -> Unit,
+onDeleteEntry: (Int) -> Unit,
     onClearAll: () -> Unit,
     textDesign: TextDesign?
 ) {
@@ -5127,6 +5134,8 @@ private fun HistoryPage(
     var showClearConfirm by remember { mutableStateOf(false) }
     var zoomPhotoPath by remember { mutableStateOf<String?>(null) }
     var editingHistoryStyle by remember { mutableStateOf<String?>(null) }
+    var editingRateIndex by remember { mutableStateOf<Int?>(null) }
+var editingRateText by remember { mutableStateOf("") }
     val defaultHistoryDesign = ScreenDesign()
 val piecePrimaryText =
     if (pieceDesign.gradientEnabled) Color.Unspecified
@@ -5251,17 +5260,23 @@ val historyPhoto by produceState<androidx.compose.ui.graphics.ImageBitmap?>(
                                 fontSize = pieceCardStyle.fontSize.sp
                             )
 
-                            Text(
-                                "${record.quantity} पीस × ₹${money(record.rate)}",
-                            color = pieceSecondaryText
-                            )
+if (record.hasRate) {
+    Text(
+        "${record.quantity} पीस × ₹${money(record.rate)}",
+        color = pieceSecondaryText
+    )
 
-                            Text(
-                                "कुल ₹${money(record.total)}",
-                            color = pieceAccentText,
-                            fontSize = 19.sp
-                            )
-
+    Text(
+        "कुल ₹${money(record.total)}",
+        color = pieceAccentText,
+        fontSize = 19.sp
+    )
+} else {
+    Text(
+        "${record.quantity} पीस • रेट बाकी",
+        color = pieceSecondaryText
+    )
+}
                             Text(
                                 record.time,
                            color = pieceSecondaryText,
@@ -5275,6 +5290,18 @@ val historyPhoto by produceState<androidx.compose.ui.graphics.ImageBitmap?>(
                             }
                         ) {
                             Text("⚙ डिजाइन", color = Color.Cyan)
+                                               }
+ TextButton(
+    onClick = {
+        editingRateIndex = index
+        editingRateText =
+            if (record.hasRate) record.rate.toString() else ""
+    }
+) {
+    Text(
+        if (record.hasRate) "रेट बदलें" else "रेट जोड़ें",
+        color = Color(0xFF65E6D2)
+    )
                                                }
                         TextButton(
                             onClick = {
