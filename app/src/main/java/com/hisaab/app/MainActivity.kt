@@ -6022,6 +6022,89 @@ Canvas(
     )
         }
         }
+if (editingRateIndex != null) {
+    val currentIndex = editingRateIndex!!
+    val currentRecord = records.getOrNull(currentIndex)
+
+    AlertDialog(
+        onDismissRequest = {
+            editingRateIndex = null
+        },
+        title = {
+            Text("पीस का रेट जोड़ें / बदलें")
+        },
+        text = {
+            Column {
+                Text(
+                    currentRecord?.name ?: "",
+                    fontWeight = FontWeight.Bold
+                )
+
+                Text(
+                    "पीस की संख्या: ${currentRecord?.quantity ?: 0}"
+                )
+
+                OutlinedTextField(
+                    value = editingRateText,
+                    onValueChange = {
+                        editingRateText = it.filter { c ->
+                            c.isDigit() || c == '.'
+                        }
+                    },
+                    label = {
+                        Text("प्रति पीस रेट ₹")
+                    },
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Decimal
+                    ),
+                    singleLine = true
+                )
+
+                val rate = editingRateText.toDoubleOrNull()
+                if (rate != null && rate > 0 && currentRecord != null) {
+                    Text(
+                        "कुल रकम: ₹${money(rate * currentRecord.quantity)}",
+                        color = Color(0xFF65E6D2),
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(
+                enabled = (editingRateText.toDoubleOrNull() ?: 0.0) > 0,
+                onClick = {
+                    val rate = editingRateText.toDoubleOrNull()
+
+                    if (rate != null && rate > 0 && currentRecord != null) {
+                        onUpdateRecord(
+                            currentIndex,
+                            currentRecord.copy(
+                                rate = rate,
+                                total = rate * currentRecord.quantity,
+                                hasRate = true
+                            )
+                        )
+                    }
+
+                    editingRateIndex = null
+                }
+            ) {
+                Text("सेव करें")
+            }
+        },
+        dismissButton = {
+            TextButton(
+                onClick = {
+                    editingRateIndex = null
+                }
+            ) {
+                Text("रद्द करें")
+            }
+        }
+    )
+}
+        
     if (deleteRecordIndex != null) {
         AlertDialog(
             onDismissRequest = {
@@ -10932,14 +11015,15 @@ private fun loadPieces(
             val o = a.getJSONObject(it)
 
             PieceRecord(
-                o.getString("name"),
-                o.getDouble("rate"),
-                o.getInt("quantity"),
-                o.getDouble("total"),
-                o.getString("time"),
-                o.optString("photoPath", "")
-            )
-        }
+    o.getString("name"),
+    o.optDouble("rate", 0.0),
+    o.getInt("quantity"),
+    o.optDouble("total", 0.0),
+    o.getString("time"),
+    o.optString("photoPath", ""),
+    o.optBoolean("hasRate", true)
+)
+        } 
     } catch (_: Exception) {
         emptyList()
     }
@@ -10954,12 +11038,13 @@ private fun savePieces(
     list.forEach {
         a.put(
             JSONObject()
-                .put("name", it.name)
-                .put("rate", it.rate)
-                .put("quantity", it.quantity)
-                .put("total", it.total)
-                .put("time", it.time)
-                .put("photoPath", it.photoPath)
+    .put("name", it.name)
+    .put("rate", it.rate)
+    .put("quantity", it.quantity)
+    .put("total", it.total)
+    .put("time", it.time)
+    .put("photoPath", it.photoPath)
+    .put("hasRate", it.hasRate)
         )
     }
 
