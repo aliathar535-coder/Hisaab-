@@ -1480,6 +1480,7 @@ Box(
                 amount = ""
                 entryPieceName = ""
                 entryQuantity = ""
+                entryRateText = ""
                 piecePhoto = null
                 piecePhotoUri = null
                 dialog = "entry"
