@@ -1188,7 +1188,8 @@ BackHandler(
         page != 0
 ) {
     when {
-        showTextStudio -> showTextStudio = false
+    showAnimationStudio -> showAnimationStudio = false
+    showTextStudio -> showTextStudio = false
         showClockStudio -> showClockStudio = false
         showTextPresetDialog -> showTextPresetDialog = false
         dialog.isNotBlank() -> dialog = ""
@@ -1639,6 +1640,9 @@ onBoxTargetsChange = { selectedBoxTargets = it },
 onOpenTextStudio = {
     showTextStudio = true
 },
+onOpenAnimationStudio = {
+    showAnimationStudio = true
+},
 textDesign = mainSettingsTextDesign,
 onResetAppColors = resetAllAppColors
     )
@@ -1836,6 +1840,9 @@ onSaveLongPressSeconds = { value ->
 },
 onOpenTextStudio = {
     showTextStudio = true
+},
+onOpenAnimationStudio = {
+    showAnimationStudio = true
 },
 textDesign = mainSettingsTextDesign
 )
