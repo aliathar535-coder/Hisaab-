@@ -1179,7 +1179,8 @@ val entryTotal = entrySelectedRate * entryQty
     val pieceTotal = selectedRate * qty
 
 BackHandler(
-    enabled = showTextStudio ||
+    enabled = showAnimationStudio ||
+        showTextStudio ||
         showClockStudio ||
         showTextPresetDialog ||
         dialog.isNotBlank() ||
@@ -1857,8 +1858,15 @@ if (showTextStudio) {
         }
     )
 }
-    
-if (showClockStudio) {
+if (showAnimationStudio) {
+    AnimationStudioWindow(
+        onClose = {
+            showAnimationStudio = false
+        }
+    )
+}    
+
+    if (showClockStudio) {
         Dialog(
         onDismissRequest = {
             showClockStudio = false
@@ -6281,6 +6289,7 @@ private fun SettingsPage(
     longPressSeconds: Float = 2f,
     onSaveLongPressSeconds: (Float) -> Unit = {},
     onOpenTextStudio: () -> Unit = {},
+onOpenAnimationStudio: () -> Unit = {},
 textDesign: TextDesign? = null,
 onResetAppColors: () -> Unit = {}
 ) {
@@ -6894,6 +6903,50 @@ if (expandedBoxGroup.isEmpty()) {
          }
      }
  }
+        item {
+    GlassCard(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable {
+                onOpenAnimationStudio()
+            },
+        design = designs["settings_design_menu"] ?: ScreenDesign()
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(14.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                "✦",
+                color = Color(0xFFFFC857),
+                fontSize = 30.sp
+            )
+
+            Spacer(Modifier.width(12.dp))
+
+            Column(Modifier.weight(1f)) {
+                Text(
+                    "MASTER ANIMATION STUDIO",
+                    color = Color.White,
+                    fontWeight = FontWeight.Bold
+                )
+                Text(
+                    "Page Swipe • Whole App • Live Controls",
+                    color = Color(0xFFD6E9FF),
+                    fontSize = 11.sp
+                )
+            }
+
+            Text(
+                "›",
+                color = Color(0xFFFFC857),
+                fontSize = 28.sp
+            )
+        }
+    }
+        }
 
         item {
     GlassCard(
@@ -13441,6 +13494,390 @@ private fun AdvancedTextColourDialog(
                     ) {
                         Text("✓ APPLY COLOUR")
                     }
+                }
+            }
+        }
+    }
+}
+@Composable
+private fun AnimationStudioWindow(
+    onClose: () -> Unit
+) {
+    val context = LocalContext.current
+    val prefs = remember {
+        context.getSharedPreferences("hisaab_local", 0)
+    }
+
+    var section by remember {
+        mutableStateOf("PAGE SWIPE")
+    }
+
+    var selectedSwipe by remember {
+        mutableStateOf(
+            prefs.getString("animation_page_swipe", "Slide") ?: "Slide"
+        )
+    }
+
+    var selectedApp by remember {
+        mutableStateOf(
+            prefs.getString("animation_whole_app", "Fade") ?: "Fade"
+        )
+    }
+
+    var expanded by remember {
+        mutableStateOf("")
+    }
+
+    var speed by remember {
+        mutableFloatStateOf(
+            prefs.getFloat("animation_speed", 1f)
+        )
+    }
+
+    var duration by remember {
+        mutableFloatStateOf(
+            prefs.getFloat("animation_duration", 300f)
+        )
+    }
+
+    var intensity by remember {
+        mutableFloatStateOf(
+            prefs.getFloat("animation_intensity", 1f)
+        )
+    }
+
+    var reduceMotion by remember {
+        mutableStateOf(
+            prefs.getBoolean("animation_reduce_motion", false)
+        )
+    }
+
+    var oldSwipe by remember { mutableStateOf(selectedSwipe) }
+    var oldApp by remember { mutableStateOf(selectedApp) }
+
+    val swipeOptions = listOf(
+        "Slide", "3D Cube",
+        "Flip", "Zoom",
+        "Fade", "Parallax",
+        "Rotate", "Liquid"
+    )
+
+    val appOptions = listOf(
+        "App Open", "Window",
+        "Button", "Box",
+        "History", "Settings",
+        "Loading", "Toggle"
+    )
+
+    BackHandler(enabled = expanded.isNotEmpty()) {
+        expanded = ""
+    }
+
+    Dialog(
+        onDismissRequest = onClose,
+        properties = DialogProperties(
+            usePlatformDefaultWidth = false
+        )
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth(0.94f)
+                .fillMaxHeight(0.82f)
+                .clip(RoundedCornerShape(22.dp))
+                .background(Color(0xFF10243A))
+                .padding(12.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    "✦ MASTER ANIMATION",
+                    color = Color(0xFFFFD166),
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 15.sp,
+                    modifier = Modifier.weight(1f)
+                )
+
+                TextButton(onClick = onClose) {
+                    Text("✕", color = Color.White)
+                }
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                listOf("PAGE SWIPE", "WHOLE APP").forEach { name ->
+                    Button(
+                        onClick = {
+                            section = name
+                            expanded = ""
+                        },
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Text(
+                            name,
+                            fontSize = 10.sp
+                        )
+                    }
+                }
+            }
+
+            Spacer(Modifier.height(8.dp))
+
+            Text(
+                "LIVE PREVIEW",
+                color = Color(0xFF65E6D2),
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Bold
+            )
+
+            GlassCard(
+                modifier = Modifier.fillMaxWidth(),
+                design = ScreenDesign()
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(12.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text(
+                        if (section == "PAGE SWIPE")
+                            "Page Transition Preview"
+                        else
+                            "App Interaction Preview",
+                        color = Color.White,
+                        fontSize = 13.sp
+                    )
+
+                    Text(
+                        if (section == "PAGE SWIPE")
+                            selectedSwipe
+                        else
+                            selectedApp,
+                        color = Color(0xFFFFD166),
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+
+                    Text(
+                        "Preview selection • Engine अगली Phase में",
+                        color = Color.LightGray,
+                        fontSize = 9.sp
+                    )
+                }
+            }
+
+            Spacer(Modifier.height(8.dp))
+
+            Text(
+                if (section == "PAGE SWIPE")
+                    "PAGE SWIPE EFFECTS"
+                else
+                    "WHOLE APP EFFECTS",
+                color = Color.White,
+                fontWeight = FontWeight.Bold,
+                fontSize = 12.sp
+            )
+
+            val options =
+                if (section == "PAGE SWIPE")
+                    swipeOptions
+                else
+                    appOptions
+
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .verticalScroll(rememberScrollState())
+            ) {
+                options.chunked(2).forEach { pair ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        pair.forEach { option ->
+                            val selected =
+                                if (section == "PAGE SWIPE")
+                                    selectedSwipe == option
+                                else
+                                    selectedApp == option
+
+                            GlassCard(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .padding(vertical = 3.dp)
+                                    .clickable {
+                                        expanded =
+                                            if (expanded == option) ""
+                                            else option
+
+                                        if (section == "PAGE SWIPE") {
+                                            oldSwipe = selectedSwipe
+                                            selectedSwipe = option
+                                        } else {
+                                            oldApp = selectedApp
+                                            selectedApp = option
+                                        }
+                                    },
+                                design = ScreenDesign()
+                            ) {
+                                Column(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(9.dp)
+                                ) {
+                                    Text(
+                                        if (selected) "✓ $option"
+                                        else option,
+                                        color = if (selected)
+                                            Color(0xFF65E6D2)
+                                        else
+                                            Color.White,
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = 12.sp
+                                    )
+
+                                    Text(
+                                        if (expanded == option)
+                                            "OPTIONS OPEN"
+                                        else
+                                            "Tap to select",
+                                        color = Color.LightGray,
+                                        fontSize = 9.sp
+                                    )
+                                }
+                            }
+                        }
+
+                        if (pair.size == 1) {
+                            Spacer(Modifier.weight(1f))
+                        }
+                    }
+                }
+
+                if (expanded.isNotEmpty()) {
+                    Spacer(Modifier.height(10.dp))
+
+                    Text(
+                        "$expanded SETTINGS",
+                        color = Color(0xFFFFD166),
+                        fontWeight = FontWeight.Bold
+                    )
+
+                    Text(
+                        "SPEED • ${(speed * 100).toInt()}%",
+                        color = Color.White,
+                        fontSize = 10.sp
+                    )
+
+                    Slider(
+                        value = speed,
+                        onValueChange = { speed = it },
+                        valueRange = 0.5f..2f
+                    )
+
+                    Text(
+                        "DURATION • ${duration.toInt()} ms",
+                        color = Color.White,
+                        fontSize = 10.sp
+                    )
+
+                    Slider(
+                        value = duration,
+                        onValueChange = { duration = it },
+                        valueRange = 100f..800f
+                    )
+
+                    Text(
+                        "INTENSITY • ${(intensity * 100).toInt()}%",
+                        color = Color.White,
+                        fontSize = 10.sp
+                    )
+
+                    Slider(
+                        value = intensity,
+                        onValueChange = { intensity = it },
+                        valueRange = 0.2f..2f
+                    )
+
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Checkbox(
+                            checked = reduceMotion,
+                            onCheckedChange = {
+                                reduceMotion = it
+                            }
+                        )
+
+                        Text(
+                            "Reduce Motion",
+                            color = Color.White,
+                            fontSize = 11.sp
+                        )
+                    }
+                }
+            }
+
+            Divider(color = Color(0xFF49627B))
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(5.dp)
+            ) {
+                OutlinedButton(
+                    onClick = {
+                        if (section == "PAGE SWIPE") {
+                            selectedSwipe = oldSwipe
+                        } else {
+                            selectedApp = oldApp
+                        }
+                    },
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text("UNDO", fontSize = 10.sp)
+                }
+
+                OutlinedButton(
+                    onClick = {
+                        selectedSwipe = "Slide"
+                        selectedApp = "Fade"
+                        speed = 1f
+                        duration = 300f
+                        intensity = 1f
+                        reduceMotion = false
+                    },
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text("RESET", fontSize = 10.sp)
+                }
+
+                Button(
+                    onClick = {
+                        prefs.edit()
+                            .putString(
+                                "animation_page_swipe",
+                                selectedSwipe
+                            )
+                            .putString(
+                                "animation_whole_app",
+                                selectedApp
+                            )
+                            .putFloat("animation_speed", speed)
+                            .putFloat("animation_duration", duration)
+                            .putFloat("animation_intensity", intensity)
+                            .putBoolean(
+                                "animation_reduce_motion",
+                                reduceMotion
+                            )
+                            .apply()
+                    },
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text("APPLY", fontSize = 10.sp)
                 }
             }
         }
