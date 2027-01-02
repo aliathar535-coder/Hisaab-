@@ -978,6 +978,9 @@ var showClockStudio by remember {
 var showTextStudio by remember {
     mutableStateOf(false)
 }
+var showAnimationStudio by remember {
+    mutableStateOf(false)
+}
 var clockStudioWidth by remember {
     mutableFloatStateOf(
         prefs.getFloat("clock_studio_width", 0.58f)
